@@ -1,0 +1,15 @@
+{
+  "_note": "SAMPLE ONLY, not confirmed by the madrasa. Used to seed the local database and for tests. The real list of departments and classes comes from the madrasa (docs/10-OPEN-ITEMS.md, item I-2) and is then managed in the admin (Settings → Departments and classes). Only the Hifz and Kitab departments and the three Kitab classes marked confirmed were seen in public news reports about the madrasa.",
+  "confirmed": false,
+  "departments": [
+    { "name": "নূরানী বিভাগ", "confirmed": false, "classes": ["নূরানী"] },
+    { "name": "নাজেরা বিভাগ", "confirmed": false, "classes": ["নাজেরা"] },
+    { "name": "হিফজ বিভাগ", "confirmed": true, "classes": ["হিফজ"] },
+    {
+      "name": "কিতাব বিভাগ",
+      "confirmed": true,
+      "classes": ["ইবতেদায়ী", "কাফিয়া", "শরহে বেকায়া"],
+      "classes_confirmed": ["ইবতেদায়ী", "কাফিয়া", "শরহে বেকায়া"]
+    }
+  ]
+}

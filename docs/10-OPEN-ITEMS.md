@@ -1,0 +1,48 @@
+# 10 · Open items
+
+What is still missing. Nothing here may be guessed. When an item is answered, put the value in the file named and move the row to "Closed" with the date.
+
+## Information needed from the madrasa
+
+| # | Item | Goes into | Blocks |
+|---|---|---|---|
+| I-1 | Logo file (PNG or SVG, transparent), and a white version if there is one | `public/images/brand/`, `DESIGN.md` §2 | Phase 2 polish, launch |
+| I-2 | The real list of departments (বিভাগ) and the classes (জামাত) in each, in order | `/admin/settings` (and `content/departments.sample.json` goes away) | Launch. Only Hifz and Kitab, and the Kitab classes ইবতেদায়ী, কাফিয়া, শরহে বেকায়া, were seen in public news; the rest of the sample is a guess |
+| I-3 | The session label as the madrasa writes it (শিক্ষাবর্ষ: Hijri, Gregorian, or both) | `/admin/settings` | Launch |
+| I-4 | The madrasa's public email address (or NONE) | `content/site.json` | Footer |
+| I-5 | The WhatsApp number the office sends from, and who operates it | `content/site.json` | Phase 6 |
+| I-6 | The hosting's SMTP details and **hourly sending limit**; the sending address (for example `admission@…`) and the reply-to address | `.env`, `MAIL_MAX_PER_MINUTE` | Phase 4 |
+| I-7 | The domain or subdomain for the admission site (for example `admission.…`) | Vercel, Cloudflare, Turnstile, Supabase URLs | Deploy |
+| I-8 | Entrance exam: default place, usual time, total marks; is there a pass mark or does the examiner decide each case | `/admin/settings`; D-7 | Phase 7 |
+| I-9 | How many days a passed student has to enrol | `/admin/settings` (default now 7) | Phase 7 |
+| I-10 | An ayah, hadith or dua for the home page hero, with its reference, chosen by the madrasa (or NONE) | `content/site.json` → `calligraphy.hero_ayah` | Phase 2 polish |
+| I-11 | How long applications that did not end in enrolment are kept | `content/pages/legal.json` → privacy | Launch |
+| I-12 | The pledges compared word for word against the paper form by someone at the madrasa (they were typed from a photo of the form) | `content/pledges.json` → `reviewed` | Launch |
+| I-13 | Who the first users are: names, emails and roles (at least two super admins) | `/admin/users` | Phase 5 live test |
+| I-14 | Access to the existing website's content (https://mfqi.netlify.app could not be opened from the planning session), if any photo, text or element should be reused | `docs/handoff/` | Phase 2 |
+
+## Decisions to confirm (proposed in this pack, not yet confirmed by the owner)
+
+| # | Proposal | Why | If the answer is no |
+|---|---|---|---|
+| D-1 | **Supabase directly** (supabase-js, SQL migrations, RLS, Supabase Auth), as in the Shafiq Hasan CPA project, **not Prisma**. Earlier in the planning chat the owner picked "PostgreSQL + Prisma"; this pack follows his later instruction to set the project up like his earlier Claude Code projects | Same skills, same setup steps, staff login and photo storage in one place, access rules enforced inside the database | Keep the tables and rules; replace `lib/supabase` data access with Prisma and move the role checks into the app. `04`, `05`, `08` need rewriting |
+| D-2 | **MFA required** for all staff by default; only the super admin can switch it to optional | Children's personal data; the same rule the owner settled on in the CPA project | Set `settings.mfa_required` default to false in a new migration |
+| D-3 | **Three roles:** super admin, admin, examiner (`01-PROJECT.md` → "Roles"). CSV export and deleting an application: super admin only | The brief names super admin and users; an examiner role keeps exam-day staff away from everything else | Adjust the table in `01-PROJECT.md` and the policies |
+| D-4 | **Colors:** emerald `#0B5D4B` with gold `#A9782A`, pale green-grey pages, a dark green band (`DESIGN.md`) | "Not too light", works in light and dark, Islamic feel; the paper form's own color is brown and gold | Give the preferred colors; `DESIGN.md` §3 is recalculated for contrast |
+| D-5 | **Fonts:** Noto Serif Bengali (headings), Noto Sans Bengali (text), Amiri (Arabic) | Plain, official, complete Bengali fonts that load fast | Name the fonts; `00-PERFORMANCE.md` §3 allows three families |
+| D-6 | **Who owns the accounts** (GitHub repository, Vercel, Supabase, Cloudflare): the madrasa's own accounts, with the developer as a member | The madrasa must not lose its data if a person leaves | Record the chosen owner in `01-PROJECT.md` |
+| D-7 | **Pass or fail is decided by the examiner** for each student (no automatic pass mark) | The paper form has marks and a remark but no pass mark | Add `settings.pass_marks` and compute the result |
+| D-8 | **Old students (পুরাতন)** apply through the same form and can be enrolled without the entrance exam | The paper form has a separate result line for old students | Remove that path from the status rules in a new migration |
+| D-9 | **A duplicate** (same name, date of birth and guardian mobile in one session) is refused | Stops double submissions | Drop the unique index in a new migration |
+| D-10 | **The fee fields** of the paper form's office block (ভর্তি ফি, খোরাকী, মাসিক বেতন, আবাসন ফি) are left out of version 1 | The brief does not mention fees | Add columns and fields in a new migration |
+| D-11 | **Registration number format** `MFQ-YY-NNNN` (for example `MFQ-26-0001`), restarting each calendar year | Short, readable, typed easily on a phone | Change the format in a new migration before any real application exists |
+| D-12 | **Email and photo are asked of every applicant**: email required (the whole flow runs on it), photo optional | The brief sends everything by email | If families without email must be able to apply, the office enters the application for them; that needs an "add application" screen in the admin |
+
+## Closed
+
+| # | Item | Answer | Date |
+|---|---|---|---|
+| — | WhatsApp method | One-click `wa.me` link (owner) | 2026-12-10 |
+| — | Email service | Hosting SMTP (owner) | 2026-12-10 |
+| — | Photo storage | Supabase Storage (owner) | 2026-12-10 |
+| — | Spam protection | Cloudflare Turnstile (owner) | 2026-12-10 |

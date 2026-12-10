@@ -1,0 +1,28 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test -- --passWithNoTests
+      # The build needs no secrets: without the Supabase variables the public pages use the
+      # content defaults (docs/04-ARCHITECTURE.md). ensureStatic fails the build if a public
+      # page turns dynamic. The forms get Cloudflare's documented Turnstile testing sitekey.
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+          NEXT_PUBLIC_TURNSTILE_ADMIN_SITE_KEY: 1x00000000000000000000AA
+      - run: npm audit --audit-level=high

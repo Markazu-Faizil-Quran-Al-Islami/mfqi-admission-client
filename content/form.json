@@ -1,0 +1,118 @@
+{
+  "_source": "Fields of the paper admission form (docs/handoff/admission-form.png, page 1) plus the fields the owner asked for in his brief (WhatsApp, email, birth date by birth registration, detailed addresses). `column` is the database column (docs/05-DATABASE.md). `origin` says where a field comes from: paper = the paper form, brief = the owner's brief, added = needed by the online flow.",
+  "title": "ভর্তি ফরম",
+  "title_ar": "استمارة الالتحاق",
+  "intro_from": "pledges.json → application_statement",
+  "sections": [
+    {
+      "id": "type",
+      "title": "ভর্তির ধরন",
+      "fields": [
+        {
+          "column": "admission_type", "label": "ছাত্রের ধরন", "label_ar": "جديد / قديم", "type": "radio", "required": true, "origin": "paper",
+          "options": [{ "value": "new", "label": "নতুন" }, { "value": "old", "label": "পুরাতন" }]
+        },
+        {
+          "column": "residency", "label": "আবাসন", "label_ar": "مقيم / غير مقيم", "type": "radio", "required": true, "origin": "paper",
+          "options": [{ "value": "residential", "label": "আবাসিক" }, { "value": "non_residential", "label": "অনাবাসিক" }]
+        },
+        { "column": "department_id", "label": "বিভাগ", "type": "select", "required": true, "origin": "brief", "options_from": "departments (database)" },
+        { "column": "class_level_id", "label": "যে জামাতে পড়তে ইচ্ছুক", "label_ar": "الصف الذي يريد أن يدرس فيه", "type": "select", "required": true, "origin": "paper", "options_from": "class_levels of the chosen department (database)" }
+      ]
+    },
+    {
+      "id": "student",
+      "title": "ভর্তিচ্ছু শিক্ষার্থীর সংক্ষিপ্ত বিবরণ",
+      "title_ar": "بيانات الطالب",
+      "fields": [
+        { "column": "student_name", "label": "ছাত্রের নাম", "label_ar": "اسم الطالب", "type": "text", "required": true, "max": 120, "origin": "paper", "hint": "জন্ম নিবন্ধন অনুযায়ী পূর্ণ নাম" },
+        { "column": "date_of_birth", "label": "জন্ম তারিখ (জন্ম নিবন্ধন অনুযায়ী)", "label_ar": "تاريخ الميلاد", "type": "date", "required": true, "origin": "paper", "rule": "age between 3 and 45 years; show the calculated age beside the field" },
+        { "column": "birth_reg_no", "label": "জন্ম নিবন্ধন নম্বর", "type": "text", "required": false, "origin": "brief", "rule": "10 to 20 digits; Bengali digits are accepted and stored as Latin digits" },
+        { "column": "photo_path", "label": "পাসপোর্ট সাইজ রঙিন ছবি", "label_ar": "الصورة", "type": "photo", "required": false, "origin": "paper", "rule": "JPEG/PNG chosen from the phone; resized in the browser to at most 600x750 and 300 KB before upload" },
+        { "column": "father_name", "label": "পিতার নাম", "label_ar": "اسم الأب", "type": "text", "required": true, "max": 120, "origin": "paper" },
+        { "column": "father_occupation", "label": "পিতার পেশা", "label_ar": "المهنة", "type": "text", "required": false, "max": 80, "origin": "paper" },
+        { "column": "mother_name", "label": "মাতার নাম", "label_ar": "اسم الأم", "type": "text", "required": true, "max": 120, "origin": "paper" },
+        { "column": "mother_occupation", "label": "মাতার পেশা", "label_ar": "المهنة", "type": "text", "required": false, "max": 80, "origin": "paper" }
+      ]
+    },
+    {
+      "id": "guardian",
+      "title": "অভিভাবক ও যোগাযোগ",
+      "fields": [
+        { "column": "guardian_name", "label": "অভিভাবকের নাম", "label_ar": "اسم ولي الأمر", "type": "text", "required": true, "max": 120, "origin": "paper" },
+        { "column": "guardian_relation", "label": "সম্পর্ক", "label_ar": "العلاقة", "type": "select", "required": true, "origin": "paper", "options": ["পিতা", "মাতা", "ভাই", "চাচা", "মামা", "দাদা", "নানা", "অন্যান্য"] },
+        { "column": "guardian_mobile", "label": "অভিভাবক/পিতা/মাতার মোবাইল নম্বর", "label_ar": "رقم الجوال", "type": "tel", "required": true, "origin": "paper", "rule": "Bangladeshi mobile, stored as 01XXXXXXXXX; +880 and Bengali digits are accepted" },
+        { "column": "whatsapp", "label": "WhatsApp নম্বর", "type": "tel", "required": true, "origin": "brief", "rule": "same format; a checkbox \"মোবাইল নম্বরটিই WhatsApp নম্বর\" copies the mobile number" },
+        { "column": "email", "label": "ইমেইল", "type": "email", "required": true, "max": 160, "origin": "brief", "hint": "রেজিস্ট্রেশন নম্বর, পরীক্ষার তারিখ ও ফলাফল এই ইমেইলে পাঠানো হবে" }
+      ]
+    },
+    {
+      "id": "permanent_address",
+      "title": "স্থায়ী ঠিকানা",
+      "title_ar": "العنوان الدائم",
+      "fields": [
+        { "column": "perm_division", "label": "বিভাগ", "type": "select", "required": true, "origin": "brief", "options_from": "locations.json" },
+        { "column": "perm_district", "label": "জেলা", "type": "select", "required": true, "origin": "brief", "options_from": "locations.json (districts of the chosen division)" },
+        { "column": "perm_upazila", "label": "থানা/উপজেলা", "type": "text", "required": true, "max": 80, "origin": "brief" },
+        { "column": "perm_post_office", "label": "ডাকঘর", "type": "text", "required": true, "max": 80, "origin": "brief" },
+        { "column": "perm_address", "label": "গ্রাম/মহল্লা, বাসা ও সড়ক", "type": "text", "required": true, "max": 200, "origin": "paper" }
+      ]
+    },
+    {
+      "id": "present_address",
+      "title": "বর্তমান ঠিকানা",
+      "title_ar": "العنوان الحالي",
+      "same_as_permanent_checkbox": "বর্তমান ঠিকানা স্থায়ী ঠিকানার মতোই",
+      "fields": [
+        { "column": "pres_division", "label": "বিভাগ", "type": "select", "required": true, "origin": "brief", "options_from": "locations.json" },
+        { "column": "pres_district", "label": "জেলা", "type": "select", "required": true, "origin": "brief", "options_from": "locations.json (districts of the chosen division)" },
+        { "column": "pres_upazila", "label": "থানা/উপজেলা", "type": "text", "required": true, "max": 80, "origin": "brief" },
+        { "column": "pres_post_office", "label": "ডাকঘর", "type": "text", "required": true, "max": 80, "origin": "brief" },
+        { "column": "pres_address", "label": "গ্রাম/মহল্লা, বাসা ও সড়ক", "type": "text", "required": true, "max": 200, "origin": "paper" }
+      ]
+    },
+    {
+      "id": "education",
+      "title": "পূর্বের শিক্ষা",
+      "fields": [
+        { "column": "prev_institution", "label": "পূর্বের শিক্ষা প্রতিষ্ঠানের নাম", "label_ar": "اسم المدرسة السابقة", "type": "text", "required": false, "max": 200, "origin": "paper" },
+        { "column": "prev_institution_address", "label": "পূর্বের শিক্ষা প্রতিষ্ঠানের ঠিকানা", "label_ar": "عنوان المدرسة السابقة", "type": "text", "required": false, "max": 200, "origin": "paper" },
+        { "column": "last_class_studied", "label": "যে জামাত পর্যন্ত পড়া হয়েছে", "label_ar": "الصف الذي درس فيه", "type": "text", "required": false, "max": 80, "origin": "paper" },
+        { "column": "last_exam_result", "label": "বার্ষিক পরীক্ষার ফলাফল (শ্রেণী ও প্রাপ্তাঙ্ক)", "label_ar": "نتائج الامتحانات السنوية", "type": "text", "required": false, "max": 160, "origin": "paper", "hint": "নতুন ছাত্র: পূর্বের প্রতিষ্ঠানের ফলাফল; পুরাতন ছাত্র: এই মাদরাসার গত বার্ষিক পরীক্ষার ফলাফল" }
+      ]
+    },
+    {
+      "id": "pledges",
+      "title": "অঙ্গীকার",
+      "fields": [
+        { "column": "student_pledge", "label_from": "pledges.json → student.consent_checkbox", "type": "checkbox", "required": true, "origin": "brief", "link": "/pledges#student" },
+        { "column": "guardian_pledge", "label_from": "pledges.json → guardian.consent_checkbox", "type": "checkbox", "required": true, "origin": "brief", "link": "/pledges#guardian" }
+      ]
+    }
+  ],
+  "office_use_only": {
+    "_note": "The 'অফিস কর্তৃক পূরণীয়' block of the paper form. Never shown in the public form: staff fill these in the admin, and the application PDF prints the block empty for the office.",
+    "fields": [
+      { "column": "marks_obtained", "label": "ভর্তি পরীক্ষায় প্রাপ্ত নম্বর" },
+      { "column": "examiner_remark", "label": "পরীক্ষকের মন্তব্য" },
+      { "column": "assigned_class_id", "label": "জামাত" },
+      { "column": "admission_no", "label": "দাখেলা নং" },
+      { "column": "receipt_no", "label": "রশিদ ও বহি নং" }
+    ],
+    "not_in_version_1": ["ভর্তি ফি", "খোরাকী", "মাসিক বেতন", "আবাসন ফি", "তা'লিমী মুরব্বির নাম"]
+  },
+  "submit_button": "আবেদন জমা দিন",
+  "submit_pending": "জমা হচ্ছে…",
+  "error_summary": "কিছু তথ্য ঠিক নেই। লাল চিহ্নিত ঘরগুলো ঠিক করে আবার জমা দিন।",
+  "closed": {
+    "title": "অনলাইন রেজিস্ট্রেশন এখন বন্ধ",
+    "message_from": "settings.closed_message (database)",
+    "phones_from": "settings.contact_phones (database)"
+  },
+  "success": {
+    "title": "আপনার আবেদন গৃহীত হয়েছে",
+    "body": "আপনার রেজিস্ট্রেশন নম্বরটি সংরক্ষণ করুন। আবেদনপত্রের কপি আপনার ইমেইলে পাঠানো হয়েছে; প্রিন্ট করে ভর্তি পরীক্ষার দিন সঙ্গে আনুন। পরীক্ষার তারিখ ইমেইলে জানানো হবে।",
+    "download_button": "আবেদনপত্র ডাউনলোড করুন",
+    "status_link": "আবেদনের অবস্থা দেখুন"
+  }
+}

@@ -1,0 +1,127 @@
+// Reference: a Bengali + Arabic A4 PDF with pdfkit. Tested on 2026-12-10 (pdfkit 0.21, Node 22):
+// Bengali conjuncts, reph and vowel signs are shaped correctly with the bundled Noto Sans Bengali
+// TTF files, and Arabic joins and runs right to left with Amiri and the "rtla" feature.
+//
+// This is a starting point for src/lib/pdf/ (Phase 4), not the final design. Rules it shows:
+//   1. Register the TTF files from assets/fonts by absolute path (process.cwd()).
+//   2. One script per text run: Bengali -> "bn", Latin values (registration number, email) ->
+//      Helvetica, Arabic -> "ar" with features: ["rtla"].
+//   3. Measure with heightOfString() before drawing so long Bengali values wrap without overlap.
+//   4. Collect the stream into a Buffer; never write to disk on Vercel.
+// next.config.ts needs serverExternalPackages: ["pdfkit"] and the fonts in outputFileTracingIncludes
+// (docs/setup/next.config.ts.txt).
+
+import path from "node:path";
+import PDFDocument from "pdfkit";
+
+const FONT_DIR = path.join(process.cwd(), "assets", "fonts");
+const C = {
+  green: "#0B5D4B", greenSoft: "#E6EFEA", gold: "#A9782A", goldSoft: "#E9CF8B",
+  ink: "#14261F", muted: "#55675F", line: "#CBD6CF",
+};
+const PAGE = { width: 595.28, height: 841.89, margin: 36 };
+const CONTENT_W = PAGE.width - PAGE.margin * 2;
+
+export type PdfApplication = {
+  reg_no: string;
+  session_label: string;
+  applied_on: string; // already formatted in Bengali
+  student_name: string;
+  date_of_birth: string; // already formatted in Bengali
+  father_name: string;
+  mother_name: string;
+  guardian_mobile: string; // already in Bengali digits
+  email: string;
+  permanent_address: string;
+  department: string;
+  class_level: string;
+};
+
+type Field = { label: string; value: string; latin?: boolean };
+
+export function renderApplicationPdf(app: PdfApplication, photo?: Buffer | null): Promise<Buffer> {
+  const doc = new PDFDocument({ size: "A4", margin: PAGE.margin, info: { Title: `Application ${app.reg_no}` } });
+  doc.registerFont("bn", path.join(FONT_DIR, "NotoSansBengali-Regular.ttf"));
+  doc.registerFont("bn-bold", path.join(FONT_DIR, "NotoSansBengali-Bold.ttf"));
+  doc.registerFont("ar", path.join(FONT_DIR, "Amiri-Regular.ttf"));
+
+  const chunks: Buffer[] = [];
+  const done = new Promise<Buffer>((resolve, reject) => {
+    doc.on("data", (c: Buffer) => chunks.push(c));
+    doc.on("end", () => resolve(Buffer.concat(chunks)));
+    doc.on("error", reject);
+  });
+
+  // Header band, as on the paper form
+  doc.rect(0, 0, PAGE.width, 96).fill(C.green);
+  doc.rect(0, 96, PAGE.width, 3).fill(C.gold);
+  doc.font("ar").fontSize(21).fillColor(C.goldSoft)
+    .text("مركز فيض القرآن الإسلامي داكا", PAGE.margin, 10, { width: CONTENT_W, align: "center", features: ["rtla"] });
+  doc.font("bn-bold").fontSize(15.5).fillColor("#FFFFFF")
+    .text("মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা", PAGE.margin, 44, { width: CONTENT_W, align: "center" });
+  doc.font("bn").fontSize(9).fillColor("#D5E4DD")
+    .text("৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬  |  মোবাইল: ০১৭৭৭৭-৫৪০১১, ০১৬১২-২২২০২৬", PAGE.margin, 70, { width: CONTENT_W, align: "center" });
+
+  // Title, registration number, photo box
+  let y = 114;
+  doc.font("bn-bold").fontSize(17).fillColor(C.ink).text("ভর্তি আবেদনপত্র", PAGE.margin, y);
+  doc.font("bn").fontSize(10).fillColor(C.muted).text(`শিক্ষাবর্ষ: ${app.session_label}`, PAGE.margin, y + 26);
+  doc.roundedRect(PAGE.margin, y + 48, 250, 46, 4).lineWidth(1).strokeColor(C.gold).stroke();
+  doc.font("bn").fontSize(8.5).fillColor(C.muted).text("রেজিস্ট্রেশন নং", PAGE.margin + 12, y + 54);
+  doc.font("Helvetica-Bold").fontSize(16).fillColor(C.green).text(app.reg_no, PAGE.margin + 12, y + 71);
+  doc.font("bn").fontSize(8.5).fillColor(C.muted).text("আবেদনের তারিখ", PAGE.margin + 150, y + 54);
+  doc.font("bn").fontSize(10.5).fillColor(C.ink).text(app.applied_on, PAGE.margin + 150, y + 68);
+
+  const photoX = PAGE.width - PAGE.margin - 78;
+  doc.rect(photoX, y, 78, 94).lineWidth(0.8).strokeColor(C.line).stroke();
+  if (photo) {
+    doc.image(photo, photoX + 2, y + 2, { fit: [74, 90], align: "center", valign: "center" });
+  } else {
+    doc.font("bn").fontSize(8).fillColor(C.muted).text("পাসপোর্ট সাইজ\nরঙিন ছবি", photoX, y + 34, { width: 78, align: "center" });
+  }
+  y += 108;
+
+  y = sectionTitle(doc, "ভর্তিচ্ছু শিক্ষার্থীর সংক্ষিপ্ত বিবরণ", y);
+  y = row(doc, y, [{ label: "ছাত্রের নাম", value: app.student_name }, { label: "জন্ম তারিখ", value: app.date_of_birth }]);
+  y = row(doc, y, [{ label: "পিতার নাম", value: app.father_name }, { label: "মাতার নাম", value: app.mother_name }]);
+  y = row(doc, y, [{ label: "অভিভাবকের মোবাইল নং", value: app.guardian_mobile }, { label: "ইমেইল", value: app.email, latin: true }]);
+  y = row(doc, y, [{ label: "স্থায়ী ঠিকানা", value: app.permanent_address }]);
+  y = sectionTitle(doc, "শিক্ষাগত তথ্য", y + 2);
+  y = row(doc, y, [{ label: "বিভাগ", value: app.department }, { label: "যে জামাতে পড়তে ইচ্ছুক", value: app.class_level }]);
+
+  doc.font("bn").fontSize(8.5).fillColor(C.muted)
+    .text("এই আবেদনপত্রটি প্রিন্ট করে ভর্তি পরীক্ষার দিন সঙ্গে আনুন।", PAGE.margin, PAGE.height - PAGE.margin - 16, { width: CONTENT_W, align: "center", lineBreak: false });
+
+  doc.end();
+  return done;
+}
+
+function sectionTitle(doc: PDFKit.PDFDocument, text: string, y: number): number {
+  doc.rect(PAGE.margin, y, CONTENT_W, 20).fill(C.greenSoft);
+  doc.rect(PAGE.margin, y, 3, 20).fill(C.green);
+  doc.font("bn-bold").fontSize(10.5).fillColor(C.green).text(text, PAGE.margin + 10, y + 2.5, { width: CONTENT_W - 20 });
+  return y + 27;
+}
+
+/** Label above value, with a hairline below. Returns the height used. */
+function field(doc: PDFKit.PDFDocument, f: Field, x: number, y: number, width: number): number {
+  doc.font("bn").fontSize(8).fillColor(C.muted).text(f.label, x, y, { width });
+  doc.font(f.latin ? "Helvetica" : "bn").fontSize(f.latin ? 10 : 10.5).fillColor(C.ink);
+  const top = y + (f.latin ? 13.5 : 11);
+  const height = doc.heightOfString(f.value || "—", { width });
+  doc.text(f.value || "—", x, top, { width });
+  const bottom = top + height + (f.latin ? 3.5 : 2);
+  doc.moveTo(x, bottom).lineTo(x + width, bottom).lineWidth(0.5).strokeColor(C.line).stroke();
+  return bottom - y + 7;
+}
+
+/** Several fields side by side. Returns the y of the next row. */
+function row(doc: PDFKit.PDFDocument, y: number, fields: Field[]): number {
+  const gap = 16;
+  const width = (CONTENT_W - gap * (fields.length - 1)) / fields.length;
+  let tallest = 0;
+  fields.forEach((f, i) => {
+    tallest = Math.max(tallest, field(doc, f, PAGE.margin + i * (width + gap), y, width));
+  });
+  return y + tallest;
+}
