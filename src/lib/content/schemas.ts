@@ -126,7 +126,6 @@ export const siteSchema = z.strictObject({
     basmala: text,
     form_title_ar: text,
     student_details_ar: text,
-    hero_ayah: text,
   }),
 });
 
@@ -373,6 +372,23 @@ export const legalPagesSchema = z.strictObject({
 // Every content file and its schema. scripts/check-content.ts refuses a JSON file in
 // content/ that is not listed here.
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// content/ui.json — words shared by the interface components (spinner, field, dialogs,
+// theme switch). Components take them as props; a Server Component reads them here.
+// ---------------------------------------------------------------------------
+export const uiSchema = z.strictObject({
+  ...comment,
+  reviewed,
+  loading: text,
+  required: text,
+  optional: text,
+  /** The empty first option of a select: it asks for a choice instead of repeating the label. */
+  choose: text,
+  close: text,
+  error_prefix: text,
+  theme: z.strictObject({ ...comment, to_dark: text, to_light: text }),
+});
+
 export const CONTENT_SCHEMAS = {
   "site.json": siteSchema,
   "form.json": formSchema,
@@ -382,11 +398,13 @@ export const CONTENT_SCHEMAS = {
   "departments.sample.json": sampleDepartmentsSchema,
   "pages/home.json": homePageSchema,
   "pages/legal.json": legalPagesSchema,
+  "ui.json": uiSchema,
 } as const;
 
 export type ContentFile = keyof typeof CONTENT_SCHEMAS;
 
 export type SiteContent = z.infer<typeof siteSchema>;
+export type UiContent = z.infer<typeof uiSchema>;
 export type FormContent = z.infer<typeof formSchema>;
 export type FormField = FormContent["sections"][number]["fields"][number];
 export type PledgesContent = z.infer<typeof pledgesSchema>;

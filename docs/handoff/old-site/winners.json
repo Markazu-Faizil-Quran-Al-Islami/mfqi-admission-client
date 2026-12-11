@@ -1,0 +1,595 @@
+{
+ "winners": [
+  {
+   "name": "হাফেজ ইহতিশামুল হক হিরা",
+   "country": "malaysia",
+   "countryTag": "মালয়েশিয়া",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "৬৬তম মালয়েশিয়া আন্তর্জাতিক কুরআন প্রতিযোগিতা (হিফজ গ্রুপ) — অক্টোবর ২০২৬",
+   "note": "কানাইঘাট, সিলেট (পিতা: আনওয়ারুল হক) · ৩৮ দেশের মধ্যে ৯৭ নম্বর পেয়ে যৌথ ১ম · পুরস্কার: ৪০,০০০ রিঙ্গিত, ট্রফি, ওমরাহ ও স্বর্ণের বার।",
+   "img": "images/yt-fID5jz8klvo.jpg",
+   "ytId": "fID5jz8klvo"
+  },
+  {
+   "name": "হাফেজ আনাস মাহফুজ",
+   "country": "kuwait",
+   "countryTag": "কুয়েত",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "১৩তম কুয়েত আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা (শিশু গ্রুপ) — নভেম্বর ২০২৪",
+   "note": "উলপুর, গোপালগঞ্জ (পিতা: মাওলানা মাহফুজ মুত্তালিব, বয়স ১২) · ৭৪ দেশের মধ্যে ১ম — ১৩ বছর পর বাংলাদেশের ঐতিহাসিক জয়।",
+   "img": "images/yt-BIui81AMG8I.jpg",
+   "ytId": "BIui81AMG8I"
+  },
+  {
+   "name": "হাফেজ মুয়াজ মাহমুদ",
+   "country": "turkey",
+   "countryTag": "তুরস্ক",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "৯ম তুরস্ক আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা — অক্টোবর ২০২৪",
+   "note": "বালিয়াবাজার, চাঁদপুর (পিতা: মোহাম্মদ আলী, বয়স ১৮) · ১২৩ দেশের মধ্যে ১ম · প্রেসিডেন্ট এরদোয়ানের হাত থেকে পুরস্কার ও ছাদখোলা বাসে সংবর্ধনা।",
+   "img": "images/yt-wQaxUpE_8dk.jpg",
+   "ytId": "wQaxUpE_8dk"
+  },
+  {
+   "name": "হাফেজ মুয়াজ মাহমুদ",
+   "country": "saudi",
+   "countryTag": "সৌদি আরব",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "৪৪তম বাদশাহ আব্দুল আজিজ আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, মক্কা — আগস্ট ২০২৪",
+   "note": "মসজিদুল হারামে ১৫ পারা গ্রুপে ১ম · বায়তুল মোকাররম বাছাইয়ে ১ম ও ৪৬তম বেফাক মেধাতালিকা।",
+   "img": "images/yt-hRxgcDPtPig.jpg",
+   "ytId": "hRxgcDPtPig"
+  },
+  {
+   "name": "হাফেজ সালেহ আহমাদ তাকরিম",
+   "country": "dubai",
+   "countryTag": "দুবাই",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "২৬তম দুবাই আন্তর্জাতিক হিফজুল কুরআন অ্যাওয়ার্ড — এপ্রিল ২০২৩",
+   "note": "নাগরপুর, টাঙ্গাইল (পিতা: হাফেজ আব্দুর রহমান) · বিশ্বসেরা হয়ে ২.৫ লাখ দিরহাম (~৭১–৮০ লাখ টাকা) পুরস্কার অর্জন।",
+   "img": "images/yt-NMwLpfLOP3c.jpg",
+   "ytId": "NMwLpfLOP3c"
+  },
+  {
+   "name": "হাফেজ সালেহ আহমাদ তাকরিম",
+   "country": "iran",
+   "countryTag": "ইরান",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "৩৮তম ইরান আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, তেহরান — মার্চ ২০২২",
+   "note": "মাত্র ১৩ বছর বয়সে ইরানে বিশ্বসেরা হয়ে আন্তর্জাতিক অঙ্গনে প্রথম বড় জয়ের সূচনা।",
+   "img": "images/yt-MSipbwuexuU.jpg",
+   "ytId": "MSipbwuexuU"
+  },
+  {
+   "name": "হাফেজ ফজলে রাব্বী",
+   "country": "algeria",
+   "countryTag": "আলজেরিয়া",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান (বাছাই)",
+   "comp": "আলজেরিয়া আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা ২০২৬ — বাংলাদেশ বাছাইয়ে ১ম ও আন্তর্জাতিক আসরে ৫ম",
+   "note": "বাংলাদেশ থেকে ১ম হয়ে আলজেরিয়ায় অংশগ্রহণ ও আন্তর্জাতিক মূল আসরে ৫ম স্থান অর্জন।",
+   "img": "images/poster-fazle-algeria.jpg",
+   "ytId": "",
+   "contain": true,
+   "fbUrl": "https://www.facebook.com/photo/?fbid=1232912449021393"
+  },
+  {
+   "name": "হাফেজ ফজলে রাব্বী",
+   "country": "malaysia",
+   "countryTag": "মালয়েশিয়া বাছাই",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান (বাছাই)",
+   "comp": "মালয়েশিয়া আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা ২০২৫ (বাংলাদেশ জাতীয় বাছাই)",
+   "note": "বাংলাদেশ থেকে ১ম স্থান অধিকার করে আন্তর্জাতিক আসরের জন্য মনোনীত।",
+   "img": "images/poster-fazle-malaysia.jpg",
+   "ytId": "",
+   "contain": true,
+   "fbUrl": "https://www.facebook.com/photo/?fbid=1029191339393506"
+  },
+  {
+   "name": "হাফেজ সালেহ আহমাদ তাকরিম",
+   "country": "saudi",
+   "countryTag": "সৌদি আরব",
+   "rank": 3,
+   "rankText": "🥉 ৩য় স্থান",
+   "comp": "৪২তম বাদশাহ আব্দুল আজিজ আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, মক্কা — সেপ্টেম্বর ২০২২",
+   "note": "১১১ দেশের ১৫৩ জন প্রতিযোগীর মধ্যে ৩য় স্থান · পুরস্কার: ১ লাখ সৌদি রিয়াল (~২৭–৩০ লাখ টাকা) ও রাষ্ট্রীয় সংবর্ধনা।",
+   "img": "images/yt-ielDLvWBkcU.jpg",
+   "ytId": "ielDLvWBkcU"
+  },
+  {
+   "name": "হাফেজ শেখ সাদ মুহাম্মদ নূর",
+   "country": "uk",
+   "countryTag": "যুক্তরাজ্য",
+   "rank": 3,
+   "rankText": "🥉 ৩য় স্থান",
+   "comp": "হাবিবুল কুরআন ইউকে আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, বোল্টন — আগস্ট ২০২৬",
+   "note": "বোল্টনের ঐতিহাসিক জাকারিয়া জামে মসজিদে গ্রুপ A2-তে ১১০ জন প্রতিযোগীর মধ্যে ৩য় স্থান · কিতাব বিভাগ।",
+   "img": "images/yt-sN5dtxSjJ3g.jpg",
+   "ytId": "sN5dtxSjJ3g"
+  },
+  {
+   "name": "হাফেজ সালেহ আহমাদ তাকরিম",
+   "country": "libya",
+   "countryTag": "লিবিয়া",
+   "rank": 0,
+   "rankText": "⭐ ৭ম ও সর্বকনিষ্ঠ সম্মাননা",
+   "comp": "১০ম লিবিয়া আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, বেনগাজি — মে ২০২২",
+   "note": "বিশ্বের শীর্ষ প্রতিযোগীদের মধ্যে ৭ম স্থান এবং সর্বকনিষ্ঠ প্রতিযোগী হিসেবে বিশেষ সম্মাননা অর্জন।",
+   "img": "images/yt-Op66x4JJSWM.jpg",
+   "ytId": "Op66x4JJSWM"
+  },
+  {
+   "name": "হাফেজ ফজলে রাব্বী",
+   "country": "egypt",
+   "countryTag": "মিশর",
+   "rank": 0,
+   "rankText": "⭐ বাংলাদেশ প্রতিনিধি",
+   "comp": "মিশর আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা — ২০১৯",
+   "note": "আন্তর্জাতিক মঞ্চে বাংলাদেশের সরকারি প্রতিনিধি হিসেবে অংশগ্রহণ ও প্রশংসিত তিলাওয়াত।",
+   "img": "",
+   "ytId": "",
+   "crestLabel": "মিশর আন্তর্জাতিক কুরআন প্রতিযোগিতা ২০১৯"
+  },
+  {
+   "name": "হাফেজ নুরুদ্দিন জাকারিয়া ও মাহমুদুল হাসান আশরাফী",
+   "country": "saudi",
+   "countryTag": "সৌদি আরব",
+   "rank": 0,
+   "rankText": "⭐ প্রাক্তন ছাত্র বিজয়ী",
+   "comp": "৪৬তম বাদশাহ আব্দুল আজিজ আন্তর্জাতিক কুরআন প্রতিযোগিতা, মক্কা — ২০২৬",
+   "note": "মারকাযের প্রাক্তন ছাত্র হিসেবে ১৫ পারা গ্রুপে ১৩৩ দেশের মধ্যে ১ম (নুরুদ্দিন জাকারিয়া) ও ৩০ পারায় ৩য় (মাহমুদুল হাসান আশরাফী)।",
+   "img": "images/poster-makkah-46th.jpg",
+   "ytId": "",
+   "contain": true,
+   "fbUrl": "https://www.facebook.com/photo/?fbid=1419592207020082"
+  },
+  {
+   "name": "হাফেজ সালেহ আহমাদ তাকরিম",
+   "country": "bangladesh",
+   "countryTag": "বাংলাদেশ জাতীয়",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "বাংলাভিশন ‘পবিত্র কুরআনের আলো’ হিফজুল কুরআন প্রতিযোগিতা — ২০২০",
+   "note": "জাতীয় পর্যায়ে চ্যাম্পিয়ন (গ্র্যান্ড ফাইনাল ২০২০) হওয়ার পর আন্তর্জাতিক মঞ্চে যাত্রা।",
+   "img": "images/yt-DIf1Jl5WZ8c.jpg",
+   "ytId": "DIf1Jl5WZ8c"
+  },
+  {
+   "name": "হাফেজ আসাদুল্লাহ আবির",
+   "country": "bangladesh",
+   "countryTag": "বাংলাদেশ জাতীয়",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "রাজকীয় সৌদি দূতাবাস ঢাকা হিফজুল কুরআন প্রতিযোগিতা — ২০২৪",
+   "note": "সৌদি ধর্ম মন্ত্রণালয়ের অর্থায়নে পবিত্র ওমরা পালনের সম্মাননা লাভ।",
+   "img": "images/poster-asadullah-abir.jpg",
+   "ytId": "",
+   "contain": true,
+   "fbUrl": "https://www.facebook.com/photo/?fbid=986490333663607"
+  },
+  {
+   "name": "হাফেজ ইহতিশামুল হক হিরা",
+   "country": "bangladesh",
+   "countryTag": "বাংলাদেশ জাতীয়",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "আরটিভি (RTV) রমজান হিফজুল কুরআন প্রতিযোগিতা — ২০২৬",
+   "note": "জাতীয় টেলিভিশন প্রতিযোগিতায় ১ম স্থান অর্জন।",
+   "img": "images/poster-ramadan-2026.jpg",
+   "ytId": "",
+   "contain": true,
+   "fbUrl": "https://www.facebook.com/photo/?fbid=1289581510021153"
+  },
+  {
+   "name": "হাফেজ জামিল বিন নূহ",
+   "country": "bangladesh",
+   "countryTag": "বাংলাদেশ জাতীয়",
+   "rank": 1,
+   "rankText": "🥇 ১ম স্থান",
+   "comp": "চ্যানেল ২৪ রমজান হিফজুল কুরআন প্রতিযোগিতা — ২০২৬",
+   "note": "রমজান ২০২৬ টেলিভিশন প্রতিযোগিতায় চ্যাম্পিয়ন (১ম স্থান)।",
+   "img": "images/poster-ramadan-2026.jpg",
+   "ytId": "",
+   "contain": true,
+   "fbUrl": "https://www.facebook.com/photo/?fbid=1289581510021153"
+  },
+  {
+   "name": "হাফেজ ফজলে রাব্বী",
+   "country": "bangladesh",
+   "countryTag": "বাংলাদেশ জাতীয়",
+   "rank": 2,
+   "rankText": "🥈 ২য় স্থান",
+   "comp": "বাংলাভিশন ‘পুষ্টি পবিত্র কুরআনের আলো’ হিফজুল কুরআন প্রতিযোগিতা — ২০১৯",
+   "note": "জাতীয় পর্যায়ে রানার-আপ (২য় স্থান) অর্জন।",
+   "img": "images/yt-pavVd20txZo.jpg",
+   "ytId": "pavVd20txZo"
+  },
+  {
+   "name": "হাফেজ তাহমিদ চৌধুরী",
+   "country": "bangladesh",
+   "countryTag": "বাংলাদেশ জাতীয়",
+   "rank": 2,
+   "rankText": "🥈 ২য় স্থান",
+   "comp": "বাংলাদেশ টেলিভিশন (BTV) রমজান হিফজুল কুরআন প্রতিযোগিতা — ২০২৬",
+   "note": "জাতীয় টেলিভিশন প্রতিযোগিতায় ২য় স্থান অর্জন।",
+   "img": "images/poster-ramadan-2026.jpg",
+   "ytId": "",
+   "contain": true,
+   "fbUrl": "https://www.facebook.com/photo/?fbid=1289581510021153"
+  },
+  {
+   "name": "হাফেজ আনাস মাহফুজ",
+   "country": "bangladesh",
+   "countryTag": "বাংলাদেশ জাতীয়",
+   "rank": 3,
+   "rankText": "🥉 ৩য় স্থান",
+   "comp": "এনটিভি ‘পিএইচপি কুরআনের আলো প্রতিভার সন্ধানে’",
+   "note": "কুয়েত বিশ্বজয়ের আগে জাতীয় টিভি প্রতিযোগিতায় অসাধারণ তিলাওয়াত ও ৩য় স্থান অর্জন।",
+   "img": "images/yt-1cGWIsq3Pfg.jpg",
+   "ytId": "1cGWIsq3Pfg"
+  },
+  {
+   "name": "হাফেজ তানভীর হাসান",
+   "country": "bangladesh",
+   "countryTag": "বাংলাদেশ জাতীয়",
+   "rank": 3,
+   "rankText": "🥉 ৩য় স্থান",
+   "comp": "বাংলাভিশন রমজান হিফজুল কুরআন প্রতিযোগিতা — ২০২৬",
+   "note": "জাতীয় টেলিভিশন প্রতিযোগিতায় ৩য় স্থান অর্জন।",
+   "img": "images/poster-ramadan-2026.jpg",
+   "ytId": "",
+   "contain": true,
+   "fbUrl": "https://www.facebook.com/photo/?fbid=1289581510021153"
+  }
+ ],
+ "winners_i18n": {
+  "en": [
+   {
+    "name": "Hafez Ihtishamul Haque Hira",
+    "rankText": "🥇 1st Place",
+    "comp": "66th Malaysia International Quran Competition (Hifz Group) — Oct 2026",
+    "note": "Kanaighat, Sylhet · Joint 1st among 38 countries scoring 97 · Prize: 40,000 MYR, trophy, Umrah & gold bar."
+   },
+   {
+    "name": "Hafez Anas Mahfuz",
+    "rankText": "🥇 1st Place",
+    "comp": "13th Kuwait International Hifzul Quran Competition (Junior Group) — Nov 2024",
+    "note": "Ulpur, Gopalganj (Age 12) · 1st among 74 countries — historic victory for Bangladesh after 13 years."
+   },
+   {
+    "name": "Hafez Muaz Mahmud",
+    "rankText": "🥇 1st Place",
+    "comp": "9th Turkey International Hifzul Quran Competition — Oct 2024",
+    "note": "Chandpur (Age 18) · 1st among 123 countries · Received award from President Erdoğan & open-top bus welcome."
+   },
+   {
+    "name": "Hafez Muaz Mahmud",
+    "rankText": "🥇 1st Place",
+    "comp": "44th King Abdulaziz International Hifzul Quran Competition, Makkah — Aug 2024",
+    "note": "1st in 15-Juz group at Masjid al-Haram · 1st in Baitul Mukarram trials & 46th Befaq merit list."
+   },
+   {
+    "name": "Hafez Saleh Ahmad Takrim",
+    "rankText": "🥇 1st Place",
+    "comp": "26th Dubai International Holy Quran Award — Apr 2023",
+    "note": "Nagarpur, Tangail · World Champion winning 250,000 AED (~7.1–8M BDT)."
+   },
+   {
+    "name": "Hafez Saleh Ahmad Takrim",
+    "rankText": "🥇 1st Place",
+    "comp": "38th Iran International Hifzul Quran Competition, Tehran — Mar 2022",
+    "note": "Won 1st place globally at age 13, launching a historic run of international victories."
+   },
+   {
+    "name": "Hafez Fazle Rabbi",
+    "rankText": "🥇 1st (Trials)",
+    "comp": "Algeria International Hifzul Quran Competition 2026 — 1st in BD Trials & 5th Globally",
+    "note": "Placed 1st from Bangladesh and secured 5th place in the international finals in Algeria."
+   },
+   {
+    "name": "Hafez Fazle Rabbi",
+    "rankText": "🥇 1st (Trials)",
+    "comp": "Malaysia International Hifzul Quran Competition 2025 (Bangladesh National Trials)",
+    "note": "Ranked 1st from Bangladesh to represent the country internationally."
+   },
+   {
+    "name": "Hafez Saleh Ahmad Takrim",
+    "rankText": "🥉 3rd Place",
+    "comp": "42nd King Abdulaziz International Hifzul Quran Competition, Makkah — Sep 2022",
+    "note": "3rd among 153 contestants from 111 countries · Prize: 100,000 SAR (~2.7–3M BDT) & state reception."
+   },
+   {
+    "name": "Hafez Sheikh Saad Muhammad Nur",
+    "rankText": "🥉 3rd Place",
+    "comp": "Habibul Quran UK International Hifzul Quran Competition, Bolton — Aug 2026",
+    "note": "3rd in Group A2 among 110 international contestants at Zakariya Jaame Masjid, Bolton · Kitab Dept."
+   },
+   {
+    "name": "Hafez Saleh Ahmad Takrim",
+    "rankText": "⭐ 7th & Youngest",
+    "comp": "10th Libya International Hifzul Quran Competition, Benghazi — May 2022",
+    "note": "7th globally and special honor as the youngest contestant in the competition."
+   },
+   {
+    "name": "Hafez Fazle Rabbi",
+    "rankText": "⭐ BD Representative",
+    "comp": "Egypt International Hifzul Quran Competition — 2019",
+    "note": "Officially represented Bangladesh on the international stage in Egypt.",
+    "crestLabel": "Egypt International Quran Competition 2019"
+   },
+   {
+    "name": "Hafez Nuruddin Zakaria & Mahmudul Hasan Ashrafi",
+    "rankText": "⭐ Alumni Winners",
+    "comp": "46th King Abdulaziz International Quran Competition, Makkah — 2026",
+    "note": "Former students winning 1st in 15-Juz among 133 countries (Nuruddin) and 3rd in 30-Juz (Mahmudul Hasan)."
+   },
+   {
+    "name": "Hafez Saleh Ahmad Takrim",
+    "rankText": "🥇 1st Place",
+    "comp": "Banglavision 'Pobitro Quraner Alo' Hifzul Quran Competition — 2020",
+    "note": "Crowned National Champion (Grand Final 2020) before rising to world fame."
+   },
+   {
+    "name": "Hafez Asadullah Abir",
+    "rankText": "🥇 1st Place",
+    "comp": "Royal Saudi Embassy Dhaka Hifzul Quran Competition — 2024",
+    "note": "Awarded Umrah sponsored by the Saudi Ministry of Islamic Affairs."
+   },
+   {
+    "name": "Hafez Ihtishamul Haque Hira",
+    "rankText": "🥇 1st Place",
+    "comp": "RTV Ramadan Hifzul Quran Competition — 2026",
+    "note": "Won 1st Place in the national television competition."
+   },
+   {
+    "name": "Hafez Jamil Bin Nuh",
+    "rankText": "🥇 1st Place",
+    "comp": "Channel 24 Ramadan Hifzul Quran Competition — 2026",
+    "note": "Crowned Champion (1st Place) in Ramadan 2026 TV competition."
+   },
+   {
+    "name": "Hafez Fazle Rabbi",
+    "rankText": "🥈 2nd Place",
+    "comp": "Banglavision 'Pusti Pobitro Quraner Alo' Hifzul Quran Competition — 2019",
+    "note": "Secured National Runner-Up (2nd Place) honor."
+   },
+   {
+    "name": "Hafez Tahmid Chowdhury",
+    "rankText": "🥈 2nd Place",
+    "comp": "Bangladesh Television (BTV) Ramadan Hifzul Quran Competition — 2026",
+    "note": "Won 2nd Place in the national BTV competition."
+   },
+   {
+    "name": "Hafez Anas Mahfuz",
+    "rankText": "🥉 3rd Place",
+    "comp": "NTV 'PHP Quraner Alo' Hifzul Quran Competition",
+    "note": "Earned 3rd Place nationally prior to winning 1st Place in Kuwait."
+   },
+   {
+    "name": "Hafez Tanvir Hasan",
+    "rankText": "🥉 3rd Place",
+    "comp": "Banglavision Ramadan Hifzul Quran Competition — 2026",
+    "note": "Won 3rd Place in the national television competition."
+   }
+  ],
+  "ar": [
+   {
+    "name": "الحافظ احتشام الحق هيرا",
+    "rankText": "🥇 المركز الأول",
+    "comp": "مسابقة ماليزيا الدولية الـ٦٦ للقرآن الكريم (فرع الحفظ) — أكتوبر ٢٠٢٦",
+    "note": "سلهت · المركز الأول مناصفة بين ٣٨ دولة بدرجة ٩٧ · الجائزة: ٤٠ ألف رينغيت وعمرة وسبيكة ذهب."
+   },
+   {
+    "name": "الحافظ أنس محفوظ",
+    "rankText": "🥇 المركز الأول",
+    "comp": "مسابقة الكويت الدولية الـ١٣ لحفظ القرآن (فئة صغار الحفاظ) — نوفمبر ٢٠٢٤",
+    "note": "غوبالغنج (١٢ عاماً) · الأول بين ٧٤ دولة — فوز تاريخي لبنغلاديش بعد ١٣ عاماً."
+   },
+   {
+    "name": "الحافظ معاذ محمود",
+    "rankText": "🥇 المركز الأول",
+    "comp": "مسابقة تركيا الدولية الـ٩ لحفظ القرآن الكريم — أكتوبر ٢٠٢٤",
+    "note": "تشاندبور (١٨ عاماً) · الأول بين ١٢٣ دولة · تسلّم الجائزة من الرئيس أردوغان."
+   },
+   {
+    "name": "الحافظ معاذ محمود",
+    "rankText": "🥇 المركز الأول",
+    "comp": "مسابقة الملك عبدالعزيز الدولية الـ٤٤، مكة المكرمة — أغسطس ٢٠٢٤",
+    "note": "الأول في فرع ١٥ جزءاً بالمسجد الحرام · الأول في تصفيات بيت المكرم وقائمة شرف وفاق ٤٦."
+   },
+   {
+    "name": "الحافظ صالح أحمد تكريم",
+    "rankText": "🥇 المركز الأول",
+    "comp": "جائزة دبي الدولية للقرآن الكريم الـ٢٦ — أبريل ٢٠٢٣",
+    "note": "تانغايل · بطل العالم وفائز بجائزة ٢٥٠ ألف درهم إماراتي."
+   },
+   {
+    "name": "الحافظ صالح أحمد تكريم",
+    "rankText": "🥇 المركز الأول",
+    "comp": "مسابقة إيران الدولية الـ٣٨ لحفظ القرآن، طهران — مارس ٢٠٢٢",
+    "note": "المركز الأول عالمياً في سن الثالثة عشرة، بداية سلسلة الإنجازات الدولية."
+   },
+   {
+    "name": "الحافظ فضل ربي",
+    "rankText": "🥇 الأول (تصفيات)",
+    "comp": "مسابقة الجزائر الدولية للقرآن ٢٠٢٦ — الأول في التصفيات والخامس عالمياً",
+    "note": "تصدر التصفيات الوطنية في بنغلاديش وحقق المركز الخامس في النهائيات الدولية بالجزائر."
+   },
+   {
+    "name": "الحافظ فضل ربي",
+    "rankText": "🥇 الأول (تصفيات)",
+    "comp": "مسابقة ماليزيا الدولية لحفظ القرآن ٢٠٢٥ (التصفيات الوطنية)",
+    "note": "حقق المركز الأول على مستوى بنغلاديش للترشح للمسابقة الدولية."
+   },
+   {
+    "name": "الحافظ صالح أحمد تكريم",
+    "rankText": "🥉 المركز الثالث",
+    "comp": "مسابقة الملك عبدالعزيز الدولية الـ٤٢، مكة المكرمة — سبتمبر ٢٠٢٢",
+    "note": "الثالث بين ١٥٣ متسابقاً من ١١١ دولة · الجائزة: ١٠٠ ألف ريال سعودي وتكريم رسمي."
+   },
+   {
+    "name": "الحافظ الشيخ سعد محمد نور",
+    "rankText": "🥉 المركز الثالث",
+    "comp": "مسابقة حبيب القرآن الدولية في بريطانيا، بولتون — أغسطس ٢٠٢٦",
+    "note": "الثالث في الفئة A2 بين ١١٠ متسابقين في مسجد زكريا الجامع ببولتون · قسم الكتب."
+   },
+   {
+    "name": "الحافظ صالح أحمد تكريم",
+    "rankText": "⭐ السابع وأصغر حافظ",
+    "comp": "مسابقة ليبيا الدولية الـ١٠ لحفظ القرآن، بنغازي — مايو ٢٠٢٢",
+    "note": "المركز السابع عالمياً وتكريم خاص كأصغر متسابق في البطولة."
+   },
+   {
+    "name": "الحافظ فضل ربي",
+    "rankText": "⭐ ممثل بنغلاديش",
+    "comp": "مسابقة مصر الدولية لحفظ القرآن الكريم — ٢٠١٩",
+    "note": "مثل بنغلاديش رسمياً في المسابقة الدولية بجمهورية مصر العربية.",
+    "crestLabel": "مسابقة مصر الدولية للقرآن الكريم ٢٠١٩"
+   },
+   {
+    "name": "الحافظ نور الدين زكريا ومحمود الحسن أشرفي",
+    "rankText": "⭐ خريجو المركز",
+    "comp": "مسابقة الملك عبدالعزيز الدولية الـ٤٦، مكة المكرمة — ٢٠٢٦",
+    "note": "خريجو المركز الفائزون بالمركز الأول في ١٥ جزءاً (نور الدين) والثالث في ٣٠ جزءاً (محمود الحسن)."
+   },
+   {
+    "name": "الحافظ صالح أحمد تكريم",
+    "rankText": "🥇 المركز الأول",
+    "comp": "مسابقة قناة Banglavision «نور القرآن» — ٢٠٢٠",
+    "note": "تُوج بطلاً وطنياً في النهائي الكبير ٢٠٢٠ قبل انطلاقته العالمية."
+   },
+   {
+    "name": "الحافظ أسد الله عبير",
+    "rankText": "🥇 المركز الأول",
+    "comp": "مسابقة السفارة السعودية في دكا لحفظ القرآن — ٢٠٢٤",
+    "note": "حصل على رحلة عمرة برعاية وزارة الشؤون الإسلامية السعودية."
+   },
+   {
+    "name": "الحافظ احتشام الحق هيرا",
+    "rankText": "🥇 المركز الأول",
+    "comp": "مسابقة قناة RTV الرمضانية لحفظ القرآن — ٢٠٢٦",
+    "note": "حصل على المركز الأول في المسابقة التلفزيونية الوطنية."
+   },
+   {
+    "name": "الحافظ جميل بن نوح",
+    "rankText": "🥇 المركز الأول",
+    "comp": "مسابقة قناة Channel 24 الرمضانية لحفظ القرآن — ٢٠٢٦",
+    "note": "تُوج بالمركز الأول في مسابقة رمضان ٢٠٢٦ التلفزيونية."
+   },
+   {
+    "name": "الحافظ فضل ربي",
+    "rankText": "🥈 المركز الثاني",
+    "comp": "مسابقة قناة Banglavision «نور القرآن» — ٢٠١٩",
+    "note": "حقق المركز الثاني على مستوى البلاد."
+   },
+   {
+    "name": "الحافظ تحميد شودري",
+    "rankText": "🥈 المركز الثاني",
+    "comp": "مسابقة تلفزيون بنغلاديش (BTV) الرمضانية — ٢٠٢٦",
+    "note": "حقق المركز الثاني في المسابقة التلفزيونية الوطنية."
+   },
+   {
+    "name": "الحافظ أنس محفوظ",
+    "rankText": "🥉 المركز الثالث",
+    "comp": "مسابقة قناة NTV «PHP نور القرآن»",
+    "note": "حقق المركز الثالث وطنياً قبل فوزه بالمركز الأول عالمياً في الكويت."
+   },
+   {
+    "name": "الحافظ تنوير حسن",
+    "rankText": "🥉 المركز الثالث",
+    "comp": "مسابقة قناة Banglavision الرمضانية — ٢٠٢٦",
+    "note": "حقق المركز الثالث في المسابقة التلفزيونية الوطنية."
+   }
+  ]
+ },
+ "flags": {
+  "saudi": "sa",
+  "dubai": "ae",
+  "iran": "ir",
+  "turkey": "tr",
+  "kuwait": "kw",
+  "malaysia": "my",
+  "uk": "gb",
+  "algeria": "dz",
+  "libya": "ly",
+  "egypt": "eg",
+  "bangladesh": "bd"
+ },
+ "intl_countries": [
+  {
+   "id": "saudi",
+   "label": "সৌদি আরব (মক্কা)"
+  },
+  {
+   "id": "dubai",
+   "label": "দুবাই (সংযুক্ত আরব আমিরাত)"
+  },
+  {
+   "id": "iran",
+   "label": "ইরান (তেহরান)"
+  },
+  {
+   "id": "turkey",
+   "label": "তুরস্ক"
+  },
+  {
+   "id": "kuwait",
+   "label": "কুয়েত"
+  },
+  {
+   "id": "malaysia",
+   "label": "মালয়েশিয়া (কুয়ালালামপুর)"
+  },
+  {
+   "id": "uk",
+   "label": "যুক্তরাজ্য (বোল্টন, ম্যানচেস্টার)"
+  },
+  {
+   "id": "algeria",
+   "label": "আলজেরিয়া"
+  },
+  {
+   "id": "libya",
+   "label": "লিবিয়া (বেনগাজি)"
+  },
+  {
+   "id": "egypt",
+   "label": "মিশর"
+  }
+ ],
+ "intl_ranks": [
+  {
+   "id": 1,
+   "label": "🥇 ১ম স্থান — আন্তর্জাতিক বিশ্বজয়ী চ্যাম্পিয়ন"
+  },
+  {
+   "id": 3,
+   "label": "🥉 ৩য় স্থান — আন্তর্জাতিক প্রতিযোগিতা"
+  },
+  {
+   "id": 0,
+   "label": "⭐ আন্তর্জাতিক বিশেষ সম্মাননা ও প্রতিনিধিত্ব"
+  }
+ ],
+ "nat_ranks": [
+  {
+   "id": 1,
+   "label": "🥇 ১ম স্থান — জাতীয় চ্যাম্পিয়ন"
+  },
+  {
+   "id": 2,
+   "label": "🥈 ২য় স্থান — জাতীয় রানার-আপ"
+  },
+  {
+   "id": 3,
+   "label": "🥉 ৩য় স্থান — জাতীয় প্রতিযোগিতা"
+  }
+ ]
+}

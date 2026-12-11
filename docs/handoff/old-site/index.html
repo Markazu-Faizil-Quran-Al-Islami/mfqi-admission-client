@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8" />
+    <!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=899fce0b-c4fc-4c88-a508-327d04380156
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা | বিশ্ব মানের হাফেজ ও আলেম গড়ার নির্ভরযোগ্য প্রতিষ্ঠান</title>
+    <meta name="description" content="মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা — ২০১৪ সালে প্রতিষ্ঠিত, হিফজ, কিতাব (দাওরায়ে হাদীস), আদব ও ইফতা বিভাগ। ৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬।" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="apple-touch-icon" href="images/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ===== Top bar ===== -->
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <div class="topbar-left">
+                <a href="tel:+8801777754011">📞 ০১৭৭৭-৭৫৪০১১</a>
+                <a href="tel:+8801612222026" class="hide-sm">📞 ০১৬১২-২২২০২৬</a>
+                <a href="mailto:mfqi.dhaka@gmail.com">✉️ mfqi.dhaka@gmail.com</a>
+                <span class="hide-md">📍 ৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬</span>
+            </div>
+            <div class="topbar-controls">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn active" data-lang="bn"><img src="images/flags/bd.svg" alt="" /><span>বাংলা</span></button>
+                    <button type="button" class="lang-btn" data-lang="ar"><img src="images/flags/sa.svg" alt="" /><span>العربية</span></button>
+                    <button type="button" class="lang-btn" data-lang="en"><img src="images/flags/gb.svg" alt="" /><span>EN</span></button>
+                </div>
+                <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Light / Dark Theme">
+          <span class="t-icon" id="themeIcon">🌙</span>
+        </button>
+                <div class="topbar-social hide-sm">
+                    <a href="https://www.facebook.com/AlFayezMedia" target="_blank" rel="noopener" aria-label="Facebook Page"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
+                    <a href="https://www.youtube.com/@AlFayezMedia" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Header ===== -->
+    <header class="header" id="header">
+        <div class="container nav-wrap">
+            <a href="#home" class="brand">
+        <img src="images/logo.jpg" alt="মারকাযু ফয়জিল কুরআন লোগো" class="brand-logo" />
+        <span class="brand-text">
+          <strong>মারকাযু ফয়জিল কুরআন</strong>
+          <small>আল ইসলামী ঢাকা</small>
+        </span>
+      </a>
+            <button class="menu-btn" id="menuBtn" aria-label="মেনু"><span></span><span></span><span></span></button>
+            <nav class="nav" id="nav">
+                <a href="#home">হোম</a>
+                <a href="#about">পরিচিতি</a>
+                <a href="#departments">বিভাগ ও ফলাফল</a>
+                <a href="#achievements">বিশ্বজয়ী অর্জন</a>
+                <a href="#media">মিডিয়া</a>
+                <a href="#gallery">গ্যালারি</a>
+                <a href="#admission">ভর্তি</a>
+                <a href="#contact" class="nav-cta">যোগাযোগ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h1>মারকাযু ফয়জিল কুরআন <span>আল ইসলামী ঢাকা</span></h1>
+                <p class="hero-sub">বিশ্ব মানের হাফেজ ও আলেম গড়ার নির্ভরযোগ্য প্রতিষ্ঠান।</p>
+                <div class="hero-actions">
+                    <a href="#achievements" class="btn btn-gold">🏆 বিশ্বজয়ী অর্জন দেখুন</a>
+                    <a href="#media" class="btn btn-ghost">▶ তেলাওয়াত ভিডিও</a>
+                    <a href="#admission" class="btn btn-ghost">ভর্তি সিলেবাস</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="logo-ring">
+                    <img src="images/logo.jpg" alt="মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা" />
+                </div>
+                <div class="float-badge b1">🏆 <b>৬+ দেশে</b><small>আন্তর্জাতিক ১ম স্থান</small></div>
+                <div class="float-badge b2">🎓 <b>৯৮ জন মেধাতালিকা</b><small>বেফাক ও হাইয়া ২০২৬</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Dual Top Prestige Showcase: World Stage + Befaq & Haiya Board Results ===== -->
+    <div class="container top-showcase">
+        <div class="champ-ribbon">
+            <div class="champ-lead">
+                <span class="champ-crown">🏆</span>
+                <div>
+                    <strong>বিশ্বমঞ্চে বাংলাদেশের গৌরব</strong>
+                    <small>আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতায় আমাদের অর্জন</small>
+                </div>
+            </div>
+            <div class="champ-flags">
+                <a href="#achievements" class="cf gold"><img src="images/flags/sa.svg" alt="" /><span>সৌদি আরব</span><b>১ম</b></a>
+                <a href="#achievements" class="cf gold"><img src="images/flags/ae.svg" alt="" /><span>দুবাই</span><b>১ম</b></a>
+                <a href="#achievements" class="cf gold"><img src="images/flags/ir.svg" alt="" /><span>ইরান</span><b>১ম</b></a>
+                <a href="#achievements" class="cf gold"><img src="images/flags/tr.svg" alt="" /><span>তুরস্ক</span><b>১ম</b></a>
+                <a href="#achievements" class="cf gold"><img src="images/flags/kw.svg" alt="" /><span>কুয়েত</span><b>১ম</b></a>
+                <a href="#achievements" class="cf gold"><img src="images/flags/my.svg" alt="" /><span>মালয়েশিয়া</span><b>১ম</b></a>
+                <a href="#achievements" class="cf"><img src="images/flags/gb.svg" alt="" /><span>যুক্তরাজ্য</span><b>৩য়</b></a>
+            </div>
+        </div>
+
+        <!-- Befaq & Haiya Board Results right below World Championship Ribbon -->
+        <div class="board-box top-board" id="board-results">
+            <div class="board-head">
+                <div>
+                    <span class="eyebrow light">🎓 কেন্দ্রীয় বোর্ড পরীক্ষা</span>
+                    <h3>বেফাক ও আল-হাইআতুল উলয়ায় আমাদের সাফল্য</h3>
+                </div>
+                <div class="year-tabs">
+                    <button class="ytab active" data-year="2026">২০২৬ (৪৯তম বেফাক)</button>
+                    <button class="ytab" data-year="2025">২০২৫ (৪৮তম বেফাক)</button>
+                    <button class="ytab" data-year="2024">২০২৪ (৪৭তম বেফাক)</button>
+                </div>
+            </div>
+
+            <div class="board-panel active" id="board-2026">
+                <div class="board-kpis">
+                    <div><strong>২১৯ জন</strong><span>মোট পরীক্ষার্থী (বেফাক ও হাইয়া)</span></div>
+                    <div><strong>১৯০ জন</strong><span>মুমতাজ (স্টার মার্ক)</span></div>
+                    <div><strong>৯৮ জন</strong><span>কেন্দ্রীয় মেধাতালিকা</span></div>
+                </div>
+                <div class="board-list">
+                    <div><b>দাওরায়ে হাদীস (৯ম হাইয়া)</b><span>আদনান আহমাদ (৬ষ্ঠ), আরিফুর রহমান (১৯তম) · ২৫ জনে ১৪ মুমতাজ, ৯ জায়্যিদ জিদ্দান, ২ জায়্যিদ</span></div>
+                    <div><b>শরহে বেকায়া (৪৯তম বেফাক)</b><span>লাবিব মাসরুর (১ম স্থান), ওমর ফারুক (৩য় স্থান) — মোট ১৭ জন মেধাতালিকা</span></div>
+                    <div><b>কাফিয়া (৪৯তম বেফাক)</b><span>নাবিল নোমান (১ম স্থান) — মোট ৪ জন মেধাতালিকা</span></div>
+                    <div><b>ইবতেদায়ী (৪৯তম বেফাক)</b><span>নোমান (৪র্থ স্থান), সিয়াম আহমদ (৫ম স্থান) — মোট ২৫ জন মেধাতালিকা</span></div>
+                    <div><b>নাহবেমীর (৪৯তম বেফাক)</b><span>মোট ১৫ জন মেধাতালিকা</span></div>
+                    <div><b>মেশকাত (৪৯তম বেফাক)</b><span>মোট ১ জন মেধাতালিকা</span></div>
+                    <div><b>হিফজ বিভাগ (৪৯তম বেফাক)</b><span>১ম স্থান (১ জন), ২য় স্থান (১১ জন), ৩য় স্থান (২২ জন) — মোট ৩৪ জন</span></div>
+                </div>
+            </div>
+
+            <div class="board-panel" id="board-2025">
+                <div class="board-kpis">
+                    <div><strong>শরহে বেকায়া ১ম</strong><span>নিয়ামতুল্লাহ রিদওয়ান</span></div>
+                    <div><strong>কাফিয়া ১ম</strong><span>লাবিব মাসরুর</span></div>
+                    <div><strong>হাইয়া (দাওরায়ে হাদীস)</strong><span>২২ জনে ৬ মুমতাজ, ২৯তম স্থান</span></div>
+                </div>
+                <div class="board-list">
+                    <div><b>৪৮তম বেফাক (২০২৫)</b><span>শরহে বেকায়ায় ১ম ও কাফিয়ায় ১ম স্থানসহ ঈর্ষণীয় ফলাফল</span></div>
+                    <div><b>৮ম আল-হাইআতুল উলয়া</b><span>২২ পরীক্ষার্থী · ৬ মুমতাজ · ১৪ জায়্যিদ জিদ্দান · ২ জায়্যিদ · ১ জন মেধাতালিকা (২৯তম)</span></div>
+                </div>
+            </div>
+
+            <div class="board-panel" id="board-2024">
+                <div class="board-kpis">
+                    <div><strong>১৩৩ জন</strong><span>মোট পরীক্ষার্থী</span></div>
+                    <div><strong>২২ জন</strong><span>কিতাব বিভাগ মেধাতালিকা</span></div>
+                    <div><strong>৩৯ জন</strong><span>হিফজ বিভাগ মেধাতালিকা</span></div>
+                </div>
+                <div class="board-list">
+                    <div><b>কিতাব বিভাগ (২২ জন)</b><span>মেশকাত ৬ জন · শরহে বেকায়া ৪ জন · নাহবেমীর ১২ জন</span></div>
+                    <div><b>হিফজ বিভাগ (৩৯ জন)</b><span>১ম স্থান ১২ জন · ২য় স্থান ১৪ জন · ৩য় স্থান ১৩ জন</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Notice ticker ===== -->
+    <div class="container">
+        <div class="ticker">
+            <span class="ticker-label">📢 সর্বশেষ</span>
+            <div class="ticker-track">
+                <div class="ticker-items">
+                    <span>🥇 মালয়েশিয়া ৬৬তম আন্তর্জাতিক কুরআন প্রতিযোগিতা ২০২৬-এ ১ম স্থান — হাফেজ ইহতিশামুল হক হিরা</span>
+                    <span>🥉 যুক্তরাজ্য আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা ২০২৬-এ ৩য় স্থান — হাফেজ শেখ সাদ মুহাম্মদ নূর</span>
+                    <span>🎓 ৪৯তম বেফাক ও হাইয়া ২০২৬-এ ২১৯ জনে ১৯০ মুমতাজ ও ৯৮ জন মেধাতালিকায় (শরহে বেকায়া ও কাফিয়ায় ১ম)</span>
+                    <span>🕋 নিষ্ঠাপূর্ণ খেদমতের স্বীকৃতি: ৫ বছর খেদমতকারী উস্তাযদের মাদরাসার খরচে পবিত্র ওমরা সফর</span>
+                    <span>📝 ভর্তি সংক্রান্ত যেকোনো তথ্যের জন্য যোগাযোগ: ০১৭২০-১০৭২৮৮ (হিফজ) · ০১৬১২-২২২০২৬ (কিতাব)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-media reveal">
+                    <div class="banner-box">
+                        <img src="images/yt-banner.jpg" alt="আল ফায়েজ মিডিয়া ব্যানার" class="about-banner" />
+                    </div>
+                    <div class="about-cards">
+                        <div class="mini-card">
+                            <span class="ui-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.5"/></svg></span>
+                            <b>সিসি ক্যামেরা</b><small>পুরো মাদরাসা সিসি ক্যামেরায় নিয়ন্ত্রিত</small>
+                        </div>
+                        <div class="mini-card">
+                            <span class="ui-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                            <b>বেফাক ও হাইয়া</b><small>বাংলাদেশ কওমী মাদরাসা শিক্ষাবোর্ড অধিভুক্ত</small>
+                        </div>
+                        <div class="mini-card">
+                            <span class="ui-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                            <b>ছাত্র সংসদ</b><small>আল ফয়েজ ছাত্র সংসদ ও বার্ষিক প্রতিযোগিতা</small>
+                        </div>
+                        <div class="mini-card">
+                            <span class="ui-ic gold-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+                            <b>উস্তাযদের সম্মান</b><small>৫ বছর খেদমতে মাদরাসার খরচে ওমরা</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <span class="eyebrow">আমাদের পরিচিতি</span>
+                    <h2>কুরআনের খেদমতে এক যুগ</h2>
+                    <p>
+                        <strong>মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা</strong> রাজধানীর মিরপুর-১, হরিরামপুরে (বুদ্ধিজীবী শহীদ মিনার ও দারুস সালাম থানা সংলগ্ন) অবস্থিত একটি স্বনামধন্য কওমি মাদরাসা। ২০১৪ সালে মুফতি মুরতাজা হাসান ফয়েজী মাসুম প্রতিষ্ঠানটির
+                        গোড়াপত্তন করেন। মাত্র ১২ বছরে এটি দেশ-বিদেশে
+                        <em>“বিশ্বজয়ী হাফেজ তৈরির আঁতুড়ঘর”</em> হিসেবে সুখ্যাতি অর্জন করেছে।
+                    </p>
+                    <p>
+                        এখানে নাজেরা ও হিফজুল কুরআন থেকে শুরু করে জামাতে ইবতেদায়ী ও তাইসীর হয়ে দাওরায়ে হাদীস (তাকমীল) পর্যন্ত কিতাব বিভাগ এবং উচ্চতর আদব ও ইফতা বিভাগ চালু রয়েছে। আন্তর্জাতিক প্রতিযোগিতার পাশাপাশি বেফাক ও আল-হাইআতুল উলয়ার কেন্দ্রীয় পরীক্ষাতেও আমাদের ছাত্ররা
+                        প্রতি বছর শীর্ষ মেধা তালিকায় স্থান করে নেয়।
+                    </p>
+                    <div class="mission">
+                        <div>
+                            <h4><span class="sm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>                                আমাদের লক্ষ্য</h4>
+                            <p>বিশুদ্ধ তেলাওয়াত, মজবুত হিফজ ও গভীর ইলমের সমন্বয়ে বিশ্ব মানের হাফেজ ও আলেম তৈরি করা।</p>
+                        </div>
+                        <div>
+                            <h4><span class="sm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>                                আমাদের স্বপ্ন</h4>
+                            <p>ইলম, আমল ও আখলাকে সমৃদ্ধ এমন প্রজন্ম, যারা দেশ ও উম্মাহর নেতৃত্ব দেবে।</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full-width Balanced Leadership Strip (No empty whitespace!) -->
+            <div class="leaders-strip full reveal">
+                <h4><span class="sm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span> শীর্ষ পরিচালনা ও বিভাগীয়
+                    নেতৃত্ব</h4>
+                <div class="leaders-list">
+                    <div><b>মুফতি মুরতাজা হাসান ফয়েজী মাসুম</b><span>মুহতামীম, শায়খুল হাদীস ও শিক্ষা সচিব</span></div>
+                    <div><b>হাফেজ মাওলানা ক্বারী আব্দুল্লাহ আল মামুন</b><span>নায়েবে মুহতামীম ও হিফজ বিভাগীয় প্রধান</span></div>
+                    <div><b>মুফতি হোসাইন আহমাদ রহমানী</b><span>নাযেমে দারুল ইকামা</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 5 Pillars: How World-Champion Huffaz Are Made ===== -->
+    <section class="section pillars-sec">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">আমাদের শিক্ষাদর্শন</span>
+                <h2>কীভাবে তৈরি হয় বিশ্বজয়ী হাফেজ?</h2>
+                <p>পরিচালকের সাক্ষাৎকার থেকে উঠে আসা মারকাযু ফয়জিল কুরআনের ৫টি মূলমন্ত্র</p>
+            </div>
+            <div class="pillars-grid">
+                <div class="pillar reveal"><span>০১</span>
+                    <h4>ত্রিমুখী সাধনা</h4>
+                    <p>ছাত্র, শিক্ষক ও প্রতিষ্ঠান—তিন পক্ষের সমন্বিত কঠোর পরিশ্রম ও শৃঙ্খলা।</p>
+                </div>
+                <div class="pillar reveal"><span>০২</span>
+                    <h4>শিক্ষকের আত্মত্যাগ</h4>
+                    <p>ছুটি-বিশ্রামের চেয়ে ছাত্রদের মানোন্নয়নে উস্তাযদের সার্বক্ষণিক নিবিড় তত্ত্বাবধান।</p>
+                </div>
+                <div class="pillar reveal"><span>০৩</span>
+                    <h4>হিফজ ও চরিত্র গঠন</h4>
+                    <p>কেবল মুখস্থ নয়, একজন আদর্শ, আমলদার ও বিদগ্ধ আলেম হিসেবে গড়ে তোলা।</p>
+                </div>
+                <div class="pillar reveal"><span>০৪</span>
+                    <h4>বহুমুখী দক্ষতা</h4>
+                    <p>হুসনে সওত, মুতাশাবিহাত এবং আরবি, বাংলা, উর্দু ও ইংরেজি ভাষায় দক্ষতা অর্জন।</p>
+                </div>
+                <div class="pillar reveal"><span>০৫</span>
+                    <h4>ইখলাস ও তাওয়াক্কুল</h4>
+                    <p>কুরআনের প্রতি গভীর ভালোবাসা, আন্তরিক দোয়া ও আল্লাহর ওপর পূর্ণ ভরসা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Founder ===== -->
+    <section class="section founder" id="founder">
+        <div class="container founder-grid">
+            <div class="founder-photo reveal">
+                <div class="photo-frame"><img src="images/founder-cover.jpg" alt="মুফতি মুরতাজা হাসান ফয়েজী মাসুম" /></div>
+            </div>
+            <div class="founder-text reveal">
+                <span class="eyebrow light">প্রতিষ্ঠাতা ও পরিচালক</span>
+                <h2>মুফতি মুরতাজা হাসান ফয়েজী মাসুম</h2>
+                <ul class="roles">
+                    <li><span>🕌</span> প্রতিষ্ঠাতা পরিচালক ও শায়খুল হাদীস — মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা</li>
+                    <li><span>🎙️</span> খতীব — গুলশান সোসাইটি জামে মসজিদ, গুলশান-২, ঢাকা</li>
+                    <li><span>🏛️</span> মুহতামিম ও শাইখুল হাদীস — জামিয়া ইসলামিয়া ইমদাদুল উলূম বাগ্নিবাড়ী, সাভার</li>
+                    <li><span>📞</span> ব্যক্তিগত যোগাযোগ: <a href="tel:+8801671516025" style="color:var(--gold-2);font-weight:700">০১৬৭১-৫১৬০২৫</a> · <a href="mailto:masummfqi@gmail.com" style="color:var(--gold-2)">masummfqi@gmail.com</a></li>
+                </ul>
+                <div class="book-card">
+                    <img src="images/khutubate-foyezi.jpg" alt="খুতুবাতে ফয়েজী" class="book-cover" />
+                    <div class="book-info">
+                        <span class="book-tag">প্রকাশিত গ্রন্থ</span>
+                        <h4>খুতুবাতে ফয়েজী (জুমার বয়ান, ১–৪ খণ্ড)</h4>
+                        <p>প্রকাশনী: মাকতাবাতুল আযহার ও দারুত তাকবীর</p>
+                    </div>
+                    <div class="book-links">
+                        <a href="https://www.wafilife.com" target="_blank" rel="noopener">Wafilife</a>
+                        <a href="https://www.rokomari.com" target="_blank" rel="noopener">Rokomari</a>
+                    </div>
+                </div>
+                <p>তাঁর নিরলস তত্ত্বাবধান ও প্রজ্ঞাপূর্ণ নেতৃত্বে মারকাযু ফয়জিল কুরআন আজ বাংলাদেশের অন্যতম শ্রেষ্ঠ কুরআনি শিক্ষা প্রতিষ্ঠান, যার ছাত্ররা বিশ্বমঞ্চে বারবার প্রথম, দ্বিতীয় ও তৃতীয় স্থান অর্জন করছে।</p>
+                <blockquote>“হে আল্লাহ! তোমার দ্বীনের খাদেম হিসেবে আমাকে কবুল করো।”</blockquote>
+                <div class="founder-btns">
+                    <a href="https://www.youtube.com/@gsjmasjid" target="_blank" rel="noopener" class="btn btn-yt sm">▶ জুমার বয়ান শুনুন (@gsjmasjid)</a>
+                    <a href="https://www.facebook.com/MurtajaMasum" target="_blank" rel="noopener" class="btn btn-gold sm">ফেসবুক পেজ (৯০K+)</a>
+                    <a href="https://www.facebook.com/murtajahasan.masumfayzi" target="_blank" rel="noopener" class="btn btn-ghost sm">ফেসবুক প্রোফাইল (৭০K+)</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Principal's Jumu'ah Bayans Shelf (@gsjmasjid) -->
+        <div class="container bayan-wrap reveal">
+            <div class="bayan-head">
+                <div>
+                    <span class="eyebrow light">গুলশান সোসাইটি জামে মসজিদ</span>
+                    <h3>🎙️ মুহতামিম সাহেবের জুমার বয়ান ও আলোচনা</h3>
+                </div>
+                <a href="https://www.youtube.com/@gsjmasjid/videos" target="_blank" rel="noopener" class="btn btn-gold sm">সকল বয়ান দেখুন (৭৯৯+ ভিডিও) →</a>
+            </div>
+            <div class="bayan-grid">
+                <a class="bayan-card" href="https://www.youtube.com/watch?v=TdqQuWzdsJo" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-TdqQuWzdsJo.jpg" onerror="this.src='https://i.ytimg.com/vi/TdqQuWzdsJo/hqdefault.jpg'" alt="জুমআর বাংলা আলোচনা" /><span class="play">▶</span><span class="views">০৪ ডিসেম্বর ২০২৬</span></div>
+                    <h4>জুমআর বাংলা আলোচনা — গুলশান সোসাইটি জামে মসজিদ</h4>
+                </a>
+                <a class="bayan-card" href="https://www.youtube.com/watch?v=psf3hiUdPK4" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-psf3hiUdPK4.jpg" onerror="this.src='https://i.ytimg.com/vi/psf3hiUdPK4/hqdefault.jpg'" alt="নামাজের গুরুত্ব ও ফযীলত" /><span class="play">▶</span><span class="views">৫.১K ভিউ</span></div>
+                    <h4>নামাজের গুরুত্ব ও ফযীলত — বিশেষ জুমার আলোচনা</h4>
+                </a>
+                <a class="bayan-card" href="https://www.youtube.com/watch?v=Buu5l1mCUWI" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-Buu5l1mCUWI.jpg" onerror="this.src='https://i.ytimg.com/vi/Buu5l1mCUWI/hqdefault.jpg'" alt="নফল রোজা" /><span class="play">▶</span><span class="views">৩K ভিউ</span></div>
+                    <h4>নফল রোজা: শাওয়ালের ছয় ও জিলহজের নয় রোজা</h4>
+                </a>
+                <a class="bayan-card" href="https://www.youtube.com/watch?v=28_trW_Vonc" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-28_trW_Vonc.jpg" onerror="this.src='https://i.ytimg.com/vi/28_trW_Vonc/hqdefault.jpg'" alt="রামাদান তাকওয়া প্রশিক্ষণের মাস" /><span class="play">▶</span><span class="views">২.৬K ভিউ</span></div>
+                    <h4>রামাদান তাকওয়া প্রশিক্ষণের মাস (পর্ব-১)</h4>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 1. International Achievements (Separate Section) ===== -->
+    <section class="section achievements" id="achievements">
+        <div class="container">
+            <div class="section-head light reveal">
+                <span class="eyebrow light">বিশ্বমঞ্চে সাফল্য</span>
+                <h2>🌍 আন্তর্জাতিক অর্জনসমূহ</h2>
+                <p>বিশ্বের বিভিন্ন দেশে আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতায় আমাদের কৃতি ছাত্রদের বিশ্বজয়ী সাফল্য</p>
+            </div>
+
+            <!-- Mode Switcher (Rank-first) -->
+            <div class="ach-toolbar reveal">
+                <div class="mode-switch" role="tablist">
+                    <button class="mode-btn active" data-mode="rank">🏆 স্থান অনুযায়ী (১ম · ৩য় · বিশেষ)</button>
+                    <button class="mode-btn" data-mode="country">🌍 দেশ অনুযায়ী (১০টি দেশ)</button>
+                </div>
+            </div>
+
+            <!-- Filter Pills (contextual to mode) -->
+            <div class="filter-bar reveal" id="rankFilters">
+                <button class="pill active" data-rank="all">সব আন্তর্জাতিক অর্জন</button>
+                <button class="pill pill-gold" data-rank="1">🥇 ১ম স্থান — বিশ্বজয়ী</button>
+                <button class="pill" data-rank="3">🥉 ৩য় স্থান</button>
+                <button class="pill" data-rank="0">⭐ বিশেষ সম্মাননা ও প্রতিনিধিত্ব</button>
+            </div>
+
+            <div class="filter-bar hidden reveal" id="countryFilters">
+                <button class="pill active" data-country="all">🌍 সব দেশ (১০)</button>
+                <button class="pill" data-country="saudi"><img src="images/flags/sa.svg" class="flag-ic" alt="" /> সৌদি আরব</button>
+                <button class="pill" data-country="dubai"><img src="images/flags/ae.svg" class="flag-ic" alt="" /> দুবাই</button>
+                <button class="pill" data-country="iran"><img src="images/flags/ir.svg" class="flag-ic" alt="" /> ইরান</button>
+                <button class="pill" data-country="turkey"><img src="images/flags/tr.svg" class="flag-ic" alt="" /> তুরস্ক</button>
+                <button class="pill" data-country="kuwait"><img src="images/flags/kw.svg" class="flag-ic" alt="" /> কুয়েত</button>
+                <button class="pill" data-country="malaysia"><img src="images/flags/my.svg" class="flag-ic" alt="" /> মালয়েশিয়া</button>
+                <button class="pill" data-country="uk"><img src="images/flags/gb.svg" class="flag-ic" alt="" /> যুক্তরাজ্য</button>
+                <button class="pill" data-country="algeria"><img src="images/flags/dz.svg" class="flag-ic" alt="" /> আলজেরিয়া</button>
+                <button class="pill" data-country="libya"><img src="images/flags/ly.svg" class="flag-ic" alt="" /> লিবিয়া</button>
+                <button class="pill" data-country="egypt"><img src="images/flags/eg.svg" class="flag-ic" alt="" /> মিশর</button>
+            </div>
+
+            <!-- Dynamic International Container -->
+            <div id="intlContainer"></div>
+
+            <div class="ach-footer reveal">
+                <a href="https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI" target="_blank" rel="noopener" class="btn btn-gold">▶ আন্তর্জাতিক প্রতিযোগিতার সম্পূর্ণ প্লেলিস্ট দেখুন (১৫টি ভিডিও)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 2. National Achievements (Separate Section) ===== -->
+    <section class="section national-sec" id="national">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">দেশের মঞ্চে শ্রেষ্ঠত্ব</span>
+                <h2><img src="images/flags/bd.svg" class="flag-lg" style="display:inline-block;vertical-align:middle;margin-right:8px" alt="" /> জাতীয় অর্জনসমূহ</h2>
+                <p>বাংলাদেশের শীর্ষ টেলিভিশন ও জাতীয় হিফজুল কুরআন প্রতিযোগিতায় আমাদের ছাত্রদের ১ম, ২য় ও ৩য় স্থান</p>
+            </div>
+
+            <div class="filter-bar nat-filters reveal" id="natFilters">
+                <button class="pill active" data-nrank="all">সব জাতীয় অর্জন</button>
+                <button class="pill pill-gold" data-nrank="1">🥇 ১ম স্থান (চ্যাম্পিয়ন)</button>
+                <button class="pill" data-nrank="2">🥈 ২য় স্থান (রানার-আপ)</button>
+                <button class="pill" data-nrank="3">🥉 ৩য় স্থান</button>
+            </div>
+
+            <!-- Dynamic National Container -->
+            <div id="natContainer"></div>
+
+            <div class="nat-highlight reveal">
+                <span>📺</span>
+                <div>
+                    <b>রমজান ২০২৫ টিভি প্রতিযোগিতায় ২১ জন গ্র্যান্ড ফাইনালিস্ট!</b>
+                    <small>BTV (৮ জন) · Channel 24 (৪ জন) · RTV (৩ জন) · NTV (২ জন) · GTV (২ জন) · বাংলাভিশন (১ জন) · DBC (১ জন)</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== National Media & State Recognition ===== -->
+    <section class="section press-sec" id="press">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">গণমাধ্যম ও রাষ্ট্রীয় স্বীকৃতি</span>
+                <h2>জাতীয় গণমাধ্যমে মারকাযু ফয়জিল কুরআন</h2>
+                <p>দেশের শীর্ষ দৈনিক, টেলিভিশন ও রাষ্ট্রীয় পর্যায়ে আমাদের শিক্ষার্থীদের গৌরবময় উপস্থিতি</p>
+            </div>
+
+            <div class="press-logos reveal">
+                <span>প্রথম আলো</span><span>কালের কণ্ঠ</span><span>যুগান্তর</span><span>ঢাকা পোস্ট</span>
+                <span>দৈনিক ইনকিলাব</span><span>দেশ রূপান্তর</span><span>দ্য ডেইলি স্টার</span><span>আওয়ার ইসলাম ২৪</span><span>সোনালী নিউজ</span>
+            </div>
+
+            <div class="press-grid">
+                <a class="press-video reveal" href="https://www.youtube.com/watch?v=QCo1MWQ1MJ4" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-QCo1MWQ1MJ4.jpg" onerror="this.src='https://i.ytimg.com/vi/QCo1MWQ1MJ4/hqdefault.jpg'" alt="কালের কণ্ঠ প্রতিবেদন" /><span class="play">▶</span><span class="views">কালের কণ্ঠ</span></div>
+                    <div class="pv-body">
+                        <h4>বিশ্বজয়ী কুরআনে হাফেজ তৈরির ‘আঁতুড়ঘর’ ঢাকার যে মাদ্রাসা</h4>
+                        <p>মাদরাসার শিক্ষাপদ্ধতি ও সাফল্য নিয়ে বিশেষ প্রতিবেদন</p>
+                    </div>
+                </a>
+                <a class="press-video reveal" href="https://www.youtube.com/watch?v=7z9VfqYWhIo" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-7z9VfqYWhIo.jpg" onerror="this.src='https://i.ytimg.com/vi/7z9VfqYWhIo/hqdefault.jpg'" alt="সোনালী নিউজ সাক্ষাৎকার" /><span class="play">▶</span><span class="views">সোনালী নিউজ</span></div>
+                    <div class="pv-body">
+                        <h4>যেভাবে বিশ্বজয়ী হাফেজ তৈরি করা হয়, জানালেন মাদ্রাসার পরিচালক</h4>
+                        <p>মুফতি মুরতাজা হাসান ফয়েজী মাসুমের বিশেষ সাক্ষাৎকার</p>
+                    </div>
+                </a>
+                <div class="state-card reveal">
+                    <h4>🏛️ রাষ্ট্রীয় ও বিশেষ সংবর্ধনা</h4>
+                    <ul>
+                        <li><b>বঙ্গভবনে রাষ্ট্রপতির সাক্ষাৎ:</b> বিশ্বজয়ী হাফেজদের রাষ্ট্রীয় অভ্যর্থনা ও সম্মাননা</li>
+                        <li><b>ধর্ম মন্ত্রণালয় ও ইসলামিক ফাউন্ডেশন:</b> বায়তুল মোকাররম বাছাইপর্বে ১ম হয়ে আন্তর্জাতিক প্রতিনিধিত্ব ও সংবর্ধনা</li>
+                        <li><b>বিমানবন্দরে গণসংবর্ধনা:</b> বিশ্বজয় শেষে ছাদখোলা বাসে রাজকীয় বরণ</li>
+                        <li><b>জাতীয় টিভি মঞ্চ:</b> বাংলাভিশন, এনটিভি (পিএইচপি কুরআনের আলো), আরটিভি, চ্যানেল ২৪, বিটিভি, মাছরাঙা, জিটিভি ও ডিবিসি</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Departments & Befaq/Haiya Results ===== -->
+    <section class="section section-soft" id="departments">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">শিক্ষা কার্যক্রম</span>
+                <h2>আমাদের বিভাগসমূহ</h2>
+                <p>নাজেরা ও হিফজুল কুরআন থেকে দাওরায়ে হাদীস, আদব ও ইফতা পর্যন্ত পূর্ণাঙ্গ দ্বীনি শিক্ষাব্যবস্থা</p>
+            </div>
+            <div class="dept-grid">
+                <article class="dept reveal">
+                    <div class="dept-num">০১</div>
+                    <div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+                    <h3>হিফজ ও নাজেরা বিভাগ</h3>
+                    <p>অভিজ্ঞ হাফেজ উস্তাযদের তত্ত্বাবধানে তাজবীদসহ বিশুদ্ধ নাজেরা ও মজবুত হিফজ। হুসনে সওত, আয়াতে মুতাশাবিহাত ও প্রশ্নোত্তর-ভিত্তিক বিশেষ প্রশিক্ষণের মাধ্যমে আন্তর্জাতিক প্রতিযোগিতার প্রস্তুতি।</p>
+                    <a href="tel:+8801720107288" class="dept-phone">📞 ০১৭২০-১০৭২৮৮ · ০১৭৭৭-৭৫৪০১১</a>
+                </article>
+                <article class="dept reveal">
+                    <div class="dept-num">০২</div>
+                    <div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                    <h3>কিতাব বিভাগ</h3>
+                    <p>ইবতেদায়ী ও জামাতে তাইসীর থেকে দাওরায়ে হাদীস (তাকমীল) পর্যন্ত বেফাক ও আল-হাইআতুল উলয়ার নেসাব অনুযায়ী নাহু-সরফ, ফিকহ, তাফসীর ও হাদীসের ধারাবাহিক পাঠদান। চার ভাষায় বক্তৃতা চর্চা।</p>
+                    <a href="tel:+8801612222026" class="dept-phone">📞 ০১৬১২-২২২০২৬</a>
+                </article>
+                <article class="dept reveal">
+                    <div class="dept-num">০৩</div>
+                    <div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+                    <h3>আদব বিভাগ</h3>
+                    <p>আরবি ভাষা ও সাহিত্যে উচ্চতর দক্ষতা — শামায়েলে তিরমিজি, আরবি ও বাংলা প্রবন্ধ লিখন, বক্তৃতা ও অনুবাদে পারদর্শী আলেম তৈরি।</p>
+                    <a href="tel:+8801612222026" class="dept-phone">📞 ০১৬১২-২২২০২৬</a>
+                </article>
+                <article class="dept reveal">
+                    <div class="dept-num">০৪</div>
+                    <div class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8h14M5 8l-2 6h4l-2-6zm14 0l-2 6h4l-2-6zM8 21h8"/></svg></div>
+                    <h3>ইফতা বিভাগ</h3>
+                    <p>দাওরায়ে হাদীস সম্পন্নকারীদের জন্য ইসলামী আইন, ফিকহ ও ফতোয়া বিষয়ে উচ্চতর গবেষণা ও প্রশিক্ষণ।</p>
+                    <a href="tel:+8801612222026" class="dept-phone">📞 ০১৬১২-২২২০২৬</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== YouTube Media Gallery (Every Video with Real Thumbnail!) ===== -->
+    <section class="section section-soft" id="media">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">আল ফায়েজ মিডিয়া (@AlFayezMedia)</span>
+                <h2>ইউটিউব ভিডিও ও তেলাওয়াত গ্যালারি</h2>
+                <p>মাদরাসার অফিসিয়াল ইউটিউব চ্যানেলে ৪৪১+ ভিডিও ও ১৭.৪ কোটি+ ভিউ — প্রতিটি ভিডিও সরাসরি দেখতে ক্লিক করুন</p>
+            </div>
+
+            <!-- 13 Official YouTube Playlists -->
+            <div class="playlists-box reveal">
+                <span class="pl-label">📂 ১৩টি অফিসিয়াল প্লেলিস্ট:</span>
+                <div class="pl-chips">
+                    <a href="https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI" target="_blank" rel="noopener">আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">হাফেজ সালেহ আহমদ তাকরীম</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">দস্তারে ফজিলত ও খতমে বুখারী</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">বার্ষিক প্রতিযোগিতা</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">হুসনে সওত তিলাওয়াত</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">আয়াতে মুতাশাবিহাত তেলাওয়াত</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">প্রশ্নোত্তর পর্বের তিলাওয়াত</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">কেরাত</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">আরবি বক্তৃতা</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">ইংরেজি বক্তব্য</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">বাংলা-উর্দু বক্তব্য</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">গজল / নাশিদ</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia/playlists" target="_blank" rel="noopener">হাফেজ বেলায়েত আহমাদ</a>
+                </div>
+            </div>
+
+            <div class="video-tabs reveal">
+                <button class="vtab active" data-cat="all">সব ভিডিও (২৪)</button>
+                <button class="vtab" data-cat="tilawat">জনপ্রিয় তেলাওয়াত</button>
+                <button class="vtab" data-cat="intl">আন্তর্জাতিক প্রতিযোগিতা</button>
+                <button class="vtab" data-cat="event">অনুষ্ঠান, দরস ও নাশিদ</button>
+            </div>
+
+            <div class="video-grid" id="videoGrid">
+                <!-- Popular Tilawat -->
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=pnHquhM3Dlg" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-pnHquhM3Dlg.jpg" onerror="this.src='https://i.ytimg.com/vi/pnHquhM3Dlg/hqdefault.jpg'" alt="সূরা মুলক তেলাওয়াত" /><span class="play">▶</span><span class="views">৬.২ কোটি ভিউ</span></div>
+                    <h4>সবচেয়ে সেরা কণ্ঠে সূরা মুলক — হাফেজ সালেহ আহমাদ তাকরিম</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=07V2PwddiOE" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-07V2PwddiOE.jpg" onerror="this.src='https://i.ytimg.com/vi/07V2PwddiOE/hqdefault.jpg'" alt="সূরা ইয়াসীন" /><span class="play">▶</span><span class="views">২ কোটি ভিউ</span></div>
+                    <h4>সূরা ইয়াসীন — হাফেজ সালেহ আহমাদ তাকরিম</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=HGi2NU33h_4" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-HGi2NU33h_4.jpg" onerror="this.src='https://i.ytimg.com/vi/HGi2NU33h_4/hqdefault.jpg'" alt="সূরা আর রহমান" /><span class="play">▶</span><span class="views">১.৯ কোটি ভিউ</span></div>
+                    <h4>চমৎকার কণ্ঠে সূরা আর-রহমান — বিশ্বজয়ী তাকরিম</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=nGCnSqvzWmw" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-nGCnSqvzWmw.jpg" onerror="this.src='https://i.ytimg.com/vi/nGCnSqvzWmw/hqdefault.jpg'" alt="সূরা ওয়াকিয়াহ" /><span class="play">▶</span><span class="views">১.৫ কোটি ভিউ</span></div>
+                    <h4>নতুন সুরে সূরা ওয়াকিয়াহ তিলাওয়াত — তাকরিম</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=COXR-lihPMM" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-COXR-lihPMM.jpg" onerror="this.src='https://i.ytimg.com/vi/COXR-lihPMM/hqdefault.jpg'" alt="সূরা ফাতিহা" /><span class="play">▶</span><span class="views">১.২ কোটি ভিউ</span></div>
+                    <h4>হৃদয়স্পর্শী তিলাওয়াত — সূরা ফাতিহা</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=meXbtXtchsc" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-meXbtXtchsc.jpg" onerror="this.src='https://i.ytimg.com/vi/meXbtXtchsc/hqdefault.jpg'" alt="নামাজের ১০টি ছোট সূরা" /><span class="play">▶</span><span class="views">৮০ লক্ষ ভিউ</span></div>
+                    <h4>নামাজের জন্য ১০টি ছোট সূরা — সালেহ আহমাদ তাকরিম</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=Yylgg_nzxHM" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-Yylgg_nzxHM.jpg" onerror="this.src='https://i.ytimg.com/vi/Yylgg_nzxHM/hqdefault.jpg'" alt="সূরা বাকারার শেষ ৩ আয়াত" /><span class="play">▶</span><span class="views">৭২ লক্ষ ভিউ</span></div>
+                    <h4>সূরা বাকারার শেষ তিন আয়াত — বিশ্ব চ্যাম্পিয়ন তাকরিম</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=nX7df0XmKzs" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-nX7df0XmKzs.jpg" onerror="this.src='https://i.ytimg.com/vi/nX7df0XmKzs/hqdefault.jpg'" alt="সূরা হাশরের শেষ ৩ আয়াত" /><span class="play">▶</span><span class="views">৬৮ লক্ষ ভিউ</span></div>
+                    <h4>সূরা হাশরের শেষের তিন আয়াত — অন্তর শীতল করা কণ্ঠে</h4>
+                </a>
+
+                <!-- International Competitions -->
+                <a class="video" data-cat="intl" href="https://www.youtube.com/watch?v=fID5jz8klvo" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-fID5jz8klvo.jpg" onerror="this.src='https://i.ytimg.com/vi/fID5jz8klvo/hqdefault.jpg'" alt="মালয়েশিয়া ২০২৬ ১ম" /><span class="play">▶</span><span class="views"><img src="images/flags/my.svg" class="flag-sm" alt="" /> মালয়েশিয়া ২০২৬ · ১ম</span></div>
+                    <h4>মালয়েশিয়ায় বিশ্বজয়ী হাফেজ ইহতিশামুল হক হিরার তিলাওয়াত</h4>
+                </a>
+                <a class="video" data-cat="intl" href="https://www.youtube.com/watch?v=wQaxUpE_8dk" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-wQaxUpE_8dk.jpg" onerror="this.src='https://i.ytimg.com/vi/wQaxUpE_8dk/hqdefault.jpg'" alt="তুরস্ক ২০২৪ ১ম" /><span class="play">▶</span><span class="views"><img src="images/flags/tr.svg" class="flag-sm" alt="" /> তুরস্ক ২০২৪ · ১ম</span></div>
+                    <h4>তুরস্কে ১ম স্থান অর্জনকারী হাফেজ মুয়াজ মাহমুদের তেলাওয়াত</h4>
+                </a>
+                <a class="video" data-cat="intl" href="https://www.youtube.com/watch?v=BIui81AMG8I" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-BIui81AMG8I.jpg" onerror="this.src='https://i.ytimg.com/vi/BIui81AMG8I/hqdefault.jpg'" alt="কুয়েত ২০২৪ ১ম" /><span class="play">▶</span><span class="views"><img src="images/flags/kw.svg" class="flag-sm" alt="" /> কুয়েত ২০২৪ · ১ম</span></div>
+                    <h4>কুয়েতে ১ম স্থান অর্জনকারী হাফেজ আনাস মাহফুজের তেলাওয়াত</h4>
+                </a>
+                <a class="video" data-cat="intl" href="https://www.youtube.com/watch?v=NMwLpfLOP3c" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-NMwLpfLOP3c.jpg" onerror="this.src='https://i.ytimg.com/vi/NMwLpfLOP3c/hqdefault.jpg'" alt="দুবাই ২০২৩ ১ম" /><span class="play">▶</span><span class="views"><img src="images/flags/ae.svg" class="flag-sm" alt="" /> দুবাই ২০২৩ · ১ম</span></div>
+                    <h4>দুবাই আন্তর্জাতিক প্রতিযোগিতায় তাকরিমের তেলাওয়াত</h4>
+                </a>
+                <a class="video" data-cat="intl" href="https://www.youtube.com/watch?v=sN5dtxSjJ3g" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-sN5dtxSjJ3g.jpg" onerror="this.src='https://i.ytimg.com/vi/sN5dtxSjJ3g/hqdefault.jpg'" alt="যুক্তরাজ্য ২০২৬ ৩য়" /><span class="play">▶</span><span class="views"><img src="images/flags/gb.svg" class="flag-sm" alt="" /> যুক্তরাজ্য ২০২৬ · ৩য়</span></div>
+                    <h4>যুক্তরাজ্যে বিশ্ব কুরআন প্রতিযোগিতায় হাফেজ সা'দ নূরের তেলাওয়াত</h4>
+                </a>
+
+                <!-- Events & Nasheed -->
+                <a class="video" data-cat="event" href="https://www.youtube.com/watch?v=c1FRw1NwLY0" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-c1FRw1NwLY0.jpg" onerror="this.src='https://i.ytimg.com/vi/c1FRw1NwLY0/hqdefault.jpg'" alt="দস্তারে ফজিলত ২০২৬" /><span class="play">▶</span><span class="views">অনুষ্ঠান ২০২৬</span></div>
+                    <h4>দাওরায়ে হাদীস, আদব, ইফতা ও হিফজ ছাত্রদের দস্তারে ফজিলত</h4>
+                </a>
+                <a class="video" data-cat="event" href="https://www.youtube.com/watch?v=c1WaC2ap21c" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-c1WaC2ap21c.jpg" onerror="this.src='https://i.ytimg.com/vi/c1WaC2ap21c/hqdefault.jpg'" alt="আরবি বক্তৃতা" /><span class="play">▶</span><span class="views">আরবি বক্তৃতা</span></div>
+                    <h4>আরবি বক্তৃতা — হাফেজ সালেহ আহমাদ তাকরিম</h4>
+                </a>
+                <a class="video" data-cat="event" href="https://www.youtube.com/watch?v=PEjr5pSKH5s" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-PEjr5pSKH5s.jpg" onerror="this.src='https://i.ytimg.com/vi/PEjr5pSKH5s/hqdefault.jpg'" alt="সময়ের সেরা নাশিদ" /><span class="play">▶</span><span class="views">নাশিদ</span></div>
+                    <h4>সময়ের সেরা নাশিদ — মারকাযু ফয়জিল কুরআন</h4>
+                </a>
+                <!-- Newly Added Featured Videos -->
+                <a class="video" data-cat="intl" href="https://www.youtube.com/watch?v=EarpS6F2zmQ" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-EarpS6F2zmQ.jpg" onerror="this.src='https://i.ytimg.com/vi/EarpS6F2zmQ/hqdefault.jpg'" alt="বিমানবন্দরে হিরার সংবর্ধনা" /><span class="play">▶</span><span class="views"><img src="images/flags/my.svg" class="flag-sm" alt="" /> সংবর্ধনা ২০২৬</span></div>
+                    <h4>বিমানবন্দরে রাজকীয় সংবর্ধনা পেলেন হাফেজ ইহতিশামুল হক হিরা</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=MjqxbOivBeA" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-MjqxbOivBeA.jpg" onerror="this.src='https://i.ytimg.com/vi/MjqxbOivBeA/hqdefault.jpg'" alt="হিরার হুসনে সওত" /><span class="play">▶</span><span class="views">হুসনে সওত</span></div>
+                    <h4>বিশ্বজয়ী হাফেজ ইহতিশামুল হক হিরার হুসনে সওত তেলাওয়াত</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=pGB99lmJERs" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-pGB99lmJERs.jpg" onerror="this.src='https://i.ytimg.com/vi/pGB99lmJERs/hqdefault.jpg'" alt="মুয়াজ মাহমুদ তেলাওয়াত" /><span class="play">▶</span><span class="views">বিশ্বজয়ী মুয়াজ</span></div>
+                    <h4>বিশ্বজয়ী হাফেজ মুয়াজ মাহমুদের হৃদয়ছোঁয়া তেলাওয়াত</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=53M6PJwu1es" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-53M6PJwu1es.jpg" onerror="this.src='https://i.ytimg.com/vi/53M6PJwu1es/hqdefault.jpg'" alt="প্রশ্নোত্তর পর্বে তেলাওয়াত" /><span class="play">▶</span><span class="views">প্রশ্নোত্তর পর্ব</span></div>
+                    <h4>প্রশ্নোত্তর পর্বে মন জুড়ানো কুরআন তিলাওয়াত</h4>
+                </a>
+                <a class="video" data-cat="tilawat" href="https://www.youtube.com/watch?v=v2szge44SfY" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-v2szge44SfY.jpg" onerror="this.src='https://i.ytimg.com/vi/v2szge44SfY/hqdefault.jpg'" alt="হুসনে সওত তেলাওয়াত" /><span class="play">▶</span><span class="views">হুসনে সওত</span></div>
+                    <h4>হুসনে সওতের মুগ্ধকর কুরআন তেলাওয়াত — মারকাযু ফয়জিল কুরআন</h4>
+                </a>
+                <a class="video" data-cat="event" href="https://www.youtube.com/watch?v=I6hbn2VgSnk" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-I6hbn2VgSnk.jpg" onerror="this.src='https://i.ytimg.com/vi/I6hbn2VgSnk/hqdefault.jpg'" alt="বুখারী শরীফের দরস" /><span class="play">▶</span><span class="views">খতমে বুখারী ২০২৬</span></div>
+                    <h4>বুখারী শরীফের দরস দিচ্ছেন মাওলানা মামুনুল হক — মারকাযু ফয়জিল কুরআন</h4>
+                </a>
+                <a class="video" data-cat="event" href="https://www.youtube.com/watch?v=WnI1NcD8FkA" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-WnI1NcD8FkA.jpg" onerror="this.src='https://i.ytimg.com/vi/WnI1NcD8FkA/hqdefault.jpg'" alt="খালিদ সাইফুল্লাহ আইয়ুবী" /><span class="play">▶</span><span class="views">বিশেষ বক্তব্য</span></div>
+                    <h4>মারকাযু ফয়জিল কুরআন নিয়ে মাওলানা খালিদ সাইফুল্লাহ আইয়ুবী</h4>
+                </a>
+                <a class="video" data-cat="event" href="https://www.youtube.com/watch?v=4zsEm2kUPrM" target="_blank" rel="noopener">
+                    <div class="thumb"><img src="images/yt-4zsEm2kUPrM.jpg" onerror="this.src='https://i.ytimg.com/vi/4zsEm2kUPrM/hqdefault.jpg'" alt="ইশকে রাসূল নাশিদ" /><span class="play">▶</span><span class="views">নতুন নাত</span></div>
+                    <h4>ইশকে রাসূল ﷺ–এর হৃদয় কাঁপানো উর্দু গজল ও নাত</h4>
+                </a>
+            </div>
+
+            <div class="media-cta reveal">
+                <a class="social-card yt" href="https://www.youtube.com/@AlFayezMedia" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>
+          <div><b>YouTube এ সাবস্ক্রাইব করুন</b><small>@AlFayezMedia · ৬৯১K সাবস্ক্রাইবার · ৪৪১ ভিডিও</small></div>
+        </a>
+                <a class="social-card fb" href="https://www.facebook.com/AlFayezMedia" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>
+          <div><b>Facebook পেজে লাইক দিন</b><small>১৮১K অনুসারী · ১০০% রেকমেন্ডেড</small></div>
+        </a>
+                <a class="social-card partner" href="https://www.youtube.com/@papreeholyquran/featured" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>
+          <div><b>সহযোগী চ্যানেল: Papree Holy Quran</b><small>@papreeholyquran · যৌথ তেলাওয়াত পরিবেশনা</small></div>
+        </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Real Photo Gallery (Office, Conferences, Receptions & Awards) ===== -->
+    <section class="section gallery-sec" id="gallery">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">স্মরণীয় মুহূর্ত</span>
+                <h2>📸 মাদরাসা ও অনুষ্ঠান ফটো গ্যালারি</h2>
+                <p>মাদরাসার অফিস রুম, বার্ষিক খতমে বুখারী ও দস্তারে ফজিলত মহাসম্মেলন, পুরস্কার বিতরণী এবং বিশ্বজয়ীদের রাজকীয় গণসংবর্ধনা (বড় করে দেখতে যেকোনো ছবিতে ক্লিক করুন)</p>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <figure class="g-item wide reveal" data-idx="0"><img src="images/gallery/office-umrah.jpg" alt="মাদরাসার অফিস রুম" />
+                    <figcaption><b>মাদরাসার অফিস রুম ও উস্তাযবৃন্দ</b><span>পুরস্কারের সংগ্রহশালা, বেফাক-হাইয়া ফলাফল বোর্ড ও পবিত্র ওমরা সফরের বিদায় মুহূর্ত</span></figcaption>
+                </figure>
+                <figure class="g-item wide reveal" data-idx="1"><img src="images/gallery/airport-muaz.jpg" alt="ছাদখোলা বাসে সংবর্ধনা" />
+                    <figcaption><b>ছাদখোলা বাসে ঐতিহাসিক গণসংবর্ধনা</b><span>তুরস্ক ও মক্কা বিশ্বজয়ী হাফেজ মুয়াজ মাহমুদকে বিমানবন্দরে বরণ</span></figcaption>
+                </figure>
+                <figure class="g-item reveal" data-idx="2"><img src="images/gallery/airport-hira-1.jpg" alt="মালয়েশিয়া বিশ্বজয়ী হিরা" />
+                    <figcaption><b>মালয়েশিয়া বিশ্বজয়ী হাফেজ হিরার সংবর্ধনা</b><span>বিমানবন্দরে মুহতামিম সাহেব ও সাংবাদিকদের সাথে</span></figcaption>
+                </figure>
+                <figure class="g-item reveal" data-idx="3"><img src="images/gallery/conference-crowd.jpg" alt="আন্তর্জাতিক ইসলামী মহাসম্মেলন" />
+                    <figcaption><b>দস্তারে ফজিলত ও খতমে বুখারী সম্মেলন</b><span>গোলারটেক ঈদগাহ ময়দানে বিশাল ইসলামী মহাসম্মেলন</span></figcaption>
+                </figure>
+                <figure class="g-item reveal" data-idx="4"><img src="images/gallery/stage-award-1.jpg" alt="পুরস্কার বিতরণী" />
+                    <figcaption><b>হিফজুল কুরআন প্রতিযোগিতা ২০২৬</b><span>কৃতি ছাত্রের হাতে সম্মাননা ক্রেস্ট ও পুরস্কার তুলে দেওয়া হচ্ছে</span></figcaption>
+                </figure>
+                <figure class="g-item reveal" data-idx="5"><img src="images/gallery/stage-award-2.jpg" alt="সম্মাননা ও চেক প্রদান" />
+                    <figcaption><b>কৃতি ছাত্রকে পুরস্কার ও চেক প্রদান</b><span>মঞ্চে উস্তায ও অতিথিবৃন্দের সাথে</span></figcaption>
+                </figure>
+                <figure class="g-item reveal" data-idx="6"><img src="images/gallery/airport-hira-2.jpg" alt="বিমানবন্দরে অভ্যর্থনা" />
+                    <figcaption><b>বিমানবন্দরে উষ্ণ অভ্যর্থনা</b><span>শিক্ষক, ছাত্র ও গণমাধ্যমকর্মীদের উপস্থিতি</span></figcaption>
+                </figure>
+                <figure class="g-item reveal" data-idx="7"><img src="images/gallery/conference-stage.jpg" alt="মহাসম্মেলনের মঞ্চ" />
+                    <figcaption><b>বার্ষিক মহাসম্মেলনের মঞ্চে অতিথিবৃন্দ</b><span>খতমে বুখারী ও দস্তারে ফজিলত অনুষ্ঠান</span></figcaption>
+                </figure>
+                <figure class="g-item reveal" data-idx="8"><img src="images/gallery/conference-scholar.jpg" alt="আমন্ত্রিত আলেম" />
+                    <figcaption><b>মারকাযু ফয়জিল কুরআনের মঞ্চে বরেণ্য আলেম</b><span>আন্তর্জাতিক ইসলামী মহাসম্মেলন</span></figcaption>
+                </figure>
+                <figure class="g-item reveal" data-idx="9"><img src="images/gallery/finale-2026.jpg" alt="গ্র্যান্ড ফিনালে ২০২৬" class="top" />
+                    <figcaption><b>গ্র্যান্ড ফিনালে ২০২৬</b><span>কুরআন তিলাওয়াত প্রতিযোগিতায় সম্মাননা গ্রহণ</span></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lb-close" id="lbClose" aria-label="বন্ধ করুন">✕</button>
+        <button class="lb-nav lb-prev" id="lbPrev" aria-label="আগের ছবি">‹</button>
+        <div class="lb-body">
+            <img id="lbImg" src="" alt="" />
+            <p id="lbCap"></p>
+        </div>
+        <button class="lb-nav lb-next" id="lbNext" aria-label="পরের ছবি">›</button>
+    </div>
+
+    <!-- ===== Admission & Syllabus ===== -->
+    <section class="section admission-sec" id="admission">
+        <div class="container">
+            <div class="admission">
+                <div class="reveal">
+                    <span class="eyebrow light">ভর্তি নির্দেশিকা</span>
+                    <h2>ভর্তি পরীক্ষা ও নিয়মাবলী</h2>
+                    <p>প্রতি শিক্ষাবর্ষের শুরুতে (শাওয়াল মাসে) ভর্তি পরীক্ষার মাধ্যমে নির্দিষ্ট সংখ্যক ছাত্র ভর্তি নেওয়া হয়। মেহনতী ও মেধাবী ছাত্রদের (শরহে বেকায়া থেকে আদব ও ইফতা) এবং হিফজ প্রতিযোগিতা গ্রুপে উত্তীর্ণদের জন্য আর্থিক বিষয়ে বিশেষ ছাড়ের
+                        ব্যবস্থা রয়েছে।</p>
+                    <div class="req-box">
+                        <h4>📋 ভর্তির জন্য প্রয়োজনীয় কাগজপত্র</h4>
+                        <ul>
+                            <li>২ কপি পাসপোর্ট সাইজের রঙিন ছবি</li>
+                            <li>ছাত্রের জন্ম নিবন্ধন সনদ / জাতীয় পরিচয়পত্রের ফটোকপি</li>
+                            <li>অভিভাবকের জাতীয় পরিচয়পত্রের (NID) ফটোকপি</li>
+                        </ul>
+                    </div>
+                    <div class="req-box">
+                        <h4>🚌 যাতায়াত নির্দেশনা</h4>
+                        <p>মিরপুর-১ অথবা গাবতলী নেমে রিকশাযোগে বুদ্ধিজীবী শহীদ মিনার ও দারুস সালাম থানা থেকে দক্ষিণ-পশ্চিমে <strong>৬৭/১ হরিরামপুর</strong>।</p>
+                    </div>
+                </div>
+                <div class="phone-box reveal">
+                    <h3>📞 বিভাগভিত্তিক যোগাযোগ</h3>
+                    <div class="phone-row">
+                        <span>হিফজ ও নাজেরা বিভাগ</span>
+                        <a href="tel:+8801720107288">০১৭২০-১০৭২৮৮</a>
+                        <a href="tel:+8801777754011">০১৭৭৭-৭৫৪০১১</a>
+                    </div>
+                    <div class="phone-row">
+                        <span>কিতাব, আদব ও ইফতা বিভাগ</span>
+                        <a href="tel:+8801612222026">০১৬১২-২২২০২৬</a>
+                    </div>
+                    <a href="https://wa.me/8801777754011" target="_blank" rel="noopener" class="btn btn-wa">WhatsApp-এ যোগাযোগ করুন</a>
+                </div>
+            </div>
+
+            <!-- Full Syllabus Accordion (Verified from official admission poster) -->
+            <div class="syllabus reveal">
+                <div class="syl-head">
+                    <h3>📚 বিভাগ ও জামাতভিত্তিক ভর্তি পরীক্ষার বিষয়সমূহ</h3>
+                    <button class="btn btn-gold sm" id="toggleSyl">সম্পূর্ণ সিলেবাস দেখুন ▾</button>
+                </div>
+                <div class="syl-grid" id="sylGrid">
+                    <div class="syl-card"><b>ইফতা বিভাগ</b><span>লিখিত: হেদায়া ৩য় খণ্ড, নূরুল আনওয়ার (কিতাবুল্লাহ)। মৌখিক: উন্মুক্ত।</span></div>
+                    <div class="syl-card"><b>আদব বিভাগ</b><span>শামায়েলে তিরমিজি, দুরুসে ইলাজিয়া, কিরাআতে রাশেদা-৩য়, আরবি ও বাংলা প্রবন্ধ।</span></div>
+                    <div class="syl-card"><b>তাকমীল (দাওরায়ে হাদীস)</b><span>মেশকাত ১ম খণ্ড, হেদায়া ৩য় খণ্ড।</span></div>
+                    <div class="syl-card"><b>ফজীলত ২য় বর্ষ (মেশকাত)</b><span>জালালাইন ১ম খণ্ড, হেদায়া ১ম খণ্ড।</span></div>
+                    <div class="syl-card"><b>ফজীলত ১ম বর্ষ (জালালাইন)</b><span>শরহে বেকায়া ১ম খণ্ড, নূরুল আনওয়ার (কিতাবুল্লাহ)।</span></div>
+                    <div class="syl-card"><b>সানাবিয়্যাহ উলইয়া (শরহে বেকায়া)</b><span>কাফিয়া, কুদুরী, উসুলুশ শানী।</span></div>
+                    <div class="syl-card"><b>সানাবিয়্যাহ উলা (কাফিয়া)</b><span>হেদায়েতুন্নাহু, নূরুল ইযাহ, ইলমুস সীগাহ।</span></div>
+                    <div class="syl-card"><b>মুতাওয়াসসিতা-৩ (হেদায়েতুন্নাহু)</b><span>নাহবেমীর/সমমানের কিতাব, ইলমুস সরফ, রাওয়াতুল আদব।</span></div>
+                    <div class="syl-card"><b>মুতাওয়াসসিতা-২ (নাহবেমীর)</b><span>মিযান/ইলমুস সরফ, এসো আরবি শিখি ২য় ও ৩য় খণ্ড, ফার্সি।</span></div>
+                    <div class="syl-card"><b>মুতাওয়াসসিতা-১ (মিযান)</b><span>এসো আরবি শিখি ১ম ও ২য় খণ্ডের অর্ধেক, ৫ম শ্রেণির বাংলা, অংক, ইংরেজি, উর্দু তেসরী।</span></div>
+                    <div class="syl-card"><b>ইবতেদায়ী</b><span>হিফজুল কুরআন/নাজেরা, বাংলা, ইংরেজি ও অংক (৩য় বা ৪র্থ শ্রেণি সমমান)।</span></div>
+                    <div class="syl-card"><b>হিফজ ও নাজেরা বিভাগ</b><span>পঠিত অংশের ভর্তি পরীক্ষায় উত্তীর্ণ হতে হবে।</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Lillah Boarding, Zakat & FAQ ===== -->
+    <section class="section section-soft" id="support-faq">
+        <div class="container">
+            <!-- Lillah Boarding & Zakat Card -->
+            <div class="lillah-box reveal">
+                <div class="lillah-text">
+                    <span class="eyebrow light">সদকায়ে জারিয়া</span>
+                    <h3>🤲 লিল্লাহ বোর্ডিং, যাকাত ও গোরাবা ফান্ড</h3>
+                    <p>মাদরাসায় এতিম, অসচ্ছল ও মেধাবী কুরআনের হাফেজ এবং আলেম-তালিবদের থাকা-খাওয়া ও শিক্ষাব্যয় নির্বাহের জন্য <strong>লিল্লাহ বোর্ডিং ও গোরাবা ফান্ড</strong> পরিচালিত হয়। আপনার যাকাত, ফিতরা ও সদকা শরীয়তসম্মত <em>তামলিকের নিয়ম</em> মেনে
+                        অসচ্ছল ছাত্রদের কল্যাণে ব্যয় করা হয়।</p>
+                </div>
+                <div class="lillah-cta">
+                    <p>অনুদান বা যাকাত পাঠানোর আগে অফিসিয়াল ব্যাংক অ্যাকাউন্ট / বিকাশ / নগদ নম্বর নিশ্চিত করতে যোগাযোগ করুন:</p>
+                    <div class="lillah-btns">
+                        <a href="tel:+8801777754011" class="btn btn-gold sm">📞 ০১৭৭৭-৭৫৪০১১</a>
+                        <a href="https://wa.me/8801777754011?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%B2%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9%20%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%82%20%E0%A6%93%20%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A4%20%E0%A6%AB%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+                            target="_blank" rel="noopener" class="btn btn-ghost sm">WhatsApp-এ জানুন</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parent FAQ Accordion -->
+            <div class="faq-wrap">
+                <div class="section-head reveal">
+                    <span class="eyebrow">সাধারণ জিজ্ঞাসা</span>
+                    <h2>অভিভাবকদের সাধারণ প্রশ্নোত্তর (FAQ)</h2>
+                </div>
+                <div class="faq-list reveal">
+                    <details class="faq" open>
+                        <summary>মাদরাসায় আবাসিক ও অনাবাসিক ব্যবস্থা এবং নিরাপত্তা কেমন?</summary>
+                        <p>মাদরাসায় আবাসিক ও অনাবাসিক উভয় ব্যবস্থাই রয়েছে। ছাত্রদের সার্বিক নিরাপত্তার জন্য পুরো মাদরাসা সিসি ক্যামেরায় নিয়ন্ত্রিত এবং আবাসিক তত্ত্বাবধানে দক্ষ নাযেমে দারুল ইকামা ও উস্তাযগণ সার্বক্ষণিক দায়িত্ব পালন করেন।</p>
+                    </details>
+                    <details class="faq">
+                        <summary>ভর্তি পরীক্ষা সাধারণত কখন হয় এবং কী কী কাগজপত্র লাগে?</summary>
+                        <p>প্রতি শিক্ষাবর্ষের শুরুতে (শাওয়াল মাসে) বিভাগভিত্তিক ভর্তি পরীক্ষা অনুষ্ঠিত হয়। ভর্তির জন্য ২ কপি পাসপোর্ট সাইজের ছবি, ছাত্রের জন্ম নিবন্ধন সনদ/NID এবং অভিভাবকের NID ফটোকপি প্রয়োজন।</p>
+                    </details>
+                    <details class="faq">
+                        <summary>ভর্তি ফি ও মাসিক খরচ কীভাবে জানা যাবে?</summary>
+                        <p>বিভাগ (নাজেরা, হিফজ, কিতাব, আদব বা ইফতা) ও আবাসিক/অনাবাসিক ভেদে ফি নির্ধারিত হয়। হালনাগাদ ফি ও আসন সংখ্যা জানতে হিফজ বিভাগের জন্য ০১৭২০-১০৭২৮৮ / ০১৭৭৭-৭৫৪০১১ এবং কিতাব বিভাগের জন্য ০১৬১২-২২২০২৬ নম্বরে যোগাযোগ করুন।</p>
+                    </details>
+                    <details class="faq">
+                        <summary>মেধাবী বা অসচ্ছল ছাত্রদের জন্য কোনো আর্থিক ছাড় আছে কি?</summary>
+                        <p>জি, শরহে বেকায়া থেকে আদব ও ইফতা বিভাগে মেহনতী ও মেধাবী ছাত্রদের এবং হিফজ প্রতিযোগিতা গ্রুপে উত্তীর্ণদের জন্য আর্থিক বিষয়ে বিশেষ ছাড়ের ব্যবস্থা রয়েছে। এছাড়া অসচ্ছল ও এতিম ছাত্রদের জন্য লিল্লাহ বোর্ডিং চালু আছে।</p>
+                    </details>
+                    <details class="faq">
+                        <summary>আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতার জন্য কীভাবে প্রস্তুতি নেওয়া হয়?</summary>
+                        <p>অভিজ্ঞ হাফেজ ও ক্বারী উস্তাযদের তত্ত্বাবধানে তাজবীদ, হুসনে সওত, আয়াতে মুতাশাবিহাত ও প্রশ্নোত্তর-ভিত্তিক বিশেষ প্রশিক্ষণ দেওয়া হয়, যাতে ছাত্ররা ইসলামিক ফাউন্ডেশনের বাছাইপর্ব পেরিয়ে আন্তর্জাতিক মঞ্চে দেশের প্রতিনিধিত্ব করতে পারে।</p>
+                    </details>
+                    <details class="faq">
+                        <summary>রমজান মাসে মাদরাসার বিশেষ কার্যক্রম কী কী?</summary>
+                        <p>রমজান মাসে আমাদের হাফেজ ছাত্ররা দেশের বিভিন্ন মসজিদে তারাবীহ ও শবিনা খতমে অংশ নেয়, পাশাপাশি বিভিন্ন জাতীয় টেলিভিশনের রমজান হিফজুল কুরআন প্রতিযোগিতায় অংশগ্রহণ করে।</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow">যোগাযোগ</span>
+                <h2>আমাদের সাথে যোগাযোগ করুন</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <div class="info-item"><span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                        <div>
+                            <h4>ঠিকানা</h4>
+                            <p>৬৭/১ হরিরামপুর, বুদ্ধিজীবী শহীদ মিনার ও দারুস সালাম থানা সংলগ্ন, মিরপুর-১, ঢাকা-১২১৬</p>
+                        </div>
+                    </div>
+                    <div class="info-item"><span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                        <div>
+                            <h4>ফোন</h4>
+                            <p><a href="tel:+8801777754011">০১৭৭৭-৭৫৪০১১</a> · <a href="tel:+8801720107288">০১৭২০-১০৭২৮৮</a> · <a href="tel:+8801612222026">০১৬১২-২২২০২৬</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item"><span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+                        <div>
+                            <h4>ইমেইল</h4>
+                            <p><a href="mailto:mfqi.dhaka@gmail.com">mfqi.dhaka@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <div class="row"><input type="text" name="name" placeholder="আপনার নাম" required /><input type="tel" name="phone" placeholder="মোবাইল নম্বর" required /></div>
+                        <textarea name="message" rows="4" placeholder="আপনার বার্তা লিখুন" required></textarea>
+                        <button type="submit" class="btn btn-gold">WhatsApp-এ বার্তা পাঠান</button>
+                        <p class="form-note" id="formNote"></p>
+                    </form>
+                </div>
+                <div class="map reveal">
+                    <iframe title="মাদরাসার অবস্থান" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Harirampur%2C%20Mirpur-1%2C%20Dhaka%201216&z=15&output=embed"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="footer-brand"><img src="images/logo.jpg" alt="" />
+                    <div><b>মারকাযু ফয়জিল কুরআন</b><small>আল ইসলামী ঢাকা</small></div>
+                </div>
+                <p>বিশ্ব মানের হাফেজ ও আলেম গড়ার নির্ভরযোগ্য প্রতিষ্ঠান।<br />প্রতিষ্ঠিত ২০১৪।</p>
+            </div>
+            <div>
+                <h4>দ্রুত লিংক</h4>
+                <a href="#about">পরিচিতি</a><a href="#achievements">বিশ্বজয়ী অর্জন</a><a href="#departments">বিভাগ ও ফলাফল</a><a href="#media">ইউটিউব মিডিয়া</a><a href="#admission">ভর্তি ও সিলেবাস</a>
+            </div>
+            <div>
+                <h4>যোগাযোগ</h4>
+                <p>৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬</p>
+                <p>হিফজ: ০১৭২০-১০৭২৮৮ · ০১৭৭৭-৭৫৪০১১</p>
+                <p>কিতাব: ০১৬১২-২২২০২৬ · ইমেইল: mfqi.dhaka@gmail.com</p>
+                <div class="f-social">
+                    <a href="https://www.facebook.com/markazufaizilquran" target="_blank" rel="noopener">মাদরাসা পেজ</a>
+                    <a href="https://www.facebook.com/AlFayezMedia" target="_blank" rel="noopener">আল ফায়েজ মিডিয়া</a>
+                    <a href="https://www.youtube.com/@AlFayezMedia" target="_blank" rel="noopener">YouTube</a>
+                    <a href="https://www.facebook.com/MurtajaMasum" target="_blank" rel="noopener">মুহতামিম পেজ</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© <span id="year"></span> মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা · সর্বস্বত্ব সংরক্ষিত</div>
+    </footer>
+
+    <a href="#home" class="to-top" id="toTop" aria-label="উপরে যান">↑</a>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="899fce0b-c4fc-4c88-a508-327d04380156" data-app-host="app.netlify.com" data-account-tier="free"></script>

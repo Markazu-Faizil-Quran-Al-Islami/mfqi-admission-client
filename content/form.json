@@ -103,7 +103,7 @@
   },
   "submit_button": "আবেদন জমা দিন",
   "submit_pending": "জমা হচ্ছে…",
-  "error_summary": "কিছু তথ্য ঠিক নেই। লাল চিহ্নিত ঘরগুলো ঠিক করে আবার জমা দিন।",
+  "error_summary": "কিছু তথ্য ঠিক নেই। নিচে চিহ্নিত ঘরগুলো ঠিক করে আবার জমা দিন।",
   "closed": {
     "title": "অনলাইন রেজিস্ট্রেশন এখন বন্ধ",
     "message_from": "settings.closed_message (database)",

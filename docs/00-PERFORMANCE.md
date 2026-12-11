@@ -34,9 +34,14 @@ The owner's rule: everything loads fast, built the way a modern SaaS product is 
 
 ## 3. Fonts, images, scripts
 
-- **Fonts:** three families through `next/font/google` only: Noto Sans Bengali (400, 500, 600), Noto Serif Bengali (600, 700), Amiri (400, 700). `display: swap`, subsets `bengali`/`latin` and `arabic`. Preload only Noto Sans Bengali. Amiri is used for a few lines, so it is not preloaded. No font files in `public/`; the TTF files in `assets/fonts/` are for PDFs only and are never sent to a browser.
-- **Images:** `next/image` with width, height and `sizes`. The public site has almost no images (logo, nothing else); patterns are inline SVG. Applicant photos in the admin are 96px thumbnails from a signed URL, lazy.
-- **Scripts:** Server Components by default. `"use client"` only for: the admission form, the status checker, the theme switch, admin tables with selection, dialogs, charts. Turnstile loads when the visitor first touches the form; its box is reserved so nothing shifts.
+- **Fonts:** four families through `next/font/google` only (`DESIGN.md` §4), `display: swap`, each loaded only by the routes that use it:
+  - **Anek Bangla** (400, 500, 600, 700, as one variable file; subsets `bengali`, `latin`): every page, from the root layout, preloaded.
+  - **Amiri** (400, 700; `arabic`): where Arabic lines or labels appear (the admission form's Arabic labels and section titles, the Arabic home page's headings), not preloaded. It is imported by the components that show those lines (`src/fonts/amiri.ts`), so other pages never load it.
+  - **Aref Ruqaa** (700) and **Noto Naskh Arabic** (400, 500, 600, 700, one variable file; `arabic`): `/ar` only (`src/fonts/arabic-home.ts`), with Noto Naskh Arabic preloaded there and Aref Ruqaa not.
+  - The one Arabic word on the Bengali and English home pages ("العربية" in the language switch) uses the system's Arabic font; no web font is loaded for it.
+  - No font files in `public/`; the TTF files in `assets/fonts/` are for PDFs only and are never sent to a browser. `tests/unit/design-tokens.test.ts` checks which file loads which family.
+- **Images:** `next/image` with width, height and `sizes`. The home page shows the madrasa's own pictures (67 files, 116 times; `docs/11-HOMEPAGE.md` §8): every one with its real width, height and `sizes`, never sent wider than it is shown; only the hero logo is preloaded, everything below the fold is lazy. The admission pages and the admin show only the logo. Decoration (the rings and arcs) is inline SVG. Applicant photos in the admin are 96px thumbnails from a signed URL, lazy.
+- **Scripts:** Server Components by default. `"use client"` only for: the admission form, the status checker, the theme switch, the home page parts of `docs/11-HOMEPAGE.md` §8 (the menu sheet, the tab and filter groups, the lightbox, the news strip's pause, the contact form), admin tables with selection, dialogs, charts. The platform comes first on the home page: `<details>` for the FAQ and the syllabus, `<dialog>` for the lightbox and the menu sheet, plain links for the language switch. Turnstile loads when the visitor first touches the form; its box is reserved so nothing shifts.
 - The browser resizes the applicant's photo (max 600×750, JPEG, ≤ 300 KB) before upload, so a 6 MB phone photo never travels over mobile data.
 
 ## 4. Budget (Lighthouse, mobile, every public page)
@@ -47,12 +52,14 @@ The owner's rule: everything loads fast, built the way a modern SaaS product is 
 | Largest Contentful Paint | ≤ 2.0 s |
 | Cumulative Layout Shift | ≤ 0.05 |
 | Total Blocking Time | ≤ 150 ms |
-| JavaScript on `/` (first load, brotli) | ≤ 150 KiB |
+| JavaScript on `/`, `/en`, `/ar` (first load, brotli) | ≤ 150 KiB each |
 | JavaScript on `/apply` (first load, brotli) | ≤ 190 KiB |
 
 **JavaScript sizes are brotli, as Vercel serves them:** the scripts a page loads on first visit (not `noModule` polyfills, which modern browsers skip), each compressed with brotli quality 3. On 2026-12-11 that matched the bytes Vercel sent for the home page on registration.mfqi.org to within 3 bytes (145,910 computed, 145,913 served). Vercel's brotli is about the size of gzip, not maximum-quality brotli.
 
 **Measured baseline (2026-12-11, Next.js 16.5.1, React 19.3.1):** a page with no client components sends **136.3 KiB** (139,611 bytes) of JavaScript: the framework's own runtime (React DOM and the router). The create-next-app starter page sends 142.3 KiB. The budget for `/` was 130 KB, written before this was measured; the owner set it to **150 KiB** on 2026-12-11. That leaves about 14 KiB above the framework for the home page's own code.
+
+**After Phase 1 (2026-12-11):** a page with no client components of its own but the root layout (fonts and `next-themes`) sends **137.8 KiB** (141,095 bytes): 12.2 KiB are left for the home page's own code on `/`, `/en` and `/ar`. Fonts add no JavaScript. If a home page cannot fit, stop and report the measured size of each client component; the owner decides (`docs/11-HOMEPAGE.md` §8).
 
 Admin screens: first paint of the shell under 1 s on a laptop; a filtered list of 25 rows under 400 ms server time with 5,000 applications in the table.
 
@@ -61,7 +68,7 @@ A page over budget is not done. Fix the cause; never raise the budget.
 ## 5. How it is enforced
 
 - `ensureStatic` fails the build if a public page turns dynamic.
-- Lighthouse CI (`@lhci/cli`, `lighthouserc.json`) runs in GitHub Actions with the performance, LCP, CLS and TBT budgets above (added in Phase 0, auditing `/`). Each public page joins its `url` list in the phase that builds it: `/pledges`, `/terms`, `/privacy` in Phase 2, `/apply` in Phase 3, `/status` in Phase 7 (`07-BUILD-PLAN.md`).
+- Lighthouse CI (`@lhci/cli`, `lighthouserc.json`) runs in GitHub Actions with the performance, LCP, CLS and TBT budgets above (added in Phase 0, auditing `/`). Each public page joins its `url` list in the phase that builds it: `/en` and `/ar` in Phase 2A, `/pledges`, `/terms`, `/privacy` in Phase 2B, `/apply` in Phase 3, `/status` in Phase 7 (`07-BUILD-PLAN.md`).
 - The JavaScript budget is checked after Lighthouse by `npm run perf:js` (`scripts/check-js-budget.ts`; the budgets are in `scripts/js-budget.ts`). Lighthouse runs against `next start`, which sends gzip, so it measures the scripts each run loaded again as Vercel serves them (brotli).
 - `npm run build` output is read in every pull request: every public route must be listed as static.
 - Bulk email runs in batches of 10 per request with progress shown in the browser, so no request runs long (`04-ARCHITECTURE.md` → "Bulk email").

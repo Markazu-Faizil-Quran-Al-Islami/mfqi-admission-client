@@ -1,11 +1,14 @@
 import path from "node:path";
 
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 const alias = {
   "@": path.resolve(import.meta.dirname, "src"),
   // "server-only" throws outside a React Server Components build; tests run plain Node.
   "server-only": path.resolve(import.meta.dirname, "tests/stubs/server-only.ts"),
+  // next/font is compiled by Next.js; under Vitest the families are plain functions.
+  "next/font/google": path.resolve(import.meta.dirname, "tests/stubs/next-font-google.ts"),
 };
 
 export default defineConfig({
@@ -18,6 +21,17 @@ export default defineConfig({
           name: "unit",
           environment: "node",
           include: ["tests/unit/**/*.test.ts"],
+        },
+      },
+      {
+        // The design-system components, rendered in jsdom.
+        plugins: [react()],
+        resolve: { alias },
+        test: {
+          name: "components",
+          environment: "jsdom",
+          include: ["tests/components/**/*.test.{ts,tsx}"],
+          setupFiles: ["tests/components/setup.ts"],
         },
       },
       {

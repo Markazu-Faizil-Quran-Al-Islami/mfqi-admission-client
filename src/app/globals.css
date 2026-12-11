@@ -1,130 +1,440 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* Base UI state variants (data-open, data-checked, data-horizontal…); no colors. */
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * The design system of DESIGN.md (version 2). Every value lives here once; components use
+ * the Tailwind names below, never raw values. tests/unit/design-tokens.test.ts keeps the
+ * colors equal to DESIGN.md and checks their contrast.
+ *
+ * Tailwind's own palette, type scale, radii, shadows, letter spacing and fonts are switched
+ * off, so a value outside DESIGN.md cannot be used by accident.
+ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------------------------------------------------------------------------------------
+ * DESIGN.md tokens under their own names: light (§3, §6, §10)
+ * ------------------------------------------------------------------------------------- */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  color-scheme: light;
+
+  /* Brand and surfaces */
+  --bg-page: #f3f8fa;
+  --bg-surface: #ffffff;
+  --bg-muted: #e6eff2;
+  --bg-header: #ffffff;
+  --bg-topbar: #072f3e;
+  --bg-dark: #0a3f52;
+  --color-primary: #0e6a86;
+  --color-primary-hover: #0a3f52;
+  --color-action: #0b6b45;
+  --on-action: #ffffff;
+  --color-selected: #0a3f52;
+  --on-selected: #ffffff;
+  --color-lime: #b7d748;
+  --on-lime: #1f3a06;
+  --color-cyan: #20b5dd;
+
+  /* Text and lines */
+  --text-heading: #0b2a33;
+  --text-body: #0b2a33;
+  --text-muted: #48606a;
+  --text-inverse: #ffffff;
+  --text-inverse-muted: #cde4eb;
+  --border: #d8e5ea;
+  --field-border: #5e7a85;
+  --focus: #0e6a86;
+  --focus-on-dark: #ffffff; /* §3: "On --bg-dark and --bg-topbar the ring is #FFFFFF" */
+
+  /* §7 hovers, made from the base color so no new color enters: the primary button turns
+   * 8% darker in light mode and 8% lighter in dark mode; lime on the dark band 6% lighter. */
+  --action-hover: color-mix(in srgb, var(--color-action) 92%, black);
+  --lime-hover: color-mix(in srgb, var(--color-lime) 94%, white);
+
+  /* White lines and fills on --bg-dark and --bg-topbar (§7), the same in both modes */
+  --line-on-dark: rgba(255, 255, 255, 0.18); /* dividers on the band */
+  --switch-on-dark: rgba(255, 255, 255, 0.22); /* the language switch's outline */
+  --edge-on-dark: rgba(255, 255, 255, 0.55); /* outline-light button */
+  --hover-on-dark: rgba(255, 255, 255, 0.1); /* outline-light button hover */
+
+  /* State colors */
+  --success: #17603f;
+  --success-bg: #e4f2ea;
+  --warning: #8a5a00;
+  --warning-bg: #fbf1da;
+  --error: #b42318;
+  --error-bg: #fbecea;
+  --info: #1d5c91;
+  --info-bg: #e6f0f9;
+
+  /* Radius and shadow (§6) */
+  --radius-pill: 999px;
+  --radius-card: 22px;
+  --radius-field: 12px;
+  --radius-flag: 6px;
+  --shadow-raised: 0 18px 44px rgba(10, 63, 82, 0.14);
+  --shadow-logo: 0 0 0 8px rgba(255, 255, 255, 0.96), 0 30px 60px rgba(0, 0, 0, 0.35);
+
+  /* Chart series (§10), assigned by meaning */
+  --series-total: #257de0;
+  --series-absent: #f47230;
+  --series-passed: #00b894;
+  --series-exam-scheduled: #f2a600;
+  --series-failed: #ee7fac;
+  --series-admitted: #008a17;
+  --series-pending: #6a4ce2;
+  --series-cancelled: #ec4647;
 }
 
+/* ---------------------------------------------------------------------------------------
+ * Dark: chosen, not inverted
+ * ------------------------------------------------------------------------------------- */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+
+  --bg-page: #061c25;
+  --bg-surface: #0c2c39;
+  --bg-muted: #123644;
+  --bg-header: #082631;
+  --bg-topbar: #041319;
+  --bg-dark: #0a3f52;
+  --color-primary: #6cd0ec;
+  --color-primary-hover: #9be0f4;
+  --color-action: #b7d748;
+  --on-action: #1f3a06;
+  --color-selected: #20b5dd;
+  --on-selected: #052029;
+
+  --text-heading: #e8f3f6;
+  --text-body: #e8f3f6;
+  --text-muted: #a3bcc5;
+  --border: #1d4656;
+  --field-border: #7c9ba6;
+  --focus: #6cd0ec;
+
+  --action-hover: color-mix(in srgb, var(--color-action) 92%, white);
+
+  --success: #5fd1a0;
+  --success-bg: #12332a;
+  --warning: #e8b84a;
+  --warning-bg: #33290f;
+  --error: #ff8a7a;
+  --error-bg: #3a1814;
+  --info: #7db7e8;
+  --info-bg: #12283a;
+
+  --shadow-raised: 0 18px 44px rgba(0, 0, 0, 0.45);
+
+  --series-total: #338ced;
+  --series-absent: #e76624;
+  --series-passed: #00a888;
+  --series-exam-scheduled: #d28e05;
+  --series-failed: #e24d8b;
+  --series-admitted: #0aac23;
+  --series-pending: #9887ef;
+  --series-cancelled: #eb6263;
+}
+
+/* The dark band and the top bar (§3): on them the focus ring is white, in both modes. */
+.band {
+  --focus: var(--focus-on-dark);
+}
+
+/* ---------------------------------------------------------------------------------------
+ * Tailwind names → DESIGN.md tokens. `reference`: no variables are emitted; utilities
+ * point straight at the tokens above, so dark mode follows them.
+ * ------------------------------------------------------------------------------------- */
+@theme inline reference {
+  --color-*: initial;
+
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-surface-muted: var(--bg-muted);
+  --color-header: var(--bg-header);
+  --color-topbar: var(--bg-topbar);
+  --color-band: var(--bg-dark);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-action: var(--color-action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-selected: var(--color-selected);
+  --color-on-selected: var(--on-selected);
+  --color-lime: var(--color-lime);
+  --color-lime-hover: var(--lime-hover);
+  --color-on-lime: var(--on-lime);
+  --color-cyan: var(--color-cyan);
+
+  --color-heading: var(--text-heading);
+  --color-body: var(--text-body);
+  --color-muted: var(--text-muted);
+  --color-inverse: var(--text-inverse);
+  --color-inverse-muted: var(--text-inverse-muted);
+  --color-line: var(--border);
+  --color-field: var(--field-border);
+  --color-focus: var(--focus);
+  --color-line-on-dark: var(--line-on-dark);
+  --color-switch-on-dark: var(--switch-on-dark);
+  --color-edge-on-dark: var(--edge-on-dark);
+  --color-hover-on-dark: var(--hover-on-dark);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --color-series-total: var(--series-total);
+  --color-series-absent: var(--series-absent);
+  --color-series-passed: var(--series-passed);
+  --color-series-exam-scheduled: var(--series-exam-scheduled);
+  --color-series-failed: var(--series-failed);
+  --color-series-admitted: var(--series-admitted);
+  --color-series-pending: var(--series-pending);
+  --color-series-cancelled: var(--series-cancelled);
+
+  /* §6 under Tailwind's size names, so `cn` merges them (it reads t-shirt sizes as sizes).
+   * Pills use `rounded-full`. */
+  --radius-*: initial;
+  --radius-sm: var(--radius-flag); /* 6px: flags, menu items, tooltips, the checkbox */
+  --radius-md: var(--radius-field); /* 12px: inputs, selects, textareas, the menu button, menus */
+  --radius-lg: var(--radius-card); /* 22px: cards, panels, the results table, dialogs, sheets */
+  --radius-full: var(--radius-pill); /* buttons, tabs, filter pills, chips, badges */
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+  --shadow-lg: var(--shadow-raised); /* overlapping panel, dialogs, sheets, menus, the lightbox */
+  --shadow-xl: var(--shadow-logo); /* the hero logo only */
+}
+
+/* §4: four families. Anek Bangla is loaded on every page by src/app/layout.tsx; the Arabic
+ * families only where src/fonts/ says. A family that is not loaded on a page falls back to
+ * the system's font for that script (never another web font). */
+@theme inline {
+  --font-*: initial;
+  --font-sans: var(--font-anek-bangla), system-ui, sans-serif;
+  --font-arabic: var(--font-noto-naskh-arabic, serif), serif; /* Arabic text on /ar */
+  --font-arabic-heading: var(--font-amiri, serif), serif; /* Arabic headings, form labels */
+  --font-arabic-name: var(--font-aref-ruqaa, serif), serif; /* the name on /ar only */
+}
+
+@theme {
+  /*
+   * §4 type scale, under Tailwind's size names (`cn` reads them as sizes). Nothing below 13px.
+   *   xs 13 · sm 14 (small text) · md 15 (labels, buttons) · base 16 (body; 17 above phones)
+   *   lg 17 (section label) · xl 18 (lead) · 2xl 19 (card titles) · 3xl 22 (hero line)
+   *   4xl 24 (H3, admin page title) · 5xl 27 (panel title) · 6xl 30 (hero figures)
+   *   7xl 32/700 (stat tile number) · 8xl H2 clamp(30–44) · 9xl hero H1 and big numerals clamp(38–60)
+   */
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.6;
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.6;
+  --text-base: 1rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.125rem;
+  --text-xl--line-height: 1.7;
+  --text-2xl: 1.1875rem;
+  --text-2xl--line-height: 1.4;
+  --text-3xl: 1.375rem;
+  --text-3xl--line-height: 1.45;
+  --text-4xl: 1.5rem;
+  --text-4xl--line-height: 1.35;
+  --text-5xl: 1.6875rem;
+  --text-5xl--line-height: 1.35;
+  --text-6xl: 1.875rem;
+  --text-6xl--line-height: 1.35;
+  --text-6xl--font-weight: 700;
+  --text-7xl: 2rem;
+  --text-7xl--line-height: 1.25;
+  --text-7xl--font-weight: 700;
+  --text-8xl: clamp(1.875rem, 3.2vw, 2.75rem);
+  --text-8xl--line-height: 1.35;
+  --text-8xl--font-weight: 700;
+  --text-9xl: clamp(2.375rem, 4.2vw, 3.75rem);
+  --text-9xl--line-height: 1.25;
+  --text-9xl--font-weight: 700;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* §4: never letter-spacing on Bengali or Arabic */
+  --tracking-*: initial;
+
+  /* §5 breakpoints, mobile first: md = above phone (> 760px), lg = above tablet (> 1100px).
+   * The public menu and the admin sidebar both collapse at 1100px. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 47.5625rem;
+  --breakpoint-lg: 68.8125rem;
+
+  /* §5 widths (padding included) */
+  --container-reading: 47.5rem; /* 760px: form and reading column */
+  --container-header: 51.25rem; /* 820px: a section header */
+  --container-content: 77.5rem; /* 1240px: public content */
+  --container-admin: 90rem; /* 1440px: admin content */
+
+  /* §9: 150–200ms, ease-out */
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+    /* The ring's color is set at rest, so focusing only adds the ring: a transition on
+     * outline-color (transition-colors) can never flash another color first. */
+    outline-color: var(--focus);
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+
   html {
-    @apply font-sans;
+    background-color: var(--bg-page);
+    color: var(--text-body);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* No double-tap zoom delay on controls. Buttons have their own :active state, so the grey
+   * tap flash is turned off there; links keep the browser's. */
+  a,
+  button,
+  input,
+  label,
+  select,
+  summary,
+  textarea,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  button,
+  select,
+  summary,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* An anchored section does not land against the top edge. */
+  [id] {
+    scroll-margin-top: 1rem;
+  }
+
+  /* No single word alone on the last line of a paragraph (common with Bengali). */
+  p {
+    text-wrap: pretty;
+  }
+
+  /* §4: body 16px on phones, 17px above; line height 1.7 */
+  body {
+    font-size: var(--text-base);
+    line-height: 1.7;
+  }
+  @media (width >= 47.5625rem) {
+    body {
+      font-size: var(--text-lg);
+    }
+  }
+
+  /* §4: headings are Anek Bangla 700. An inner page's H1 takes the H2 size; the hero's H1
+   * sets the display size itself (text-9xl). */
+  h1,
+  h2,
+  h3 {
+    color: var(--text-heading);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  h1,
+  h2 {
+    font-size: var(--text-8xl);
+    line-height: 1.35;
+  }
+  h3 {
+    font-size: var(--text-4xl);
+    line-height: 1.35;
+  }
+
+  /*
+   * §4 Arabic text: the /ar page (<html lang="ar" dir="rtl">) or a whole Arabic block
+   * (.arabic-block, with lang="ar" dir="rtl"): Noto Naskh Arabic 17px (19px above phones) / 1.7,
+   * headings in Amiri. Short Arabic lines inside a Bengali page (a form label, the language
+   * switch) are not matched: they set their own face, or keep the system's Arabic font.
+   */
+  html:lang(ar),
+  .arabic-block {
+    /* The stacks are written out, not the --font-arabic tokens: a token is resolved on :root, where
+     * the next/font variables (set on the block or the /ar layout) do not exist yet. */
+    font-family: var(--font-noto-naskh-arabic, serif), serif;
+    font-size: var(--text-lg);
+    line-height: 1.7;
+  }
+  @media (width >= 47.5625rem) {
+    html:lang(ar),
+    .arabic-block {
+      font-size: var(--text-2xl);
+    }
+  }
+  :where(html:lang(ar), .arabic-block) :is(h1, h2, h3) {
+    font-family: var(--font-amiri, serif), serif;
+  }
+  :where(html:lang(ar), .arabic-block) h1 {
+    line-height: 1.4;
+  }
+  :where(html:lang(ar), .arabic-block) h2 {
+    line-height: 1.5;
+  }
+
+  /* §4: links inside paragraphs are primary and underlined */
+  p a,
+  li a {
+    color: var(--color-primary);
+    text-decoration-line: underline;
+    text-underline-offset: 0.2em;
+  }
+  p a:hover,
+  li a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* §3: focus ring 3px solid, 2px offset; white on the band and the top bar (.band) */
+  :focus-visible,
+  /* A date or time field: the browser focuses its day, month or year part, and the field itself
+   * then matches only :focus-within. */
+  :is(input[type="date"], input[type="time"], input[type="datetime-local"]):focus-within {
+    outline-style: solid;
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-selected);
+    color: var(--on-selected);
+  }
+
+  /* §9: prefers-reduced-motion turns every animation and transition off */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

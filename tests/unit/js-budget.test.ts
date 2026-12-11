@@ -26,8 +26,8 @@ const read = (p: string) => {
 };
 
 describe("the JavaScript budget", () => {
-  it("is 150 KiB for / and 190 KiB for /apply, brotli", () => {
-    expect(JS_BUDGETS).toEqual({ "/": 150 * KIB, "/apply": 190 * KIB });
+  it("is 150 KiB for each home page (/, /en, /ar) and 190 KiB for /apply, brotli", () => {
+    expect(JS_BUDGETS).toEqual({ "/": 150 * KIB, "/en": 150 * KIB, "/ar": 150 * KIB, "/apply": 190 * KIB });
   });
 
   it("counts each loaded script's brotli size from the build, not the gzip transfer size", () => {

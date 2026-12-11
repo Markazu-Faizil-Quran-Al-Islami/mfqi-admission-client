@@ -1,0 +1,6334 @@
+{
+ "lang": "bn",
+ "dir": "ltr",
+ "title": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা | বিশ্ব মানের হাফেজ ও আলেম গড়ার নির্ভরযোগ্য প্রতিষ্ঠান",
+ "description": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা — ২০১৪ সালে প্রতিষ্ঠিত, হিফজ, কিতাব (দাওরায়ে হাদীস), আদব ও ইফতা বিভাগ। ৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬।",
+ "blocks": [
+  {
+   "tag": "div",
+   "class": "topbar",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container topbar-inner",
+     "children": [
+      {
+       "tag": "div",
+       "class": "topbar-left",
+       "children": [
+        {
+         "tag": "a",
+         "href": "tel:+8801777754011",
+         "text": "📞 ০১৭৭৭-৭৫৪০১১"
+        },
+        {
+         "tag": "a",
+         "class": "hide-sm",
+         "href": "tel:+8801612222026",
+         "text": "📞 ০১৬১২-২২২০২৬"
+        },
+        {
+         "tag": "a",
+         "href": "mailto:mfqi.dhaka@gmail.com",
+         "text": "✉️ mfqi.dhaka@gmail.com"
+        },
+        {
+         "tag": "span",
+         "class": "hide-md",
+         "text": "📍 ৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "topbar-controls",
+       "children": [
+        {
+         "tag": "div",
+         "class": "lang-switch",
+         "aria-label": "Language",
+         "children": [
+          {
+           "tag": "button",
+           "class": "lang-btn active",
+           "type": "button",
+           "data-lang": "bn",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/flags/bd.svg"
+            },
+            {
+             "tag": "span",
+             "text": "বাংলা"
+            }
+           ]
+          },
+          {
+           "tag": "button",
+           "class": "lang-btn",
+           "type": "button",
+           "data-lang": "ar",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/flags/sa.svg"
+            },
+            {
+             "tag": "span",
+             "text": "العربية"
+            }
+           ]
+          },
+          {
+           "tag": "button",
+           "class": "lang-btn",
+           "type": "button",
+           "data-lang": "en",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/flags/gb.svg"
+            },
+            {
+             "tag": "span",
+             "text": "EN"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "id": "themeBtn",
+         "class": "theme-btn",
+         "title": "Light / Dark Theme",
+         "type": "button",
+         "aria-label": "Toggle theme",
+         "children": [
+          {
+           "tag": "span",
+           "id": "themeIcon",
+           "class": "t-icon",
+           "text": "🌙"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "topbar-social hide-sm",
+         "children": [
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/AlFayezMedia",
+           "aria-label": "Facebook Page",
+           "target": "_blank",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia",
+           "aria-label": "YouTube",
+           "target": "_blank",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "header",
+   "id": "header",
+   "class": "header",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container nav-wrap",
+     "children": [
+      {
+       "tag": "a",
+       "class": "brand",
+       "href": "#home",
+       "children": [
+        {
+         "tag": "img",
+         "class": "brand-logo",
+         "src": "images/logo.jpg",
+         "alt": "মারকাযু ফয়জিল কুরআন লোগো"
+        },
+        {
+         "tag": "span",
+         "class": "brand-text",
+         "children": [
+          {
+           "tag": "strong",
+           "text": "মারকাযু ফয়জিল কুরআন"
+          },
+          {
+           "tag": "small",
+           "text": "আল ইসলামী ঢাকা"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "button",
+       "id": "menuBtn",
+       "class": "menu-btn",
+       "aria-label": "মেনু"
+      },
+      {
+       "tag": "nav",
+       "id": "nav",
+       "class": "nav",
+       "children": [
+        {
+         "tag": "a",
+         "class": "active",
+         "href": "#home",
+         "text": "হোম"
+        },
+        {
+         "tag": "a",
+         "href": "#about",
+         "text": "পরিচিতি"
+        },
+        {
+         "tag": "a",
+         "href": "#departments",
+         "text": "বিভাগ ও ফলাফল"
+        },
+        {
+         "tag": "a",
+         "href": "#achievements",
+         "text": "বিশ্বজয়ী অর্জন"
+        },
+        {
+         "tag": "a",
+         "href": "#media",
+         "text": "মিডিয়া"
+        },
+        {
+         "tag": "a",
+         "href": "#gallery",
+         "text": "গ্যালারি"
+        },
+        {
+         "tag": "a",
+         "href": "#admission",
+         "text": "ভর্তি"
+        },
+        {
+         "tag": "a",
+         "class": "nav-cta",
+         "href": "#contact",
+         "text": "যোগাযোগ"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "home",
+   "class": "hero",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container hero-grid",
+     "children": [
+      {
+       "tag": "div",
+       "class": "hero-text",
+       "children": [
+        {
+         "tag": "h1",
+         "text": "মারকাযু ফয়জিল কুরআন",
+         "children": [
+          {
+           "tag": "span",
+           "text": "আল ইসলামী ঢাকা"
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "class": "hero-sub",
+         "text": "বিশ্ব মানের হাফেজ ও আলেম গড়ার নির্ভরযোগ্য প্রতিষ্ঠান।"
+        },
+        {
+         "tag": "div",
+         "class": "hero-actions",
+         "children": [
+          {
+           "tag": "a",
+           "class": "btn btn-gold",
+           "href": "#achievements",
+           "text": "🏆 বিশ্বজয়ী অর্জন দেখুন"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-ghost",
+           "href": "#media",
+           "text": "▶ তেলাওয়াত ভিডিও"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-ghost",
+           "href": "#admission",
+           "text": "ভর্তি সিলেবাস"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "hero-visual",
+       "children": [
+        {
+         "tag": "div",
+         "class": "logo-ring",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/logo.jpg",
+           "alt": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "float-badge b1",
+         "text": "🏆",
+         "children": [
+          {
+           "tag": "b",
+           "text": "৬+ দেশে"
+          },
+          {
+           "tag": "small",
+           "text": "আন্তর্জাতিক ১ম স্থান"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "float-badge b2",
+         "text": "🎓",
+         "children": [
+          {
+           "tag": "b",
+           "text": "৯৮ জন মেধাতালিকা"
+          },
+          {
+           "tag": "small",
+           "text": "বেফাক ও হাইয়া ২০২৬"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "div",
+   "class": "container top-showcase",
+   "children": [
+    {
+     "tag": "div",
+     "class": "champ-ribbon",
+     "children": [
+      {
+       "tag": "div",
+       "class": "champ-lead",
+       "children": [
+        {
+         "tag": "span",
+         "class": "champ-crown",
+         "text": "🏆"
+        },
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "strong",
+           "text": "বিশ্বমঞ্চে বাংলাদেশের গৌরব"
+          },
+          {
+           "tag": "small",
+           "text": "আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতায় আমাদের অর্জন"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "champ-flags",
+       "children": [
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/sa.svg"
+          },
+          {
+           "tag": "span",
+           "text": "সৌদি আরব"
+          },
+          {
+           "tag": "b",
+           "text": "১ম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/ae.svg"
+          },
+          {
+           "tag": "span",
+           "text": "দুবাই"
+          },
+          {
+           "tag": "b",
+           "text": "১ম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/ir.svg"
+          },
+          {
+           "tag": "span",
+           "text": "ইরান"
+          },
+          {
+           "tag": "b",
+           "text": "১ম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/tr.svg"
+          },
+          {
+           "tag": "span",
+           "text": "তুরস্ক"
+          },
+          {
+           "tag": "b",
+           "text": "১ম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/kw.svg"
+          },
+          {
+           "tag": "span",
+           "text": "কুয়েত"
+          },
+          {
+           "tag": "b",
+           "text": "১ম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/my.svg"
+          },
+          {
+           "tag": "span",
+           "text": "মালয়েশিয়া"
+          },
+          {
+           "tag": "b",
+           "text": "১ম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/gb.svg"
+          },
+          {
+           "tag": "span",
+           "text": "যুক্তরাজ্য"
+          },
+          {
+           "tag": "b",
+           "text": "৩য়"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "board-results",
+     "class": "board-box top-board",
+     "children": [
+      {
+       "tag": "div",
+       "class": "board-head",
+       "children": [
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "🎓 কেন্দ্রীয় বোর্ড পরীক্ষা"
+          },
+          {
+           "tag": "h3",
+           "text": "বেফাক ও আল-হাইআতুল উলয়ায় আমাদের সাফল্য"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "year-tabs",
+         "children": [
+          {
+           "tag": "button",
+           "class": "ytab active",
+           "data-year": "2026",
+           "text": "২০২৬ (৪৯তম বেফাক)"
+          },
+          {
+           "tag": "button",
+           "class": "ytab",
+           "data-year": "2025",
+           "text": "২০২৫ (৪৮তম বেফাক)"
+          },
+          {
+           "tag": "button",
+           "class": "ytab",
+           "data-year": "2024",
+           "text": "২০২৪ (৪৭তম বেফাক)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "board-2026",
+       "class": "board-panel active",
+       "children": [
+        {
+         "tag": "div",
+         "class": "board-kpis",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "২১৯ জন"
+            },
+            {
+             "tag": "span",
+             "text": "মোট পরীক্ষার্থী (বেফাক ও হাইয়া)"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "১৯০ জন"
+            },
+            {
+             "tag": "span",
+             "text": "মুমতাজ (স্টার মার্ক)"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "৯৮ জন"
+            },
+            {
+             "tag": "span",
+             "text": "কেন্দ্রীয় মেধাতালিকা"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "board-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "দাওরায়ে হাদীস (৯ম হাইয়া)"
+            },
+            {
+             "tag": "span",
+             "text": "আদনান আহমাদ (৬ষ্ঠ), আরিফুর রহমান (১৯তম) · ২৫ জনে ১৪ মুমতাজ, ৯ জায়্যিদ জিদ্দান, ২ জায়্যিদ"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "শরহে বেকায়া (৪৯তম বেফাক)"
+            },
+            {
+             "tag": "span",
+             "text": "লাবিব মাসরুর (১ম স্থান), ওমর ফারুক (৩য় স্থান) — মোট ১৭ জন মেধাতালিকা"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "কাফিয়া (৪৯তম বেফাক)"
+            },
+            {
+             "tag": "span",
+             "text": "নাবিল নোমান (১ম স্থান) — মোট ৪ জন মেধাতালিকা"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "ইবতেদায়ী (৪৯তম বেফাক)"
+            },
+            {
+             "tag": "span",
+             "text": "নোমান (৪র্থ স্থান), সিয়াম আহমদ (৫ম স্থান) — মোট ২৫ জন মেধাতালিকা"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "নাহবেমীর (৪৯তম বেফাক)"
+            },
+            {
+             "tag": "span",
+             "text": "মোট ১৫ জন মেধাতালিকা"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মেশকাত (৪৯তম বেফাক)"
+            },
+            {
+             "tag": "span",
+             "text": "মোট ১ জন মেধাতালিকা"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "হিফজ বিভাগ (৪৯তম বেফাক)"
+            },
+            {
+             "tag": "span",
+             "text": "১ম স্থান (১ জন), ২য় স্থান (১১ জন), ৩য় স্থান (২২ জন) — মোট ৩৪ জন"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "board-2025",
+       "class": "board-panel",
+       "children": [
+        {
+         "tag": "div",
+         "class": "board-kpis",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "শরহে বেকায়া ১ম"
+            },
+            {
+             "tag": "span",
+             "text": "নিয়ামতুল্লাহ রিদওয়ান"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "কাফিয়া ১ম"
+            },
+            {
+             "tag": "span",
+             "text": "লাবিব মাসরুর"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "হাইয়া (দাওরায়ে হাদীস)"
+            },
+            {
+             "tag": "span",
+             "text": "২২ জনে ৬ মুমতাজ, ২৯তম স্থান"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "board-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "৪৮তম বেফাক (২০২৫)"
+            },
+            {
+             "tag": "span",
+             "text": "শরহে বেকায়ায় ১ম ও কাফিয়ায় ১ম স্থানসহ ঈর্ষণীয় ফলাফল"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "৮ম আল-হাইআতুল উলয়া"
+            },
+            {
+             "tag": "span",
+             "text": "২২ পরীক্ষার্থী · ৬ মুমতাজ · ১৪ জায়্যিদ জিদ্দান · ২ জায়্যিদ · ১ জন মেধাতালিকা (২৯তম)"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "board-2024",
+       "class": "board-panel",
+       "children": [
+        {
+         "tag": "div",
+         "class": "board-kpis",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "১৩৩ জন"
+            },
+            {
+             "tag": "span",
+             "text": "মোট পরীক্ষার্থী"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "২২ জন"
+            },
+            {
+             "tag": "span",
+             "text": "কিতাব বিভাগ মেধাতালিকা"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "৩৯ জন"
+            },
+            {
+             "tag": "span",
+             "text": "হিফজ বিভাগ মেধাতালিকা"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "board-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "কিতাব বিভাগ (২২ জন)"
+            },
+            {
+             "tag": "span",
+             "text": "মেশকাত ৬ জন · শরহে বেকায়া ৪ জন · নাহবেমীর ১২ জন"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "হিফজ বিভাগ (৩৯ জন)"
+            },
+            {
+             "tag": "span",
+             "text": "১ম স্থান ১২ জন · ২য় স্থান ১৪ জন · ৩য় স্থান ১৩ জন"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "div",
+   "class": "container",
+   "children": [
+    {
+     "tag": "div",
+     "class": "ticker",
+     "children": [
+      {
+       "tag": "span",
+       "class": "ticker-label",
+       "text": "📢 সর্বশেষ"
+      },
+      {
+       "tag": "div",
+       "class": "ticker-track",
+       "children": [
+        {
+         "tag": "div",
+         "class": "ticker-items",
+         "children": [
+          {
+           "tag": "span",
+           "text": "🥇 মালয়েশিয়া ৬৬তম আন্তর্জাতিক কুরআন প্রতিযোগিতা ২০২৬-এ ১ম স্থান — হাফেজ ইহতিশামুল হক হিরা"
+          },
+          {
+           "tag": "span",
+           "text": "🥉 যুক্তরাজ্য আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা ২০২৬-এ ৩য় স্থান — হাফেজ শেখ সাদ মুহাম্মদ নূর"
+          },
+          {
+           "tag": "span",
+           "text": "🎓 ৪৯তম বেফাক ও হাইয়া ২০২৬-এ ২১৯ জনে ১৯০ মুমতাজ ও ৯৮ জন মেধাতালিকায় (শরহে বেকায়া ও কাফিয়ায় ১ম)"
+          },
+          {
+           "tag": "span",
+           "text": "🕋 নিষ্ঠাপূর্ণ খেদমতের স্বীকৃতি: ৫ বছর খেদমতকারী উস্তাযদের মাদরাসার খরচে পবিত্র ওমরা সফর"
+          },
+          {
+           "tag": "span",
+           "text": "📝 ভর্তি সংক্রান্ত যেকোনো তথ্যের জন্য যোগাযোগ: ০১৭২০-১০৭২৮৮ (হিফজ) · ০১৬১২-২২২০২৬ (কিতাব)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "about",
+   "class": "section",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "about-grid",
+       "children": [
+        {
+         "tag": "div",
+         "class": "about-media reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "banner-box",
+           "children": [
+            {
+             "tag": "img",
+             "class": "about-banner",
+             "src": "images/yt-banner.jpg",
+             "alt": "আল ফায়েজ মিডিয়া ব্যানার"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "about-cards",
+           "children": [
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "সিসি ক্যামেরা"
+              },
+              {
+               "tag": "small",
+               "text": "পুরো মাদরাসা সিসি ক্যামেরায় নিয়ন্ত্রিত"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "বেফাক ও হাইয়া"
+              },
+              {
+               "tag": "small",
+               "text": "বাংলাদেশ কওমী মাদরাসা শিক্ষাবোর্ড অধিভুক্ত"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "ছাত্র সংসদ"
+              },
+              {
+               "tag": "small",
+               "text": "আল ফয়েজ ছাত্র সংসদ ও বার্ষিক প্রতিযোগিতা"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic gold-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "উস্তাযদের সম্মান"
+              },
+              {
+               "tag": "small",
+               "text": "৫ বছর খেদমতে মাদরাসার খরচে ওমরা"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "about-text reveal",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow",
+           "text": "আমাদের পরিচিতি"
+          },
+          {
+           "tag": "h2",
+           "text": "কুরআনের খেদমতে এক যুগ"
+          },
+          {
+           "tag": "p",
+           "text": "রাজধানীর মিরপুর-১, হরিরামপুরে (বুদ্ধিজীবী শহীদ মিনার ও দারুস সালাম থানা সংলগ্ন) অবস্থিত একটি স্বনামধন্য কওমি মাদরাসা। ২০১৪ সালে মুফতি মুরতাজা হাসান ফয়েজী মাসুম প্রতিষ্ঠানটির গোড়াপত্তন করেন। মাত্র ১২ বছরে এটি দেশ-বিদেশে হিসেবে সুখ্যাতি অর্জন করেছে।",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা"
+            },
+            {
+             "tag": "em",
+             "text": "“বিশ্বজয়ী হাফেজ তৈরির আঁতুড়ঘর”"
+            }
+           ]
+          },
+          {
+           "tag": "p",
+           "text": "এখানে নাজেরা ও হিফজুল কুরআন থেকে শুরু করে জামাতে ইবতেদায়ী ও তাইসীর হয়ে দাওরায়ে হাদীস (তাকমীল) পর্যন্ত কিতাব বিভাগ এবং উচ্চতর আদব ও ইফতা বিভাগ চালু রয়েছে। আন্তর্জাতিক প্রতিযোগিতার পাশাপাশি বেফাক ও আল-হাইআতুল উলয়ার কেন্দ্রীয় পরীক্ষাতেও আমাদের ছাত্ররা প্রতি বছর শীর্ষ মেধা তালিকায় স্থান করে নেয়।"
+          },
+          {
+           "tag": "div",
+           "class": "mission",
+           "children": [
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "আমাদের লক্ষ্য",
+               "children": [
+                {
+                 "tag": "span",
+                 "class": "sm-ic",
+                 "children": [
+                  {
+                   "tag": "svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "p",
+               "text": "বিশুদ্ধ তেলাওয়াত, মজবুত হিফজ ও গভীর ইলমের সমন্বয়ে বিশ্ব মানের হাফেজ ও আলেম তৈরি করা।"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "আমাদের স্বপ্ন",
+               "children": [
+                {
+                 "tag": "span",
+                 "class": "sm-ic",
+                 "children": [
+                  {
+                   "tag": "svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "p",
+               "text": "ইলম, আমল ও আখলাকে সমৃদ্ধ এমন প্রজন্ম, যারা দেশ ও উম্মাহর নেতৃত্ব দেবে।"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "leaders-strip full reveal",
+       "children": [
+        {
+         "tag": "h4",
+         "text": "শীর্ষ পরিচালনা ও বিভাগীয় নেতৃত্ব",
+         "children": [
+          {
+           "tag": "span",
+           "class": "sm-ic",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "leaders-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মুফতি মুরতাজা হাসান ফয়েজী মাসুম"
+            },
+            {
+             "tag": "span",
+             "text": "মুহতামীম, শায়খুল হাদীস ও শিক্ষা সচিব"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "হাফেজ মাওলানা ক্বারী আব্দুল্লাহ আল মামুন"
+            },
+            {
+             "tag": "span",
+             "text": "নায়েবে মুহতামীম ও হিফজ বিভাগীয় প্রধান"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মুফতি হোসাইন আহমাদ রহমানী"
+            },
+            {
+             "tag": "span",
+             "text": "নাযেমে দারুল ইকামা"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "class": "section pillars-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "আমাদের শিক্ষাদর্শন"
+        },
+        {
+         "tag": "h2",
+         "text": "কীভাবে তৈরি হয় বিশ্বজয়ী হাফেজ?"
+        },
+        {
+         "tag": "p",
+         "text": "পরিচালকের সাক্ষাৎকার থেকে উঠে আসা মারকাযু ফয়জিল কুরআনের ৫টি মূলমন্ত্র"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "pillars-grid",
+       "children": [
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "০১"
+          },
+          {
+           "tag": "h4",
+           "text": "ত্রিমুখী সাধনা"
+          },
+          {
+           "tag": "p",
+           "text": "ছাত্র, শিক্ষক ও প্রতিষ্ঠান—তিন পক্ষের সমন্বিত কঠোর পরিশ্রম ও শৃঙ্খলা।"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "০২"
+          },
+          {
+           "tag": "h4",
+           "text": "শিক্ষকের আত্মত্যাগ"
+          },
+          {
+           "tag": "p",
+           "text": "ছুটি-বিশ্রামের চেয়ে ছাত্রদের মানোন্নয়নে উস্তাযদের সার্বক্ষণিক নিবিড় তত্ত্বাবধান।"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "০৩"
+          },
+          {
+           "tag": "h4",
+           "text": "হিফজ ও চরিত্র গঠন"
+          },
+          {
+           "tag": "p",
+           "text": "কেবল মুখস্থ নয়, একজন আদর্শ, আমলদার ও বিদগ্ধ আলেম হিসেবে গড়ে তোলা।"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "০৪"
+          },
+          {
+           "tag": "h4",
+           "text": "বহুমুখী দক্ষতা"
+          },
+          {
+           "tag": "p",
+           "text": "হুসনে সওত, মুতাশাবিহাত এবং আরবি, বাংলা, উর্দু ও ইংরেজি ভাষায় দক্ষতা অর্জন।"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "০৫"
+          },
+          {
+           "tag": "h4",
+           "text": "ইখলাস ও তাওয়াক্কুল"
+          },
+          {
+           "tag": "p",
+           "text": "কুরআনের প্রতি গভীর ভালোবাসা, আন্তরিক দোয়া ও আল্লাহর ওপর পূর্ণ ভরসা।"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "founder",
+   "class": "section founder",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container founder-grid",
+     "children": [
+      {
+       "tag": "div",
+       "class": "founder-photo reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "photo-frame",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/founder-cover.jpg",
+           "alt": "মুফতি মুরতাজা হাসান ফয়েজী মাসুম"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "founder-text reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow light",
+         "text": "প্রতিষ্ঠাতা ও পরিচালক"
+        },
+        {
+         "tag": "h2",
+         "text": "মুফতি মুরতাজা হাসান ফয়েজী মাসুম"
+        },
+        {
+         "tag": "ul",
+         "class": "roles",
+         "children": [
+          {
+           "tag": "li",
+           "text": "প্রতিষ্ঠাতা পরিচালক ও শায়খুল হাদীস — মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা",
+           "children": [
+            {
+             "tag": "span",
+             "text": "🕌"
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "text": "খতীব — গুলশান সোসাইটি জামে মসজিদ, গুলশান-২, ঢাকা",
+           "children": [
+            {
+             "tag": "span",
+             "text": "🎙️"
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "text": "মুহতামিম ও শাইখুল হাদীস — জামিয়া ইসলামিয়া ইমদাদুল উলূম বাগ্নিবাড়ী, সাভার",
+           "children": [
+            {
+             "tag": "span",
+             "text": "🏛️"
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "text": "ব্যক্তিগত যোগাযোগ: ·",
+           "children": [
+            {
+             "tag": "span",
+             "text": "📞"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801671516025",
+             "text": "০১৬৭১-৫১৬০২৫"
+            },
+            {
+             "tag": "a",
+             "href": "mailto:masummfqi@gmail.com",
+             "text": "masummfqi@gmail.com"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "book-card",
+         "children": [
+          {
+           "tag": "img",
+           "class": "book-cover",
+           "src": "images/khutubate-foyezi.jpg",
+           "alt": "খুতুবাতে ফয়েজী"
+          },
+          {
+           "tag": "div",
+           "class": "book-info",
+           "children": [
+            {
+             "tag": "span",
+             "class": "book-tag",
+             "text": "প্রকাশিত গ্রন্থ"
+            },
+            {
+             "tag": "h4",
+             "text": "খুতুবাতে ফয়েজী (জুমার বয়ান, ১–৪ খণ্ড)"
+            },
+            {
+             "tag": "p",
+             "text": "প্রকাশনী: মাকতাবাতুল আযহার ও দারুত তাকবীর"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "book-links",
+           "children": [
+            {
+             "tag": "a",
+             "href": "https://www.wafilife.com",
+             "target": "_blank",
+             "text": "Wafilife"
+            },
+            {
+             "tag": "a",
+             "href": "https://www.rokomari.com",
+             "target": "_blank",
+             "text": "Rokomari"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "text": "তাঁর নিরলস তত্ত্বাবধান ও প্রজ্ঞাপূর্ণ নেতৃত্বে মারকাযু ফয়জিল কুরআন আজ বাংলাদেশের অন্যতম শ্রেষ্ঠ কুরআনি শিক্ষা প্রতিষ্ঠান, যার ছাত্ররা বিশ্বমঞ্চে বারবার প্রথম, দ্বিতীয় ও তৃতীয় স্থান অর্জন করছে।"
+        },
+        {
+         "tag": "blockquote",
+         "text": "“হে আল্লাহ! তোমার দ্বীনের খাদেম হিসেবে আমাকে কবুল করো।”"
+        },
+        {
+         "tag": "div",
+         "class": "founder-btns",
+         "children": [
+          {
+           "tag": "a",
+           "class": "btn btn-yt sm",
+           "href": "https://www.youtube.com/@gsjmasjid",
+           "target": "_blank",
+           "text": "▶ জুমার বয়ান শুনুন (@gsjmasjid)"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-gold sm",
+           "href": "https://www.facebook.com/MurtajaMasum",
+           "target": "_blank",
+           "text": "ফেসবুক পেজ (৯০K+)"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-ghost sm",
+           "href": "https://www.facebook.com/murtajahasan.masumfayzi",
+           "target": "_blank",
+           "text": "ফেসবুক প্রোফাইল (৭০K+)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "class": "container bayan-wrap reveal",
+     "children": [
+      {
+       "tag": "div",
+       "class": "bayan-head",
+       "children": [
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "গুলশান সোসাইটি জামে মসজিদ"
+          },
+          {
+           "tag": "h3",
+           "text": "🎙️ মুহতামিম সাহেবের জুমার বয়ান ও আলোচনা"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "btn btn-gold sm",
+         "href": "https://www.youtube.com/@gsjmasjid/videos",
+         "target": "_blank",
+         "text": "সকল বয়ান দেখুন (৭৯৯+ ভিডিও) →"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "bayan-grid",
+       "children": [
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=TdqQuWzdsJo",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-TdqQuWzdsJo.jpg",
+             "alt": "জুমআর বাংলা আলোচনা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "০৪ ডিসেম্বর ২০২৬"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "জুমআর বাংলা আলোচনা — গুলশান সোসাইটি জামে মসজিদ"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=psf3hiUdPK4",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-psf3hiUdPK4.jpg",
+             "alt": "নামাজের গুরুত্ব ও ফযীলত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৫.১K ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "নামাজের গুরুত্ব ও ফযীলত — বিশেষ জুমার আলোচনা"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=Buu5l1mCUWI",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-Buu5l1mCUWI.jpg",
+             "alt": "নফল রোজা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৩K ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "নফল রোজা: শাওয়ালের ছয় ও জিলহজের নয় রোজা"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=28_trW_Vonc",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-28_trW_Vonc.jpg",
+             "alt": "রামাদান তাকওয়া প্রশিক্ষণের মাস"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "২.৬K ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "রামাদান তাকওয়া প্রশিক্ষণের মাস (পর্ব-১)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "achievements",
+   "class": "section achievements",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head light reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow light",
+         "text": "বিশ্বমঞ্চে সাফল্য"
+        },
+        {
+         "tag": "h2",
+         "text": "🌍 আন্তর্জাতিক অর্জনসমূহ"
+        },
+        {
+         "tag": "p",
+         "text": "বিশ্বের বিভিন্ন দেশে আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতায় আমাদের কৃতি ছাত্রদের বিশ্বজয়ী সাফল্য"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "ach-toolbar reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "mode-switch",
+         "children": [
+          {
+           "tag": "button",
+           "class": "mode-btn active",
+           "data-mode": "rank",
+           "text": "🏆 স্থান অনুযায়ী (১ম · ৩য় · বিশেষ)"
+          },
+          {
+           "tag": "button",
+           "class": "mode-btn",
+           "data-mode": "country",
+           "text": "🌍 দেশ অনুযায়ী (১০টি দেশ)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "rankFilters",
+       "class": "filter-bar reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "pill active",
+         "data-rank": "all",
+         "text": "সব আন্তর্জাতিক অর্জন"
+        },
+        {
+         "tag": "button",
+         "class": "pill pill-gold",
+         "data-rank": "1",
+         "text": "🥇 ১ম স্থান — বিশ্বজয়ী"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-rank": "3",
+         "text": "🥉 ৩য় স্থান"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-rank": "0",
+         "text": "⭐ বিশেষ সম্মাননা ও প্রতিনিধিত্ব"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "countryFilters",
+       "class": "filter-bar hidden reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "pill active",
+         "data-country": "all",
+         "text": "🌍 সব দেশ (১০)"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "saudi",
+         "text": "সৌদি আরব",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/sa.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "dubai",
+         "text": "দুবাই",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/ae.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "iran",
+         "text": "ইরান",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/ir.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "turkey",
+         "text": "তুরস্ক",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/tr.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "kuwait",
+         "text": "কুয়েত",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/kw.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "malaysia",
+         "text": "মালয়েশিয়া",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/my.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "uk",
+         "text": "যুক্তরাজ্য",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/gb.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "algeria",
+         "text": "আলজেরিয়া",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/dz.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "libya",
+         "text": "লিবিয়া",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/ly.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "egypt",
+         "text": "মিশর",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/eg.svg"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "intlContainer",
+       "children": [
+        {
+         "tag": "div",
+         "class": "group-block rank-1",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥇 ১ম স্থান — আন্তর্জাতিক বিশ্বজয়ী চ্যাম্পিয়ন"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "৮টি অর্জন"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=fID5jz8klvo",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-fID5jz8klvo.jpg",
+                 "alt": "হাফেজ ইহতিশামুল হক হিরা"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "মালয়েশিয়া",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/my.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ ইহতিশামুল হক হিরা"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "৬৬তম মালয়েশিয়া আন্তর্জাতিক কুরআন প্রতিযোগিতা (হিফজ গ্রুপ) — অক্টোবর ২০২৬"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "কানাইঘাট, সিলেট (পিতা: আনওয়ারুল হক) · ৩৮ দেশের মধ্যে ৯৭ নম্বর পেয়ে যৌথ ১ম · পুরস্কার: ৪০,০০০ রিঙ্গিত, ট্রফি, ওমরাহ ও স্বর্ণের বার।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=fID5jz8klvo",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=BIui81AMG8I",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-BIui81AMG8I.jpg",
+                 "alt": "হাফেজ আনাস মাহফুজ"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "কুয়েত",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/kw.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ আনাস মাহফুজ"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "১৩তম কুয়েত আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা (শিশু গ্রুপ) — নভেম্বর ২০২৪"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "উলপুর, গোপালগঞ্জ (পিতা: মাওলানা মাহফুজ মুত্তালিব, বয়স ১২) · ৭৪ দেশের মধ্যে ১ম — ১৩ বছর পর বাংলাদেশের ঐতিহাসিক জয়।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=BIui81AMG8I",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=wQaxUpE_8dk",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-wQaxUpE_8dk.jpg",
+                 "alt": "হাফেজ মুয়াজ মাহমুদ"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "তুরস্ক",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/tr.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ মুয়াজ মাহমুদ"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "৯ম তুরস্ক আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা — অক্টোবর ২০২৪"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "বালিয়াবাজার, চাঁদপুর (পিতা: মোহাম্মদ আলী, বয়স ১৮) · ১২৩ দেশের মধ্যে ১ম · প্রেসিডেন্ট এরদোয়ানের হাত থেকে পুরস্কার ও ছাদখোলা বাসে সংবর্ধনা।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=wQaxUpE_8dk",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=hRxgcDPtPig",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-hRxgcDPtPig.jpg",
+                 "alt": "হাফেজ মুয়াজ মাহমুদ"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "সৌদি আরব",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/sa.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ মুয়াজ মাহমুদ"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "৪৪তম বাদশাহ আব্দুল আজিজ আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, মক্কা — আগস্ট ২০২৪"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "মসজিদুল হারামে ১৫ পারা গ্রুপে ১ম · বায়তুল মোকাররম বাছাইয়ে ১ম ও ৪৬তম বেফাক মেধাতালিকা।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=hRxgcDPtPig",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=NMwLpfLOP3c",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-NMwLpfLOP3c.jpg",
+                 "alt": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "দুবাই",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/ae.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "২৬তম দুবাই আন্তর্জাতিক হিফজুল কুরআন অ্যাওয়ার্ড — এপ্রিল ২০২৩"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "নাগরপুর, টাঙ্গাইল (পিতা: হাফেজ আব্দুর রহমান) · বিশ্বসেরা হয়ে ২.৫ লাখ দিরহাম (~৭১–৮০ লাখ টাকা) পুরস্কার অর্জন।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=NMwLpfLOP3c",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=MSipbwuexuU",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-MSipbwuexuU.jpg",
+                 "alt": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "ইরান",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/ir.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "৩৮তম ইরান আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, তেহরান — মার্চ ২০২২"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "মাত্র ১৩ বছর বয়সে ইরানে বিশ্বসেরা হয়ে আন্তর্জাতিক অঙ্গনে প্রথম বড় জয়ের সূচনা।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=MSipbwuexuU",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1232912449021393",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-fazle-algeria.jpg",
+                 "alt": "হাফেজ ফজলে রাব্বী"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান (বাছাই)"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "আলজেরিয়া",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/dz.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ ফজলে রাব্বী"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "আলজেরিয়া আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা ২০২৬ — বাংলাদেশ বাছাইয়ে ১ম ও আন্তর্জাতিক আসরে ৫ম"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "বাংলাদেশ থেকে ১ম হয়ে আলজেরিয়ায় অংশগ্রহণ ও আন্তর্জাতিক মূল আসরে ৫ম স্থান অর্জন।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1232912449021393",
+                 "target": "_blank",
+                 "text": "অফিসিয়াল পোস্টার দেখুন →"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1029191339393506",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-fazle-malaysia.jpg",
+                 "alt": "হাফেজ ফজলে রাব্বী"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান (বাছাই)"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "মালয়েশিয়া",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/my.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ ফজলে রাব্বী"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "মালয়েশিয়া আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা ২০২৫ (বাংলাদেশ জাতীয় বাছাই)"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "বাংলাদেশ থেকে ১ম স্থান অধিকার করে আন্তর্জাতিক আসরের জন্য মনোনীত।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1029191339393506",
+                 "target": "_blank",
+                 "text": "অফিসিয়াল পোস্টার দেখুন →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-3",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥉 ৩য় স্থান — আন্তর্জাতিক প্রতিযোগিতা"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "২টি অর্জন"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=ielDLvWBkcU",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-ielDLvWBkcU.jpg",
+                 "alt": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 ৩য় স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "সৌদি আরব",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/sa.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "৪২তম বাদশাহ আব্দুল আজিজ আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, মক্কা — সেপ্টেম্বর ২০২২"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "১১১ দেশের ১৫৩ জন প্রতিযোগীর মধ্যে ৩য় স্থান · পুরস্কার: ১ লাখ সৌদি রিয়াল (~২৭–৩০ লাখ টাকা) ও রাষ্ট্রীয় সংবর্ধনা।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=ielDLvWBkcU",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=sN5dtxSjJ3g",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-sN5dtxSjJ3g.jpg",
+                 "alt": "হাফেজ শেখ সাদ মুহাম্মদ নূর"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 ৩য় স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "যুক্তরাজ্য",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/gb.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ শেখ সাদ মুহাম্মদ নূর"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "হাবিবুল কুরআন ইউকে আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, বোল্টন — আগস্ট ২০২৬"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "বোল্টনের ঐতিহাসিক জাকারিয়া জামে মসজিদে গ্রুপ A2-তে ১১০ জন প্রতিযোগীর মধ্যে ৩য় স্থান · কিতাব বিভাগ।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=sN5dtxSjJ3g",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-0",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "⭐ আন্তর্জাতিক বিশেষ সম্মাননা ও প্রতিনিধিত্ব"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "৩টি অর্জন"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=Op66x4JJSWM",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-Op66x4JJSWM.jpg",
+                 "alt": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r0",
+                 "text": "⭐ ৭ম ও সর্বকনিষ্ঠ সম্মাননা"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "লিবিয়া",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/ly.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "১০ম লিবিয়া আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা, বেনগাজি — মে ২০২২"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "বিশ্বের শীর্ষ প্রতিযোগীদের মধ্যে ৭ম স্থান এবং সর্বকনিষ্ঠ প্রতিযোগী হিসেবে বিশেষ সম্মাননা অর্জন।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=Op66x4JJSWM",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/AlFayezMedia",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "div",
+                 "class": "ach-crest",
+                 "children": [
+                  {
+                   "tag": "div",
+                   "class": "crest-flags",
+                   "children": [
+                    {
+                     "tag": "img",
+                     "class": "cf-lg",
+                     "src": "images/flags/eg.svg"
+                    },
+                    {
+                     "tag": "img",
+                     "class": "cf-logo",
+                     "src": "images/logo.jpg"
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "span",
+                   "text": "মিশর আন্তর্জাতিক কুরআন প্রতিযোগিতা ২০১৯"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r0",
+                 "text": "⭐ বাংলাদেশ প্রতিনিধি"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "মিশর",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/eg.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ ফজলে রাব্বী"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "মিশর আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা — ২০১৯"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "আন্তর্জাতিক মঞ্চে বাংলাদেশের সরকারি প্রতিনিধি হিসেবে অংশগ্রহণ ও প্রশংসিত তিলাওয়াত।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/AlFayezMedia",
+                 "target": "_blank",
+                 "text": "অফিসিয়াল পোস্টার দেখুন →"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1419592207020082",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-makkah-46th.jpg",
+                 "alt": "হাফেজ নুরুদ্দিন জাকারিয়া ও মাহমুদুল হাসান আশরাফী"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r0",
+                 "text": "⭐ প্রাক্তন ছাত্র বিজয়ী"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "সৌদি আরব",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/sa.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ নুরুদ্দিন জাকারিয়া ও মাহমুদুল হাসান আশরাফী"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "৪৬তম বাদশাহ আব্দুল আজিজ আন্তর্জাতিক কুরআন প্রতিযোগিতা, মক্কা — ২০২৬"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "মারকাযের প্রাক্তন ছাত্র হিসেবে ১৫ পারা গ্রুপে ১৩৩ দেশের মধ্যে ১ম (নুরুদ্দিন জাকারিয়া) ও ৩০ পারায় ৩য় (মাহমুদুল হাসান আশরাফী)।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1419592207020082",
+                 "target": "_blank",
+                 "text": "অফিসিয়াল পোস্টার দেখুন →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "ach-footer reveal",
+       "children": [
+        {
+         "tag": "a",
+         "class": "btn btn-gold",
+         "href": "https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI",
+         "target": "_blank",
+         "text": "▶ আন্তর্জাতিক প্রতিযোগিতার সম্পূর্ণ প্লেলিস্ট দেখুন (১৫টি ভিডিও)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "national",
+   "class": "section national-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "দেশের মঞ্চে শ্রেষ্ঠত্ব"
+        },
+        {
+         "tag": "h2",
+         "text": "জাতীয় অর্জনসমূহ",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-lg",
+           "src": "images/flags/bd.svg"
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "text": "বাংলাদেশের শীর্ষ টেলিভিশন ও জাতীয় হিফজুল কুরআন প্রতিযোগিতায় আমাদের ছাত্রদের ১ম, ২য় ও ৩য় স্থান"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "natFilters",
+       "class": "filter-bar nat-filters reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "pill active",
+         "data-nrank": "all",
+         "text": "সব জাতীয় অর্জন"
+        },
+        {
+         "tag": "button",
+         "class": "pill pill-gold",
+         "data-nrank": "1",
+         "text": "🥇 ১ম স্থান (চ্যাম্পিয়ন)"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-nrank": "2",
+         "text": "🥈 ২য় স্থান (রানার-আপ)"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-nrank": "3",
+         "text": "🥉 ৩য় স্থান"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "natContainer",
+       "children": [
+        {
+         "tag": "div",
+         "class": "group-block rank-1",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥇 ১ম স্থান — জাতীয় চ্যাম্পিয়ন"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "৪টি অর্জন"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=DIf1Jl5WZ8c",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-DIf1Jl5WZ8c.jpg",
+                 "alt": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "বাংলাদেশ জাতীয়",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ সালেহ আহমাদ তাকরিম"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "বাংলাভিশন ‘পবিত্র কুরআনের আলো’ হিফজুল কুরআন প্রতিযোগিতা — ২০২০"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "জাতীয় পর্যায়ে চ্যাম্পিয়ন (গ্র্যান্ড ফাইনাল ২০২০) হওয়ার পর আন্তর্জাতিক মঞ্চে যাত্রা।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=DIf1Jl5WZ8c",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=986490333663607",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-asadullah-abir.jpg",
+                 "alt": "হাফেজ আসাদুল্লাহ আবির"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "বাংলাদেশ জাতীয়",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ আসাদুল্লাহ আবির"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "রাজকীয় সৌদি দূতাবাস ঢাকা হিফজুল কুরআন প্রতিযোগিতা — ২০২৪"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "সৌদি ধর্ম মন্ত্রণালয়ের অর্থায়নে পবিত্র ওমরা পালনের সম্মাননা লাভ।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=986490333663607",
+                 "target": "_blank",
+                 "text": "অফিসিয়াল পোস্টার দেখুন →"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "হাফেজ ইহতিশামুল হক হিরা"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "বাংলাদেশ জাতীয়",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ ইহতিশামুল হক হিরা"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "আরটিভি (RTV) রমজান হিফজুল কুরআন প্রতিযোগিতা — ২০২৬"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "জাতীয় টেলিভিশন প্রতিযোগিতায় ১ম স্থান অর্জন।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "অফিসিয়াল পোস্টার দেখুন →"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "হাফেজ জামিল বিন নূহ"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 ১ম স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "বাংলাদেশ জাতীয়",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ জামিল বিন নূহ"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "চ্যানেল ২৪ রমজান হিফজুল কুরআন প্রতিযোগিতা — ২০২৬"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "রমজান ২০২৬ টেলিভিশন প্রতিযোগিতায় চ্যাম্পিয়ন (১ম স্থান)।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "অফিসিয়াল পোস্টার দেখুন →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-2",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥈 ২য় স্থান — জাতীয় রানার-আপ"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "২টি অর্জন"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=pavVd20txZo",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-pavVd20txZo.jpg",
+                 "alt": "হাফেজ ফজলে রাব্বী"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r2",
+                 "text": "🥈 ২য় স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "বাংলাদেশ জাতীয়",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ ফজলে রাব্বী"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "বাংলাভিশন ‘পুষ্টি পবিত্র কুরআনের আলো’ হিফজুল কুরআন প্রতিযোগিতা — ২০১৯"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "জাতীয় পর্যায়ে রানার-আপ (২য় স্থান) অর্জন।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=pavVd20txZo",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "হাফেজ তাহমিদ চৌধুরী"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r2",
+                 "text": "🥈 ২য় স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "বাংলাদেশ জাতীয়",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ তাহমিদ চৌধুরী"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "বাংলাদেশ টেলিভিশন (BTV) রমজান হিফজুল কুরআন প্রতিযোগিতা — ২০২৬"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "জাতীয় টেলিভিশন প্রতিযোগিতায় ২য় স্থান অর্জন।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "অফিসিয়াল পোস্টার দেখুন →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-3",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥉 ৩য় স্থান — জাতীয় প্রতিযোগিতা"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "২টি অর্জন"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=1cGWIsq3Pfg",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-1cGWIsq3Pfg.jpg",
+                 "alt": "হাফেজ আনাস মাহফুজ"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 ৩য় স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "বাংলাদেশ জাতীয়",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ আনাস মাহফুজ"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "এনটিভি ‘পিএইচপি কুরআনের আলো প্রতিভার সন্ধানে’"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "কুয়েত বিশ্বজয়ের আগে জাতীয় টিভি প্রতিযোগিতায় অসাধারণ তিলাওয়াত ও ৩য় স্থান অর্জন।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=1cGWIsq3Pfg",
+                 "target": "_blank",
+                 "text": "▶ তেলাওয়াত ভিডিও দেখুন"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "হাফেজ তানভীর হাসান"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 ৩য় স্থান"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "বাংলাদেশ জাতীয়",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "হাফেজ তানভীর হাসান"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "বাংলাভিশন রমজান হিফজুল কুরআন প্রতিযোগিতা — ২০২৬"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "জাতীয় টেলিভিশন প্রতিযোগিতায় ৩য় স্থান অর্জন।"
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "অফিসিয়াল পোস্টার দেখুন →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "nat-highlight reveal",
+       "children": [
+        {
+         "tag": "span",
+         "text": "📺"
+        },
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "b",
+           "text": "রমজান ২০২৫ টিভি প্রতিযোগিতায় ২১ জন গ্র্যান্ড ফাইনালিস্ট!"
+          },
+          {
+           "tag": "small",
+           "text": "BTV (৮ জন) · Channel 24 (৪ জন) · RTV (৩ জন) · NTV (২ জন) · GTV (২ জন) · বাংলাভিশন (১ জন) · DBC (১ জন)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "press",
+   "class": "section press-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "গণমাধ্যম ও রাষ্ট্রীয় স্বীকৃতি"
+        },
+        {
+         "tag": "h2",
+         "text": "জাতীয় গণমাধ্যমে মারকাযু ফয়জিল কুরআন"
+        },
+        {
+         "tag": "p",
+         "text": "দেশের শীর্ষ দৈনিক, টেলিভিশন ও রাষ্ট্রীয় পর্যায়ে আমাদের শিক্ষার্থীদের গৌরবময় উপস্থিতি"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "press-logos reveal",
+       "children": [
+        {
+         "tag": "span",
+         "text": "প্রথম আলো"
+        },
+        {
+         "tag": "span",
+         "text": "কালের কণ্ঠ"
+        },
+        {
+         "tag": "span",
+         "text": "যুগান্তর"
+        },
+        {
+         "tag": "span",
+         "text": "ঢাকা পোস্ট"
+        },
+        {
+         "tag": "span",
+         "text": "দৈনিক ইনকিলাব"
+        },
+        {
+         "tag": "span",
+         "text": "দেশ রূপান্তর"
+        },
+        {
+         "tag": "span",
+         "text": "দ্য ডেইলি স্টার"
+        },
+        {
+         "tag": "span",
+         "text": "আওয়ার ইসলাম ২৪"
+        },
+        {
+         "tag": "span",
+         "text": "সোনালী নিউজ"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "press-grid",
+       "children": [
+        {
+         "tag": "a",
+         "class": "press-video reveal",
+         "href": "https://www.youtube.com/watch?v=QCo1MWQ1MJ4",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-QCo1MWQ1MJ4.jpg",
+             "alt": "কালের কণ্ঠ প্রতিবেদন"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "কালের কণ্ঠ"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "pv-body",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "বিশ্বজয়ী কুরআনে হাফেজ তৈরির ‘আঁতুড়ঘর’ ঢাকার যে মাদ্রাসা"
+            },
+            {
+             "tag": "p",
+             "text": "মাদরাসার শিক্ষাপদ্ধতি ও সাফল্য নিয়ে বিশেষ প্রতিবেদন"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "press-video reveal",
+         "href": "https://www.youtube.com/watch?v=7z9VfqYWhIo",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-7z9VfqYWhIo.jpg",
+             "alt": "সোনালী নিউজ সাক্ষাৎকার"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "সোনালী নিউজ"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "pv-body",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "যেভাবে বিশ্বজয়ী হাফেজ তৈরি করা হয়, জানালেন মাদ্রাসার পরিচালক"
+            },
+            {
+             "tag": "p",
+             "text": "মুফতি মুরতাজা হাসান ফয়েজী মাসুমের বিশেষ সাক্ষাৎকার"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "state-card reveal",
+         "children": [
+          {
+           "tag": "h4",
+           "text": "🏛️ রাষ্ট্রীয় ও বিশেষ সংবর্ধনা"
+          },
+          {
+           "tag": "ul",
+           "children": [
+            {
+             "tag": "li",
+             "text": "বিশ্বজয়ী হাফেজদের রাষ্ট্রীয় অভ্যর্থনা ও সম্মাননা",
+             "children": [
+              {
+               "tag": "b",
+               "text": "বঙ্গভবনে রাষ্ট্রপতির সাক্ষাৎ:"
+              }
+             ]
+            },
+            {
+             "tag": "li",
+             "text": "বায়তুল মোকাররম বাছাইপর্বে ১ম হয়ে আন্তর্জাতিক প্রতিনিধিত্ব ও সংবর্ধনা",
+             "children": [
+              {
+               "tag": "b",
+               "text": "ধর্ম মন্ত্রণালয় ও ইসলামিক ফাউন্ডেশন:"
+              }
+             ]
+            },
+            {
+             "tag": "li",
+             "text": "বিশ্বজয় শেষে ছাদখোলা বাসে রাজকীয় বরণ",
+             "children": [
+              {
+               "tag": "b",
+               "text": "বিমানবন্দরে গণসংবর্ধনা:"
+              }
+             ]
+            },
+            {
+             "tag": "li",
+             "text": "বাংলাভিশন, এনটিভি (পিএইচপি কুরআনের আলো), আরটিভি, চ্যানেল ২৪, বিটিভি, মাছরাঙা, জিটিভি ও ডিবিসি",
+             "children": [
+              {
+               "tag": "b",
+               "text": "জাতীয় টিভি মঞ্চ:"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "departments",
+   "class": "section section-soft",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "শিক্ষা কার্যক্রম"
+        },
+        {
+         "tag": "h2",
+         "text": "আমাদের বিভাগসমূহ"
+        },
+        {
+         "tag": "p",
+         "text": "নাজেরা ও হিফজুল কুরআন থেকে দাওরায়ে হাদীস, আদব ও ইফতা পর্যন্ত পূর্ণাঙ্গ দ্বীনি শিক্ষাব্যবস্থা"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "dept-grid",
+       "children": [
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "০১"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "হিফজ ও নাজেরা বিভাগ"
+          },
+          {
+           "tag": "p",
+           "text": "অভিজ্ঞ হাফেজ উস্তাযদের তত্ত্বাবধানে তাজবীদসহ বিশুদ্ধ নাজেরা ও মজবুত হিফজ। হুসনে সওত, আয়াতে মুতাশাবিহাত ও প্রশ্নোত্তর-ভিত্তিক বিশেষ প্রশিক্ষণের মাধ্যমে আন্তর্জাতিক প্রতিযোগিতার প্রস্তুতি।"
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801720107288",
+           "text": "📞 ০১৭২০-১০৭২৮৮ · ০১৭৭৭-৭৫৪০১১"
+          }
+         ]
+        },
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "০২"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "কিতাব বিভাগ"
+          },
+          {
+           "tag": "p",
+           "text": "ইবতেদায়ী ও জামাতে তাইসীর থেকে দাওরায়ে হাদীস (তাকমীল) পর্যন্ত বেফাক ও আল-হাইআতুল উলয়ার নেসাব অনুযায়ী নাহু-সরফ, ফিকহ, তাফসীর ও হাদীসের ধারাবাহিক পাঠদান। চার ভাষায় বক্তৃতা চর্চা।"
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801612222026",
+           "text": "📞 ০১৬১২-২২২০২৬"
+          }
+         ]
+        },
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "০৩"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "আদব বিভাগ"
+          },
+          {
+           "tag": "p",
+           "text": "আরবি ভাষা ও সাহিত্যে উচ্চতর দক্ষতা — শামায়েলে তিরমিজি, আরবি ও বাংলা প্রবন্ধ লিখন, বক্তৃতা ও অনুবাদে পারদর্শী আলেম তৈরি।"
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801612222026",
+           "text": "📞 ০১৬১২-২২২০২৬"
+          }
+         ]
+        },
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "০৪"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "ইফতা বিভাগ"
+          },
+          {
+           "tag": "p",
+           "text": "দাওরায়ে হাদীস সম্পন্নকারীদের জন্য ইসলামী আইন, ফিকহ ও ফতোয়া বিষয়ে উচ্চতর গবেষণা ও প্রশিক্ষণ।"
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801612222026",
+           "text": "📞 ০১৬১২-২২২০২৬"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "media",
+   "class": "section section-soft",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "আল ফায়েজ মিডিয়া (@AlFayezMedia)"
+        },
+        {
+         "tag": "h2",
+         "text": "ইউটিউব ভিডিও ও তেলাওয়াত গ্যালারি"
+        },
+        {
+         "tag": "p",
+         "text": "মাদরাসার অফিসিয়াল ইউটিউব চ্যানেলে ৪৪১+ ভিডিও ও ১৭.৪ কোটি+ ভিউ — প্রতিটি ভিডিও সরাসরি দেখতে ক্লিক করুন"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "playlists-box reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "pl-label",
+         "text": "📂 ১৩টি অফিসিয়াল প্লেলিস্ট:"
+        },
+        {
+         "tag": "div",
+         "class": "pl-chips",
+         "children": [
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI",
+           "target": "_blank",
+           "text": "আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতা"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "হাফেজ সালেহ আহমদ তাকরীম"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "দস্তারে ফজিলত ও খতমে বুখারী"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "বার্ষিক প্রতিযোগিতা"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "হুসনে সওত তিলাওয়াত"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "আয়াতে মুতাশাবিহাত তেলাওয়াত"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "প্রশ্নোত্তর পর্বের তিলাওয়াত"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "কেরাত"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "আরবি বক্তৃতা"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "ইংরেজি বক্তব্য"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "বাংলা-উর্দু বক্তব্য"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "গজল / নাশিদ"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "হাফেজ বেলায়েত আহমাদ"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "video-tabs reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "vtab active",
+         "data-cat": "all",
+         "text": "সব ভিডিও (২৪)"
+        },
+        {
+         "tag": "button",
+         "class": "vtab",
+         "data-cat": "tilawat",
+         "text": "জনপ্রিয় তেলাওয়াত"
+        },
+        {
+         "tag": "button",
+         "class": "vtab",
+         "data-cat": "intl",
+         "text": "আন্তর্জাতিক প্রতিযোগিতা"
+        },
+        {
+         "tag": "button",
+         "class": "vtab",
+         "data-cat": "event",
+         "text": "অনুষ্ঠান, দরস ও নাশিদ"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "videoGrid",
+       "class": "video-grid",
+       "children": [
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=pnHquhM3Dlg",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-pnHquhM3Dlg.jpg",
+             "alt": "সূরা মুলক তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৬.২ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "সবচেয়ে সেরা কণ্ঠে সূরা মুলক — হাফেজ সালেহ আহমাদ তাকরিম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=07V2PwddiOE",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-07V2PwddiOE.jpg",
+             "alt": "সূরা ইয়াসীন"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "২ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "সূরা ইয়াসীন — হাফেজ সালেহ আহমাদ তাকরিম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=HGi2NU33h_4",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-HGi2NU33h_4.jpg",
+             "alt": "সূরা আর রহমান"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "১.৯ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "চমৎকার কণ্ঠে সূরা আর-রহমান — বিশ্বজয়ী তাকরিম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=nGCnSqvzWmw",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-nGCnSqvzWmw.jpg",
+             "alt": "সূরা ওয়াকিয়াহ"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "১.৫ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "নতুন সুরে সূরা ওয়াকিয়াহ তিলাওয়াত — তাকরিম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=COXR-lihPMM",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-COXR-lihPMM.jpg",
+             "alt": "সূরা ফাতিহা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "১.২ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "হৃদয়স্পর্শী তিলাওয়াত — সূরা ফাতিহা"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=meXbtXtchsc",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-meXbtXtchsc.jpg",
+             "alt": "নামাজের ১০টি ছোট সূরা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৮০ লক্ষ ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "নামাজের জন্য ১০টি ছোট সূরা — সালেহ আহমাদ তাকরিম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=Yylgg_nzxHM",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-Yylgg_nzxHM.jpg",
+             "alt": "সূরা বাকারার শেষ ৩ আয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৭২ লক্ষ ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "সূরা বাকারার শেষ তিন আয়াত — বিশ্ব চ্যাম্পিয়ন তাকরিম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=nX7df0XmKzs",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-nX7df0XmKzs.jpg",
+             "alt": "সূরা হাশরের শেষ ৩ আয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৬৮ লক্ষ ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "সূরা হাশরের শেষের তিন আয়াত — অন্তর শীতল করা কণ্ঠে"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=fID5jz8klvo",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-fID5jz8klvo.jpg",
+             "alt": "মালয়েশিয়া ২০২৬ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "মালয়েশিয়া ২০২৬ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/my.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "মালয়েশিয়ায় বিশ্বজয়ী হাফেজ ইহতিশামুল হক হিরার তিলাওয়াত"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=wQaxUpE_8dk",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-wQaxUpE_8dk.jpg",
+             "alt": "তুরস্ক ২০২৪ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "তুরস্ক ২০২৪ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/tr.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "তুরস্কে ১ম স্থান অর্জনকারী হাফেজ মুয়াজ মাহমুদের তেলাওয়াত"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=BIui81AMG8I",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-BIui81AMG8I.jpg",
+             "alt": "কুয়েত ২০২৪ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "কুয়েত ২০২৪ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/kw.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "কুয়েতে ১ম স্থান অর্জনকারী হাফেজ আনাস মাহফুজের তেলাওয়াত"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=NMwLpfLOP3c",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-NMwLpfLOP3c.jpg",
+             "alt": "দুবাই ২০২৩ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "দুবাই ২০২৩ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/ae.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "দুবাই আন্তর্জাতিক প্রতিযোগিতায় তাকরিমের তেলাওয়াত"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=sN5dtxSjJ3g",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-sN5dtxSjJ3g.jpg",
+             "alt": "যুক্তরাজ্য ২০২৬ ৩য়"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "যুক্তরাজ্য ২০২৬ · ৩য়",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/gb.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "যুক্তরাজ্যে বিশ্ব কুরআন প্রতিযোগিতায় হাফেজ সা'দ নূরের তেলাওয়াত"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=c1FRw1NwLY0",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-c1FRw1NwLY0.jpg",
+             "alt": "দস্তারে ফজিলত ২০২৬"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "অনুষ্ঠান ২০২৬"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "দাওরায়ে হাদীস, আদব, ইফতা ও হিফজ ছাত্রদের দস্তারে ফজিলত"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=c1WaC2ap21c",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-c1WaC2ap21c.jpg",
+             "alt": "আরবি বক্তৃতা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "আরবি বক্তৃতা"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "আরবি বক্তৃতা — হাফেজ সালেহ আহমাদ তাকরিম"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=PEjr5pSKH5s",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-PEjr5pSKH5s.jpg",
+             "alt": "সময়ের সেরা নাশিদ"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "নাশিদ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "সময়ের সেরা নাশিদ — মারকাযু ফয়জিল কুরআন"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=EarpS6F2zmQ",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-EarpS6F2zmQ.jpg",
+             "alt": "বিমানবন্দরে হিরার সংবর্ধনা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "সংবর্ধনা ২০২৬",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/my.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "বিমানবন্দরে রাজকীয় সংবর্ধনা পেলেন হাফেজ ইহতিশামুল হক হিরা"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=MjqxbOivBeA",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-MjqxbOivBeA.jpg",
+             "alt": "হিরার হুসনে সওত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "হুসনে সওত"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "বিশ্বজয়ী হাফেজ ইহতিশামুল হক হিরার হুসনে সওত তেলাওয়াত"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=pGB99lmJERs",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-pGB99lmJERs.jpg",
+             "alt": "মুয়াজ মাহমুদ তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "বিশ্বজয়ী মুয়াজ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "বিশ্বজয়ী হাফেজ মুয়াজ মাহমুদের হৃদয়ছোঁয়া তেলাওয়াত"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=53M6PJwu1es",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-53M6PJwu1es.jpg",
+             "alt": "প্রশ্নোত্তর পর্বে তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "প্রশ্নোত্তর পর্ব"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "প্রশ্নোত্তর পর্বে মন জুড়ানো কুরআন তিলাওয়াত"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=v2szge44SfY",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-v2szge44SfY.jpg",
+             "alt": "হুসনে সওত তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "হুসনে সওত"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "হুসনে সওতের মুগ্ধকর কুরআন তেলাওয়াত — মারকাযু ফয়জিল কুরআন"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=I6hbn2VgSnk",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-I6hbn2VgSnk.jpg",
+             "alt": "বুখারী শরীফের দরস"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "খতমে বুখারী ২০২৬"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "বুখারী শরীফের দরস দিচ্ছেন মাওলানা মামুনুল হক — মারকাযু ফয়জিল কুরআন"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=WnI1NcD8FkA",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-WnI1NcD8FkA.jpg",
+             "alt": "খালিদ সাইফুল্লাহ আইয়ুবী"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "বিশেষ বক্তব্য"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "মারকাযু ফয়জিল কুরআন নিয়ে মাওলানা খালিদ সাইফুল্লাহ আইয়ুবী"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=4zsEm2kUPrM",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-4zsEm2kUPrM.jpg",
+             "alt": "ইশকে রাসূল নাশিদ"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "নতুন নাত"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "ইশকে রাসূল ﷺ–এর হৃদয় কাঁপানো উর্দু গজল ও নাত"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "media-cta reveal",
+       "children": [
+        {
+         "tag": "a",
+         "class": "social-card yt",
+         "href": "https://www.youtube.com/@AlFayezMedia",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "svg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "YouTube এ সাবস্ক্রাইব করুন"
+            },
+            {
+             "tag": "small",
+             "text": "@AlFayezMedia · ৬৯১K সাবস্ক্রাইবার · ৪৪১ ভিডিও"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "social-card fb",
+         "href": "https://www.facebook.com/AlFayezMedia",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "svg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Facebook পেজে লাইক দিন"
+            },
+            {
+             "tag": "small",
+             "text": "১৮১K অনুসারী · ১০০% রেকমেন্ডেড"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "social-card partner",
+         "href": "https://www.youtube.com/@papreeholyquran/featured",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "svg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "সহযোগী চ্যানেল: Papree Holy Quran"
+            },
+            {
+             "tag": "small",
+             "text": "@papreeholyquran · যৌথ তেলাওয়াত পরিবেশনা"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "gallery",
+   "class": "section gallery-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "স্মরণীয় মুহূর্ত"
+        },
+        {
+         "tag": "h2",
+         "text": "📸 মাদরাসা ও অনুষ্ঠান ফটো গ্যালারি"
+        },
+        {
+         "tag": "p",
+         "text": "মাদরাসার অফিস রুম, বার্ষিক খতমে বুখারী ও দস্তারে ফজিলত মহাসম্মেলন, পুরস্কার বিতরণী এবং বিশ্বজয়ীদের রাজকীয় গণসংবর্ধনা (বড় করে দেখতে যেকোনো ছবিতে ক্লিক করুন)"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "galleryGrid",
+       "class": "gallery-grid",
+       "children": [
+        {
+         "tag": "figure",
+         "class": "g-item wide reveal",
+         "data-idx": "0",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/office-umrah.jpg",
+           "alt": "মাদরাসার অফিস রুম"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মাদরাসার অফিস রুম ও উস্তাযবৃন্দ"
+            },
+            {
+             "tag": "span",
+             "text": "পুরস্কারের সংগ্রহশালা, বেফাক-হাইয়া ফলাফল বোর্ড ও পবিত্র ওমরা সফরের বিদায় মুহূর্ত"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item wide reveal",
+         "data-idx": "1",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/airport-muaz.jpg",
+           "alt": "ছাদখোলা বাসে সংবর্ধনা"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "ছাদখোলা বাসে ঐতিহাসিক গণসংবর্ধনা"
+            },
+            {
+             "tag": "span",
+             "text": "তুরস্ক ও মক্কা বিশ্বজয়ী হাফেজ মুয়াজ মাহমুদকে বিমানবন্দরে বরণ"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "2",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/airport-hira-1.jpg",
+           "alt": "মালয়েশিয়া বিশ্বজয়ী হিরা"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মালয়েশিয়া বিশ্বজয়ী হাফেজ হিরার সংবর্ধনা"
+            },
+            {
+             "tag": "span",
+             "text": "বিমানবন্দরে মুহতামিম সাহেব ও সাংবাদিকদের সাথে"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "3",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/conference-crowd.jpg",
+           "alt": "আন্তর্জাতিক ইসলামী মহাসম্মেলন"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "দস্তারে ফজিলত ও খতমে বুখারী সম্মেলন"
+            },
+            {
+             "tag": "span",
+             "text": "গোলারটেক ঈদগাহ ময়দানে বিশাল ইসলামী মহাসম্মেলন"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "4",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/stage-award-1.jpg",
+           "alt": "পুরস্কার বিতরণী"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "হিফজুল কুরআন প্রতিযোগিতা ২০২৬"
+            },
+            {
+             "tag": "span",
+             "text": "কৃতি ছাত্রের হাতে সম্মাননা ক্রেস্ট ও পুরস্কার তুলে দেওয়া হচ্ছে"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "5",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/stage-award-2.jpg",
+           "alt": "সম্মাননা ও চেক প্রদান"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "কৃতি ছাত্রকে পুরস্কার ও চেক প্রদান"
+            },
+            {
+             "tag": "span",
+             "text": "মঞ্চে উস্তায ও অতিথিবৃন্দের সাথে"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "6",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/airport-hira-2.jpg",
+           "alt": "বিমানবন্দরে অভ্যর্থনা"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "বিমানবন্দরে উষ্ণ অভ্যর্থনা"
+            },
+            {
+             "tag": "span",
+             "text": "শিক্ষক, ছাত্র ও গণমাধ্যমকর্মীদের উপস্থিতি"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "7",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/conference-stage.jpg",
+           "alt": "মহাসম্মেলনের মঞ্চ"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "বার্ষিক মহাসম্মেলনের মঞ্চে অতিথিবৃন্দ"
+            },
+            {
+             "tag": "span",
+             "text": "খতমে বুখারী ও দস্তারে ফজিলত অনুষ্ঠান"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "8",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/conference-scholar.jpg",
+           "alt": "আমন্ত্রিত আলেম"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মারকাযু ফয়জিল কুরআনের মঞ্চে বরেণ্য আলেম"
+            },
+            {
+             "tag": "span",
+             "text": "আন্তর্জাতিক ইসলামী মহাসম্মেলন"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "9",
+         "children": [
+          {
+           "tag": "img",
+           "class": "top",
+           "src": "images/gallery/finale-2026.jpg",
+           "alt": "গ্র্যান্ড ফিনালে ২০২৬"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "গ্র্যান্ড ফিনালে ২০২৬"
+            },
+            {
+             "tag": "span",
+             "text": "কুরআন তিলাওয়াত প্রতিযোগিতায় সম্মাননা গ্রহণ"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "div",
+   "id": "lightbox",
+   "class": "lightbox",
+   "children": [
+    {
+     "tag": "button",
+     "id": "lbClose",
+     "class": "lb-close",
+     "aria-label": "বন্ধ করুন",
+     "text": "✕"
+    },
+    {
+     "tag": "button",
+     "id": "lbPrev",
+     "class": "lb-nav lb-prev",
+     "aria-label": "আগের ছবি",
+     "text": "‹"
+    },
+    {
+     "tag": "div",
+     "class": "lb-body",
+     "children": [
+      {
+       "tag": "img",
+       "id": "lbImg"
+      },
+      {
+       "tag": "p",
+       "id": "lbCap"
+      }
+     ]
+    },
+    {
+     "tag": "button",
+     "id": "lbNext",
+     "class": "lb-nav lb-next",
+     "aria-label": "পরের ছবি",
+     "text": "›"
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "admission",
+   "class": "section admission-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "admission",
+       "children": [
+        {
+         "tag": "div",
+         "class": "reveal",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "ভর্তি নির্দেশিকা"
+          },
+          {
+           "tag": "h2",
+           "text": "ভর্তি পরীক্ষা ও নিয়মাবলী"
+          },
+          {
+           "tag": "p",
+           "text": "প্রতি শিক্ষাবর্ষের শুরুতে (শাওয়াল মাসে) ভর্তি পরীক্ষার মাধ্যমে নির্দিষ্ট সংখ্যক ছাত্র ভর্তি নেওয়া হয়। মেহনতী ও মেধাবী ছাত্রদের (শরহে বেকায়া থেকে আদব ও ইফতা) এবং হিফজ প্রতিযোগিতা গ্রুপে উত্তীর্ণদের জন্য আর্থিক বিষয়ে বিশেষ ছাড়ের ব্যবস্থা রয়েছে।"
+          },
+          {
+           "tag": "div",
+           "class": "req-box",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "📋 ভর্তির জন্য প্রয়োজনীয় কাগজপত্র"
+            },
+            {
+             "tag": "ul",
+             "children": [
+              {
+               "tag": "li",
+               "text": "২ কপি পাসপোর্ট সাইজের রঙিন ছবি"
+              },
+              {
+               "tag": "li",
+               "text": "ছাত্রের জন্ম নিবন্ধন সনদ / জাতীয় পরিচয়পত্রের ফটোকপি"
+              },
+              {
+               "tag": "li",
+               "text": "অভিভাবকের জাতীয় পরিচয়পত্রের (NID) ফটোকপি"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "req-box",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "🚌 যাতায়াত নির্দেশনা"
+            },
+            {
+             "tag": "p",
+             "text": "মিরপুর-১ অথবা গাবতলী নেমে রিকশাযোগে বুদ্ধিজীবী শহীদ মিনার ও দারুস সালাম থানা থেকে দক্ষিণ-পশ্চিমে ।",
+             "children": [
+              {
+               "tag": "strong",
+               "text": "৬৭/১ হরিরামপুর"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "phone-box reveal",
+         "children": [
+          {
+           "tag": "h3",
+           "text": "📞 বিভাগভিত্তিক যোগাযোগ"
+          },
+          {
+           "tag": "div",
+           "class": "phone-row",
+           "children": [
+            {
+             "tag": "span",
+             "text": "হিফজ ও নাজেরা বিভাগ"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801720107288",
+             "text": "০১৭২০-১০৭২৮৮"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801777754011",
+             "text": "০১৭৭৭-৭৫৪০১১"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "phone-row",
+           "children": [
+            {
+             "tag": "span",
+             "text": "কিতাব, আদব ও ইফতা বিভাগ"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801612222026",
+             "text": "০১৬১২-২২২০২৬"
+            }
+           ]
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-wa",
+           "href": "https://wa.me/8801777754011",
+           "target": "_blank",
+           "text": "WhatsApp-এ যোগাযোগ করুন"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "syllabus reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "syl-head",
+         "children": [
+          {
+           "tag": "h3",
+           "text": "📚 বিভাগ ও জামাতভিত্তিক ভর্তি পরীক্ষার বিষয়সমূহ"
+          },
+          {
+           "tag": "button",
+           "id": "toggleSyl",
+           "class": "btn btn-gold sm",
+           "text": "সিলেবাস লুকান ▴"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "id": "sylGrid",
+         "class": "syl-grid",
+         "children": [
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "ইফতা বিভাগ"
+            },
+            {
+             "tag": "span",
+             "text": "লিখিত: হেদায়া ৩য় খণ্ড, নূরুল আনওয়ার (কিতাবুল্লাহ)। মৌখিক: উন্মুক্ত।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "আদব বিভাগ"
+            },
+            {
+             "tag": "span",
+             "text": "শামায়েলে তিরমিজি, দুরুসে ইলাজিয়া, কিরাআতে রাশেদা-৩য়, আরবি ও বাংলা প্রবন্ধ।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "তাকমীল (দাওরায়ে হাদীস)"
+            },
+            {
+             "tag": "span",
+             "text": "মেশকাত ১ম খণ্ড, হেদায়া ৩য় খণ্ড।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "ফজীলত ২য় বর্ষ (মেশকাত)"
+            },
+            {
+             "tag": "span",
+             "text": "জালালাইন ১ম খণ্ড, হেদায়া ১ম খণ্ড।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "ফজীলত ১ম বর্ষ (জালালাইন)"
+            },
+            {
+             "tag": "span",
+             "text": "শরহে বেকায়া ১ম খণ্ড, নূরুল আনওয়ার (কিতাবুল্লাহ)।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "সানাবিয়্যাহ উলইয়া (শরহে বেকায়া)"
+            },
+            {
+             "tag": "span",
+             "text": "কাফিয়া, কুদুরী, উসুলুশ শানী।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "সানাবিয়্যাহ উলা (কাফিয়া)"
+            },
+            {
+             "tag": "span",
+             "text": "হেদায়েতুন্নাহু, নূরুল ইযাহ, ইলমুস সীগাহ।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মুতাওয়াসসিতা-৩ (হেদায়েতুন্নাহু)"
+            },
+            {
+             "tag": "span",
+             "text": "নাহবেমীর/সমমানের কিতাব, ইলমুস সরফ, রাওয়াতুল আদব।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মুতাওয়াসসিতা-২ (নাহবেমীর)"
+            },
+            {
+             "tag": "span",
+             "text": "মিযান/ইলমুস সরফ, এসো আরবি শিখি ২য় ও ৩য় খণ্ড, ফার্সি।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মুতাওয়াসসিতা-১ (মিযান)"
+            },
+            {
+             "tag": "span",
+             "text": "এসো আরবি শিখি ১ম ও ২য় খণ্ডের অর্ধেক, ৫ম শ্রেণির বাংলা, অংক, ইংরেজি, উর্দু তেসরী।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "ইবতেদায়ী"
+            },
+            {
+             "tag": "span",
+             "text": "হিফজুল কুরআন/নাজেরা, বাংলা, ইংরেজি ও অংক (৩য় বা ৪র্থ শ্রেণি সমমান)।"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "হিফজ ও নাজেরা বিভাগ"
+            },
+            {
+             "tag": "span",
+             "text": "পঠিত অংশের ভর্তি পরীক্ষায় উত্তীর্ণ হতে হবে।"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "support-faq",
+   "class": "section section-soft",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "lillah-box reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "lillah-text",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "সদকায়ে জারিয়া"
+          },
+          {
+           "tag": "h3",
+           "text": "🤲 লিল্লাহ বোর্ডিং, যাকাত ও গোরাবা ফান্ড"
+          },
+          {
+           "tag": "p",
+           "text": "মাদরাসায় এতিম, অসচ্ছল ও মেধাবী কুরআনের হাফেজ এবং আলেম-তালিবদের থাকা-খাওয়া ও শিক্ষাব্যয় নির্বাহের জন্য পরিচালিত হয়। আপনার যাকাত, ফিতরা ও সদকা শরীয়তসম্মত মেনে অসচ্ছল ছাত্রদের কল্যাণে ব্যয় করা হয়।",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "লিল্লাহ বোর্ডিং ও গোরাবা ফান্ড"
+            },
+            {
+             "tag": "em",
+             "text": "তামলিকের নিয়ম"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "lillah-cta",
+         "children": [
+          {
+           "tag": "p",
+           "text": "অনুদান বা যাকাত পাঠানোর আগে অফিসিয়াল ব্যাংক অ্যাকাউন্ট / বিকাশ / নগদ নম্বর নিশ্চিত করতে যোগাযোগ করুন:"
+          },
+          {
+           "tag": "div",
+           "class": "lillah-btns",
+           "children": [
+            {
+             "tag": "a",
+             "class": "btn btn-gold sm",
+             "href": "tel:+8801777754011",
+             "text": "📞 ০১৭৭৭-৭৫৪০১১"
+            },
+            {
+             "tag": "a",
+             "class": "btn btn-ghost sm",
+             "href": "https://wa.me/8801777754011?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%B2%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9%20%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%82%20%E0%A6%93%20%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A4%20%E0%A6%AB%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4",
+             "target": "_blank",
+             "text": "WhatsApp-এ জানুন"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "faq-wrap",
+       "children": [
+        {
+         "tag": "div",
+         "class": "section-head reveal",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow",
+           "text": "সাধারণ জিজ্ঞাসা"
+          },
+          {
+           "tag": "h2",
+           "text": "অভিভাবকদের সাধারণ প্রশ্নোত্তর (FAQ)"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "faq-list reveal",
+         "children": [
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "মাদরাসায় আবাসিক ও অনাবাসিক ব্যবস্থা এবং নিরাপত্তা কেমন?"
+            },
+            {
+             "tag": "p",
+             "text": "মাদরাসায় আবাসিক ও অনাবাসিক উভয় ব্যবস্থাই রয়েছে। ছাত্রদের সার্বিক নিরাপত্তার জন্য পুরো মাদরাসা সিসি ক্যামেরায় নিয়ন্ত্রিত এবং আবাসিক তত্ত্বাবধানে দক্ষ নাযেমে দারুল ইকামা ও উস্তাযগণ সার্বক্ষণিক দায়িত্ব পালন করেন।"
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "ভর্তি পরীক্ষা সাধারণত কখন হয় এবং কী কী কাগজপত্র লাগে?"
+            },
+            {
+             "tag": "p",
+             "text": "প্রতি শিক্ষাবর্ষের শুরুতে (শাওয়াল মাসে) বিভাগভিত্তিক ভর্তি পরীক্ষা অনুষ্ঠিত হয়। ভর্তির জন্য ২ কপি পাসপোর্ট সাইজের ছবি, ছাত্রের জন্ম নিবন্ধন সনদ/NID এবং অভিভাবকের NID ফটোকপি প্রয়োজন।"
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "ভর্তি ফি ও মাসিক খরচ কীভাবে জানা যাবে?"
+            },
+            {
+             "tag": "p",
+             "text": "বিভাগ (নাজেরা, হিফজ, কিতাব, আদব বা ইফতা) ও আবাসিক/অনাবাসিক ভেদে ফি নির্ধারিত হয়। হালনাগাদ ফি ও আসন সংখ্যা জানতে হিফজ বিভাগের জন্য ০১৭২০-১০৭২৮৮ / ০১৭৭৭-৭৫৪০১১ এবং কিতাব বিভাগের জন্য ০১৬১২-২২২০২৬ নম্বরে যোগাযোগ করুন।"
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "মেধাবী বা অসচ্ছল ছাত্রদের জন্য কোনো আর্থিক ছাড় আছে কি?"
+            },
+            {
+             "tag": "p",
+             "text": "জি, শরহে বেকায়া থেকে আদব ও ইফতা বিভাগে মেহনতী ও মেধাবী ছাত্রদের এবং হিফজ প্রতিযোগিতা গ্রুপে উত্তীর্ণদের জন্য আর্থিক বিষয়ে বিশেষ ছাড়ের ব্যবস্থা রয়েছে। এছাড়া অসচ্ছল ও এতিম ছাত্রদের জন্য লিল্লাহ বোর্ডিং চালু আছে।"
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "আন্তর্জাতিক হিফজুল কুরআন প্রতিযোগিতার জন্য কীভাবে প্রস্তুতি নেওয়া হয়?"
+            },
+            {
+             "tag": "p",
+             "text": "অভিজ্ঞ হাফেজ ও ক্বারী উস্তাযদের তত্ত্বাবধানে তাজবীদ, হুসনে সওত, আয়াতে মুতাশাবিহাত ও প্রশ্নোত্তর-ভিত্তিক বিশেষ প্রশিক্ষণ দেওয়া হয়, যাতে ছাত্ররা ইসলামিক ফাউন্ডেশনের বাছাইপর্ব পেরিয়ে আন্তর্জাতিক মঞ্চে দেশের প্রতিনিধিত্ব করতে পারে।"
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "রমজান মাসে মাদরাসার বিশেষ কার্যক্রম কী কী?"
+            },
+            {
+             "tag": "p",
+             "text": "রমজান মাসে আমাদের হাফেজ ছাত্ররা দেশের বিভিন্ন মসজিদে তারাবীহ ও শবিনা খতমে অংশ নেয়, পাশাপাশি বিভিন্ন জাতীয় টেলিভিশনের রমজান হিফজুল কুরআন প্রতিযোগিতায় অংশগ্রহণ করে।"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "contact",
+   "class": "section",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "যোগাযোগ"
+        },
+        {
+         "tag": "h2",
+         "text": "আমাদের সাথে যোগাযোগ করুন"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "contact-grid",
+       "children": [
+        {
+         "tag": "div",
+         "class": "contact-info reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "info-item",
+           "children": [
+            {
+             "tag": "span",
+             "class": "info-icon",
+             "children": [
+              {
+               "tag": "svg"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "ঠিকানা"
+              },
+              {
+               "tag": "p",
+               "text": "৬৭/১ হরিরামপুর, বুদ্ধিজীবী শহীদ মিনার ও দারুস সালাম থানা সংলগ্ন, মিরপুর-১, ঢাকা-১২১৬"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "info-item",
+           "children": [
+            {
+             "tag": "span",
+             "class": "info-icon",
+             "children": [
+              {
+               "tag": "svg"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "ফোন"
+              },
+              {
+               "tag": "p",
+               "text": "· ·",
+               "children": [
+                {
+                 "tag": "a",
+                 "href": "tel:+8801777754011",
+                 "text": "০১৭৭৭-৭৫৪০১১"
+                },
+                {
+                 "tag": "a",
+                 "href": "tel:+8801720107288",
+                 "text": "০১৭২০-১০৭২৮৮"
+                },
+                {
+                 "tag": "a",
+                 "href": "tel:+8801612222026",
+                 "text": "০১৬১২-২২২০২৬"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "info-item",
+           "children": [
+            {
+             "tag": "span",
+             "class": "info-icon",
+             "children": [
+              {
+               "tag": "svg"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "ইমেইল"
+              },
+              {
+               "tag": "p",
+               "children": [
+                {
+                 "tag": "a",
+                 "href": "mailto:mfqi.dhaka@gmail.com",
+                 "text": "mfqi.dhaka@gmail.com"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "form",
+           "id": "contactForm",
+           "class": "contact-form",
+           "children": [
+            {
+             "tag": "div",
+             "class": "row",
+             "children": [
+              {
+               "tag": "input",
+               "placeholder": "আপনার নাম",
+               "name": "name",
+               "type": "text"
+              },
+              {
+               "tag": "input",
+               "placeholder": "মোবাইল নম্বর",
+               "name": "phone",
+               "type": "tel"
+              }
+             ]
+            },
+            {
+             "tag": "textarea",
+             "placeholder": "আপনার বার্তা লিখুন",
+             "name": "message"
+            },
+            {
+             "tag": "button",
+             "class": "btn btn-gold",
+             "type": "submit",
+             "text": "WhatsApp-এ বার্তা পাঠান"
+            },
+            {
+             "tag": "p",
+             "id": "formNote",
+             "class": "form-note"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "map reveal",
+         "children": [
+          {
+           "tag": "iframe",
+           "src": "https://maps.google.com/maps?q=Harirampur%2C%20Mirpur-1%2C%20Dhaka%201216&z=15&output=embed",
+           "title": "মাদরাসার অবস্থান"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "footer",
+   "class": "footer",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container footer-grid",
+     "children": [
+      {
+       "tag": "div",
+       "children": [
+        {
+         "tag": "div",
+         "class": "footer-brand",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/logo.jpg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "মারকাযু ফয়জিল কুরআন"
+            },
+            {
+             "tag": "small",
+             "text": "আল ইসলামী ঢাকা"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "text": "বিশ্ব মানের হাফেজ ও আলেম গড়ার নির্ভরযোগ্য প্রতিষ্ঠান। প্রতিষ্ঠিত ২০১৪।"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "children": [
+        {
+         "tag": "h4",
+         "text": "দ্রুত লিংক"
+        },
+        {
+         "tag": "a",
+         "href": "#about",
+         "text": "পরিচিতি"
+        },
+        {
+         "tag": "a",
+         "href": "#achievements",
+         "text": "বিশ্বজয়ী অর্জন"
+        },
+        {
+         "tag": "a",
+         "href": "#departments",
+         "text": "বিভাগ ও ফলাফল"
+        },
+        {
+         "tag": "a",
+         "href": "#media",
+         "text": "ইউটিউব মিডিয়া"
+        },
+        {
+         "tag": "a",
+         "href": "#admission",
+         "text": "ভর্তি ও সিলেবাস"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "children": [
+        {
+         "tag": "h4",
+         "text": "যোগাযোগ"
+        },
+        {
+         "tag": "p",
+         "text": "৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬"
+        },
+        {
+         "tag": "p",
+         "text": "হিফজ: ০১৭২০-১০৭২৮৮ · ০১৭৭৭-৭৫৪০১১"
+        },
+        {
+         "tag": "p",
+         "text": "কিতাব: ০১৬১২-২২২০২৬ · ইমেইল: mfqi.dhaka@gmail.com"
+        },
+        {
+         "tag": "div",
+         "class": "f-social",
+         "children": [
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/markazufaizilquran",
+           "target": "_blank",
+           "text": "মাদরাসা পেজ"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/AlFayezMedia",
+           "target": "_blank",
+           "text": "আল ফায়েজ মিডিয়া"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia",
+           "target": "_blank",
+           "text": "YouTube"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/MurtajaMasum",
+           "target": "_blank",
+           "text": "মুহতামিম পেজ"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "class": "footer-bottom",
+     "text": "© মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা · সর্বস্বত্ব সংরক্ষিত",
+     "children": [
+      {
+       "tag": "span",
+       "id": "year",
+       "text": "২০২৬"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "a",
+   "id": "toTop",
+   "class": "to-top",
+   "href": "#home",
+   "aria-label": "উপরে যান",
+   "text": "↑"
+  }
+ ]
+}

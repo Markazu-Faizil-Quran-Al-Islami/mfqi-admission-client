@@ -1,12 +1,26 @@
 # 01 · Project
 
+## Owner decisions (2026-12-11)
+
+Recorded from `11-HOMEPAGE.md`, which holds the detail. They change what the home page is and how the whole product looks.
+
+| # | Decision |
+|---|---|
+| H-1 | The Phase 1 look is rejected. The new look is `DESIGN.md` version 2, approved from the sample in `handoff/design-sample/`. |
+| H-2 | The home page is no longer a short admission landing page. It is the madrasa's whole existing website (`https://mfqi.netlify.app`), every section of it, redesigned. |
+| H-3 | Nothing is added: no section, sentence, number, picture or link that is not on the old site, except the items of `11-HOMEPAGE.md` §5 and §6. |
+| H-4 | Nothing is dropped: every section and every item of the old site appears (`11-HOMEPAGE.md` §3 is the checklist). |
+| H-5 | A "ভর্তি আবেদন" button leads to the online admission form (`/apply`). |
+| H-6 | The home page is in Bengali, English and Arabic, as the old site is. Only the home page: the admission form, status page, pledges, terms, privacy, emails, PDFs and the admin stay Bengali. |
+| H-7 | No arch or minaret shapes anywhere. |
+
 ## What this is
 
-An online admission system for **মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা** (Markazu Faizil Quran Al Islami Dhaka). It replaces the paper admission form (`handoff/admission-form.png`) and the phone calls around it.
+The madrasa's website and its online admission system, for **মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা** (Markazu Faizil Quran Al Islami Dhaka). The home page is the madrasa's whole website in three languages (`11-HOMEPAGE.md`); the admission system replaces the paper admission form (`handoff/admission-form.png`) and the phone calls around it.
 
 - **Goal 1:** a family applies online, gets a registration number, and hears every next step by email and WhatsApp.
 - **Goal 2:** the office runs the whole admission in one place: applications, exam dates, attendance, results, enrolment, with a record of who did what.
-- **Standard:** fully Bengali, fast on a phone, modern SaaS quality, light and dark mode, an Islamic look.
+- **Standard:** fast on a phone, modern SaaS quality, light and dark mode, the logo's colors (`DESIGN.md` version 2). The home page in Bengali, English and Arabic; everything else in Bengali (H-6).
 
 ## The admission workflow
 
@@ -90,7 +104,7 @@ Everything else about the madrasa (departments, classes, session, logo, email ad
 | D-2 | WhatsApp: a one-click `wa.me` link that opens the office's WhatsApp with the message written. No WhatsApp API. |
 | D-3 | Email: SMTP of his hosting account (Nodemailer), not a mail API. |
 | D-4 | Photos: Supabase Storage. |
-| D-5 | The site is fully Bengali, with a plain official Bengali font; light and dark mode; an Islamic look with calligraphy in a few places. |
+| D-5 | The site is fully Bengali, with a plain official Bengali font; light and dark mode; an Islamic look with calligraphy in a few places. *Changed on 2026-12-11 by H-1 and H-6: the home page is in three languages, and the look is `DESIGN.md` version 2.* |
 | D-6 | The two pledges are required checkboxes before submit and have their own page, linked from the terms and privacy pages. |
 | D-7 | The admin can close and reopen registration at any time; when closed, families are told to phone the office. |
 | D-8 | An audit log keeps the history of whatever any admin or user does. |

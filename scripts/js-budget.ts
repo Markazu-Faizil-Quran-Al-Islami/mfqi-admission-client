@@ -10,9 +10,12 @@ import { brotliCompressSync, constants } from "node:zlib";
 
 export const KIB = 1024;
 
-/** First-load JavaScript per route, brotli (docs/00-PERFORMANCE.md §4). */
+/** First-load JavaScript per route, brotli (docs/00-PERFORMANCE.md §4). The three home pages share
+ * one budget; /en and /ar are measured once Lighthouse CI audits them (Phase 2A). */
 export const JS_BUDGETS: Record<string, number> = {
   "/": 150 * KIB,
+  "/en": 150 * KIB,
+  "/ar": 150 * KIB,
   "/apply": 190 * KIB,
 };
 

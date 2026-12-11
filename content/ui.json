@@ -1,0 +1,15 @@
+{
+  "_source": "Shared interface words proposed for Phase 1 (design system), 2026-12-11; theme words set by the owner on 2026-12-11. Not yet approved by the madrasa.",
+  "reviewed": false,
+  "loading": "অপেক্ষা করুন",
+  "required": "আবশ্যক",
+  "optional": "ঐচ্ছিক",
+  "choose": "বেছে নিন",
+  "close": "বন্ধ করুন",
+  "error_prefix": "ত্রুটি",
+  "theme": {
+    "_note": "The theme switch is one button: in light mode it offers dark mode, in dark mode it offers light mode.",
+    "to_dark": "ডার্ক মোড চালু করুন",
+    "to_light": "লাইট মোড চালু করুন"
+  }
+}
