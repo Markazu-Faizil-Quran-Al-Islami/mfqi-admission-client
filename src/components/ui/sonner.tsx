@@ -50,7 +50,7 @@ const Toaster = ({ closeLabel, ...props }: ToasterProps & { /** content/ui.json 
           "--info-bg": "var(--info-bg)",
           "--info-text": "var(--info)",
           "--info-border": "var(--border)",
-          "--border-radius": "var(--radius)",
+          "--border-radius": "var(--radius-field)",
         } as React.CSSProperties
       }
       toastOptions={{
@@ -58,11 +58,11 @@ const Toaster = ({ closeLabel, ...props }: ToasterProps & { /** content/ui.json 
         closeButtonAriaLabel: closeLabel,
         classNames: {
           // Room on the right for the close button, which sits inside the toast.
-          toast: "font-sans text-md shadow-md !pr-12",
-          // 32px, over the 24px minimum (a toast can also be swiped away on phones). Sonner hangs
-          // it over the top-left corner; here it stays inside the toast, at the top right.
+          toast: "font-sans text-md shadow-lg !pe-15 md:!pe-12",
+          // 44px on phones (a touch target), 32px above. Sonner hangs it over the top-left corner;
+          // here it stays inside the toast, at the top right.
           closeButton:
-            "!top-2 !right-2 !left-auto !size-8 !transform-none !rounded-sm !border-0 !bg-transparent hover:!bg-surface-muted [&_svg]:!size-4",
+            "!top-1 !right-1 !left-auto !size-11 md:!top-2 md:!right-2 md:!size-8 !transform-none !rounded-full !border-0 !bg-transparent hover:!bg-surface-muted [&_svg]:!size-4",
           description: "text-sm",
         },
       }}

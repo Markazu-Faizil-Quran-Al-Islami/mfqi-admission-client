@@ -1,5 +1,5 @@
 {
-  "_source": "Paper admission form supplied by the owner on 2026-12-10 (docs/handoff/admission-form.png). Values marked {{TODO}} are listed in docs/10-OPEN-ITEMS.md.",
+  "_source": "Paper admission form supplied by the owner on 2026-12-10 (docs/handoff/admission-form.png); the logo and the public email from the madrasa's old site (docs/handoff/old-site/, read 2026-12-11). Values marked {{TODO}} are listed in docs/10-OPEN-ITEMS.md.",
   "institution": {
     "name_bn": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা",
     "short_name_bn": "মারকাযু ফয়জিল কুরআন",
@@ -7,13 +7,13 @@
     "name_en": "Markazu Faizil Quran Al Islami Dhaka",
     "address_bn": "৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬",
     "phones": ["01777754011", "01612222026"],
-    "email": "{{TODO: the madrasa's public email address, or write NONE}}",
+    "email": "mfqi.dhaka@gmail.com",
     "whatsapp_sender": "{{TODO: the WhatsApp number the office sends messages from}}",
     "existing_website": "https://mfqi.netlify.app"
   },
   "brand": {
-    "logo": "{{TODO: logo file (PNG or SVG, transparent background)}}",
-    "logo_white": "{{TODO: white logo for dark backgrounds, or write NONE}}"
+    "logo": "/images/brand/logo.jpg",
+    "logo_white": "NONE"
   },
   "registration_number": {
     "prefix": "MFQ",
@@ -41,7 +41,6 @@
     "_note": "Arabic text for decoration. Set in Amiri, dir=rtl, lang=ar. Each line needs the owner's approval before launch (docs/10-OPEN-ITEMS.md).",
     "basmala": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",
     "form_title_ar": "استمارة الالتحاق",
-    "student_details_ar": "بيانات الطالب",
-    "hero_ayah": "{{TODO: an ayah or dua chosen by the madrasa for the home page, with its reference}}"
+    "student_details_ar": "بيانات الطالب"
   }
 }

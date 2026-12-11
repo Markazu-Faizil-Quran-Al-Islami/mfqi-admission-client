@@ -10,9 +10,9 @@ const root = path.resolve(import.meta.dirname, "../..");
 const design = readFileSync(path.join(root, "DESIGN.md"), "utf8");
 const css = readFileSync(path.join(root, "src/app/globals.css"), "utf8");
 
-// The create-next-app starter page on "/" is replaced in Phase 2 (owner decision 3 of the
-// Phase 1 plan, 2026-12-11). Until then it is the only file the source checks below skip.
-const REPLACED_IN_PHASE_2 = ["src/app/(site)/page.tsx"];
+// The create-next-app starter page on "/" is replaced in Phase 2A (docs/11-HOMEPAGE.md §10).
+// Until then it is the only file the source checks below skip.
+const REPLACED_IN_PHASE_2A = ["src/app/(site)/page.tsx"];
 
 type Mode = "light" | "dark";
 type Palette = Record<string, string>;
@@ -90,11 +90,33 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+/** CSS color-mix(in srgb, <hex> <keep>%, black|white), as globals.css makes the hovers. */
+function mix(hex: string, keep: number, other: "black" | "white"): string {
+  const toward = other === "black" ? 0 : 255;
+  return (
+    "#" +
+    [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16))
+      .map((v) => Math.round(v * keep + toward * (1 - keep)))
+      .map((v) => v.toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
+/** The hovers globals.css makes from the base colors (DESIGN.md §7), in each mode. */
+function hovers(p: Palette, mode: Mode): Palette {
+  return {
+    "--action-hover": mix(p["--color-action"], 0.92, mode === "light" ? "black" : "white"),
+    "--lime-hover": mix(p["--color-lime"], 0.94, "white"),
+  };
+}
+
 // ---------------------------------------------------------------------------------------
 
 describe("design tokens: globals.css matches DESIGN.md", () => {
   it("reads every token of DESIGN.md §3 and the eight chart series of §10", () => {
-    expect(Object.keys(fromDesign.light)).toHaveLength(34);
+    // §3: 15 brand and surface tokens, 8 text and line tokens, 8 state tokens; §10: 8 series.
+    expect(Object.keys(fromDesign.light)).toHaveLength(39);
     expect(Object.values(fromDesign.light).every(Boolean)).toBe(true);
     expect(Object.values(fromDesign.dark).every(Boolean)).toBe(true);
   });
@@ -108,18 +130,47 @@ describe("design tokens: globals.css matches DESIGN.md", () => {
   }
 
   it("defines no color token that DESIGN.md does not give", () => {
-    // --focus-on-dark is DESIGN.md §3's "on --bg-dark the ring is #FFFFFF".
+    // --focus-on-dark is DESIGN.md §3's "on --bg-dark and --bg-topbar the ring is #FFFFFF".
     const extra = Object.keys(fromCss.light).filter((t) => !(t in fromDesign.light));
     expect(extra).toEqual(["--focus-on-dark"]);
     expect(fromCss.light["--focus-on-dark"]).toBe("#ffffff");
   });
 
   it("keeps the radius and shadow of DESIGN.md §6", () => {
-    expect(css).toMatch(/--radius-sm: 6px;/);
-    expect(css).toMatch(/--radius: 10px;/);
-    expect(css).toMatch(/--radius-arch: 999px 999px 0 0;/);
-    expect(css).toContain("--shadow: 0 1px 2px rgba(10, 47, 40, 0.06), 0 6px 18px rgba(10, 47, 40, 0.07);");
-    expect(css).toMatch(/\.dark \{[^}]*--shadow: none;/);
+    // Values are compared without spaces and leading zeros: "rgba(10,63,82,.14)" = "rgba(10, 63, 82, 0.14)".
+    const norm = (v: string) => v.replace(/\s+/g, "").replace(/(^|[^\d])0\./g, "$1.");
+    const rows = section("## 6. Radius and shadow", "Ordinary cards")
+      .split("\n")
+      .filter((l) => l.startsWith("| `--"));
+    expect(rows).toHaveLength(6);
+    for (const line of rows) {
+      const [tokenCell, valueCell] = cells(line);
+      const token = /`(--[a-z-]+)`/.exec(tokenCell)![1];
+      const [light, dark] = [...valueCell.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+      const value = light ?? valueCell;
+      const inCss = (selector: string) => {
+        const start = css.indexOf(`${selector} {`);
+        const block = css.slice(start, css.indexOf("\n}", start));
+        return new RegExp(`${token}: ([^;]+);`).exec(block)?.[1];
+      };
+      expect({ token, value: norm(inCss(":root") ?? "") }).toEqual({ token, value: norm(value) });
+      if (dark) expect({ token, dark: norm(inCss(".dark") ?? "") }).toEqual({ token, dark: norm(dark) });
+    }
+  });
+
+  it("makes the hovers of DESIGN.md §7 from the base colors", () => {
+    // Primary: 8% darker in light mode, 8% lighter in dark mode; lime on the band: 6% lighter.
+    // The contrast checks below compute the same mixes (hovers()).
+    const block = (selector: string) => css.slice(css.indexOf(`${selector} {`), css.indexOf("\n}", css.indexOf(`${selector} {`)));
+    expect(block(":root")).toContain("--action-hover: color-mix(in srgb, var(--color-action) 92%, black);");
+    expect(block(".dark")).toContain("--action-hover: color-mix(in srgb, var(--color-action) 92%, white);");
+    expect(block(":root")).toContain("--lime-hover: color-mix(in srgb, var(--color-lime) 94%, white);");
+  });
+
+  it("has no token of version 1 left", () => {
+    for (const gone of ["--color-accent", "--accent-text", "--on-primary", "--radius-arch", "--radius:", "--shadow:", "--font-heading"]) {
+      expect({ gone, found: css.includes(gone) }).toEqual({ gone, found: false });
+    }
   });
 });
 
@@ -145,22 +196,26 @@ describe("contrast (WCAG 2.1 AA) in both modes", () => {
   const UI = 3;
   const pairs: [string, string, number][] = [
     ...["--text-heading", "--text-body", "--text-muted"].flatMap((t) =>
-      ["--bg-page", "--bg-surface", "--bg-muted"].map((b): [string, string, number] => [t, b, TEXT]),
+      ["--bg-page", "--bg-surface", "--bg-muted", "--bg-header"].map((b): [string, string, number] => [t, b, TEXT]),
     ),
-    ["--color-primary", "--bg-page", TEXT], // links
-    ["--color-primary", "--bg-surface", TEXT], // links, outline button
-    ["--color-primary", "--bg-muted", TEXT], // outline button hover
-    ["--on-primary", "--color-primary", TEXT], // primary button, admitted badge
-    ["--on-primary", "--color-primary-hover", TEXT],
-    ["--accent-text", "--bg-surface", TEXT],
-    ["--accent-text", "--bg-muted", TEXT], // Arabic section title on the title bar
+    ...["--bg-page", "--bg-surface", "--bg-muted", "--bg-header"].map((b): [string, string, number] => ["--color-primary", b, TEXT]), // links, labels, numerals, outline button, the current menu link
+    ["--on-action", "--color-action", TEXT], // primary button, admitted badge
+    ["--on-action", "--action-hover", TEXT],
+    ["--on-selected", "--color-selected", TEXT], // active tab, checked box
+    ["--on-lime", "--color-lime", TEXT], // lime button, rank chip, the current language
+    ["--on-lime", "--lime-hover", TEXT],
     ["--text-inverse", "--bg-dark", TEXT],
+    ["--text-inverse", "--bg-topbar", TEXT],
     ["--text-inverse-muted", "--bg-dark", TEXT],
-    ["--color-accent-soft", "--bg-dark", TEXT], // gold calligraphy on the band
+    ["--text-inverse-muted", "--bg-topbar", TEXT],
+    ["--color-lime", "--bg-dark", TEXT], // section label and hero figures on the band
+    ["--color-cyan", "--bg-dark", UI], // the thin arc
+    ["--color-selected", "--bg-surface", UI], // checked box and radio against the card
     ["--field-border", "--bg-surface", UI], // field boundary
     ["--focus", "--bg-page", UI],
     ["--focus", "--bg-surface", UI],
     ["--focus-on-dark", "--bg-dark", UI],
+    ["--focus-on-dark", "--bg-topbar", UI],
     ["--error", "--bg-surface", TEXT], // danger button, field errors
     ["--bg-surface", "--error", TEXT], // filled danger button in a confirm dialog
     ["--bg-surface", "--text-heading", TEXT], // tooltip
@@ -172,7 +227,7 @@ describe("contrast (WCAG 2.1 AA) in both modes", () => {
 
   for (const mode of ["light", "dark"] as const) {
     it(`meets AA for every pairing the components use (${mode})`, () => {
-      const p = fromCss[mode];
+      const p = { ...fromCss[mode], ...hovers(fromCss[mode], mode) };
       const failures = pairs
         .map(([fg, bg, min]) => ({ fg, bg, min, ratio: Number(contrast(p[fg], p[bg]).toFixed(2)) }))
         .filter((r) => r.ratio < r.min);
@@ -187,7 +242,7 @@ describe("contrast (WCAG 2.1 AA) in both modes", () => {
 
 const sourceFiles = readdirSync(path.join(root, "src"), { recursive: true, encoding: "utf8" })
   .map((f) => `src/${f.replaceAll("\\", "/")}`)
-  .filter((f) => /\.(tsx?|css)$/.test(f) && !REPLACED_IN_PHASE_2.includes(f));
+  .filter((f) => /\.(tsx?|css)$/.test(f) && !REPLACED_IN_PHASE_2A.includes(f));
 
 const read = (f: string) => readFileSync(path.join(root, f), "utf8");
 
@@ -227,8 +282,7 @@ describe("values stay in globals.css", () => {
 
 describe("the shadcn color vocabulary is gone", () => {
   // DESIGN.md names replace shadcn's (CLAUDE.md §6): a component added with "shadcn add" is
-  // restyled to the DESIGN.md tokens before it is used. `primary` and `accent` stay: DESIGN.md
-  // defines them (accent is gold, not shadcn's grey hover).
+  // restyled to the DESIGN.md tokens before it is used. `primary` stays: DESIGN.md defines it.
   const SHADCN = [
     "background",
     "foreground",
@@ -271,5 +325,63 @@ describe("the shadcn color vocabulary is gone", () => {
       (read(f).match(forbidden) ?? []).filter((c) => !allowed(c)).map((c) => `${f}: ${c}`),
     );
     expect(found).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------------------
+// Version 2 (DESIGN.md §4, §8; docs/00-PERFORMANCE.md §3)
+// ---------------------------------------------------------------------------------------
+
+describe("version 1 of the look is gone", () => {
+  it("has no arch, double frame, star pattern or gold in src/", () => {
+    const V1 = /\b(?:Arch|DoubleFrame|StarPattern)\b|rounded-arch|star-pattern|decor\/frame|\b(?:text|bg|border|fill|stroke)-accent(?:-[a-z]+)?\b/g;
+    const found = sourceFiles.flatMap((f) => (read(f).match(V1) ?? []).map((m) => `${f}: ${m}`));
+    expect(found).toEqual([]);
+  });
+});
+
+describe("fonts load by route (docs/00-PERFORMANCE.md §3)", () => {
+  const fontImports = (f: string) =>
+    [...read(f).matchAll(/import \{([^}]+)\} from "next\/font\/google"/g)].flatMap((m) =>
+      m[1].split(",").map((n) => n.trim()).filter(Boolean),
+    );
+
+  it("loads next/font only in the root layout and src/fonts/", () => {
+    const users = sourceFiles.filter((f) => fontImports(f).length > 0).sort();
+    expect(users).toEqual(["src/app/layout.tsx", "src/fonts/amiri.ts", "src/fonts/arabic-home.ts"]);
+  });
+
+  it("gives every page Anek Bangla only, preloaded", () => {
+    expect(fontImports("src/app/layout.tsx")).toEqual(["Anek_Bangla"]);
+    expect(read("src/app/layout.tsx")).not.toMatch(/preload: false/);
+  });
+
+  it("does not preload Amiri or Aref Ruqaa; preloads Noto Naskh Arabic", () => {
+    expect(fontImports("src/fonts/amiri.ts")).toEqual(["Amiri"]);
+    expect(read("src/fonts/amiri.ts")).toMatch(/preload: false/);
+    const home = read("src/fonts/arabic-home.ts");
+    expect(fontImports("src/fonts/arabic-home.ts").sort()).toEqual(["Aref_Ruqaa", "Noto_Naskh_Arabic"]);
+    expect(home.match(/preload: false/g)).toHaveLength(1);
+    expect(home.indexOf("preload: false")).toBeLessThan(home.indexOf("Noto_Naskh_Arabic({"));
+  });
+
+  it("names the next/font variables directly outside @theme, never the font tokens", () => {
+    // A token such as --font-arabic is resolved on :root, where the variable next/font sets on
+    // the /ar layout or an Arabic block does not exist yet: the text would fall back to serif.
+    const outsideTheme = css.replace(/@theme[^{]*\{[^}]*\}/g, "");
+    expect(outsideTheme).not.toMatch(/var\(--font-arabic(?:-heading|-name)?\)/);
+  });
+
+  it("brings the Arabic home faces only to /ar and /dev/components", () => {
+    // /ar arrives in Phase 2A; its layout joins this list then.
+    const users = sourceFiles.filter((f) => /from "@\/fonts\/arabic-home"/.test(read(f)));
+    expect(users).toEqual(["src/app/dev/components/page.tsx"]);
+  });
+});
+
+describe("the rings (DESIGN.md §8.2)", () => {
+  it("are never mirrored in right to left", () => {
+    const rings = read("src/components/decor/rings.tsx");
+    expect(rings).not.toMatch(/rtl:|scale-x|scaleX|transform=/);
   });
 });

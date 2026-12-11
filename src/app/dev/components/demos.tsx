@@ -56,7 +56,7 @@ function Caption({ children }: { children: React.ReactNode }) {
 }
 
 function Panel({ children }: { children: React.ReactNode }) {
-  return <div className="flex min-w-0 flex-col gap-3 rounded-md border border-line bg-surface p-4 shadow-md md:p-6">{children}</div>;
+  return <div className="flex min-w-0 flex-col gap-3 rounded-lg bg-surface p-4 ring-1 ring-line md:p-6">{children}</div>;
 }
 
 export function InteractiveDemos({ words }: { words: Words }) {
@@ -145,7 +145,7 @@ export function InteractiveDemos({ words }: { words: Words }) {
                     <li key={t}>
                       <a
                         href="#interactive"
-                        className="flex min-h-11 items-center rounded-sm px-3 text-base text-body hover:bg-surface-muted hover:text-heading"
+                        className="flex min-h-11 items-center rounded-md px-3 text-base text-body hover:bg-surface-muted hover:text-heading"
                       >
                         {t}
                       </a>
@@ -198,7 +198,7 @@ export function InteractiveDemos({ words }: { words: Words }) {
         </Panel>
 
         <Panel>
-          <Caption>Tabs</Caption>
+          <Caption>Tabs (pills): the active one is --color-selected</Caption>
           <Tabs defaultValue="0">
             <TabsList>
               {words.sectionTitles.map((t, i) => (
@@ -212,16 +212,6 @@ export function InteractiveDemos({ words }: { words: Words }) {
                 {t}
               </TabsContent>
             ))}
-          </Tabs>
-          <Caption>Tabs · line variant</Caption>
-          <Tabs defaultValue="0">
-            <TabsList variant="line">
-              {words.sectionTitles.map((t, i) => (
-                <TabsTrigger key={t} value={String(i)}>
-                  {t}
-                </TabsTrigger>
-              ))}
-            </TabsList>
           </Tabs>
         </Panel>
 
@@ -239,7 +229,7 @@ export function InteractiveDemos({ words }: { words: Words }) {
               <Switch checked={notify} onCheckedChange={setNotify} />
               {words.statusLabels.passed}
             </label>
-            <label className="flex min-h-11 items-center gap-3 text-base text-heading opacity-50">
+            <label className="flex min-h-11 items-center gap-3 text-base text-muted">
               <Switch disabled />
               {words.statusLabels.cancelled}
             </label>
@@ -257,5 +247,23 @@ export function InteractiveDemos({ words }: { words: Words }) {
       </div>
       <Toaster closeLabel={words.close} />
     </TooltipProvider>
+  );
+}
+
+/**
+ * A tab row as a section header shows it (DESIGN.md §7): real buttons in a tablist; the panels
+ * belong to the section (the board results in Phase 2A). Here the row alone.
+ */
+export function YearTabs({ label, tabs }: { label: string; tabs: string[] }) {
+  return (
+    <Tabs defaultValue="0">
+      <TabsList aria-label={label}>
+        {tabs.map((t, i) => (
+          <TabsTrigger key={t} value={String(i)}>
+            {t}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+    </Tabs>
   );
 }

@@ -5,7 +5,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto rounded-md border border-line bg-surface"
+      className="relative w-full overflow-x-auto rounded-lg border border-line bg-surface"
     >
       <table
         data-slot="table"
@@ -54,7 +54,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-line transition-colors hover:bg-surface-muted has-aria-expanded:bg-surface-muted aria-selected:bg-surface-muted aria-selected:shadow-[inset_3px_0_0_var(--color-primary)] data-[state=selected]:bg-surface-muted data-[state=selected]:shadow-[inset_3px_0_0_var(--color-primary)]",
+        "border-b border-line transition-colors hover:bg-surface-muted has-aria-expanded:bg-surface-muted aria-selected:bg-surface-muted aria-selected:shadow-[inset_3px_0_0_var(--color-primary)] data-[state=selected]:bg-surface-muted data-[state=selected]:shadow-[inset_3px_0_0_var(--color-primary)] rtl:aria-selected:shadow-[inset_-3px_0_0_var(--color-primary)] rtl:data-[state=selected]:shadow-[inset_-3px_0_0_var(--color-primary)]",
         className
       )}
       {...props}
@@ -67,7 +67,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-11 px-4 text-left align-middle text-xs font-semibold whitespace-nowrap text-heading [&:has([role=checkbox])]:pr-0",
+        "h-11 px-4 text-start align-middle text-xs font-semibold whitespace-nowrap text-heading [&:has([role=checkbox])]:pe-0",
         className
       )}
       {...props}
@@ -80,7 +80,7 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
     <td
       data-slot="table-cell"
       className={cn(
-        "h-14 px-4 py-2 align-middle whitespace-nowrap tabular-nums [&:has([role=checkbox])]:pr-0",
+        "h-14 px-4 py-2 align-middle whitespace-nowrap tabular-nums [&:has([role=checkbox])]:pe-0",
         className
       )}
       {...props}

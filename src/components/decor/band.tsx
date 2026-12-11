@@ -1,23 +1,28 @@
-import { StarPattern } from "@/components/decor/star-pattern"
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 type Props = {
-  as?: "header" | "section" | "footer" | "div" | "aside"
-  /** The star pattern behind the content (default on) */
-  pattern?: boolean
-  className?: string
-  children: React.ReactNode
-} & Omit<React.HTMLAttributes<HTMLElement>, "className" | "children">
+  as?: "header" | "section" | "footer" | "div" | "aside";
+  className?: string;
+  children: React.ReactNode;
+} & Omit<React.HTMLAttributes<HTMLElement>, "className" | "children">;
 
 /**
- * The dark band (DESIGN.md §8.1): public header and hero, admin sidebar, footer. White text,
- * and the `.band` class turns the focus ring white for everything inside.
+ * The dark band (DESIGN.md §8.1): the hero, the admission band, the footer, the admin sidebar.
+ * Flat --bg-dark: no gradient, no pattern. White text, and the `.band` class turns the focus
+ * ring white for everything inside.
  */
-export function Band({ as: Tag = "div", pattern = true, className, children, ...props }: Props) {
+export function Band({
+  as: Tag = "div",
+  className,
+  children,
+  ...props
+}: Props) {
   return (
-    <Tag className={cn("band relative isolate overflow-hidden bg-band text-inverse", className)} {...props}>
-      {pattern && <StarPattern />}
+    <Tag
+      className={cn("band relative isolate bg-band text-inverse", className)}
+      {...props}
+    >
       {children}
     </Tag>
-  )
+  );
 }

@@ -15,13 +15,13 @@ function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   )
 }
 
-// 20px circle with a 44px tap area, field border, primary dot when chosen.
+// 20px circle with a 44px tap area, field border, a --color-selected ring and dot when chosen.
 function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
   return (
     <RadioPrimitive.Root
       data-slot="radio-group-item"
       className={cn(
-        "group/radio-group-item peer relative flex aspect-square size-5 shrink-0 rounded-full border border-field bg-surface transition-colors after:absolute after:-inset-3 hover:border-body disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-error data-checked:border-primary",
+        "group/radio-group-item peer relative flex aspect-square size-5 shrink-0 rounded-full border border-field bg-surface transition-colors after:absolute after:-inset-3 hover:border-body disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-invalid:border-error data-checked:border-selected",
         className
       )}
       {...props}
@@ -30,7 +30,7 @@ function RadioGroupItem({ className, ...props }: RadioPrimitive.Root.Props) {
         data-slot="radio-group-indicator"
         className="flex size-full items-center justify-center"
       >
-        <span className="size-2.5 rounded-full bg-primary" />
+        <span className="size-2.5 rounded-full bg-selected" />
       </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
   )

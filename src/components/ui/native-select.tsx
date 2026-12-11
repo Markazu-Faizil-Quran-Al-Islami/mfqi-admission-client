@@ -15,7 +15,7 @@ function NativeSelect({ className, children, ...props }: React.ComponentProps<"s
         className={cn(
           fieldControl,
           // While the empty first option is chosen the text is muted, so the select does not look answered.
-          "h-12 appearance-none pr-11 has-[option[value='']:checked]:text-muted [&_option]:text-heading",
+          "h-12 appearance-none pe-11 has-[option[value='']:checked]:text-muted [&_option]:text-body",
           className
         )}
         {...props}
@@ -24,7 +24,7 @@ function NativeSelect({ className, children, ...props }: React.ComponentProps<"s
       </select>
       <ChevronDownIcon
         aria-hidden
-        className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted"
+        className="pointer-events-none absolute top-1/2 end-3 size-5 -translate-y-1/2 text-muted"
       />
     </span>
   )

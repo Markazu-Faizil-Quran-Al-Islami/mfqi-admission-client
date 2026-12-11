@@ -1,0 +1,6330 @@
+{
+ "lang": "ar",
+ "dir": "rtl",
+ "title": "مركز فيض القرآن الإسلامي دكا | مؤسسة رائدة لإعداد الحفاظ والعلماء العالميين",
+ "description": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা — ২০১৪ সালে প্রতিষ্ঠিত, হিফজ, কিতাব (দাওরায়ে হাদীস), আদব ও ইফতা বিভাগ। ৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬।",
+ "blocks": [
+  {
+   "tag": "div",
+   "class": "topbar",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container topbar-inner",
+     "children": [
+      {
+       "tag": "div",
+       "class": "topbar-left",
+       "children": [
+        {
+         "tag": "a",
+         "href": "tel:+8801777754011",
+         "text": "📞 01777-754011"
+        },
+        {
+         "tag": "a",
+         "class": "hide-sm",
+         "href": "tel:+8801612222026",
+         "text": "📞 01612-222026"
+        },
+        {
+         "tag": "a",
+         "href": "mailto:mfqi.dhaka@gmail.com",
+         "text": "✉️ mfqi.dhaka@gmail.com"
+        },
+        {
+         "tag": "span",
+         "class": "hide-md",
+         "text": "📍 ٦٧/١ هريرامبور، ميربور-١، دكا-١٢١٦، بنغلاديش"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "topbar-controls",
+       "children": [
+        {
+         "tag": "div",
+         "class": "lang-switch",
+         "aria-label": "Language",
+         "children": [
+          {
+           "tag": "button",
+           "class": "lang-btn",
+           "type": "button",
+           "data-lang": "bn",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/flags/bd.svg"
+            },
+            {
+             "tag": "span",
+             "text": "বাংলা"
+            }
+           ]
+          },
+          {
+           "tag": "button",
+           "class": "lang-btn active",
+           "type": "button",
+           "data-lang": "ar",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/flags/sa.svg"
+            },
+            {
+             "tag": "span",
+             "text": "العربية"
+            }
+           ]
+          },
+          {
+           "tag": "button",
+           "class": "lang-btn",
+           "type": "button",
+           "data-lang": "en",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/flags/gb.svg"
+            },
+            {
+             "tag": "span",
+             "text": "EN"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "id": "themeBtn",
+         "class": "theme-btn",
+         "title": "Light / Dark Theme",
+         "type": "button",
+         "aria-label": "Toggle theme",
+         "children": [
+          {
+           "tag": "span",
+           "id": "themeIcon",
+           "class": "t-icon",
+           "text": "🌙"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "topbar-social hide-sm",
+         "children": [
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/AlFayezMedia",
+           "aria-label": "Facebook Page",
+           "target": "_blank",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia",
+           "aria-label": "YouTube",
+           "target": "_blank",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "header",
+   "id": "header",
+   "class": "header",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container nav-wrap",
+     "children": [
+      {
+       "tag": "a",
+       "class": "brand",
+       "href": "#home",
+       "children": [
+        {
+         "tag": "img",
+         "class": "brand-logo",
+         "src": "images/logo.jpg",
+         "alt": "মারকাযু ফয়জিল কুরআন লোগো"
+        },
+        {
+         "tag": "span",
+         "class": "brand-text",
+         "children": [
+          {
+           "tag": "strong",
+           "text": "مركز فيض القرآن"
+          },
+          {
+           "tag": "small",
+           "text": "الإسلامي دكا"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "button",
+       "id": "menuBtn",
+       "class": "menu-btn",
+       "aria-label": "মেনু"
+      },
+      {
+       "tag": "nav",
+       "id": "nav",
+       "class": "nav",
+       "children": [
+        {
+         "tag": "a",
+         "class": "active",
+         "href": "#home",
+         "text": "الرئيسية"
+        },
+        {
+         "tag": "a",
+         "href": "#about",
+         "text": "عن المركز"
+        },
+        {
+         "tag": "a",
+         "href": "#departments",
+         "text": "الأقسام"
+        },
+        {
+         "tag": "a",
+         "href": "#achievements",
+         "text": "الإنجازات"
+        },
+        {
+         "tag": "a",
+         "href": "#media",
+         "text": "الإعلام"
+        },
+        {
+         "tag": "a",
+         "href": "#gallery",
+         "text": "المعرض"
+        },
+        {
+         "tag": "a",
+         "href": "#admission",
+         "text": "القبول"
+        },
+        {
+         "tag": "a",
+         "class": "nav-cta",
+         "href": "#contact",
+         "text": "اتصل بنا"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "home",
+   "class": "hero",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container hero-grid",
+     "children": [
+      {
+       "tag": "div",
+       "class": "hero-text",
+       "children": [
+        {
+         "tag": "h1",
+         "text": "مركز فيض القرآن",
+         "children": [
+          {
+           "tag": "span",
+           "text": "الإسلامي دكا"
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "class": "hero-sub",
+         "text": "مؤسسة موثوقة لإعداد الحفاظ والعلماء بمستوى عالمي."
+        },
+        {
+         "tag": "div",
+         "class": "hero-actions",
+         "children": [
+          {
+           "tag": "a",
+           "class": "btn btn-gold",
+           "href": "#achievements",
+           "text": "🏆 الإنجازات العالمية"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-ghost",
+           "href": "#media",
+           "text": "▶ تلاوات القرآن"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-ghost",
+           "href": "#admission",
+           "text": "منهج القبول"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "hero-visual",
+       "children": [
+        {
+         "tag": "div",
+         "class": "logo-ring",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/logo.jpg",
+           "alt": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "float-badge b1",
+         "text": "🏆",
+         "children": [
+          {
+           "tag": "b",
+           "text": "أكثر من ٦ دول"
+          },
+          {
+           "tag": "small",
+           "text": "المركز الأول عالمياً"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "float-badge b2",
+         "text": "🎓",
+         "children": [
+          {
+           "tag": "b",
+           "text": "٩٨ متفوقاً"
+          },
+          {
+           "tag": "small",
+           "text": "وفاق وهيئة ٢٠٢٦"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "div",
+   "class": "container top-showcase",
+   "children": [
+    {
+     "tag": "div",
+     "class": "champ-ribbon",
+     "children": [
+      {
+       "tag": "div",
+       "class": "champ-lead",
+       "children": [
+        {
+         "tag": "span",
+         "class": "champ-crown",
+         "text": "🏆"
+        },
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "strong",
+           "text": "فخر بنغلاديش في المحافل الدولية"
+          },
+          {
+           "tag": "small",
+           "text": "إنجازاتنا في المسابقات الدولية لحفظ القرآن الكريم"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "champ-flags",
+       "children": [
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/sa.svg"
+          },
+          {
+           "tag": "span",
+           "text": "السعودية"
+          },
+          {
+           "tag": "b",
+           "text": "الأول"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/ae.svg"
+          },
+          {
+           "tag": "span",
+           "text": "دبي"
+          },
+          {
+           "tag": "b",
+           "text": "الأول"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/ir.svg"
+          },
+          {
+           "tag": "span",
+           "text": "إيران"
+          },
+          {
+           "tag": "b",
+           "text": "الأول"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/tr.svg"
+          },
+          {
+           "tag": "span",
+           "text": "تركيا"
+          },
+          {
+           "tag": "b",
+           "text": "الأول"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/kw.svg"
+          },
+          {
+           "tag": "span",
+           "text": "الكويت"
+          },
+          {
+           "tag": "b",
+           "text": "الأول"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/my.svg"
+          },
+          {
+           "tag": "span",
+           "text": "ماليزيا"
+          },
+          {
+           "tag": "b",
+           "text": "الأول"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/gb.svg"
+          },
+          {
+           "tag": "span",
+           "text": "بريطانيا"
+          },
+          {
+           "tag": "b",
+           "text": "الثالث"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "board-results",
+     "class": "board-box top-board",
+     "children": [
+      {
+       "tag": "div",
+       "class": "board-head",
+       "children": [
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "🎓 الامتحانات المركزية"
+          },
+          {
+           "tag": "h3",
+           "text": "تفوقنا في هيئة وفاق المدارس والهيئة العليا"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "year-tabs",
+         "children": [
+          {
+           "tag": "button",
+           "class": "ytab active",
+           "data-year": "2026",
+           "text": "٢٠٢٦ (وفاق ٤٩)"
+          },
+          {
+           "tag": "button",
+           "class": "ytab",
+           "data-year": "2025",
+           "text": "٢٠٢٥ (وفاق ٤٨)"
+          },
+          {
+           "tag": "button",
+           "class": "ytab",
+           "data-year": "2024",
+           "text": "٢٠٢٤ (وفاق ٤٧)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "board-2026",
+       "class": "board-panel active",
+       "children": [
+        {
+         "tag": "div",
+         "class": "board-kpis",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "٢١٩ طالباً"
+            },
+            {
+             "tag": "span",
+             "text": "إجمالي المتقدمين (وفاق والهيئة)"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "١٩٠ طالباً"
+            },
+            {
+             "tag": "span",
+             "text": "تقدير ممتاز"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "٩٨ طالباً"
+            },
+            {
+             "tag": "span",
+             "text": "قائمة الشرف المركزية"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "board-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "دورة الحديث (الهيئة ٩)"
+            },
+            {
+             "tag": "span",
+             "text": "عدنان أحمد (السادس)، عارف الرحمن (١٩) · ١٤ ممتاز، ٩ جيد جداً، ٢ جيد من أصل ٢٥"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "شرح الوقاية (وفاق ٤٩)"
+            },
+            {
+             "tag": "span",
+             "text": "لبيب مسرور (المركز الأول)، عمر فاروق (الثالث) — ١٧ في قائمة الشرف"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "الكافية (وفاق ٤٩)"
+            },
+            {
+             "tag": "span",
+             "text": "نبيل نعمان (المركز الأول) — ٤ في قائمة الشرف"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "الابتدائية (وفاق ٤٩)"
+            },
+            {
+             "tag": "span",
+             "text": "نعمان (الرابع)، صيام أحمد (الخامس) — ٢٥ في قائمة الشرف"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "نحو مير (وفاق ٤٩)"
+            },
+            {
+             "tag": "span",
+             "text": "١٥ طالباً في قائمة الشرف"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "المشكاة (وفاق ٤٩)"
+            },
+            {
+             "tag": "span",
+             "text": "طالب واحد في قائمة الشرف"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "قسم التحفيظ (وفاق ٤٩)"
+            },
+            {
+             "tag": "span",
+             "text": "الأول (١)، الثاني (١١)، الثالث (٢٢) — إجمالي ٣٤ متفوقاً"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "board-2025",
+       "class": "board-panel",
+       "children": [
+        {
+         "tag": "div",
+         "class": "board-kpis",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "الأول في شرح الوقاية"
+            },
+            {
+             "tag": "span",
+             "text": "نعمة الله رضوان"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "الأول في الكافية"
+            },
+            {
+             "tag": "span",
+             "text": "لبيب مسرور"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "الهيئة (دورة الحديث)"
+            },
+            {
+             "tag": "span",
+             "text": "٦ ممتاز من ٢٢ · المركز ٢٩"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "board-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "وفاق المدارس ٤٨ (٢٠٢٥)"
+            },
+            {
+             "tag": "span",
+             "text": "المركز الأول في شرح الوقاية والكافية مع نتائج مشرفة"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "الهيئة العليا ٨"
+            },
+            {
+             "tag": "span",
+             "text": "٢٢ متقدماً · ٦ ممتاز · ١٤ جيد جداً · ٢ جيد · مركز ٢٩ في الشرف"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "board-2024",
+       "class": "board-panel",
+       "children": [
+        {
+         "tag": "div",
+         "class": "board-kpis",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "١٣٣ طالباً"
+            },
+            {
+             "tag": "span",
+             "text": "إجمالي المتقدمين"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "٢٢ طالباً"
+            },
+            {
+             "tag": "span",
+             "text": "قائمة شرف قسم الكتب"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "٣٩ طالباً"
+            },
+            {
+             "tag": "span",
+             "text": "قائمة شرف قسم التحفيظ"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "board-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "قسم الكتب (٢٢ طالباً)"
+            },
+            {
+             "tag": "span",
+             "text": "المشكاة ٦ · شرح الوقاية ٤ · نحو مير ١٢"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "قسم التحفيظ (٣٩ طالباً)"
+            },
+            {
+             "tag": "span",
+             "text": "المركز الأول ١٢ · الثاني ١٤ · الثالث ١٣"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "div",
+   "class": "container",
+   "children": [
+    {
+     "tag": "div",
+     "class": "ticker",
+     "children": [
+      {
+       "tag": "span",
+       "class": "ticker-label",
+       "text": "📢 آخر الأخبار"
+      },
+      {
+       "tag": "div",
+       "class": "ticker-track",
+       "children": [
+        {
+         "tag": "div",
+         "class": "ticker-items",
+         "children": [
+          {
+           "tag": "span",
+           "text": "🥇 المركز الأول في مسابقة ماليزيا الدولية الـ٦٦ للقرآن ٢٠٢٦ — الحافظ احتشام الحق هيرا"
+          },
+          {
+           "tag": "span",
+           "text": "🥉 المركز الثالث في مسابقة بريطانيا الدولية لحفظ القرآن ٢٠٢٦ — الحافظ الشيخ سعد محمد نور"
+          },
+          {
+           "tag": "span",
+           "text": "🎓 امتحانات وفاق ٤٩ والهيئة ٢٠٢٦: ١٩٠ ممتاز و٩٨ في قائمة الشرف من أصل ٢١٩ (الأول في شرح الوقاية والكافية)"
+          },
+          {
+           "tag": "span",
+           "text": "🕋 تكريم الأساتذة: إرسال المعلمين الذين أتموا ٥ سنوات خدمة إلى العمرة على نفقة المركز"
+          },
+          {
+           "tag": "span",
+           "text": "📝 للاستفسار عن القبول: 01720-107288 (التحفيظ) · 01612-222026 (الكتب)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "about",
+   "class": "section",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "about-grid",
+       "children": [
+        {
+         "tag": "div",
+         "class": "about-media reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "banner-box",
+           "children": [
+            {
+             "tag": "img",
+             "class": "about-banner",
+             "src": "images/yt-banner.jpg",
+             "alt": "আল ফায়েজ মিডিয়া ব্যানার"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "about-cards",
+           "children": [
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "كاميرات مراقبة"
+              },
+              {
+               "tag": "small",
+               "text": "مراقبة كاملة للمركز بالكاميرات على مدار الساعة"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "وفاق والهيئة العليا"
+              },
+              {
+               "tag": "small",
+               "text": "معتمد لدى مجالس المدارس الأهلية ببنغلاديش"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "اتحاد الطلاب"
+              },
+              {
+               "tag": "small",
+               "text": "اتحاد طلاب الفيض والمسابقات السنوية"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic gold-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "تكريم المعلمين"
+              },
+              {
+               "tag": "small",
+               "text": "رحلة عمرة على نفقة المركز بعد ٥ سنوات خدمة"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "about-text reveal",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow",
+           "text": "نبذة عنا"
+          },
+          {
+           "tag": "h2",
+           "text": "اثنا عشر عاماً في خدمة القرآن الكريم"
+          },
+          {
+           "tag": "p",
+           "text": "مؤسسة تعليمية إسلامية رائدة تقع في هريرامبور، ميربور-١، دكا. أسسها فضيلة المفتي مرتضى حسن فيضي معصوم عام ٢٠١٤م، وخلال اثني عشر عاماً فقط اشتهر المركز في الداخل والخارج كـ .",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "مركز فيض القرآن الإسلامي دكا"
+            },
+            {
+             "tag": "em",
+             "text": "«مصنع الحفاظ العالميين»"
+            }
+           ]
+          },
+          {
+           "tag": "p",
+           "text": "يضم المركز أقسام الناظرة وتحفيظ القرآن الكريم، وقسم الكتب الدراسية من المرحلة الابتدائية حتى دورة الحديث (التكميل)، إضافة إلى قسمي الأدب العربي والإفتاء، مع تصدر طلابه سنوياً قوائم الشرف في امتحانات وفاق المدارس والهيئة العليا."
+          },
+          {
+           "tag": "div",
+           "class": "mission",
+           "children": [
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "رسالتنا",
+               "children": [
+                {
+                 "tag": "span",
+                 "class": "sm-ic",
+                 "children": [
+                  {
+                   "tag": "svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "p",
+               "text": "إعداد حفاظ وعلماء بمستوى عالمي يجمعون بين إتقان التلاوة والحفظ والرسوخ في العلم الشرعي."
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "رؤيتنا",
+               "children": [
+                {
+                 "tag": "span",
+                 "class": "sm-ic",
+                 "children": [
+                  {
+                   "tag": "svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "p",
+               "text": "بناء جيل مثالي متسلح بالعلم والعمل والأخلاق لقيادة الأمة وخدمة الدين."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "leaders-strip full reveal",
+       "children": [
+        {
+         "tag": "h4",
+         "text": "الإدارة العليا ورؤساء الأقسام",
+         "children": [
+          {
+           "tag": "span",
+           "class": "sm-ic",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "leaders-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "المفتي مرتضى حسن فيضي معصوم"
+            },
+            {
+             "tag": "span",
+             "text": "المؤسس والمدير العام وشيخ الحديث"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "الحافظ الشيخ القارئ عبد الله المأمون"
+            },
+            {
+             "tag": "span",
+             "text": "نائب المدير ورئيس قسم التحفيظ"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "المفتي حسين أحمد رحماني"
+            },
+            {
+             "tag": "span",
+             "text": "ناظم دار الإقامة والشؤون السكنية"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "class": "section pillars-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "منهجنا التربوي"
+        },
+        {
+         "tag": "h2",
+         "text": "كيف نصنع الحفاظ العالميين؟"
+        },
+        {
+         "tag": "p",
+         "text": "خمس ركائز أساسية من حوارات المدير المؤسس في وسائل الإعلام"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "pillars-grid",
+       "children": [
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "٠١"
+          },
+          {
+           "tag": "h4",
+           "text": "الجهد الثلاثي"
+          },
+          {
+           "tag": "p",
+           "text": "تكاتف الطالب والمعلم والمؤسسة في انضباط واجتهاد متواصل."
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "٠٢"
+          },
+          {
+           "tag": "h4",
+           "text": "تفاني المعلمين"
+          },
+          {
+           "tag": "p",
+           "text": "متابعة فردية مستمرة وتضحية بالوقت والراحة في سبيل إتقان الطلاب."
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "٠٣"
+          },
+          {
+           "tag": "h4",
+           "text": "الحفظ والتربية"
+          },
+          {
+           "tag": "p",
+           "text": "الجمع بين إتقان الحفظ وبناء الشخصية العلمية والأخلاقية المتكاملة."
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "٠٤"
+          },
+          {
+           "tag": "h4",
+           "text": "تعدد المهارات"
+          },
+          {
+           "tag": "p",
+           "text": "حسن الصوت والمتشابهات والخطابة بالعربية والبنغالية والأردية والإنجليزية."
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "٠٥"
+          },
+          {
+           "tag": "h4",
+           "text": "الإخلاص والتوكل"
+          },
+          {
+           "tag": "p",
+           "text": "غرس محبة القرآن والدعاء الصادق والتوكل التام على الله تعالى."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "founder",
+   "class": "section founder",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container founder-grid",
+     "children": [
+      {
+       "tag": "div",
+       "class": "founder-photo reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "photo-frame",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/founder-cover.jpg",
+           "alt": "মুফতি মুরতাজা হাসান ফয়েজী মাসুম"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "founder-text reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow light",
+         "text": "المؤسس والمدير العام"
+        },
+        {
+         "tag": "h2",
+         "text": "المفتي مرتضى حسن فيضي معصوم"
+        },
+        {
+         "tag": "ul",
+         "class": "roles",
+         "children": [
+          {
+           "tag": "li",
+           "text": "المؤسس والمدير العام وشيخ الحديث — مركز فيض القرآن الإسلامي دكا",
+           "children": [
+            {
+             "tag": "span",
+             "text": "🕌"
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "text": "خطيب — مسجد جمعية غلشان الجامع، غلشان-٢، دكا",
+           "children": [
+            {
+             "tag": "span",
+             "text": "🎙️"
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "text": "مدير وشيخ الحديث — الجامعة الإسلامية إمداد العلوم باجنيباري، سافار",
+           "children": [
+            {
+             "tag": "span",
+             "text": "🏛️"
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "text": "التواصل الشخصي: ·",
+           "children": [
+            {
+             "tag": "span",
+             "text": "📞"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801671516025",
+             "text": "+880 1671-516025"
+            },
+            {
+             "tag": "a",
+             "href": "mailto:masummfqi@gmail.com",
+             "text": "masummfqi@gmail.com"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "book-card",
+         "children": [
+          {
+           "tag": "img",
+           "class": "book-cover",
+           "src": "images/khutubate-foyezi.jpg",
+           "alt": "খুতুবাতে ফয়েজী"
+          },
+          {
+           "tag": "div",
+           "class": "book-info",
+           "children": [
+            {
+             "tag": "span",
+             "class": "book-tag",
+             "text": "مؤلفات مطبوعة"
+            },
+            {
+             "tag": "h4",
+             "text": "خطبات فيضي (خطب الجمعة، ١–٤ مجلدات)"
+            },
+            {
+             "tag": "p",
+             "text": "الناشر: مكتبة الأزهر ودار التكبير"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "book-links",
+           "children": [
+            {
+             "tag": "a",
+             "href": "https://www.wafilife.com",
+             "target": "_blank",
+             "text": "Wafilife"
+            },
+            {
+             "tag": "a",
+             "href": "https://www.rokomari.com",
+             "target": "_blank",
+             "text": "Rokomari"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "text": "بفضل إشرافه الدؤوب وقيادته الحكيمة، أصبح مركز فيض القرآن من أبرز المعاهد القرآنية في بنغلاديش، حيث يحصد طلابه المراكز الأولى في المسابقات العالمية عاماً بعد عام."
+        },
+        {
+         "tag": "blockquote",
+         "text": "«اللهم تقبلني خادماً لدينك.»"
+        },
+        {
+         "tag": "div",
+         "class": "founder-btns",
+         "children": [
+          {
+           "tag": "a",
+           "class": "btn btn-yt sm",
+           "href": "https://www.youtube.com/@gsjmasjid",
+           "target": "_blank",
+           "text": "▶ خطب الجمعة (@gsjmasjid)"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-gold sm",
+           "href": "https://www.facebook.com/MurtajaMasum",
+           "target": "_blank",
+           "text": "صفحة فيسبوك (+90K)"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-ghost sm",
+           "href": "https://www.facebook.com/murtajahasan.masumfayzi",
+           "target": "_blank",
+           "text": "الحساب الشخصي (+70K)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "class": "container bayan-wrap reveal",
+     "children": [
+      {
+       "tag": "div",
+       "class": "bayan-head",
+       "children": [
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "مسجد جمعية غلشان الجامع"
+          },
+          {
+           "tag": "h3",
+           "text": "🎙️ خطب الجمعة ودروس فضيلة المدير"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "btn btn-gold sm",
+         "href": "https://www.youtube.com/@gsjmasjid/videos",
+         "target": "_blank",
+         "text": "تصفح جميع الدروس (+٧٩٩ فيديو) ←"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "bayan-grid",
+       "children": [
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=TdqQuWzdsJo",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-TdqQuWzdsJo.jpg",
+             "alt": "জুমআর বাংলা আলোচনা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "٠٤ ديسمبر ٢٠٢٦"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "خطبة الجمعة — مسجد جمعية غلشان الجامع"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=psf3hiUdPK4",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-psf3hiUdPK4.jpg",
+             "alt": "নামাজের গুরুত্ব ও ফযীলত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "٥.١ ألف مشاهدة"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "أهمية الصلاة وفضائلها — درس جمعة خاص"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=Buu5l1mCUWI",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-Buu5l1mCUWI.jpg",
+             "alt": "নফল রোজা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "٣ آلاف مشاهدة"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "صيام النوافل: ست من شوال وتسع ذي الحجة"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=28_trW_Vonc",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-28_trW_Vonc.jpg",
+             "alt": "রামাদান তাকওয়া প্রশিক্ষণের মাস"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "٢.٦ ألف مشاهدة"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "رمضان شهر التدريب على التقوى (الجزء ١)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "achievements",
+   "class": "section achievements",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head light reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow light",
+         "text": "الريادة العالمية"
+        },
+        {
+         "tag": "h2",
+         "text": "🌍 الإنجازات الدولية"
+        },
+        {
+         "tag": "p",
+         "text": "انتصارات طلابنا في المسابقات الدولية لحفظ القرآن الكريم حول العالم"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "ach-toolbar reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "mode-switch",
+         "children": [
+          {
+           "tag": "button",
+           "class": "mode-btn active",
+           "data-mode": "rank",
+           "text": "🏆 حسب المركز (الأول · الثالث · تكريم)"
+          },
+          {
+           "tag": "button",
+           "class": "mode-btn",
+           "data-mode": "country",
+           "text": "🌍 حسب الدولة (١٠ دول)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "rankFilters",
+       "class": "filter-bar reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "pill active",
+         "data-rank": "all",
+         "text": "جميع الإنجازات الدولية"
+        },
+        {
+         "tag": "button",
+         "class": "pill pill-gold",
+         "data-rank": "1",
+         "text": "🥇 المركز الأول — أبطال العالم"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-rank": "3",
+         "text": "🥉 المركز الثالث"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-rank": "0",
+         "text": "⭐ تكريم خاص وتمثيل دولي"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "countryFilters",
+       "class": "filter-bar hidden reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "pill active",
+         "data-country": "all",
+         "text": "🌍 جميع الدول (١٠)"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "saudi",
+         "text": "السعودية",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/sa.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "dubai",
+         "text": "دبي",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/ae.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "iran",
+         "text": "إيران",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/ir.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "turkey",
+         "text": "تركيا",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/tr.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "kuwait",
+         "text": "الكويت",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/kw.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "malaysia",
+         "text": "ماليزيا",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/my.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "uk",
+         "text": "بريطانيا",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/gb.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "algeria",
+         "text": "الجزائر",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/dz.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "libya",
+         "text": "ليبيا",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/ly.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "egypt",
+         "text": "مصر",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/eg.svg"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "intlContainer",
+       "children": [
+        {
+         "tag": "div",
+         "class": "group-block rank-1",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥇 المركز الأول — أبطال العالم في المسابقات الدولية"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "٨ إنجازات"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=fID5jz8klvo",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-fID5jz8klvo.jpg",
+                 "alt": "الحافظ احتشام الحق هيرا"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "ماليزيا",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/my.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ احتشام الحق هيرا"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة ماليزيا الدولية الـ٦٦ للقرآن الكريم (فرع الحفظ) — أكتوبر ٢٠٢٦"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "سلهت · المركز الأول مناصفة بين ٣٨ دولة بدرجة ٩٧ · الجائزة: ٤٠ ألف رينغيت وعمرة وسبيكة ذهب."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=fID5jz8klvo",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=BIui81AMG8I",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-BIui81AMG8I.jpg",
+                 "alt": "الحافظ أنس محفوظ"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "الكويت",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/kw.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ أنس محفوظ"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة الكويت الدولية الـ١٣ لحفظ القرآن (فئة صغار الحفاظ) — نوفمبر ٢٠٢٤"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "غوبالغنج (١٢ عاماً) · الأول بين ٧٤ دولة — فوز تاريخي لبنغلاديش بعد ١٣ عاماً."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=BIui81AMG8I",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=wQaxUpE_8dk",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-wQaxUpE_8dk.jpg",
+                 "alt": "الحافظ معاذ محمود"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "تركيا",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/tr.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ معاذ محمود"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة تركيا الدولية الـ٩ لحفظ القرآن الكريم — أكتوبر ٢٠٢٤"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "تشاندبور (١٨ عاماً) · الأول بين ١٢٣ دولة · تسلّم الجائزة من الرئيس أردوغان."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=wQaxUpE_8dk",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=hRxgcDPtPig",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-hRxgcDPtPig.jpg",
+                 "alt": "الحافظ معاذ محمود"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "السعودية",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/sa.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ معاذ محمود"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة الملك عبدالعزيز الدولية الـ٤٤، مكة المكرمة — أغسطس ٢٠٢٤"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "الأول في فرع ١٥ جزءاً بالمسجد الحرام · الأول في تصفيات بيت المكرم وقائمة شرف وفاق ٤٦."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=hRxgcDPtPig",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=NMwLpfLOP3c",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-NMwLpfLOP3c.jpg",
+                 "alt": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "دبي",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/ae.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "جائزة دبي الدولية للقرآن الكريم الـ٢٦ — أبريل ٢٠٢٣"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "تانغايل · بطل العالم وفائز بجائزة ٢٥٠ ألف درهم إماراتي."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=NMwLpfLOP3c",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=MSipbwuexuU",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-MSipbwuexuU.jpg",
+                 "alt": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "إيران",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/ir.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة إيران الدولية الـ٣٨ لحفظ القرآن، طهران — مارس ٢٠٢٢"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "المركز الأول عالمياً في سن الثالثة عشرة، بداية سلسلة الإنجازات الدولية."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=MSipbwuexuU",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1232912449021393",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-fazle-algeria.jpg",
+                 "alt": "الحافظ فضل ربي"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 الأول (تصفيات)"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "الجزائر",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/dz.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ فضل ربي"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة الجزائر الدولية للقرآن ٢٠٢٦ — الأول في التصفيات والخامس عالمياً"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "تصدر التصفيات الوطنية في بنغلاديش وحقق المركز الخامس في النهائيات الدولية بالجزائر."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1232912449021393",
+                 "target": "_blank",
+                 "text": "شاهد الإعلان الرسمي ←"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1029191339393506",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-fazle-malaysia.jpg",
+                 "alt": "الحافظ فضل ربي"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 الأول (تصفيات)"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "ماليزيا",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/my.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ فضل ربي"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة ماليزيا الدولية لحفظ القرآن ٢٠٢٥ (التصفيات الوطنية)"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "حقق المركز الأول على مستوى بنغلاديش للترشح للمسابقة الدولية."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1029191339393506",
+                 "target": "_blank",
+                 "text": "شاهد الإعلان الرسمي ←"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-3",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥉 المركز الثالث — المسابقات الدولية"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "٢ إنجازات"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=ielDLvWBkcU",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-ielDLvWBkcU.jpg",
+                 "alt": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 المركز الثالث"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "السعودية",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/sa.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة الملك عبدالعزيز الدولية الـ٤٢، مكة المكرمة — سبتمبر ٢٠٢٢"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "الثالث بين ١٥٣ متسابقاً من ١١١ دولة · الجائزة: ١٠٠ ألف ريال سعودي وتكريم رسمي."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=ielDLvWBkcU",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=sN5dtxSjJ3g",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-sN5dtxSjJ3g.jpg",
+                 "alt": "الحافظ الشيخ سعد محمد نور"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 المركز الثالث"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "بريطانيا",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/gb.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ الشيخ سعد محمد نور"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة حبيب القرآن الدولية في بريطانيا، بولتون — أغسطس ٢٠٢٦"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "الثالث في الفئة A2 بين ١١٠ متسابقين في مسجد زكريا الجامع ببولتون · قسم الكتب."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=sN5dtxSjJ3g",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-0",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "⭐ تكريم خاص وتمثيل دولي مشرف"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "٣ إنجازات"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=Op66x4JJSWM",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-Op66x4JJSWM.jpg",
+                 "alt": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r0",
+                 "text": "⭐ السابع وأصغر حافظ"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "ليبيا",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/ly.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة ليبيا الدولية الـ١٠ لحفظ القرآن، بنغازي — مايو ٢٠٢٢"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "المركز السابع عالمياً وتكريم خاص كأصغر متسابق في البطولة."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=Op66x4JJSWM",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/AlFayezMedia",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "div",
+                 "class": "ach-crest",
+                 "children": [
+                  {
+                   "tag": "div",
+                   "class": "crest-flags",
+                   "children": [
+                    {
+                     "tag": "img",
+                     "class": "cf-lg",
+                     "src": "images/flags/eg.svg"
+                    },
+                    {
+                     "tag": "img",
+                     "class": "cf-logo",
+                     "src": "images/logo.jpg"
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "span",
+                   "text": "مسابقة مصر الدولية للقرآن الكريم ٢٠١٩"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r0",
+                 "text": "⭐ ممثل بنغلاديش"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "مصر",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/eg.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ فضل ربي"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة مصر الدولية لحفظ القرآن الكريم — ٢٠١٩"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "مثل بنغلاديش رسمياً في المسابقة الدولية بجمهورية مصر العربية."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/AlFayezMedia",
+                 "target": "_blank",
+                 "text": "شاهد الإعلان الرسمي ←"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1419592207020082",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-makkah-46th.jpg",
+                 "alt": "الحافظ نور الدين زكريا ومحمود الحسن أشرفي"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r0",
+                 "text": "⭐ خريجو المركز"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "السعودية",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/sa.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ نور الدين زكريا ومحمود الحسن أشرفي"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة الملك عبدالعزيز الدولية الـ٤٦، مكة المكرمة — ٢٠٢٦"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "خريجو المركز الفائزون بالمركز الأول في ١٥ جزءاً (نور الدين) والثالث في ٣٠ جزءاً (محمود الحسن)."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1419592207020082",
+                 "target": "_blank",
+                 "text": "شاهد الإعلان الرسمي ←"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "ach-footer reveal",
+       "children": [
+        {
+         "tag": "a",
+         "class": "btn btn-gold",
+         "href": "https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI",
+         "target": "_blank",
+         "text": "▶ قائمة تشغيل المسابقات الدولية الكاملة (١٥ فيديو)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "national",
+   "class": "section national-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "التفوق الوطني"
+        },
+        {
+         "tag": "h2",
+         "text": "الإنجازات الوطنية",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-lg",
+           "src": "images/flags/bd.svg"
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "text": "حصد المراكز الأولى والثانية والثالثة في أبرز المسابقات التلفزيونية والوطنية في بنغلاديش"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "natFilters",
+       "class": "filter-bar nat-filters reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "pill active",
+         "data-nrank": "all",
+         "text": "جميع الإنجازات الوطنية"
+        },
+        {
+         "tag": "button",
+         "class": "pill pill-gold",
+         "data-nrank": "1",
+         "text": "🥇 المركز الأول"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-nrank": "2",
+         "text": "🥈 المركز الثاني"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-nrank": "3",
+         "text": "🥉 المركز الثالث"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "natContainer",
+       "children": [
+        {
+         "tag": "div",
+         "class": "group-block rank-1",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥇 المركز الأول — أبطال المسابقات الوطنية"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "٤ إنجازات"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=DIf1Jl5WZ8c",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-DIf1Jl5WZ8c.jpg",
+                 "alt": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "بنغلاديش (وطني)",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ صالح أحمد تكريم"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة قناة Banglavision «نور القرآن» — ٢٠٢٠"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "تُوج بطلاً وطنياً في النهائي الكبير ٢٠٢٠ قبل انطلاقته العالمية."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=DIf1Jl5WZ8c",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=986490333663607",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-asadullah-abir.jpg",
+                 "alt": "الحافظ أسد الله عبير"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "بنغلاديش (وطني)",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ أسد الله عبير"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة السفارة السعودية في دكا لحفظ القرآن — ٢٠٢٤"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "حصل على رحلة عمرة برعاية وزارة الشؤون الإسلامية السعودية."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=986490333663607",
+                 "target": "_blank",
+                 "text": "شاهد الإعلان الرسمي ←"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "الحافظ احتشام الحق هيرا"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "بنغلاديش (وطني)",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ احتشام الحق هيرا"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة قناة RTV الرمضانية لحفظ القرآن — ٢٠٢٦"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "حصل على المركز الأول في المسابقة التلفزيونية الوطنية."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "شاهد الإعلان الرسمي ←"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "الحافظ جميل بن نوح"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 المركز الأول"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "بنغلاديش (وطني)",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ جميل بن نوح"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة قناة Channel 24 الرمضانية لحفظ القرآن — ٢٠٢٦"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "تُوج بالمركز الأول في مسابقة رمضان ٢٠٢٦ التلفزيونية."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "شاهد الإعلان الرسمي ←"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-2",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥈 المركز الثاني — الوصافة الوطنية"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "٢ إنجازات"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=pavVd20txZo",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-pavVd20txZo.jpg",
+                 "alt": "الحافظ فضل ربي"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r2",
+                 "text": "🥈 المركز الثاني"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "بنغلاديش (وطني)",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ فضل ربي"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة قناة Banglavision «نور القرآن» — ٢٠١٩"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "حقق المركز الثاني على مستوى البلاد."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=pavVd20txZo",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "الحافظ تحميد شودري"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r2",
+                 "text": "🥈 المركز الثاني"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "بنغلاديش (وطني)",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ تحميد شودري"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة تلفزيون بنغلاديش (BTV) الرمضانية — ٢٠٢٦"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "حقق المركز الثاني في المسابقة التلفزيونية الوطنية."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "شاهد الإعلان الرسمي ←"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-3",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥉 المركز الثالث — المسابقات الوطنية"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "٢ إنجازات"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=1cGWIsq3Pfg",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-1cGWIsq3Pfg.jpg",
+                 "alt": "الحافظ أنس محفوظ"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 المركز الثالث"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "بنغلاديش (وطني)",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ أنس محفوظ"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة قناة NTV «PHP نور القرآن»"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "حقق المركز الثالث وطنياً قبل فوزه بالمركز الأول عالمياً في الكويت."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=1cGWIsq3Pfg",
+                 "target": "_blank",
+                 "text": "▶ شاهد فيديو التلاوة"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "الحافظ تنوير حسن"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 المركز الثالث"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "بنغلاديش (وطني)",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "الحافظ تنوير حسن"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "مسابقة قناة Banglavision الرمضانية — ٢٠٢٦"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "حقق المركز الثالث في المسابقة التلفزيونية الوطنية."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "شاهد الإعلان الرسمي ←"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "nat-highlight reveal",
+       "children": [
+        {
+         "tag": "span",
+         "text": "📺"
+        },
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "b",
+           "text": "٢١ متأهلاً للنهائيات الكبرى في مسابقات رمضان ٢٠٢٥ التلفزيونية!"
+          },
+          {
+           "tag": "small",
+           "text": "BTV (٨) · Channel 24 (٤) · RTV (٣) · NTV (٢) · GTV (٢) · Banglavision (١) · DBC (١)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "press",
+   "class": "section press-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "التغطية الإعلامية والتكريم الرسمي"
+        },
+        {
+         "tag": "h2",
+         "text": "مركز فيض القرآن في وسائل الإعلام"
+        },
+        {
+         "tag": "p",
+         "text": "تغطيات خاصة في كبرى الصحف والقنوات التلفزيونية واستقبالات رسمية لأبطالنا"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "press-logos reveal",
+       "children": [
+        {
+         "tag": "span",
+         "text": "بروثوم ألو"
+        },
+        {
+         "tag": "span",
+         "text": "كالر كونثو"
+        },
+        {
+         "tag": "span",
+         "text": "جوجانتور"
+        },
+        {
+         "tag": "span",
+         "text": "دكا بوست"
+        },
+        {
+         "tag": "span",
+         "text": "إنقلاب اليومية"
+        },
+        {
+         "tag": "span",
+         "text": "ديش روبانتور"
+        },
+        {
+         "tag": "span",
+         "text": "ذا ديلي ستار"
+        },
+        {
+         "tag": "span",
+         "text": "آور إسلام ٢٤"
+        },
+        {
+         "tag": "span",
+         "text": "سونالي نيوز"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "press-grid",
+       "children": [
+        {
+         "tag": "a",
+         "class": "press-video reveal",
+         "href": "https://www.youtube.com/watch?v=QCo1MWQ1MJ4",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-QCo1MWQ1MJ4.jpg",
+             "alt": "কালের কণ্ঠ প্রতিবেদন"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "كالر كونثو"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "pv-body",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "المدرسة الدكاوية المعروفة بأنها «مهد الحفاظ العالميين»"
+            },
+            {
+             "tag": "p",
+             "text": "تقرير خاص حول منهجية المركز وإنجازاته العالمية"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "press-video reveal",
+         "href": "https://www.youtube.com/watch?v=7z9VfqYWhIo",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-7z9VfqYWhIo.jpg",
+             "alt": "সোনালী নিউজ সাক্ষাৎকার"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "سونالي نيوز"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "pv-body",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "كيف يُصنع الحفاظ العالميون؟ المدير المؤسس يكشف السر"
+            },
+            {
+             "tag": "p",
+             "text": "مقابلة خاصة مع المفتي مرتضى حسن فيضي معصوم"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "state-card reveal",
+         "children": [
+          {
+           "tag": "h4",
+           "text": "🏛️ الاستقبالات الرسمية والوطنية"
+          },
+          {
+           "tag": "ul",
+           "children": [
+            {
+             "tag": "li",
+             "text": "تكريم رسمي لحفاظ المركز الأبطال",
+             "children": [
+              {
+               "tag": "b",
+               "text": "استقبال رئيس الجمهورية في القصر الرئاسي:"
+              }
+             ]
+            },
+            {
+             "tag": "li",
+             "text": "تصدر التصفيات الوطنية في بيت المكرم والتمثيل الرسمي",
+             "children": [
+              {
+               "tag": "b",
+               "text": "وزارة الشؤون الدينية والمؤسسة الإسلامية:"
+              }
+             ]
+            },
+            {
+             "tag": "li",
+             "text": "مواكب حافلات مكشوفة في مطار حضرة شاه جلال الدولي",
+             "children": [
+              {
+               "tag": "b",
+               "text": "استقبالات المطار الحاشدة:"
+              }
+             ]
+            },
+            {
+             "tag": "li",
+             "text": "Banglavision و NTV و RTV و Channel 24 و BTV و Maasranga و GTV و DBC",
+             "children": [
+              {
+               "tag": "b",
+               "text": "القنوات التلفزيونية الوطنية:"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "departments",
+   "class": "section section-soft",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "البرامج التعليمية"
+        },
+        {
+         "tag": "h2",
+         "text": "الأقسام الدراسية"
+        },
+        {
+         "tag": "p",
+         "text": "منظومة تعليمية متكاملة من الناظرة والتحفيظ حتى دورة الحديث والأدب العربي والإفتاء"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "dept-grid",
+       "children": [
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "٠١"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "قسم التحفيظ والناظرة"
+          },
+          {
+           "tag": "p",
+           "text": "حفظ متقن بالتجويد وحسن الصوت والمتشابهات وتدريب خاص على نظام الأسئلة للمسابقات الدولية بإشراف نخبة الحفاظ."
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801720107288",
+           "text": "📞 01720-107288 · 01777-754011"
+          }
+         ]
+        },
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "٠٢"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "قسم الكتب الدراسية"
+          },
+          {
+           "tag": "p",
+           "text": "من الابتدائية حتى دورة الحديث (التكميل) وفق مناهج وفاق المدارس في النحو والصرف والفقه والتفسير والحديث، مع الخطابة بأربع لغات."
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801612222026",
+           "text": "📞 01612-222026"
+          }
+         ]
+        },
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "٠٣"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "قسم الأدب العربي"
+          },
+          {
+           "tag": "p",
+           "text": "التخصص في اللغة العربية وآدابها والإنشاء والخطابة والترجمة لإعداد علماء متمكنين."
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801612222026",
+           "text": "📞 01612-222026"
+          }
+         ]
+        },
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "٠٤"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "قسم الإفتاء"
+          },
+          {
+           "tag": "p",
+           "text": "تخصص عالٍ في الفقه الإسلامي وأصول الإفتاء والبحث الشرعي لخريجي دورة الحديث."
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801612222026",
+           "text": "📞 01612-222026"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "media",
+   "class": "section section-soft",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "الفايز ميديا (@AlFayezMedia)"
+        },
+        {
+         "tag": "h2",
+         "text": "مكتبة الفيديو والتلاوات القرآنية"
+        },
+        {
+         "tag": "p",
+         "text": "أكثر من ٤٤١ فيديو و١٧٤ مليون مشاهدة على قناتنا الرسمية — اضغط للمشاهدة"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "playlists-box reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "pl-label",
+         "text": "📂 ١٣ قائمة تشغيل رسمية:"
+        },
+        {
+         "tag": "div",
+         "class": "pl-chips",
+         "children": [
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI",
+           "target": "_blank",
+           "text": "المسابقات الدولية للقرآن"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "الحافظ صالح أحمد تكريم"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "حفل دستار الفضيلة وختم البخاري"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "المسابقة السنوية"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "تلاوات حسن الصوت"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "تلاوات المتشابهات"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "تلاوات الأسئلة والأجوبة"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "القراءات"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "الخطب العربية"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "الخطب الإنجليزية"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "الخطب البنغالية والأردية"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "الأناشيد الإسلامية"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "الحافظ ولايت أحمد"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "video-tabs reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "vtab active",
+         "data-cat": "all",
+         "text": "الكل (٢٤)"
+        },
+        {
+         "tag": "button",
+         "class": "vtab",
+         "data-cat": "tilawat",
+         "text": "تلاوات مشهورة"
+        },
+        {
+         "tag": "button",
+         "class": "vtab",
+         "data-cat": "intl",
+         "text": "مسابقات دولية"
+        },
+        {
+         "tag": "button",
+         "class": "vtab",
+         "data-cat": "event",
+         "text": "حفلات ودروس وأناشيد"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "videoGrid",
+       "class": "video-grid",
+       "children": [
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=pnHquhM3Dlg",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-pnHquhM3Dlg.jpg",
+             "alt": "সূরা মুলক তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৬.২ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "سورة الملك بصوت عذب — الحافظ صالح أحمد تكريم"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=07V2PwddiOE",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-07V2PwddiOE.jpg",
+             "alt": "সূরা ইয়াসীন"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "২ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "سورة يس — الحافظ صالح أحمد تكريم"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=HGi2NU33h_4",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-HGi2NU33h_4.jpg",
+             "alt": "সূরা আর রহমান"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "১.৯ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "سورة الرحمن كاملة — البطل العالمي تكريم"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=nGCnSqvzWmw",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-nGCnSqvzWmw.jpg",
+             "alt": "সূরা ওয়াকিয়াহ"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "১.৫ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "سورة الواقعة بتلاوة خاشعة — تكريم"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=COXR-lihPMM",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-COXR-lihPMM.jpg",
+             "alt": "সূরা ফাতিহা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "১.২ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة مؤثرة — سورة الفاتحة"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=meXbtXtchsc",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-meXbtXtchsc.jpg",
+             "alt": "নামাজের ১০টি ছোট সূরা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৮০ লক্ষ ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "عشر سور قصار للصلاة — صالح أحمد تكريم"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=Yylgg_nzxHM",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-Yylgg_nzxHM.jpg",
+             "alt": "সূরা বাকারার শেষ ৩ আয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৭২ লক্ষ ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "خواتيم سورة البقرة — البطل العالمي تكريم"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=nX7df0XmKzs",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-nX7df0XmKzs.jpg",
+             "alt": "সূরা হাশরের শেষ ৩ আয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৬৮ লক্ষ ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "أواخر سورة الحشر — تلاوة تريح القلوب"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=fID5jz8klvo",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-fID5jz8klvo.jpg",
+             "alt": "মালয়েশিয়া ২০২৬ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "মালয়েশিয়া ২০২৬ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/my.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة بطل ماليزيا الحافظ احتشام الحق هيرا"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=wQaxUpE_8dk",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-wQaxUpE_8dk.jpg",
+             "alt": "তুরস্ক ২০২৪ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "তুরস্ক ২০২৪ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/tr.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة الفائز بالمركز الأول في تركيا الحافظ معاذ محمود"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=BIui81AMG8I",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-BIui81AMG8I.jpg",
+             "alt": "কুয়েত ২০২৪ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "কুয়েত ২০২৪ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/kw.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة الفائز بالمركز الأول في الكويت الحافظ أنس محفوظ"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=NMwLpfLOP3c",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-NMwLpfLOP3c.jpg",
+             "alt": "দুবাই ২০২৩ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "দুবাই ২০২৩ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/ae.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة تكريم في جائزة دبي الدولية للقرآن ٢٠٢٣"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=sN5dtxSjJ3g",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-sN5dtxSjJ3g.jpg",
+             "alt": "যুক্তরাজ্য ২০২৬ ৩য়"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "যুক্তরাজ্য ২০২৬ · ৩য়",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/gb.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة الحافظ سعد نور في مسابقة بريطانيا الدولية"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=c1FRw1NwLY0",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-c1FRw1NwLY0.jpg",
+             "alt": "দস্তারে ফজিলত ২০২৬"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "অনুষ্ঠান ২০২৬"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "حفل دستار الفضيلة لخريجي دورة الحديث والأدب والإفتاء والتحفيظ"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=c1WaC2ap21c",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-c1WaC2ap21c.jpg",
+             "alt": "আরবি বক্তৃতা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "আরবি বক্তৃতা"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "خطبة باللغة العربية — الحافظ صالح أحمد تكريم"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=PEjr5pSKH5s",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-PEjr5pSKH5s.jpg",
+             "alt": "সময়ের সেরা নাশিদ"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "নাশিদ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "أجمل نشيد إسلامي — مركز فيض القرآن"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=EarpS6F2zmQ",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-EarpS6F2zmQ.jpg",
+             "alt": "বিমানবন্দরে হিরার সংবর্ধনা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "সংবর্ধনা ২০২৬",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/my.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "استقبال حافل في المطار للبطل الحافظ احتشام الحق هيرا"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=MjqxbOivBeA",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-MjqxbOivBeA.jpg",
+             "alt": "হিরার হুসনে সওত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "হুসনে সওত"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة حسن صوت للبطل العالمي الحافظ احتشام الحق هيرا"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=pGB99lmJERs",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-pGB99lmJERs.jpg",
+             "alt": "মুয়াজ মাহমুদ তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "বিশ্বজয়ী মুয়াজ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة خاشعة للبطل العالمي الحافظ معاذ محمود"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=53M6PJwu1es",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-53M6PJwu1es.jpg",
+             "alt": "প্রশ্নোত্তর পর্বে তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "প্রশ্নোত্তর পর্ব"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة رائعة في فقرة الأسئلة والأجوبة"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=v2szge44SfY",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-v2szge44SfY.jpg",
+             "alt": "হুসনে সওত তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "হুসনে সওত"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "تلاوة عذبة بحسن الصوت — مركز فيض القرآن"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=I6hbn2VgSnk",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-I6hbn2VgSnk.jpg",
+             "alt": "বুখারী শরীফের দরস"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "খতমে বুখারী ২০২৬"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "درس صحيح البخاري للعلامة مأمون الحق — مركز فيض القرآن"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=WnI1NcD8FkA",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-WnI1NcD8FkA.jpg",
+             "alt": "খালিদ সাইফুল্লাহ আইয়ুবী"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "বিশেষ বক্তব্য"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "كلمة الشيخ خالد سيف الله أيوبي عن مركز فيض القرآن"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=4zsEm2kUPrM",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-4zsEm2kUPrM.jpg",
+             "alt": "ইশকে রাসূল নাশিদ"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "নতুন নাত"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "نشيد وقصيدة في مدح النبي ﷺ"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "media-cta reveal",
+       "children": [
+        {
+         "tag": "a",
+         "class": "social-card yt",
+         "href": "https://www.youtube.com/@AlFayezMedia",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "svg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "اشترك في يوتيوب"
+            },
+            {
+             "tag": "small",
+             "text": "@AlFayezMedia · 691K مشترك · 441 فيديو"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "social-card fb",
+         "href": "https://www.facebook.com/AlFayezMedia",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "svg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "تابعنا على فيسبوك"
+            },
+            {
+             "tag": "small",
+             "text": "181K متابع · تقييم ١٠٠٪"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "social-card partner",
+         "href": "https://www.youtube.com/@papreeholyquran/featured",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "svg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "القناة الشريكة: Papree Holy Quran"
+            },
+            {
+             "tag": "small",
+             "text": "@papreeholyquran · تلاوات مشتركة"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "gallery",
+   "class": "section gallery-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "لحظات خالدة"
+        },
+        {
+         "tag": "h2",
+         "text": "📸 معرض صور المركز والفعاليات"
+        },
+        {
+         "tag": "p",
+         "text": "مكتب المركز، مؤتمرات ختم البخاري ودستار الفضيلة، حفلات التكريم، واستقبالات الأبطال في المطار (اضغط على أي صورة للتكبير)"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "galleryGrid",
+       "class": "gallery-grid",
+       "children": [
+        {
+         "tag": "figure",
+         "class": "g-item wide reveal",
+         "data-idx": "0",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/office-umrah.jpg",
+           "alt": "মাদরাসার অফিস রুম"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "مكتب المركز والأساتذة الكرام"
+            },
+            {
+             "tag": "span",
+             "text": "خزانة الجوائز ولوحة نتائج وفاق وتوديع الأساتذة لرحلة العمرة"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item wide reveal",
+         "data-idx": "1",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/airport-muaz.jpg",
+           "alt": "ছাদখোলা বাসে সংবর্ধনা"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "استقبال تاريخي بالحافلة المكشوفة"
+            },
+            {
+             "tag": "span",
+             "text": "استقبال بطل تركيا ومكة الحافظ معاذ محمود في المطار"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "2",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/airport-hira-1.jpg",
+           "alt": "মালয়েশিয়া বিশ্বজয়ী হিরা"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "استقبال بطل ماليزيا الحافظ هيرا"
+            },
+            {
+             "tag": "span",
+             "text": "مؤتمر صحفي في مطار دكا برفقة المدير المؤسس"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "3",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/conference-crowd.jpg",
+           "alt": "আন্তর্জাতিক ইসলামী মহাসম্মেলন"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "مؤتمر ختم البخاري ودستار الفضيلة"
+            },
+            {
+             "tag": "span",
+             "text": "المؤتمر الإسلامي الدولي الكبير في ساحة غولارتيك"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "4",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/stage-award-1.jpg",
+           "alt": "পুরস্কার বিতরণী"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "مسابقة حفظ القرآن ٢٠٢٦"
+            },
+            {
+             "tag": "span",
+             "text": "تسليم دروع التكريم والجوائز للطلاب المتفوقين"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "5",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/stage-award-2.jpg",
+           "alt": "সম্মাননা ও চেক প্রদান"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "حفل توزيع الجوائز والشيكات"
+            },
+            {
+             "tag": "span",
+             "text": "مع الأساتذة وضيوف الشرف على المنصة"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "6",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/airport-hira-2.jpg",
+           "alt": "বিমানবন্দরে অভ্যর্থনা"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "استقبال حار في المطار"
+            },
+            {
+             "tag": "span",
+             "text": "بحضور الأساتذة والطلاب والإعلاميين"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "7",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/conference-stage.jpg",
+           "alt": "মহাসম্মেলনের মঞ্চ"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "منصة المؤتمر السنوي"
+            },
+            {
+             "tag": "span",
+             "text": "كبار العلماء في حفل ختم البخاري ودستار الفضيلة"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "8",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/conference-scholar.jpg",
+           "alt": "আমন্ত্রিত আলেম"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "ضيف شرف من كبار العلماء"
+            },
+            {
+             "tag": "span",
+             "text": "المؤتمر الإسلامي الدولي بمركز فيض القرآن"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "9",
+         "children": [
+          {
+           "tag": "img",
+           "class": "top",
+           "src": "images/gallery/finale-2026.jpg",
+           "alt": "গ্র্যান্ড ফিনালে ২০২৬"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "النهائي الكبير ٢٠٢٦"
+            },
+            {
+             "tag": "span",
+             "text": "تسلم درع التكريم في مسابقة التلاوة"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "div",
+   "id": "lightbox",
+   "class": "lightbox",
+   "children": [
+    {
+     "tag": "button",
+     "id": "lbClose",
+     "class": "lb-close",
+     "aria-label": "বন্ধ করুন",
+     "text": "✕"
+    },
+    {
+     "tag": "button",
+     "id": "lbPrev",
+     "class": "lb-nav lb-prev",
+     "aria-label": "আগের ছবি",
+     "text": "‹"
+    },
+    {
+     "tag": "div",
+     "class": "lb-body",
+     "children": [
+      {
+       "tag": "img",
+       "id": "lbImg"
+      },
+      {
+       "tag": "p",
+       "id": "lbCap"
+      }
+     ]
+    },
+    {
+     "tag": "button",
+     "id": "lbNext",
+     "class": "lb-nav lb-next",
+     "aria-label": "পরের ছবি",
+     "text": "›"
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "admission",
+   "class": "section admission-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "admission",
+       "children": [
+        {
+         "tag": "div",
+         "class": "reveal",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "دليل القبول"
+          },
+          {
+           "tag": "h2",
+           "text": "امتحان القبول واللوائح"
+          },
+          {
+           "tag": "p",
+           "text": "يُفتح باب القبول في بداية كل عام دراسي (شهر شوال) عبر امتحان قبول لمقاعد محدودة، مع تقديم إعفاءات وتسهيلات مالية خاصة للطلاب المتفوقين والمجتهدين وطلاب مجموعة المسابقات."
+          },
+          {
+           "tag": "div",
+           "class": "req-box",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "📋 المستندات المطلوبة للقبول"
+            },
+            {
+             "tag": "ul",
+             "children": [
+              {
+               "tag": "li",
+               "text": "صورتان شخصيتان ملونتان حديثتان"
+              },
+              {
+               "tag": "li",
+               "text": "صورة شهادة الميلاد أو البطاقة الوطنية للطالب"
+              },
+              {
+               "tag": "li",
+               "text": "صورة البطاقة الوطنية لولي الأمر"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "req-box",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "🚌 عنوان الوصول"
+            },
+            {
+             "tag": "p",
+             "text": "النزول في ميربور-١ أو غابتولي ثم التوجه جنوب غرب مركز شرطة دار السلام ونصب الشهداء إلى .",
+             "children": [
+              {
+               "tag": "strong",
+               "text": "٦٧/١ هريرامبور"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "phone-box reveal",
+         "children": [
+          {
+           "tag": "h3",
+           "text": "📞 أرقام التواصل حسب القسم"
+          },
+          {
+           "tag": "div",
+           "class": "phone-row",
+           "children": [
+            {
+             "tag": "span",
+             "text": "قسم التحفيظ والناظرة"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801720107288",
+             "text": "01720-107288"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801777754011",
+             "text": "01777-754011"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "phone-row",
+           "children": [
+            {
+             "tag": "span",
+             "text": "أقسام الكتب والأدب والإفتاء"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801612222026",
+             "text": "01612-222026"
+            }
+           ]
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-wa",
+           "href": "https://wa.me/8801777754011",
+           "target": "_blank",
+           "text": "تواصل عبر واتساب"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "syllabus reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "syl-head",
+         "children": [
+          {
+           "tag": "h3",
+           "text": "📚 منهج امتحان القبول حسب الأقسام والصفوف"
+          },
+          {
+           "tag": "button",
+           "id": "toggleSyl",
+           "class": "btn btn-gold sm",
+           "text": "إخفاء المنهج ▴"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "id": "sylGrid",
+         "class": "syl-grid",
+         "children": [
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "قسم الإفتاء"
+            },
+            {
+             "tag": "span",
+             "text": "تحريري: الهداية ج٣، نور الأنوار (كتاب الله). شفهي: عام."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "قسم الأدب العربي"
+            },
+            {
+             "tag": "span",
+             "text": "شمائل الترمذي، دروس علاجية، القراءة الراشدة ج٣، إنشاء عربي وبنغالي."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "التكميل (دورة الحديث)"
+            },
+            {
+             "tag": "span",
+             "text": "مشكاة المصابيح ج١، الهداية ج٣."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "الفضيلة السنة الثانية (المشكاة)"
+            },
+            {
+             "tag": "span",
+             "text": "تفسير الجلالين ج١، الهداية ج١."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "الفضيلة السنة الأولى (الجلالين)"
+            },
+            {
+             "tag": "span",
+             "text": "شرح الوقاية ج١، نور الأنوار (كتاب الله)."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "الثانوية العليا (شرح الوقاية)"
+            },
+            {
+             "tag": "span",
+             "text": "الكافية، مختصر القدوري، أصول الشاشي."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "الثانوية الأولى (الكافية)"
+            },
+            {
+             "tag": "span",
+             "text": "هداية النحو، نور الإيضاح، علم الصيغة."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "المتوسطة-٣ (هداية النحو)"
+            },
+            {
+             "tag": "span",
+             "text": "نحو مير أو ما يعادله، علم الصرف، روضة الأدب."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "المتوسطة-٢ (نحو مير)"
+            },
+            {
+             "tag": "span",
+             "text": "ميزان الصرف، تعلم العربية ج٢ و٣، الفارسية."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "المتوسطة-١ (الميزان)"
+            },
+            {
+             "tag": "span",
+             "text": "تعلم العربية ج١ ونصف ج٢، مواد الصف الخامس، الأردية."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "الابتدائية"
+            },
+            {
+             "tag": "span",
+             "text": "حفظ القرآن أو الناظرة، والبنغالية والإنجليزية والحساب (مستوى الصف ٣–٤)."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "قسم التحفيظ والناظرة"
+            },
+            {
+             "tag": "span",
+             "text": "اجتياز اختبار في القدر المحفوظ أو المقروء سابقاً."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "support-faq",
+   "class": "section section-soft",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "lillah-box reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "lillah-text",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "صدقة جارية"
+          },
+          {
+           "tag": "h3",
+           "text": "🤲 صندوق الزكاة والإنفاق على طلاب العلم (لله بوردينغ)"
+          },
+          {
+           "tag": "p",
+           "text": "يُعنى بتوفير الطعام والسكن والتعليم للأيتام والطلاب المحتاجين والمتفوقين، وتُصرف أموال الزكاة والصدقات وفق الضوابط الشرعية (التمليك).",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "صندوق لله بوردينغ والفقراء"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "lillah-cta",
+         "children": [
+          {
+           "tag": "p",
+           "text": "يرجى التأكد من الحساب البنكي أو أرقام bKash/Nagad الرسمية قبل إرسال التبرعات أو الزكاة:"
+          },
+          {
+           "tag": "div",
+           "class": "lillah-btns",
+           "children": [
+            {
+             "tag": "a",
+             "class": "btn btn-gold sm",
+             "href": "tel:+8801777754011",
+             "text": "📞 01777-754011"
+            },
+            {
+             "tag": "a",
+             "class": "btn btn-ghost sm",
+             "href": "https://wa.me/8801777754011?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%B2%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9%20%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%82%20%E0%A6%93%20%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A4%20%E0%A6%AB%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4",
+             "target": "_blank",
+             "text": "استفسر عبر واتساب"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "faq-wrap",
+       "children": [
+        {
+         "tag": "div",
+         "class": "section-head reveal",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow",
+           "text": "الأسئلة الشائعة"
+          },
+          {
+           "tag": "h2",
+           "text": "الأسئلة الشائعة لأولياء الأمور"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "faq-list reveal",
+         "children": [
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "هل يتوفر سكن داخلي وأمن في المركز؟"
+            },
+            {
+             "tag": "p",
+             "text": "نعم، يتوفر نظام الإقامة الداخلية والخارجية، والمركز مراقب بالكامل بالكاميرات بإشراف دائم من ناظم دار الإقامة والأساتذة."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "متى تُعقد امتحانات القبول وما المستندات المطلوبة؟"
+            },
+            {
+             "tag": "p",
+             "text": "تُعقد في شهر شوال بداية كل عام دراسي، ويُطلب صورتان شخصيتان وشهادة الميلاد وبطاقة ولي الأمر."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "كيف يمكن معرفة رسوم القبول والمصاريف الشهرية؟"
+            },
+            {
+             "tag": "p",
+             "text": "تختلف الرسوم حسب القسم ونظام الإقامة. يرجى التواصل على 01720-107288 / 01777-754011 (التحفيظ) أو 01612-222026 (الكتب)."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "هل توجد إعفاءات مالية للمتفوقين والمحتاجين؟"
+            },
+            {
+             "tag": "p",
+             "text": "نعم، توجد تسهيلات خاصة للمتفوقين والمجتهدين وطلاب مجموعة المسابقات، إضافة إلى صندوق لله بوردينغ للأيتام والمحتاجين."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "كيف يتم إعداد الطلاب للمسابقات الدولية؟"
+            },
+            {
+             "tag": "p",
+             "text": "يخضع الطلاب لتدريب مكثف في التجويد وحسن الصوت والمتشابهات ونظام الأسئلة بإشراف نخبة القراء والحفاظ."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "ما الأنشطة الخاصة في شهر رمضان المبارك؟"
+            },
+            {
+             "tag": "p",
+             "text": "يؤم حفاظ المركز المصلين في التراويح وختم القرآن في مساجد البلاد، ويشاركون في كبرى المسابقات التلفزيونية الرمضانية."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "contact",
+   "class": "section",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "اتصل بنا"
+        },
+        {
+         "tag": "h2",
+         "text": "تواصل معنا"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "contact-grid",
+       "children": [
+        {
+         "tag": "div",
+         "class": "contact-info reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "info-item",
+           "children": [
+            {
+             "tag": "span",
+             "class": "info-icon",
+             "children": [
+              {
+               "tag": "svg"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "العنوان"
+              },
+              {
+               "tag": "p",
+               "text": "٦٧/١ هريرامبور، بجوار نصب الشهداء ومركز شرطة دار السلام، ميربور-١، دكا-١٢١٦"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "info-item",
+           "children": [
+            {
+             "tag": "span",
+             "class": "info-icon",
+             "children": [
+              {
+               "tag": "svg"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "الهاتف"
+              },
+              {
+               "tag": "p",
+               "text": "· ·",
+               "children": [
+                {
+                 "tag": "a",
+                 "href": "tel:+8801777754011",
+                 "text": "01777-754011"
+                },
+                {
+                 "tag": "a",
+                 "href": "tel:+8801720107288",
+                 "text": "01720-107288"
+                },
+                {
+                 "tag": "a",
+                 "href": "tel:+8801612222026",
+                 "text": "01612-222026"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "info-item",
+           "children": [
+            {
+             "tag": "span",
+             "class": "info-icon",
+             "children": [
+              {
+               "tag": "svg"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "البريد الإلكتروني"
+              },
+              {
+               "tag": "p",
+               "children": [
+                {
+                 "tag": "a",
+                 "href": "mailto:mfqi.dhaka@gmail.com",
+                 "text": "mfqi.dhaka@gmail.com"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "form",
+           "id": "contactForm",
+           "class": "contact-form",
+           "children": [
+            {
+             "tag": "div",
+             "class": "row",
+             "children": [
+              {
+               "tag": "input",
+               "placeholder": "الاسم الكامل",
+               "name": "name",
+               "type": "text"
+              },
+              {
+               "tag": "input",
+               "placeholder": "رقم الهاتف",
+               "name": "phone",
+               "type": "tel"
+              }
+             ]
+            },
+            {
+             "tag": "textarea",
+             "placeholder": "اكتب رسالتك هنا",
+             "name": "message"
+            },
+            {
+             "tag": "button",
+             "class": "btn btn-gold",
+             "type": "submit",
+             "text": "إرسال عبر واتساب"
+            },
+            {
+             "tag": "p",
+             "id": "formNote",
+             "class": "form-note"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "map reveal",
+         "children": [
+          {
+           "tag": "iframe",
+           "src": "https://maps.google.com/maps?q=Harirampur%2C%20Mirpur-1%2C%20Dhaka%201216&z=15&output=embed",
+           "title": "মাদরাসার অবস্থান"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "footer",
+   "class": "footer",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container footer-grid",
+     "children": [
+      {
+       "tag": "div",
+       "children": [
+        {
+         "tag": "div",
+         "class": "footer-brand",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/logo.jpg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "مركز فيض القرآن"
+            },
+            {
+             "tag": "small",
+             "text": "الإسلامي دكا"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "text": "مؤسسة موثوقة لإعداد الحفاظ والعلماء بمستوى عالمي. تأسس عام ٢٠١٤م."
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "children": [
+        {
+         "tag": "h4",
+         "text": "روابط سريعة"
+        },
+        {
+         "tag": "a",
+         "href": "#about",
+         "text": "عن المركز"
+        },
+        {
+         "tag": "a",
+         "href": "#achievements",
+         "text": "الإنجازات العالمية"
+        },
+        {
+         "tag": "a",
+         "href": "#departments",
+         "text": "الأقسام والنتائج"
+        },
+        {
+         "tag": "a",
+         "href": "#media",
+         "text": "مكتبة يوتيوب"
+        },
+        {
+         "tag": "a",
+         "href": "#admission",
+         "text": "القبول والمنهج"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "children": [
+        {
+         "tag": "h4",
+         "text": "التواصل"
+        },
+        {
+         "tag": "p",
+         "text": "٦٧/١ هريرامبور، ميربور-١، دكا-١٢١٦"
+        },
+        {
+         "tag": "p",
+         "text": "التحفيظ: 01720-107288 · 01777-754011"
+        },
+        {
+         "tag": "p",
+         "text": "الكتب: 01612-222026 · البريد: mfqi.dhaka@gmail.com"
+        },
+        {
+         "tag": "div",
+         "class": "f-social",
+         "children": [
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/markazufaizilquran",
+           "target": "_blank",
+           "text": "صفحة المركز"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/AlFayezMedia",
+           "target": "_blank",
+           "text": "الفايز ميديا"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia",
+           "target": "_blank",
+           "text": "يوتيوب"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/MurtajaMasum",
+           "target": "_blank",
+           "text": "صفحة المدير"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "class": "footer-bottom",
+     "text": "© مركز فيض القرآن الإسلامي دكا · جميع الحقوق محفوظة",
+     "children": [
+      {
+       "tag": "span",
+       "id": "year",
+       "text": "٢٠٢٦"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "a",
+   "id": "toTop",
+   "class": "to-top",
+   "href": "#home",
+   "aria-label": "উপরে যান",
+   "text": "↑"
+  }
+ ]
+}

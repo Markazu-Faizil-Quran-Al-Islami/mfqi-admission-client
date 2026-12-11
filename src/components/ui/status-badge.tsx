@@ -30,16 +30,18 @@ export const STATUS_LOOK: Record<DisplayStatus, Look> = {
   passed: { variant: "success", icon: CheckIcon },
   failed: { variant: "error", icon: XIcon },
   absent: { variant: "error", icon: UserXIcon },
-  admitted: { variant: "primary", icon: BadgeCheckIcon },
+  admitted: { variant: "action", icon: BadgeCheckIcon },
   cancelled: { variant: "muted", icon: BanIcon },
 }
 
 /**
- * DESIGN.md §7: where a family reads the result (/status and the result sheet), "failed" is
- * neutral: muted text on --bg-muted, the same icon and label. The admin keeps the error look.
+ * DESIGN.md §7: where a family reads the result (/status and the result sheet), "failed" and
+ * "absent" are neutral: muted text on --bg-muted, the same icon and label. The admin keeps
+ * the error look for both.
  */
 const FAMILY_LOOK: Partial<Record<DisplayStatus, Look>> = {
   failed: { variant: "muted", icon: XIcon },
+  absent: { variant: "muted", icon: UserXIcon },
 }
 
 type Props = {

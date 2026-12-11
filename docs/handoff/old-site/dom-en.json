@@ -1,0 +1,6330 @@
+{
+ "lang": "en",
+ "dir": "ltr",
+ "title": "Markazu Faizil Quran Al-Islami Dhaka | Premier Institution for World-Class Huffaz & Scholars",
+ "description": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা — ২০১৪ সালে প্রতিষ্ঠিত, হিফজ, কিতাব (দাওরায়ে হাদীস), আদব ও ইফতা বিভাগ। ৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬।",
+ "blocks": [
+  {
+   "tag": "div",
+   "class": "topbar",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container topbar-inner",
+     "children": [
+      {
+       "tag": "div",
+       "class": "topbar-left",
+       "children": [
+        {
+         "tag": "a",
+         "href": "tel:+8801777754011",
+         "text": "📞 01777-754011"
+        },
+        {
+         "tag": "a",
+         "class": "hide-sm",
+         "href": "tel:+8801612222026",
+         "text": "📞 01612-222026"
+        },
+        {
+         "tag": "a",
+         "href": "mailto:mfqi.dhaka@gmail.com",
+         "text": "✉️ mfqi.dhaka@gmail.com"
+        },
+        {
+         "tag": "span",
+         "class": "hide-md",
+         "text": "📍 67/1 Harirampur, Mirpur-1, Dhaka-1216"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "topbar-controls",
+       "children": [
+        {
+         "tag": "div",
+         "class": "lang-switch",
+         "aria-label": "Language",
+         "children": [
+          {
+           "tag": "button",
+           "class": "lang-btn",
+           "type": "button",
+           "data-lang": "bn",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/flags/bd.svg"
+            },
+            {
+             "tag": "span",
+             "text": "বাংলা"
+            }
+           ]
+          },
+          {
+           "tag": "button",
+           "class": "lang-btn",
+           "type": "button",
+           "data-lang": "ar",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/flags/sa.svg"
+            },
+            {
+             "tag": "span",
+             "text": "العربية"
+            }
+           ]
+          },
+          {
+           "tag": "button",
+           "class": "lang-btn active",
+           "type": "button",
+           "data-lang": "en",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/flags/gb.svg"
+            },
+            {
+             "tag": "span",
+             "text": "EN"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "id": "themeBtn",
+         "class": "theme-btn",
+         "title": "Light / Dark Theme",
+         "type": "button",
+         "aria-label": "Toggle theme",
+         "children": [
+          {
+           "tag": "span",
+           "id": "themeIcon",
+           "class": "t-icon",
+           "text": "🌙"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "topbar-social hide-sm",
+         "children": [
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/AlFayezMedia",
+           "aria-label": "Facebook Page",
+           "target": "_blank",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia",
+           "aria-label": "YouTube",
+           "target": "_blank",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "header",
+   "id": "header",
+   "class": "header",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container nav-wrap",
+     "children": [
+      {
+       "tag": "a",
+       "class": "brand",
+       "href": "#home",
+       "children": [
+        {
+         "tag": "img",
+         "class": "brand-logo",
+         "src": "images/logo.jpg",
+         "alt": "মারকাযু ফয়জিল কুরআন লোগো"
+        },
+        {
+         "tag": "span",
+         "class": "brand-text",
+         "children": [
+          {
+           "tag": "strong",
+           "text": "Markazu Faizil Quran"
+          },
+          {
+           "tag": "small",
+           "text": "Al-Islami Dhaka"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "button",
+       "id": "menuBtn",
+       "class": "menu-btn",
+       "aria-label": "মেনু"
+      },
+      {
+       "tag": "nav",
+       "id": "nav",
+       "class": "nav",
+       "children": [
+        {
+         "tag": "a",
+         "class": "active",
+         "href": "#home",
+         "text": "Home"
+        },
+        {
+         "tag": "a",
+         "href": "#about",
+         "text": "About"
+        },
+        {
+         "tag": "a",
+         "href": "#departments",
+         "text": "Departments"
+        },
+        {
+         "tag": "a",
+         "href": "#achievements",
+         "text": "Achievements"
+        },
+        {
+         "tag": "a",
+         "href": "#media",
+         "text": "Media"
+        },
+        {
+         "tag": "a",
+         "href": "#gallery",
+         "text": "Gallery"
+        },
+        {
+         "tag": "a",
+         "href": "#admission",
+         "text": "Admission"
+        },
+        {
+         "tag": "a",
+         "class": "nav-cta",
+         "href": "#contact",
+         "text": "Contact"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "home",
+   "class": "hero",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container hero-grid",
+     "children": [
+      {
+       "tag": "div",
+       "class": "hero-text",
+       "children": [
+        {
+         "tag": "h1",
+         "text": "Markazu Faizil Quran",
+         "children": [
+          {
+           "tag": "span",
+           "text": "Al-Islami Dhaka"
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "class": "hero-sub",
+         "text": "A trusted institution dedicated to nurturing world-class Huffaz and Islamic scholars."
+        },
+        {
+         "tag": "div",
+         "class": "hero-actions",
+         "children": [
+          {
+           "tag": "a",
+           "class": "btn btn-gold",
+           "href": "#achievements",
+           "text": "🏆 View Global Wins"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-ghost",
+           "href": "#media",
+           "text": "▶ Watch Recitations"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-ghost",
+           "href": "#admission",
+           "text": "Admission Syllabus"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "hero-visual",
+       "children": [
+        {
+         "tag": "div",
+         "class": "logo-ring",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/logo.jpg",
+           "alt": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "float-badge b1",
+         "text": "🏆",
+         "children": [
+          {
+           "tag": "b",
+           "text": "6+ Countries"
+          },
+          {
+           "tag": "small",
+           "text": "International 1st Place"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "float-badge b2",
+         "text": "🎓",
+         "children": [
+          {
+           "tag": "b",
+           "text": "98 Merit Ranks"
+          },
+          {
+           "tag": "small",
+           "text": "Befaq & Haiya 2026"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "div",
+   "class": "container top-showcase",
+   "children": [
+    {
+     "tag": "div",
+     "class": "champ-ribbon",
+     "children": [
+      {
+       "tag": "div",
+       "class": "champ-lead",
+       "children": [
+        {
+         "tag": "span",
+         "class": "champ-crown",
+         "text": "🏆"
+        },
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "strong",
+           "text": "Bangladesh's Pride on the World Stage"
+          },
+          {
+           "tag": "small",
+           "text": "Our achievements in International Hifzul Quran Competitions"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "champ-flags",
+       "children": [
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/sa.svg"
+          },
+          {
+           "tag": "span",
+           "text": "Saudi Arabia"
+          },
+          {
+           "tag": "b",
+           "text": "1st"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/ae.svg"
+          },
+          {
+           "tag": "span",
+           "text": "Dubai"
+          },
+          {
+           "tag": "b",
+           "text": "1st"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/ir.svg"
+          },
+          {
+           "tag": "span",
+           "text": "Iran"
+          },
+          {
+           "tag": "b",
+           "text": "1st"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/tr.svg"
+          },
+          {
+           "tag": "span",
+           "text": "Turkey"
+          },
+          {
+           "tag": "b",
+           "text": "1st"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/kw.svg"
+          },
+          {
+           "tag": "span",
+           "text": "Kuwait"
+          },
+          {
+           "tag": "b",
+           "text": "1st"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf gold",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/my.svg"
+          },
+          {
+           "tag": "span",
+           "text": "Malaysia"
+          },
+          {
+           "tag": "b",
+           "text": "1st"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "cf",
+         "href": "#achievements",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/flags/gb.svg"
+          },
+          {
+           "tag": "span",
+           "text": "UK"
+          },
+          {
+           "tag": "b",
+           "text": "3rd"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "id": "board-results",
+     "class": "board-box top-board",
+     "children": [
+      {
+       "tag": "div",
+       "class": "board-head",
+       "children": [
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "🎓 Central Board Examinations"
+          },
+          {
+           "tag": "h3",
+           "text": "Our Excellence in Befaq & Al-Haiatul Ulya"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "year-tabs",
+         "children": [
+          {
+           "tag": "button",
+           "class": "ytab active",
+           "data-year": "2026",
+           "text": "2026 (49th Befaq)"
+          },
+          {
+           "tag": "button",
+           "class": "ytab",
+           "data-year": "2025",
+           "text": "2025 (48th Befaq)"
+          },
+          {
+           "tag": "button",
+           "class": "ytab",
+           "data-year": "2024",
+           "text": "2024 (47th Befaq)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "board-2026",
+       "class": "board-panel active",
+       "children": [
+        {
+         "tag": "div",
+         "class": "board-kpis",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "219"
+            },
+            {
+             "tag": "span",
+             "text": "Total Examinees (Befaq & Haiya)"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "190"
+            },
+            {
+             "tag": "span",
+             "text": "Mumtaz (Star Distinction)"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "98"
+            },
+            {
+             "tag": "span",
+             "text": "National Merit List"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "board-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Dawra-e-Hadith (9th Haiya)"
+            },
+            {
+             "tag": "span",
+             "text": "Adnan Ahmad (6th), Arifur Rahman (19th) · 14 Mumtaz, 9 Jayyid Jiddan, 2 Jayyid out of 25"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Sharhe Bekaya (49th Befaq)"
+            },
+            {
+             "tag": "span",
+             "text": "Labib Masrur (1st Place), Omar Faruq (3rd Place) — 17 in Merit List"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Kafiya (49th Befaq)"
+            },
+            {
+             "tag": "span",
+             "text": "Nabil Noman (1st Place) — 4 in Merit List"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Ibtedayi (49th Befaq)"
+            },
+            {
+             "tag": "span",
+             "text": "Noman (4th Place), Siam Ahmad (5th Place) — 25 in Merit List"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Nahbemir (49th Befaq)"
+            },
+            {
+             "tag": "span",
+             "text": "15 Students in Merit List"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Mishkat (49th Befaq)"
+            },
+            {
+             "tag": "span",
+             "text": "1 Student in Merit List"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Hifz Department (49th Befaq)"
+            },
+            {
+             "tag": "span",
+             "text": "1st Place (1), 2nd Place (11), 3rd Place (22) — 34 Total"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "board-2025",
+       "class": "board-panel",
+       "children": [
+        {
+         "tag": "div",
+         "class": "board-kpis",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "Sharhe Bekaya 1st"
+            },
+            {
+             "tag": "span",
+             "text": "Niyamatullah Ridwan"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "Kafiya 1st"
+            },
+            {
+             "tag": "span",
+             "text": "Labib Masrur"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "Haiya (Dawra-e-Hadith)"
+            },
+            {
+             "tag": "span",
+             "text": "6 Mumtaz / 22 · 29th Merit"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "board-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "48th Befaq (2025)"
+            },
+            {
+             "tag": "span",
+             "text": "1st Place in both Sharhe Bekaya and Kafiya with outstanding board results"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "8th Al-Haiatul Ulya"
+            },
+            {
+             "tag": "span",
+             "text": "22 Examinees · 6 Mumtaz · 14 Jayyid Jiddan · 2 Jayyid · 1 Merit Rank (29th)"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "board-2024",
+       "class": "board-panel",
+       "children": [
+        {
+         "tag": "div",
+         "class": "board-kpis",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "133"
+            },
+            {
+             "tag": "span",
+             "text": "Total Examinees"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "22"
+            },
+            {
+             "tag": "span",
+             "text": "Kitab Dept Merit List"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "39"
+            },
+            {
+             "tag": "span",
+             "text": "Hifz Dept Merit List"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "board-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Kitab Department (22)"
+            },
+            {
+             "tag": "span",
+             "text": "Mishkat: 6 · Sharhe Bekaya: 4 · Nahbemir: 12"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Hifz Department (39)"
+            },
+            {
+             "tag": "span",
+             "text": "1st Place: 12 · 2nd Place: 14 · 3rd Place: 13"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "div",
+   "class": "container",
+   "children": [
+    {
+     "tag": "div",
+     "class": "ticker",
+     "children": [
+      {
+       "tag": "span",
+       "class": "ticker-label",
+       "text": "📢 Latest"
+      },
+      {
+       "tag": "div",
+       "class": "ticker-track",
+       "children": [
+        {
+         "tag": "div",
+         "class": "ticker-items",
+         "children": [
+          {
+           "tag": "span",
+           "text": "🥇 1st Place at 66th Malaysia International Quran Competition 2026 — Hafez Ihtishamul Haque Hira"
+          },
+          {
+           "tag": "span",
+           "text": "🥉 3rd Place at UK International Hifzul Quran Competition 2026 — Hafez Sheikh Saad Muhammad Nur"
+          },
+          {
+           "tag": "span",
+           "text": "🎓 49th Befaq & Haiya 2026: 190 Mumtaz & 98 Merit Ranks out of 219 (1st in Sharhe Bekaya & Kafiya)"
+          },
+          {
+           "tag": "span",
+           "text": "🕋 Honoring Dedication: Ustads completing 5 years of service are sponsored for Umrah by the madrasa"
+          },
+          {
+           "tag": "span",
+           "text": "📝 For admission inquiries call: +880 1720-107288 (Hifz) · +880 1612-222026 (Kitab)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "about",
+   "class": "section",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "about-grid",
+       "children": [
+        {
+         "tag": "div",
+         "class": "about-media reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "banner-box",
+           "children": [
+            {
+             "tag": "img",
+             "class": "about-banner",
+             "src": "images/yt-banner.jpg",
+             "alt": "আল ফায়েজ মিডিয়া ব্যানার"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "about-cards",
+           "children": [
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "CCTV Security"
+              },
+              {
+               "tag": "small",
+               "text": "Entire campus monitored 24/7 by CCTV"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "Befaq & Haiya"
+              },
+              {
+               "tag": "small",
+               "text": "Affiliated with Bangladesh Qawmi Madrasa Boards"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "Student Forum"
+              },
+              {
+               "tag": "small",
+               "text": "Al Fayez Chhatra Sangsad & annual contests"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "class": "mini-card",
+             "children": [
+              {
+               "tag": "span",
+               "class": "ui-ic gold-ic",
+               "children": [
+                {
+                 "tag": "svg"
+                }
+               ]
+              },
+              {
+               "tag": "b",
+               "text": "Teacher Honor"
+              },
+              {
+               "tag": "small",
+               "text": "Sponsored Umrah after 5 years of service"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "about-text reveal",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow",
+           "text": "About Us"
+          },
+          {
+           "tag": "h2",
+           "text": "A Decade of Serving the Holy Quran"
+          },
+          {
+           "tag": "p",
+           "text": "is a renowned Qawmi madrasa located at Harirampur, Mirpur-1, Dhaka (adjacent to Martyred Intellectuals Memorial & Darussalam Police Station). Founded in 2014 by Mufti Murtaza Hasan Faizee Masum, within just 12 years it has earned nationwide acclaim as a .",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "Markazu Faizil Quran Al-Islami Dhaka"
+            },
+            {
+             "tag": "em",
+             "text": "“cradle of world-champion Huffaz”"
+            }
+           ]
+          },
+          {
+           "tag": "p",
+           "text": "From Nazera and Hifzul Quran to Ibtedayi, Kitab up to Dawra-e-Hadith (Takmil), Arabic Literature (Adab), and Islamic Jurisprudence (Ifta), the institution delivers comprehensive Islamic scholarship alongside consistent top national merit positions in Befaq and Al-Haiatul Ulya central exams."
+          },
+          {
+           "tag": "div",
+           "class": "mission",
+           "children": [
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "Our Mission",
+               "children": [
+                {
+                 "tag": "span",
+                 "class": "sm-ic",
+                 "children": [
+                  {
+                   "tag": "svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "p",
+               "text": "Nurturing world-class Huffaz and scholars through pure Tajweed, solid Hifz, and deep Islamic knowledge."
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "Our Vision",
+               "children": [
+                {
+                 "tag": "span",
+                 "class": "sm-ic",
+                 "children": [
+                  {
+                   "tag": "svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "p",
+               "text": "Building an ideal generation rich in knowledge, practice, and noble character to serve the Ummah."
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "leaders-strip full reveal",
+       "children": [
+        {
+         "tag": "h4",
+         "text": "Senior Leadership & Departmental Heads",
+         "children": [
+          {
+           "tag": "span",
+           "class": "sm-ic",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "leaders-list",
+         "children": [
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Mufti Murtaza Hasan Faizee Masum"
+            },
+            {
+             "tag": "span",
+             "text": "Founder Director, Shaykhul Hadith & Academic Secretary"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Hafez Mawlana Qari Abdullah Al Mamun"
+            },
+            {
+             "tag": "span",
+             "text": "Deputy Director & Head of Hifz Department"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Mufti Hossain Ahmad Rahmani"
+            },
+            {
+             "tag": "span",
+             "text": "Dean of Residential Affairs (Nazem-e-Darul Iqama)"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "class": "section pillars-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "Educational Philosophy"
+        },
+        {
+         "tag": "h2",
+         "text": "How World-Champion Huffaz Are Made"
+        },
+        {
+         "tag": "p",
+         "text": "Five core principles shared by the Founder Director in national media interviews"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "pillars-grid",
+       "children": [
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "01"
+          },
+          {
+           "tag": "h4",
+           "text": "Three-Way Dedication"
+          },
+          {
+           "tag": "p",
+           "text": "Unified discipline and tireless effort of student, teacher, and institution."
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "02"
+          },
+          {
+           "tag": "h4",
+           "text": "Teachers' Sacrifice"
+          },
+          {
+           "tag": "p",
+           "text": "Year-round personal mentorship prioritizing student excellence above rest."
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "03"
+          },
+          {
+           "tag": "h4",
+           "text": "Hifz & Character"
+          },
+          {
+           "tag": "p",
+           "text": "Not memorization alone—forming noble character and authentic scholarship."
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "04"
+          },
+          {
+           "tag": "h4",
+           "text": "Multi-Skill Mastery"
+          },
+          {
+           "tag": "p",
+           "text": "Husne Sawt, Mutashabihat, and oratory in Arabic, Bangla, Urdu & English."
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "pillar reveal",
+         "children": [
+          {
+           "tag": "span",
+           "text": "05"
+          },
+          {
+           "tag": "h4",
+           "text": "Sincerity & Tawakkul"
+          },
+          {
+           "tag": "p",
+           "text": "Deep love for the Quran, sincere supplication, and complete trust in Allah."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "founder",
+   "class": "section founder",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container founder-grid",
+     "children": [
+      {
+       "tag": "div",
+       "class": "founder-photo reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "photo-frame",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/founder-cover.jpg",
+           "alt": "মুফতি মুরতাজা হাসান ফয়েজী মাসুম"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "founder-text reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow light",
+         "text": "Founder & Director"
+        },
+        {
+         "tag": "h2",
+         "text": "Mufti Murtaza Hasan Faizee Masum"
+        },
+        {
+         "tag": "ul",
+         "class": "roles",
+         "children": [
+          {
+           "tag": "li",
+           "text": "Founder Director & Shaykhul Hadith — Markazu Faizil Quran Al-Islami Dhaka",
+           "children": [
+            {
+             "tag": "span",
+             "text": "🕌"
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "text": "Khatib — Gulshan Society Jame Masjid, Gulshan-2, Dhaka",
+           "children": [
+            {
+             "tag": "span",
+             "text": "🎙️"
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "text": "Principal & Shaykhul Hadith — Jamia Islamia Imdadul Ulum Bagnibari, Savar",
+           "children": [
+            {
+             "tag": "span",
+             "text": "🏛️"
+            }
+           ]
+          },
+          {
+           "tag": "li",
+           "text": "Personal Contact: ·",
+           "children": [
+            {
+             "tag": "span",
+             "text": "📞"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801671516025",
+             "text": "+880 1671-516025"
+            },
+            {
+             "tag": "a",
+             "href": "mailto:masummfqi@gmail.com",
+             "text": "masummfqi@gmail.com"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "book-card",
+         "children": [
+          {
+           "tag": "img",
+           "class": "book-cover",
+           "src": "images/khutubate-foyezi.jpg",
+           "alt": "খুতুবাতে ফয়েজী"
+          },
+          {
+           "tag": "div",
+           "class": "book-info",
+           "children": [
+            {
+             "tag": "span",
+             "class": "book-tag",
+             "text": "Published Book"
+            },
+            {
+             "tag": "h4",
+             "text": "Khutubate Foyezi (Jumu'ah Sermons, Vol. 1–4)"
+            },
+            {
+             "tag": "p",
+             "text": "Publishers: Maktabatul Azhar & Darut Takbir"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "book-links",
+           "children": [
+            {
+             "tag": "a",
+             "href": "https://www.wafilife.com",
+             "target": "_blank",
+             "text": "Wafilife"
+            },
+            {
+             "tag": "a",
+             "href": "https://www.rokomari.com",
+             "target": "_blank",
+             "text": "Rokomari"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "text": "Under his tireless supervision and visionary leadership, Markazu Faizil Quran has become one of Bangladesh's premier Quranic institutions whose students repeatedly win top honors worldwide."
+        },
+        {
+         "tag": "blockquote",
+         "text": "“O Allah! Accept me as a humble servant of Your Deen.”"
+        },
+        {
+         "tag": "div",
+         "class": "founder-btns",
+         "children": [
+          {
+           "tag": "a",
+           "class": "btn btn-yt sm",
+           "href": "https://www.youtube.com/@gsjmasjid",
+           "target": "_blank",
+           "text": "▶ Jumu'ah Bayans (@gsjmasjid)"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-gold sm",
+           "href": "https://www.facebook.com/MurtajaMasum",
+           "target": "_blank",
+           "text": "Facebook Page (90K+)"
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-ghost sm",
+           "href": "https://www.facebook.com/murtajahasan.masumfayzi",
+           "target": "_blank",
+           "text": "Facebook Profile (70K+)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "class": "container bayan-wrap reveal",
+     "children": [
+      {
+       "tag": "div",
+       "class": "bayan-head",
+       "children": [
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "Gulshan Society Jame Masjid"
+          },
+          {
+           "tag": "h3",
+           "text": "🎙️ Principal's Jumu'ah Sermons & Lectures"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "btn btn-gold sm",
+         "href": "https://www.youtube.com/@gsjmasjid/videos",
+         "target": "_blank",
+         "text": "Browse All Bayans (799+ Videos) →"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "bayan-grid",
+       "children": [
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=TdqQuWzdsJo",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-TdqQuWzdsJo.jpg",
+             "alt": "জুমআর বাংলা আলোচনা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "04 Dec 2026"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Jumu'ah Bangla Discussion — Gulshan Society Jame Masjid"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=psf3hiUdPK4",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-psf3hiUdPK4.jpg",
+             "alt": "নামাজের গুরুত্ব ও ফযীলত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "5.1K Views"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Importance & Virtues of Salah — Special Jumu'ah Lecture"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=Buu5l1mCUWI",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-Buu5l1mCUWI.jpg",
+             "alt": "নফল রোজা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "3K Views"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Voluntary Fasts: Six of Shawwal & Nine of Dhul-Hijjah"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "bayan-card",
+         "href": "https://www.youtube.com/watch?v=28_trW_Vonc",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-28_trW_Vonc.jpg",
+             "alt": "রামাদান তাকওয়া প্রশিক্ষণের মাস"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "2.6K Views"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Ramadan: The Month of Taqwa Training (Part 1)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "achievements",
+   "class": "section achievements",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head light reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow light",
+         "text": "Global Excellence"
+        },
+        {
+         "tag": "h2",
+         "text": "🌍 International Achievements"
+        },
+        {
+         "tag": "p",
+         "text": "World-champion victories of our students across international Hifzul Quran competitions"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "ach-toolbar reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "mode-switch",
+         "children": [
+          {
+           "tag": "button",
+           "class": "mode-btn active",
+           "data-mode": "rank",
+           "text": "🏆 By Position (1st · 3rd · Honors)"
+          },
+          {
+           "tag": "button",
+           "class": "mode-btn",
+           "data-mode": "country",
+           "text": "🌍 By Country (10 Countries)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "rankFilters",
+       "class": "filter-bar reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "pill active",
+         "data-rank": "all",
+         "text": "All International Wins"
+        },
+        {
+         "tag": "button",
+         "class": "pill pill-gold",
+         "data-rank": "1",
+         "text": "🥇 1st Place — World Champions"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-rank": "3",
+         "text": "🥉 3rd Place"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-rank": "0",
+         "text": "⭐ Special Honors & Representation"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "countryFilters",
+       "class": "filter-bar hidden reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "pill active",
+         "data-country": "all",
+         "text": "🌍 All Countries (10)"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "saudi",
+         "text": "Saudi Arabia",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/sa.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "dubai",
+         "text": "Dubai",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/ae.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "iran",
+         "text": "Iran",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/ir.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "turkey",
+         "text": "Turkey",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/tr.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "kuwait",
+         "text": "Kuwait",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/kw.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "malaysia",
+         "text": "Malaysia",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/my.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "uk",
+         "text": "United Kingdom",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/gb.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "algeria",
+         "text": "Algeria",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/dz.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "libya",
+         "text": "Libya",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/ly.svg"
+          }
+         ]
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-country": "egypt",
+         "text": "Egypt",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-ic",
+           "src": "images/flags/eg.svg"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "intlContainer",
+       "children": [
+        {
+         "tag": "div",
+         "class": "group-block rank-1",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥇 1st Place — International World Champions"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "8 Honors"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=fID5jz8klvo",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-fID5jz8klvo.jpg",
+                 "alt": "Hafez Ihtishamul Haque Hira"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Malaysia",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/my.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Ihtishamul Haque Hira"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "66th Malaysia International Quran Competition (Hifz Group) — Oct 2026"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Kanaighat, Sylhet · Joint 1st among 38 countries scoring 97 · Prize: 40,000 MYR, trophy, Umrah & gold bar."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=fID5jz8klvo",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=BIui81AMG8I",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-BIui81AMG8I.jpg",
+                 "alt": "Hafez Anas Mahfuz"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Kuwait",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/kw.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Anas Mahfuz"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "13th Kuwait International Hifzul Quran Competition (Junior Group) — Nov 2024"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Ulpur, Gopalganj (Age 12) · 1st among 74 countries — historic victory for Bangladesh after 13 years."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=BIui81AMG8I",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=wQaxUpE_8dk",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-wQaxUpE_8dk.jpg",
+                 "alt": "Hafez Muaz Mahmud"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Turkey",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/tr.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Muaz Mahmud"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "9th Turkey International Hifzul Quran Competition — Oct 2024"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Chandpur (Age 18) · 1st among 123 countries · Received award from President Erdoğan & open-top bus welcome."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=wQaxUpE_8dk",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=hRxgcDPtPig",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-hRxgcDPtPig.jpg",
+                 "alt": "Hafez Muaz Mahmud"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Saudi Arabia",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/sa.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Muaz Mahmud"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "44th King Abdulaziz International Hifzul Quran Competition, Makkah — Aug 2024"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "1st in 15-Juz group at Masjid al-Haram · 1st in Baitul Mukarram trials & 46th Befaq merit list."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=hRxgcDPtPig",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=NMwLpfLOP3c",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-NMwLpfLOP3c.jpg",
+                 "alt": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Dubai",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/ae.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "26th Dubai International Holy Quran Award — Apr 2023"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Nagarpur, Tangail · World Champion winning 250,000 AED (~7.1–8M BDT)."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=NMwLpfLOP3c",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=MSipbwuexuU",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-MSipbwuexuU.jpg",
+                 "alt": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Iran",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/ir.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "38th Iran International Hifzul Quran Competition, Tehran — Mar 2022"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Won 1st place globally at age 13, launching a historic run of international victories."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=MSipbwuexuU",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1232912449021393",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-fazle-algeria.jpg",
+                 "alt": "Hafez Fazle Rabbi"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st (Trials)"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Algeria",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/dz.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Fazle Rabbi"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Algeria International Hifzul Quran Competition 2026 — 1st in BD Trials & 5th Globally"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Placed 1st from Bangladesh and secured 5th place in the international finals in Algeria."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1232912449021393",
+                 "target": "_blank",
+                 "text": "View Official Poster →"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1029191339393506",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-fazle-malaysia.jpg",
+                 "alt": "Hafez Fazle Rabbi"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st (Trials)"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Malaysia",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/my.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Fazle Rabbi"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Malaysia International Hifzul Quran Competition 2025 (Bangladesh National Trials)"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Ranked 1st from Bangladesh to represent the country internationally."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1029191339393506",
+                 "target": "_blank",
+                 "text": "View Official Poster →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-3",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥉 3rd Place — International Competitions"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "2 Honors"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=ielDLvWBkcU",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-ielDLvWBkcU.jpg",
+                 "alt": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 3rd Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Saudi Arabia",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/sa.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "42nd King Abdulaziz International Hifzul Quran Competition, Makkah — Sep 2022"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "3rd among 153 contestants from 111 countries · Prize: 100,000 SAR (~2.7–3M BDT) & state reception."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=ielDLvWBkcU",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=sN5dtxSjJ3g",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-sN5dtxSjJ3g.jpg",
+                 "alt": "Hafez Sheikh Saad Muhammad Nur"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 3rd Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "United Kingdom",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/gb.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Sheikh Saad Muhammad Nur"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Habibul Quran UK International Hifzul Quran Competition, Bolton — Aug 2026"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "3rd in Group A2 among 110 international contestants at Zakariya Jaame Masjid, Bolton · Kitab Dept."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=sN5dtxSjJ3g",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-0",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "⭐ Special International Honors & Representation"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "3 Honors"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=Op66x4JJSWM",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-Op66x4JJSWM.jpg",
+                 "alt": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r0",
+                 "text": "⭐ 7th & Youngest"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Libya",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/ly.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "10th Libya International Hifzul Quran Competition, Benghazi — May 2022"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "7th globally and special honor as the youngest contestant in the competition."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=Op66x4JJSWM",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/AlFayezMedia",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "div",
+                 "class": "ach-crest",
+                 "children": [
+                  {
+                   "tag": "div",
+                   "class": "crest-flags",
+                   "children": [
+                    {
+                     "tag": "img",
+                     "class": "cf-lg",
+                     "src": "images/flags/eg.svg"
+                    },
+                    {
+                     "tag": "img",
+                     "class": "cf-logo",
+                     "src": "images/logo.jpg"
+                    }
+                   ]
+                  },
+                  {
+                   "tag": "span",
+                   "text": "Egypt International Quran Competition 2019"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r0",
+                 "text": "⭐ BD Representative"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Egypt",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/eg.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Fazle Rabbi"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Egypt International Hifzul Quran Competition — 2019"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Officially represented Bangladesh on the international stage in Egypt."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/AlFayezMedia",
+                 "target": "_blank",
+                 "text": "View Official Poster →"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1419592207020082",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-makkah-46th.jpg",
+                 "alt": "Hafez Nuruddin Zakaria & Mahmudul Hasan Ashrafi"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r0",
+                 "text": "⭐ Alumni Winners"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Saudi Arabia",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/sa.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Nuruddin Zakaria & Mahmudul Hasan Ashrafi"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "46th King Abdulaziz International Quran Competition, Makkah — 2026"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Former students winning 1st in 15-Juz among 133 countries (Nuruddin) and 3rd in 30-Juz (Mahmudul Hasan)."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1419592207020082",
+                 "target": "_blank",
+                 "text": "View Official Poster →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "ach-footer reveal",
+       "children": [
+        {
+         "tag": "a",
+         "class": "btn btn-gold",
+         "href": "https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI",
+         "target": "_blank",
+         "text": "▶ Watch Full International Competition Playlist (15 Videos)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "national",
+   "class": "section national-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "National Excellence"
+        },
+        {
+         "tag": "h2",
+         "text": "National Achievements",
+         "children": [
+          {
+           "tag": "img",
+           "class": "flag-lg",
+           "src": "images/flags/bd.svg"
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "text": "1st, 2nd & 3rd place victories in Bangladesh's premier TV & national Hifzul Quran competitions"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "natFilters",
+       "class": "filter-bar nat-filters reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "pill active",
+         "data-nrank": "all",
+         "text": "All National Wins"
+        },
+        {
+         "tag": "button",
+         "class": "pill pill-gold",
+         "data-nrank": "1",
+         "text": "🥇 1st Place (Champions)"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-nrank": "2",
+         "text": "🥈 2nd Place (Runners-Up)"
+        },
+        {
+         "tag": "button",
+         "class": "pill",
+         "data-nrank": "3",
+         "text": "🥉 3rd Place"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "natContainer",
+       "children": [
+        {
+         "tag": "div",
+         "class": "group-block rank-1",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥇 1st Place — National Champions"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "4 Honors"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=DIf1Jl5WZ8c",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-DIf1Jl5WZ8c.jpg",
+                 "alt": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Bangladesh National",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Saleh Ahmad Takrim"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Banglavision 'Pobitro Quraner Alo' Hifzul Quran Competition — 2020"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Crowned National Champion (Grand Final 2020) before rising to world fame."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=DIf1Jl5WZ8c",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=986490333663607",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-asadullah-abir.jpg",
+                 "alt": "Hafez Asadullah Abir"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Bangladesh National",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Asadullah Abir"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Royal Saudi Embassy Dhaka Hifzul Quran Competition — 2024"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Awarded Umrah sponsored by the Saudi Ministry of Islamic Affairs."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=986490333663607",
+                 "target": "_blank",
+                 "text": "View Official Poster →"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "Hafez Ihtishamul Haque Hira"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Bangladesh National",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Ihtishamul Haque Hira"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "RTV Ramadan Hifzul Quran Competition — 2026"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Won 1st Place in the national television competition."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "View Official Poster →"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach first-place",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "Hafez Jamil Bin Nuh"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r1",
+                 "text": "🥇 1st Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Bangladesh National",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Jamil Bin Nuh"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Channel 24 Ramadan Hifzul Quran Competition — 2026"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Crowned Champion (1st Place) in Ramadan 2026 TV competition."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "View Official Poster →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-2",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥈 2nd Place — National Runners-Up"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "2 Honors"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=pavVd20txZo",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-pavVd20txZo.jpg",
+                 "alt": "Hafez Fazle Rabbi"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r2",
+                 "text": "🥈 2nd Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Bangladesh National",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Fazle Rabbi"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Banglavision 'Pusti Pobitro Quraner Alo' Hifzul Quran Competition — 2019"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Secured National Runner-Up (2nd Place) honor."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=pavVd20txZo",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "Hafez Tahmid Chowdhury"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r2",
+                 "text": "🥈 2nd Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Bangladesh National",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Tahmid Chowdhury"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Bangladesh Television (BTV) Ramadan Hifzul Quran Competition — 2026"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Won 2nd Place in the national BTV competition."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "View Official Poster →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "group-block rank-3",
+         "children": [
+          {
+           "tag": "div",
+           "class": "group-title",
+           "children": [
+            {
+             "tag": "h3",
+             "text": "🥉 3rd Place — National Competitions"
+            },
+            {
+             "tag": "span",
+             "class": "group-count",
+             "text": "2 Honors"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "ach-grid",
+           "children": [
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.youtube.com/watch?v=1cGWIsq3Pfg",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "src": "images/yt-1cGWIsq3Pfg.jpg",
+                 "alt": "Hafez Anas Mahfuz"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 3rd Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Bangladesh National",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                },
+                {
+                 "tag": "span",
+                 "class": "ach-play",
+                 "text": "▶"
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Anas Mahfuz"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "NTV 'PHP Quraner Alo' Hifzul Quran Competition"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Earned 3rd Place nationally prior to winning 1st Place in Kuwait."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.youtube.com/watch?v=1cGWIsq3Pfg",
+                 "target": "_blank",
+                 "text": "▶ Watch Recitation Video"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "tag": "article",
+             "class": "ach",
+             "children": [
+              {
+               "tag": "a",
+               "class": "ach-img",
+               "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+               "target": "_blank",
+               "children": [
+                {
+                 "tag": "img",
+                 "class": "contain",
+                 "src": "images/poster-ramadan-2026.jpg",
+                 "alt": "Hafez Tanvir Hasan"
+                },
+                {
+                 "tag": "span",
+                 "class": "medal r3",
+                 "text": "🥉 3rd Place"
+                },
+                {
+                 "tag": "span",
+                 "class": "country-chip",
+                 "text": "Bangladesh National",
+                 "children": [
+                  {
+                   "tag": "img",
+                   "class": "flag-sm",
+                   "src": "images/flags/bd.svg"
+                  }
+                 ]
+                }
+               ]
+              },
+              {
+               "tag": "div",
+               "class": "ach-body",
+               "children": [
+                {
+                 "tag": "h4",
+                 "text": "Hafez Tanvir Hasan"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-meta",
+                 "text": "Banglavision Ramadan Hifzul Quran Competition — 2026"
+                },
+                {
+                 "tag": "p",
+                 "class": "ach-note",
+                 "text": "Won 3rd Place in the national television competition."
+                },
+                {
+                 "tag": "a",
+                 "class": "ach-link",
+                 "href": "https://www.facebook.com/photo/?fbid=1289581510021153",
+                 "target": "_blank",
+                 "text": "View Official Poster →"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "nat-highlight reveal",
+       "children": [
+        {
+         "tag": "span",
+         "text": "📺"
+        },
+        {
+         "tag": "div",
+         "children": [
+          {
+           "tag": "b",
+           "text": "21 Grand Finalists in Ramadan 2025 TV Competitions!"
+          },
+          {
+           "tag": "small",
+           "text": "BTV (8) · Channel 24 (4) · RTV (3) · NTV (2) · GTV (2) · Banglavision (1) · DBC (1)"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "press",
+   "class": "section press-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "Media & State Recognition"
+        },
+        {
+         "tag": "h2",
+         "text": "Markazu Faizil Quran in National Media"
+        },
+        {
+         "tag": "p",
+         "text": "Featured across Bangladesh's leading newspapers, television networks, and state receptions"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "press-logos reveal",
+       "children": [
+        {
+         "tag": "span",
+         "text": "Prothom Alo"
+        },
+        {
+         "tag": "span",
+         "text": "Kaler Kantho"
+        },
+        {
+         "tag": "span",
+         "text": "Jugantor"
+        },
+        {
+         "tag": "span",
+         "text": "Dhaka Post"
+        },
+        {
+         "tag": "span",
+         "text": "Daily Inqilab"
+        },
+        {
+         "tag": "span",
+         "text": "Desh Rupantor"
+        },
+        {
+         "tag": "span",
+         "text": "The Daily Star"
+        },
+        {
+         "tag": "span",
+         "text": "Our Islam 24"
+        },
+        {
+         "tag": "span",
+         "text": "Sonali News"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "press-grid",
+       "children": [
+        {
+         "tag": "a",
+         "class": "press-video reveal",
+         "href": "https://www.youtube.com/watch?v=QCo1MWQ1MJ4",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-QCo1MWQ1MJ4.jpg",
+             "alt": "কালের কণ্ঠ প্রতিবেদন"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "Kaler Kantho"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "pv-body",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "The Dhaka Madrasa Famous as the 'Cradle' of World-Champion Huffaz"
+            },
+            {
+             "tag": "p",
+             "text": "Special feature report on the madrasa's methodology and global success"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "press-video reveal",
+         "href": "https://www.youtube.com/watch?v=7z9VfqYWhIo",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-7z9VfqYWhIo.jpg",
+             "alt": "সোনালী নিউজ সাক্ষাৎকার"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "Sonali News"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "pv-body",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "How World-Champion Huffaz Are Trained — Founder Director Explains"
+            },
+            {
+             "tag": "p",
+             "text": "Exclusive interview with Mufti Murtaza Hasan Faizee Masum"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "state-card reveal",
+         "children": [
+          {
+           "tag": "h4",
+           "text": "🏛️ State & Civic Receptions"
+          },
+          {
+           "tag": "ul",
+           "children": [
+            {
+             "tag": "li",
+             "text": "Official honor and welcome for world-champion Huffaz",
+             "children": [
+              {
+               "tag": "b",
+               "text": "Bangabhaban Presidential Reception:"
+              }
+             ]
+            },
+            {
+             "tag": "li",
+             "text": "1st in Baitul Mukarram national trials & official send-offs",
+             "children": [
+              {
+               "tag": "b",
+               "text": "Ministry of Religious Affairs & Islamic Foundation:"
+              }
+             ]
+            },
+            {
+             "tag": "li",
+             "text": "Historic open-top bus welcomes at Hazrat Shahjalal International Airport",
+             "children": [
+              {
+               "tag": "b",
+               "text": "Grand Airport Receptions:"
+              }
+             ]
+            },
+            {
+             "tag": "li",
+             "text": "Banglavision, NTV (PHP Quraner Alo), RTV, Channel 24, BTV, Maasranga, GTV & DBC",
+             "children": [
+              {
+               "tag": "b",
+               "text": "National TV Stages:"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "departments",
+   "class": "section section-soft",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "Academic Programs"
+        },
+        {
+         "tag": "h2",
+         "text": "Our Departments"
+        },
+        {
+         "tag": "p",
+         "text": "Complete Islamic education from Nazera & Hifzul Quran to Dawra-e-Hadith, Adab & Ifta"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "dept-grid",
+       "children": [
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "01"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "Hifz & Nazera Department"
+          },
+          {
+           "tag": "p",
+           "text": "Pure Tajweed, strong memorization, Husne Sawt, Mutashabihat, and Q&A-style international competition preparation under expert Huffaz."
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801720107288",
+           "text": "📞 01720-107288 · 01777-754011"
+          }
+         ]
+        },
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "02"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "Kitab Department"
+          },
+          {
+           "tag": "p",
+           "text": "Ibtedayi & Taysir through Dawra-e-Hadith (Takmil) following Befaq & Haiya curricula in Arabic grammar, Fiqh, Tafsir & Hadith, plus 4-language oratory."
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801612222026",
+           "text": "📞 01612-222026"
+          }
+         ]
+        },
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "03"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "Adab (Arabic Literature)"
+          },
+          {
+           "tag": "p",
+           "text": "Advanced mastery in Arabic language, literature, essay writing, eloquence, and translation."
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801612222026",
+           "text": "📞 01612-222026"
+          }
+         ]
+        },
+        {
+         "tag": "article",
+         "class": "dept reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "dept-num",
+           "text": "04"
+          },
+          {
+           "tag": "div",
+           "class": "dept-icon",
+           "children": [
+            {
+             "tag": "svg"
+            }
+           ]
+          },
+          {
+           "tag": "h3",
+           "text": "Ifta Department"
+          },
+          {
+           "tag": "p",
+           "text": "Post-graduate specialization in Islamic Jurisprudence (Fiqh) and Fatwa research for Dawra-e-Hadith graduates."
+          },
+          {
+           "tag": "a",
+           "class": "dept-phone",
+           "href": "tel:+8801612222026",
+           "text": "📞 01612-222026"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "media",
+   "class": "section section-soft",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "Al Fayez Media (@AlFayezMedia)"
+        },
+        {
+         "tag": "h2",
+         "text": "YouTube Videos & Recitation Gallery"
+        },
+        {
+         "tag": "p",
+         "text": "441+ videos and 174M+ views on our official YouTube channel — click any video to watch"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "playlists-box reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "pl-label",
+         "text": "📂 13 Official Playlists:"
+        },
+        {
+         "tag": "div",
+         "class": "pl-chips",
+         "children": [
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI",
+           "target": "_blank",
+           "text": "International Hifz Competitions"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Hafez Saleh Ahmad Takrim"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Dastare Fazilat & Khatme Bukhari"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Annual Competition"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Husne Sawt Recitations"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Ayat-e-Mutashabihat"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Q&A Recitations"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Qira'at"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Arabic Speeches"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "English Speeches"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Bangla-Urdu Speeches"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Nasheed & Ghazal"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia/playlists",
+           "target": "_blank",
+           "text": "Hafez Belayet Ahmad"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "video-tabs reveal",
+       "children": [
+        {
+         "tag": "button",
+         "class": "vtab active",
+         "data-cat": "all",
+         "text": "All Videos (24)"
+        },
+        {
+         "tag": "button",
+         "class": "vtab",
+         "data-cat": "tilawat",
+         "text": "Popular Recitations"
+        },
+        {
+         "tag": "button",
+         "class": "vtab",
+         "data-cat": "intl",
+         "text": "International Contests"
+        },
+        {
+         "tag": "button",
+         "class": "vtab",
+         "data-cat": "event",
+         "text": "Events, Dars & Nasheed"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "videoGrid",
+       "class": "video-grid",
+       "children": [
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=pnHquhM3Dlg",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-pnHquhM3Dlg.jpg",
+             "alt": "সূরা মুলক তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৬.২ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Surah Al-Mulk in Soulful Voice — Hafez Saleh Ahmad Takrim"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=07V2PwddiOE",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-07V2PwddiOE.jpg",
+             "alt": "সূরা ইয়াসীন"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "২ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Surah Yasin — Hafez Saleh Ahmad Takrim"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=HGi2NU33h_4",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-HGi2NU33h_4.jpg",
+             "alt": "সূরা আর রহমান"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "১.৯ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Surah Ar-Rahman Full — World Champion Takrim"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=nGCnSqvzWmw",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-nGCnSqvzWmw.jpg",
+             "alt": "সূরা ওয়াকিয়াহ"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "১.৫ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Surah Al-Waqiah in New Melody — Takrim"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=COXR-lihPMM",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-COXR-lihPMM.jpg",
+             "alt": "সূরা ফাতিহা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "১.২ কোটি ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Heart-Touching Recitation — Surah Al-Fatiha"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=meXbtXtchsc",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-meXbtXtchsc.jpg",
+             "alt": "নামাজের ১০টি ছোট সূরা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৮০ লক্ষ ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Last Ten Surahs for Salah — Saleh Ahmad Takrim"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=Yylgg_nzxHM",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-Yylgg_nzxHM.jpg",
+             "alt": "সূরা বাকারার শেষ ৩ আয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৭২ লক্ষ ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Last Three Verses of Surah Al-Baqarah — Champion Takrim"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=nX7df0XmKzs",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-nX7df0XmKzs.jpg",
+             "alt": "সূরা হাশরের শেষ ৩ আয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "৬৮ লক্ষ ভিউ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Last Three Verses of Surah Al-Hashr — Soothing Recitation"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=fID5jz8klvo",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-fID5jz8klvo.jpg",
+             "alt": "মালয়েশিয়া ২০২৬ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "মালয়েশিয়া ২০২৬ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/my.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Malaysia World Champion Hafez Ihtishamul Haque Hira Recitation"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=wQaxUpE_8dk",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-wQaxUpE_8dk.jpg",
+             "alt": "তুরস্ক ২০২৪ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "তুরস্ক ২০২৪ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/tr.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Turkey 1st Place Winner Hafez Muaz Mahmud Recitation"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=BIui81AMG8I",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-BIui81AMG8I.jpg",
+             "alt": "কুয়েত ২০২৪ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "কুয়েত ২০২৪ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/kw.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Kuwait 1st Place Winner Hafez Anas Mahfuz Recitation"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=NMwLpfLOP3c",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-NMwLpfLOP3c.jpg",
+             "alt": "দুবাই ২০২৩ ১ম"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "দুবাই ২০২৩ · ১ম",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/ae.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Dubai International Competition 2023 — Takrim Recitation"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=sN5dtxSjJ3g",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-sN5dtxSjJ3g.jpg",
+             "alt": "যুক্তরাজ্য ২০২৬ ৩য়"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "যুক্তরাজ্য ২০২৬ · ৩য়",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/gb.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "UK World Quran Competition — Hafez Saad Nur Recitation"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=c1FRw1NwLY0",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-c1FRw1NwLY0.jpg",
+             "alt": "দস্তারে ফজিলত ২০২৬"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "অনুষ্ঠান ২০২৬"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Dastare Fazilat for Dawra-e-Hadith, Adab, Ifta & Hifz Graduates"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=c1WaC2ap21c",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-c1WaC2ap21c.jpg",
+             "alt": "আরবি বক্তৃতা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "আরবি বক্তৃতা"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Arabic Speech — Hafez Saleh Ahmad Takrim"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=PEjr5pSKH5s",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-PEjr5pSKH5s.jpg",
+             "alt": "সময়ের সেরা নাশিদ"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "নাশিদ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Best Nasheed — Markazu Faizil Quran"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=EarpS6F2zmQ",
+         "target": "_blank",
+         "data-cat": "intl",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-EarpS6F2zmQ.jpg",
+             "alt": "বিমানবন্দরে হিরার সংবর্ধনা"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "সংবর্ধনা ২০২৬",
+             "children": [
+              {
+               "tag": "img",
+               "class": "flag-sm",
+               "src": "images/flags/my.svg"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Grand Airport Reception for Hafez Ihtishamul Haque Hira"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=MjqxbOivBeA",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-MjqxbOivBeA.jpg",
+             "alt": "হিরার হুসনে সওত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "হুসনে সওত"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Husne Sawt Recitation by Champion Hafez Ihtishamul Haque Hira"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=pGB99lmJERs",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-pGB99lmJERs.jpg",
+             "alt": "মুয়াজ মাহমুদ তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "বিশ্বজয়ী মুয়াজ"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Heart-Touching Recitation by World Champion Hafez Muaz Mahmud"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=53M6PJwu1es",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-53M6PJwu1es.jpg",
+             "alt": "প্রশ্নোত্তর পর্বে তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "প্রশ্নোত্তর পর্ব"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Q&A Round Soulful Quran Recitation"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=v2szge44SfY",
+         "target": "_blank",
+         "data-cat": "tilawat",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-v2szge44SfY.jpg",
+             "alt": "হুসনে সওত তেলাওয়াত"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "হুসনে সওত"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Mesmerizing Husne Sawt Recitation — Markazu Faizil Quran"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=I6hbn2VgSnk",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-I6hbn2VgSnk.jpg",
+             "alt": "বুখারী শরীফের দরস"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "খতমে বুখারী ২০২৬"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Sahih Bukhari Dars by Mawlana Mamunul Haque — Markazu Faizil Quran"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=WnI1NcD8FkA",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-WnI1NcD8FkA.jpg",
+             "alt": "খালিদ সাইফুল্লাহ আইয়ুবী"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "বিশেষ বক্তব্য"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Mawlana Khalid Saifullah Ayubi on Markazu Faizil Quran"
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "video",
+         "href": "https://www.youtube.com/watch?v=4zsEm2kUPrM",
+         "target": "_blank",
+         "data-cat": "event",
+         "children": [
+          {
+           "tag": "div",
+           "class": "thumb",
+           "children": [
+            {
+             "tag": "img",
+             "src": "images/yt-4zsEm2kUPrM.jpg",
+             "alt": "ইশকে রাসূল নাশিদ"
+            },
+            {
+             "tag": "span",
+             "class": "play",
+             "text": "▶"
+            },
+            {
+             "tag": "span",
+             "class": "views",
+             "text": "নতুন নাত"
+            }
+           ]
+          },
+          {
+           "tag": "h4",
+           "text": "Heartfelt Urdu Naat & Ghazal in Love of the Prophet ﷺ"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "media-cta reveal",
+       "children": [
+        {
+         "tag": "a",
+         "class": "social-card yt",
+         "href": "https://www.youtube.com/@AlFayezMedia",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "svg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Subscribe on YouTube"
+            },
+            {
+             "tag": "small",
+             "text": "@AlFayezMedia · 691K Subscribers · 441 Videos"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "social-card fb",
+         "href": "https://www.facebook.com/AlFayezMedia",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "svg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Like on Facebook"
+            },
+            {
+             "tag": "small",
+             "text": "181K Followers · 100% Recommended"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "a",
+         "class": "social-card partner",
+         "href": "https://www.youtube.com/@papreeholyquran/featured",
+         "target": "_blank",
+         "children": [
+          {
+           "tag": "svg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Partner Channel: Papree Holy Quran"
+            },
+            {
+             "tag": "small",
+             "text": "@papreeholyquran · Collaborative Recitations"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "gallery",
+   "class": "section gallery-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "Memorable Moments"
+        },
+        {
+         "tag": "h2",
+         "text": "📸 Campus & Events Photo Gallery"
+        },
+        {
+         "tag": "p",
+         "text": "Madrasa office, annual Khatme Bukhari & Dastare Fazilat conferences, prize ceremonies, and grand airport receptions (click any photo to enlarge)"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "id": "galleryGrid",
+       "class": "gallery-grid",
+       "children": [
+        {
+         "tag": "figure",
+         "class": "g-item wide reveal",
+         "data-idx": "0",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/office-umrah.jpg",
+           "alt": "মাদরাসার অফিস রুম"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Madrasa Office & Senior Ustads"
+            },
+            {
+             "tag": "span",
+             "text": "Trophy archive, Befaq-Haiya results board & teachers' Umrah send-off"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item wide reveal",
+         "data-idx": "1",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/airport-muaz.jpg",
+           "alt": "ছাদখোলা বাসে সংবর্ধনা"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Historic Open-Top Bus Reception"
+            },
+            {
+             "tag": "span",
+             "text": "Welcoming Turkey & Makkah champion Hafez Muaz Mahmud at the airport"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "2",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/airport-hira-1.jpg",
+           "alt": "মালয়েশিয়া বিশ্বজয়ী হিরা"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Malaysia Champion Hafez Hira Reception"
+            },
+            {
+             "tag": "span",
+             "text": "Media briefing at Dhaka Airport with the Founder Director"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "3",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/conference-crowd.jpg",
+           "alt": "আন্তর্জাতিক ইসলামী মহাসম্মেলন"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Dastare Fazilat & Khatme Bukhari Conference"
+            },
+            {
+             "tag": "span",
+             "text": "Grand International Islamic Conference at Golartek Eidgah Field"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "4",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/stage-award-1.jpg",
+           "alt": "পুরস্কার বিতরণী"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Hifzul Quran Competition 2026"
+            },
+            {
+             "tag": "span",
+             "text": "Presenting award crest & prize to meritorious student"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "5",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/stage-award-2.jpg",
+           "alt": "সম্মাননা ও চেক প্রদান"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Student Award & Cheque Ceremony"
+            },
+            {
+             "tag": "span",
+             "text": "With teachers and distinguished guests on stage"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "6",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/airport-hira-2.jpg",
+           "alt": "বিমানবন্দরে অভ্যর্থনা"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Warm Airport Welcome"
+            },
+            {
+             "tag": "span",
+             "text": "Teachers, students, and journalists greeting the champion"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "7",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/conference-stage.jpg",
+           "alt": "মহাসম্মেলনের মঞ্চ"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Annual Conference Main Stage"
+            },
+            {
+             "tag": "span",
+             "text": "Distinguished scholars at Khatme Bukhari & Dastare Fazilat"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "8",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/gallery/conference-scholar.jpg",
+           "alt": "আমন্ত্রিত আলেম"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Renowned Guest Scholar on Stage"
+            },
+            {
+             "tag": "span",
+             "text": "International Islamic Conference at Markazu Faizil Quran"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "figure",
+         "class": "g-item reveal",
+         "data-idx": "9",
+         "children": [
+          {
+           "tag": "img",
+           "class": "top",
+           "src": "images/gallery/finale-2026.jpg",
+           "alt": "গ্র্যান্ড ফিনালে ২০২৬"
+          },
+          {
+           "tag": "figcaption",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Grand Finale 2026"
+            },
+            {
+             "tag": "span",
+             "text": "Receiving honors at the Quran Recitation Competition"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "div",
+   "id": "lightbox",
+   "class": "lightbox",
+   "children": [
+    {
+     "tag": "button",
+     "id": "lbClose",
+     "class": "lb-close",
+     "aria-label": "বন্ধ করুন",
+     "text": "✕"
+    },
+    {
+     "tag": "button",
+     "id": "lbPrev",
+     "class": "lb-nav lb-prev",
+     "aria-label": "আগের ছবি",
+     "text": "‹"
+    },
+    {
+     "tag": "div",
+     "class": "lb-body",
+     "children": [
+      {
+       "tag": "img",
+       "id": "lbImg"
+      },
+      {
+       "tag": "p",
+       "id": "lbCap"
+      }
+     ]
+    },
+    {
+     "tag": "button",
+     "id": "lbNext",
+     "class": "lb-nav lb-next",
+     "aria-label": "পরের ছবি",
+     "text": "›"
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "admission",
+   "class": "section admission-sec",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "admission",
+       "children": [
+        {
+         "tag": "div",
+         "class": "reveal",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "Admission Guide"
+          },
+          {
+           "tag": "h2",
+           "text": "Admission Exam & Guidelines"
+          },
+          {
+           "tag": "p",
+           "text": "Limited seats are filled via entrance exams at the start of each academic year (Shawwal). Special financial concessions are offered for diligent meritorious students (Sharhe Bekaya through Adab & Ifta) and Hifz competition-group qualifiers."
+          },
+          {
+           "tag": "div",
+           "class": "req-box",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "📋 Required Documents for Admission"
+            },
+            {
+             "tag": "ul",
+             "children": [
+              {
+               "tag": "li",
+               "text": "2 passport-size color photographs"
+              },
+              {
+               "tag": "li",
+               "text": "Student's Birth Certificate / NID photocopy"
+              },
+              {
+               "tag": "li",
+               "text": "Guardian's National ID (NID) photocopy"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "req-box",
+           "children": [
+            {
+             "tag": "h4",
+             "text": "🚌 Directions to Campus"
+            },
+            {
+             "tag": "p",
+             "text": "Get off at Mirpur-1 or Gabtoli, then take a rickshaw southwest from Martyred Intellectuals Memorial & Darussalam Police Station to .",
+             "children": [
+              {
+               "tag": "strong",
+               "text": "67/1 Harirampur"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "phone-box reveal",
+         "children": [
+          {
+           "tag": "h3",
+           "text": "📞 Department Contacts"
+          },
+          {
+           "tag": "div",
+           "class": "phone-row",
+           "children": [
+            {
+             "tag": "span",
+             "text": "Hifz & Nazera Department"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801720107288",
+             "text": "01720-107288"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801777754011",
+             "text": "01777-754011"
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "phone-row",
+           "children": [
+            {
+             "tag": "span",
+             "text": "Kitab, Adab & Ifta Departments"
+            },
+            {
+             "tag": "a",
+             "href": "tel:+8801612222026",
+             "text": "01612-222026"
+            }
+           ]
+          },
+          {
+           "tag": "a",
+           "class": "btn btn-wa",
+           "href": "https://wa.me/8801777754011",
+           "target": "_blank",
+           "text": "Contact via WhatsApp"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "syllabus reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "syl-head",
+         "children": [
+          {
+           "tag": "h3",
+           "text": "📚 Department & Class-Wise Entrance Exam Syllabus"
+          },
+          {
+           "tag": "button",
+           "id": "toggleSyl",
+           "class": "btn btn-gold sm",
+           "text": "Hide Syllabus ▴"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "id": "sylGrid",
+         "class": "syl-grid",
+         "children": [
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Ifta Department"
+            },
+            {
+             "tag": "span",
+             "text": "Written: Hidayah Vol. 3, Nurul Anwar (Kitabullah). Oral: Open."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Adab Department"
+            },
+            {
+             "tag": "span",
+             "text": "Shamail-e-Tirmidhi, Durus-e-Ilajiyyah, Qira'atur Rashidah Vol. 3, Arabic & Bangla Essays."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Takmil (Dawra-e-Hadith)"
+            },
+            {
+             "tag": "span",
+             "text": "Mishkat Vol. 1, Hidayah Vol. 3."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Fazilat 2nd Year (Mishkat)"
+            },
+            {
+             "tag": "span",
+             "text": "Jalalayn Vol. 1, Hidayah Vol. 1."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Fazilat 1st Year (Jalalayn)"
+            },
+            {
+             "tag": "span",
+             "text": "Sharhe Bekaya Vol. 1, Nurul Anwar (Kitabullah)."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Sanawiyyah Ulya (Sharhe Bekaya)"
+            },
+            {
+             "tag": "span",
+             "text": "Kafiya, Quduri, Usulush Shashi."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Sanawiyyah Ula (Kafiya)"
+            },
+            {
+             "tag": "span",
+             "text": "Hidayatunnahu, Nurul Idah, Ilmus Sighah."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Mutawassita-3 (Hidayatunnahu)"
+            },
+            {
+             "tag": "span",
+             "text": "Nahbemir or equivalent, Ilmus Sarf, Rawdatul Adab."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Mutawassita-2 (Nahbemir)"
+            },
+            {
+             "tag": "span",
+             "text": "Mizan/Ilmus Sarf, Esho Arbi Shikhi Vol. 2 & 3, Persian."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Mutawassita-1 (Mizan)"
+            },
+            {
+             "tag": "span",
+             "text": "Esho Arbi Shikhi Vol. 1 & half of Vol. 2, Grade 5 Bangla, Math, English, Urdu Tisri."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Ibtedayi"
+            },
+            {
+             "tag": "span",
+             "text": "Hifzul Quran/Nazera, Bangla, English & Math (Grade 3–4 equivalent)."
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "syl-card",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Hifz & Nazera Department"
+            },
+            {
+             "tag": "span",
+             "text": "Must pass entrance test on previously memorized/read portions."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "support-faq",
+   "class": "section section-soft",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "lillah-box reveal",
+       "children": [
+        {
+         "tag": "div",
+         "class": "lillah-text",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow light",
+           "text": "Sadaqah Jariyah"
+          },
+          {
+           "tag": "h3",
+           "text": "🤲 Lillah Boarding, Zakat & Poor Fund"
+          },
+          {
+           "tag": "p",
+           "text": "Our supports food, accommodation, and education for orphaned, underprivileged, and meritorious students. Zakat, Fitra, and Sadaqah are managed strictly in accordance with Shariah (Tamlik).",
+           "children": [
+            {
+             "tag": "strong",
+             "text": "Lillah Boarding & Goraba Fund"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "lillah-cta",
+         "children": [
+          {
+           "tag": "p",
+           "text": "Please confirm the current official Bank / bKash / Nagad details before sending any donation or Zakat:"
+          },
+          {
+           "tag": "div",
+           "class": "lillah-btns",
+           "children": [
+            {
+             "tag": "a",
+             "class": "btn btn-gold sm",
+             "href": "tel:+8801777754011",
+             "text": "📞 01777-754011"
+            },
+            {
+             "tag": "a",
+             "class": "btn btn-ghost sm",
+             "href": "https://wa.me/8801777754011?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%B2%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9%20%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%82%20%E0%A6%93%20%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A4%20%E0%A6%AB%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4",
+             "target": "_blank",
+             "text": "Inquire on WhatsApp"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "faq-wrap",
+       "children": [
+        {
+         "tag": "div",
+         "class": "section-head reveal",
+         "children": [
+          {
+           "tag": "span",
+           "class": "eyebrow",
+           "text": "Frequently Asked Questions"
+          },
+          {
+           "tag": "h2",
+           "text": "Parent FAQs"
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "faq-list reveal",
+         "children": [
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "Are residential facilities and campus security available?"
+            },
+            {
+             "tag": "p",
+             "text": "Yes, both residential and non-residential options are available. The entire campus is monitored by CCTV under dedicated residential supervision."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "When are entrance exams held and what documents are required?"
+            },
+            {
+             "tag": "p",
+             "text": "Entrance exams are held at the start of the academic year (Shawwal). Bring 2 passport photos, student's Birth Certificate/NID copy, and guardian's NID copy."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "How can we learn about admission fees and monthly costs?"
+            },
+            {
+             "tag": "p",
+             "text": "Fees vary by department and residential status. Call +880 1720-107288 / 01777-754011 (Hifz) or +880 1612-222026 (Kitab) for current details."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "Are fee waivers or scholarships available for meritorious or needy students?"
+            },
+            {
+             "tag": "p",
+             "text": "Yes, special concessions are offered for deserving Kitab, Adab, Ifta, and Hifz competition-group students, alongside our Lillah Boarding for orphans and needy learners."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "How are students trained for international Quran competitions?"
+            },
+            {
+             "tag": "p",
+             "text": "Expert Huffaz and Qaris provide specialized training in Tajweed, Husne Sawt, Ayat-e-Mutashabihat, and Q&A recitation to excel in Islamic Foundation trials and global stages."
+            }
+           ]
+          },
+          {
+           "tag": "details",
+           "class": "faq",
+           "children": [
+            {
+             "tag": "summary",
+             "text": "What special activities take place during Ramadan?"
+            },
+            {
+             "tag": "p",
+             "text": "Our Huffaz lead Taraweeh and Shabina Khatm across mosques nationwide and compete in major national television Hifzul Quran competitions."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "section",
+   "id": "contact",
+   "class": "section",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container",
+     "children": [
+      {
+       "tag": "div",
+       "class": "section-head reveal",
+       "children": [
+        {
+         "tag": "span",
+         "class": "eyebrow",
+         "text": "Contact Us"
+        },
+        {
+         "tag": "h2",
+         "text": "Get in Touch"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "class": "contact-grid",
+       "children": [
+        {
+         "tag": "div",
+         "class": "contact-info reveal",
+         "children": [
+          {
+           "tag": "div",
+           "class": "info-item",
+           "children": [
+            {
+             "tag": "span",
+             "class": "info-icon",
+             "children": [
+              {
+               "tag": "svg"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "Address"
+              },
+              {
+               "tag": "p",
+               "text": "67/1 Harirampur, adjacent to Martyred Intellectuals Memorial & Darussalam Thana, Mirpur-1, Dhaka-1216"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "info-item",
+           "children": [
+            {
+             "tag": "span",
+             "class": "info-icon",
+             "children": [
+              {
+               "tag": "svg"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "Phone"
+              },
+              {
+               "tag": "p",
+               "text": "· ·",
+               "children": [
+                {
+                 "tag": "a",
+                 "href": "tel:+8801777754011",
+                 "text": "01777-754011"
+                },
+                {
+                 "tag": "a",
+                 "href": "tel:+8801720107288",
+                 "text": "01720-107288"
+                },
+                {
+                 "tag": "a",
+                 "href": "tel:+8801612222026",
+                 "text": "01612-222026"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "div",
+           "class": "info-item",
+           "children": [
+            {
+             "tag": "span",
+             "class": "info-icon",
+             "children": [
+              {
+               "tag": "svg"
+              }
+             ]
+            },
+            {
+             "tag": "div",
+             "children": [
+              {
+               "tag": "h4",
+               "text": "Email"
+              },
+              {
+               "tag": "p",
+               "children": [
+                {
+                 "tag": "a",
+                 "href": "mailto:mfqi.dhaka@gmail.com",
+                 "text": "mfqi.dhaka@gmail.com"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "tag": "form",
+           "id": "contactForm",
+           "class": "contact-form",
+           "children": [
+            {
+             "tag": "div",
+             "class": "row",
+             "children": [
+              {
+               "tag": "input",
+               "placeholder": "Your Name",
+               "name": "name",
+               "type": "text"
+              },
+              {
+               "tag": "input",
+               "placeholder": "Mobile Number",
+               "name": "phone",
+               "type": "tel"
+              }
+             ]
+            },
+            {
+             "tag": "textarea",
+             "placeholder": "Write your message",
+             "name": "message"
+            },
+            {
+             "tag": "button",
+             "class": "btn btn-gold",
+             "type": "submit",
+             "text": "Send via WhatsApp"
+            },
+            {
+             "tag": "p",
+             "id": "formNote",
+             "class": "form-note"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "div",
+         "class": "map reveal",
+         "children": [
+          {
+           "tag": "iframe",
+           "src": "https://maps.google.com/maps?q=Harirampur%2C%20Mirpur-1%2C%20Dhaka%201216&z=15&output=embed",
+           "title": "মাদরাসার অবস্থান"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "footer",
+   "class": "footer",
+   "children": [
+    {
+     "tag": "div",
+     "class": "container footer-grid",
+     "children": [
+      {
+       "tag": "div",
+       "children": [
+        {
+         "tag": "div",
+         "class": "footer-brand",
+         "children": [
+          {
+           "tag": "img",
+           "src": "images/logo.jpg"
+          },
+          {
+           "tag": "div",
+           "children": [
+            {
+             "tag": "b",
+             "text": "Markazu Faizil Quran"
+            },
+            {
+             "tag": "small",
+             "text": "Al-Islami Dhaka"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "tag": "p",
+         "text": "A trusted institution for nurturing world-class Huffaz & scholars. Established 2014."
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "children": [
+        {
+         "tag": "h4",
+         "text": "Quick Links"
+        },
+        {
+         "tag": "a",
+         "href": "#about",
+         "text": "About Us"
+        },
+        {
+         "tag": "a",
+         "href": "#achievements",
+         "text": "Global Wins"
+        },
+        {
+         "tag": "a",
+         "href": "#departments",
+         "text": "Departments"
+        },
+        {
+         "tag": "a",
+         "href": "#media",
+         "text": "YouTube Media"
+        },
+        {
+         "tag": "a",
+         "href": "#admission",
+         "text": "Admission & Syllabus"
+        }
+       ]
+      },
+      {
+       "tag": "div",
+       "children": [
+        {
+         "tag": "h4",
+         "text": "Contact"
+        },
+        {
+         "tag": "p",
+         "text": "67/1 Harirampur, Mirpur-1, Dhaka-1216"
+        },
+        {
+         "tag": "p",
+         "text": "Hifz: 01720-107288 · 01777-754011"
+        },
+        {
+         "tag": "p",
+         "text": "Kitab: 01612-222026 · Email: mfqi.dhaka@gmail.com"
+        },
+        {
+         "tag": "div",
+         "class": "f-social",
+         "children": [
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/markazufaizilquran",
+           "target": "_blank",
+           "text": "Madrasa Page"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/AlFayezMedia",
+           "target": "_blank",
+           "text": "Al Fayez Media"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.youtube.com/@AlFayezMedia",
+           "target": "_blank",
+           "text": "YouTube"
+          },
+          {
+           "tag": "a",
+           "href": "https://www.facebook.com/MurtajaMasum",
+           "target": "_blank",
+           "text": "Principal Page"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tag": "div",
+     "class": "footer-bottom",
+     "text": "© Markazu Faizil Quran Al-Islami Dhaka · All Rights Reserved",
+     "children": [
+      {
+       "tag": "span",
+       "id": "year",
+       "text": "2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "a",
+   "id": "toTop",
+   "class": "to-top",
+   "href": "#home",
+   "aria-label": "উপরে যান",
+   "text": "↑"
+  }
+ ]
+}

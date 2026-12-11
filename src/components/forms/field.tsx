@@ -1,6 +1,7 @@
 import { CircleAlertIcon } from "lucide-react"
 import { useId } from "react"
 
+import { amiri } from "@/fonts/amiri"
 import { cn } from "@/lib/utils"
 
 /** The attributes Field gives its control: spread them onto the input, select or textarea. */
@@ -24,7 +25,7 @@ export type FieldWords = {
 
 type Props = {
   label: string
-  /** content/form.json → label_ar: shown small and muted on the right, hidden from screen readers */
+  /** content/form.json → label_ar: shown small and muted at the end of the line in Amiri, hidden from screen readers */
   labelAr?: string
   hint?: string
   /** The message to show; its presence is the error state. */
@@ -38,8 +39,8 @@ type Props = {
 }
 
 /**
- * A form field as DESIGN.md §7 describes it: label above (15px/500) with the Arabic word on the
- * right, the control, a hint below in muted text, and an error with an icon. The hint and the
+ * A form field as DESIGN.md §7 describes it: label above (15px/500) with the Arabic word at the
+ * end of the line, the control, a hint below in muted text, and an error with an icon. The hint and the
  * error are tied to the control with aria-describedby; aria-invalid turns its border red.
  *
  * Works in Server and Client Components (no state, no effects).
@@ -70,7 +71,7 @@ export function Field({ label, labelAr, hint, error, required = false, words, id
         </label>
         {labelAr && (
           <span aria-hidden className="shrink-0 text-sm text-muted">
-            <span lang="ar" dir="rtl" className="arabic">
+            <span lang="ar" dir="rtl" className={cn(amiri.variable, "font-arabic-heading text-lg")}>
               {labelAr}
             </span>
           </span>
@@ -139,7 +140,7 @@ export function ChoiceField({ legend, legendAr, hint, error, required = false, w
         </span>
         {legendAr && (
           <span aria-hidden className="shrink-0 text-sm text-muted">
-            <span lang="ar" dir="rtl" className="arabic">
+            <span lang="ar" dir="rtl" className={cn(amiri.variable, "font-arabic-heading text-lg")}>
               {legendAr}
             </span>
           </span>

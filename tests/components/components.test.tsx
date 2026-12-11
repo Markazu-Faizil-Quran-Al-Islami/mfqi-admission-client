@@ -2,11 +2,15 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { ChoiceField, Field, type FieldWords } from "@/components/forms/field";
+import { Logo } from "@/components/brand/logo";
+import { Rings } from "@/components/decor/rings";
 import { FormSection } from "@/components/forms/form-section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SectionLabel } from "@/components/ui/section-label";
 import { Spinner } from "@/components/ui/spinner";
 import { STATUS_LOOK, StatusBadge, type DisplayStatus } from "@/components/ui/status-badge";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import messages from "../../content/messages.json";
 import ui from "../../content/ui.json";
 
@@ -38,25 +42,28 @@ describe("StatusBadge (DESIGN.md §7)", () => {
       passed: "success",
       failed: "error",
       absent: "error",
-      admitted: "primary",
+      admitted: "action",
       cancelled: "muted",
     });
   });
 
-  it("shows failed as neutral where a family reads it, with the same icon and label", () => {
-    const staff = render(<StatusBadge status="failed" label={labels.failed} />).container.firstElementChild!;
-    const family = render(<StatusBadge status="failed" audience="family" label={labels.failed} />).container
-      .firstElementChild!;
-    expect(staff.className.split(" ")).toContain("text-error");
-    expect(family.className.split(" ")).toContain("text-muted");
-    expect(family.className.split(" ")).toContain("bg-surface-muted");
-    expect(family.className.split(" ")).not.toContain("text-error");
-    expect(family).toHaveTextContent(labels.failed);
-    expect(family.querySelector("svg")?.outerHTML).toBe(staff.querySelector("svg")?.outerHTML);
-  });
+  it.each(["failed", "absent"] as const)(
+    "shows %s as neutral where a family reads it, with the same icon and label; red in the admin",
+    (status) => {
+      const staff = render(<StatusBadge status={status} label={labels[status]} />).container.firstElementChild!;
+      const family = render(<StatusBadge status={status} audience="family" label={labels[status]} />).container
+        .firstElementChild!;
+      expect(staff.className.split(" ")).toContain("text-error");
+      expect(family.className.split(" ")).toContain("text-muted");
+      expect(family.className.split(" ")).toContain("bg-surface-muted");
+      expect(family.className.split(" ")).not.toContain("text-error");
+      expect(family).toHaveTextContent(labels[status]);
+      expect(family.querySelector("svg")?.outerHTML).toBe(staff.querySelector("svg")?.outerHTML);
+    },
+  );
 
   it("keeps every other status as in the admin on family pages", () => {
-    for (const status of statuses.filter((s) => s !== "failed")) {
+    for (const status of statuses.filter((s) => s !== "failed" && s !== "absent")) {
       const staff = render(<StatusBadge status={status} label={labels[status]} />).container.firstElementChild!;
       const family = render(<StatusBadge status={status} audience="family" label={labels[status]} />).container
         .firstElementChild!;
@@ -138,9 +145,42 @@ describe("Field", () => {
 });
 
 describe("Button", () => {
-  it("is 48px tall on phones and 44px above", () => {
+  // DESIGN.md §7: a pill; 48px in forms and the admin, 52px in the hero and the admission band,
+  // 46px in the header (48px on phones); never below 44px.
+  const classes = (el: Element) => el.className.split(" ");
+
+  it("is a 48px pill in forms and the admin", () => {
     render(<Button>আবেদন জমা দিন</Button>);
-    expect(screen.getByRole("button").className).toMatch(/\bmin-h-12\b.*\bmd:min-h-11\b/);
+    const c = classes(screen.getByRole("button"));
+    expect(c).toContain("rounded-full");
+    expect(c).toContain("min-h-12");
+    expect(c.filter((x) => x.startsWith("md:min-h-"))).toEqual([]);
+  });
+
+  it("is 52px in the hero and the admission band, and 46px in the header but 48px on phones", () => {
+    render(
+      <>
+        <Button size="lg">ভর্তি আবেদন</Button>
+        <Button size="header">ভর্তি আবেদন</Button>
+        <Button size="sm">ভর্তি আবেদন</Button>
+      </>,
+    );
+    const [lg, header, sm] = screen.getAllByRole("button").map(classes);
+    expect(lg).toContain("min-h-13");
+    expect(header).toEqual(expect.arrayContaining(["min-h-12", "md:min-h-11.5"]));
+    expect(sm).toEqual(expect.arrayContaining(["min-h-12", "md:min-h-11"]));
+  });
+
+  it("is green with white text in light mode as the primary, lime on the dark band", () => {
+    render(
+      <>
+        <Button>আবেদন জমা দিন</Button>
+        <Button variant="primary-on-dark">ভর্তি আবেদন</Button>
+      </>,
+    );
+    const [primary, onDark] = screen.getAllByRole("button").map(classes);
+    expect(primary).toEqual(expect.arrayContaining(["bg-action", "text-on-action"]));
+    expect(onDark).toEqual(expect.arrayContaining(["bg-lime", "text-on-lime"]));
   });
 
   it("loading: shows a spinner before the label, keeps the label and is disabled", () => {
@@ -204,5 +244,92 @@ describe("FormSection", () => {
     );
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("ভর্তিচ্ছু শিক্ষার্থীর সংক্ষিপ্ত বিবরণ");
     expect(container.querySelector('[lang="ar"]')!.closest("[aria-hidden]")).not.toBeNull();
+  });
+
+  it("puts the lime bar before the title and sets the Arabic title in Amiri", () => {
+    const { container } = render(
+      <FormSection title="ভর্তিচ্ছু শিক্ষার্থীর সংক্ষিপ্ত বিবরণ" titleAr="بيانات الطالب">
+        <p>…</p>
+      </FormSection>,
+    );
+    const bar = container.querySelector('[data-slot="lime-bar"]')!;
+    expect(bar).toHaveAttribute("aria-hidden", "true");
+    expect(bar.compareDocumentPosition(screen.getByRole("heading")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(container.querySelector('[lang="ar"]')!.className.split(" ")).toContain("font-arabic-heading");
+  });
+});
+
+describe("SectionLabel (DESIGN.md §4, §8)", () => {
+  it("is the label after a lime bar hidden from screen readers; primary on the page, lime on the band", () => {
+    const { container } = render(
+      <>
+        <SectionLabel>কেন্দ্রীয় বোর্ড পরীক্ষা</SectionLabel>
+        <SectionLabel tone="dark">ভর্তি নির্দেশিকা</SectionLabel>
+      </>,
+    );
+    const [page, dark] = container.querySelectorAll('[data-slot="section-label"]');
+    expect(page).toHaveTextContent("কেন্দ্রীয় বোর্ড পরীক্ষা");
+    expect(page.firstElementChild).toHaveAttribute("data-slot", "lime-bar");
+    expect(page.firstElementChild).toHaveAttribute("aria-hidden", "true");
+    expect(page.className.split(" ")).toContain("text-primary");
+    expect(dark.className.split(" ")).toContain("text-lime");
+  });
+});
+
+describe("Rings (DESIGN.md §8.2)", () => {
+  it("draws the hero rings: three rings, the lime arc and the cyan arc with its dot, hidden from screen readers", () => {
+    const { container } = render(<Rings />);
+    const svg = container.querySelector("svg")!;
+    expect(svg).toHaveAttribute("aria-hidden", "true");
+    expect(svg.querySelectorAll("circle[stroke]")).toHaveLength(3);
+    expect(svg.querySelectorAll(".stroke-lime")).toHaveLength(1);
+    expect(svg.querySelectorAll(".stroke-cyan")).toHaveLength(1);
+    expect(svg.querySelectorAll(".fill-cyan")).toHaveLength(1);
+  });
+
+  it("draws the admission band's lighter version: two rings and the lime arc", () => {
+    const { container } = render(<Rings variant="band" />);
+    const svg = container.querySelector("svg")!;
+    expect(svg.querySelectorAll("circle")).toHaveLength(2);
+    expect(svg.querySelectorAll(".stroke-lime")).toHaveLength(1);
+    expect(svg.querySelectorAll(".stroke-cyan")).toHaveLength(0);
+  });
+});
+
+describe("Logo (DESIGN.md §2)", () => {
+  it("is the round emblem from content/site.json, decorative beside the name and named in the hero", () => {
+    render(
+      <>
+        <Logo alt="" sizes="56px" />
+        <Logo alt="মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা" sizes="300px" variant="hero" />
+      </>,
+    );
+    const [header, hero] = document.querySelectorAll('[data-slot="logo"]');
+    expect(header).toHaveAttribute("alt", "");
+    expect(hero).toHaveAccessibleName("মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা");
+    expect(hero.getAttribute("src")).toContain(encodeURIComponent("/images/brand/logo.jpg"));
+    for (const img of [header, hero]) expect(img.className.split(" ")).toContain("rounded-full");
+    expect(hero.className.split(" ")).toContain("shadow-xl");
+    expect(header.className.split(" ")).not.toContain("shadow-xl");
+  });
+});
+
+describe("Tabs (DESIGN.md §7)", () => {
+  it("are pills; the active one wears the selected color", () => {
+    render(
+      <Tabs defaultValue="0">
+        <TabsList aria-label="বছর">
+          <TabsTrigger value="0">২০২৬</TabsTrigger>
+          <TabsTrigger value="1">২০২৫</TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+    const [active, rest] = screen.getAllByRole("tab");
+    expect(active).toHaveAttribute("aria-selected", "true");
+    for (const tab of [active, rest]) {
+      expect(tab.className.split(" ")).toEqual(
+        expect.arrayContaining(["rounded-full", "min-h-12", "md:min-h-11.5", "data-active:bg-selected", "data-active:text-on-selected"]),
+      );
+    }
   });
 });

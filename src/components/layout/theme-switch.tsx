@@ -10,7 +10,7 @@ type Props = {
   toDark: string;
   /** content/ui.json → theme.to_light, shown in dark mode */
   toLight: string;
-  /** "band" on the dark band (header, sidebar): white icon and white focus ring */
+  /** "band" on the dark band or the top bar (DESIGN.md §7): white icon and white focus ring */
   tone?: "surface" | "band";
   className?: string;
 };
@@ -27,7 +27,7 @@ export function ThemeSwitch({ toDark, toLight, tone = "surface", className }: Pr
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className={cn(
-        "inline-flex size-12 shrink-0 md:size-11 items-center justify-center rounded-sm transition-colors [&_svg]:size-5",
+        "inline-flex size-12 shrink-0 md:size-11 items-center justify-center rounded-full transition-colors [&_svg]:size-5",
         tone === "band"
           ? "text-inverse hover:bg-hover-on-dark"
           : "text-body hover:bg-surface-muted hover:text-heading",

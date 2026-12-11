@@ -1,13 +1,15 @@
 # 02 · Site structure
 
-Two route groups: `(site)` is public and static; `admin` is for staff. All text is Bengali and comes from `content/`.
+Two route groups: `(site)` is public and static; `admin` is for staff. All text comes from `content/`. The home page is in three languages (`/` Bengali, `/en` English, `/ar` Arabic, right to left); everything else is Bengali (`01-PROJECT.md` → H-6).
 
 ## Routes
 
 | Route | Page | Notes |
 |---|---|---|
-| `/` | Home | `content/pages/home.json` |
-| `/apply` | Admission form | `content/form.json`; shows the closed notice when registration is closed |
+| `/` | Home, Bengali: the madrasa's whole website (`11-HOMEPAGE.md`) | `content/home/bn.json`, `content/home/data.json` |
+| `/en` | Home, English | `content/home/en.json`, `content/home/data.json` |
+| `/ar` | Home, Arabic (`dir="rtl"`) | `content/home/ar.json`, `content/home/data.json` |
+| `/apply` | Admission form | `content/form.json`; opens with the five admission steps and the "what to keep ready" list (moved from the old home page), then the form; shows the closed notice when registration is closed |
 | `/apply/success` | After submit | Reads `?token=` in the browser; shows the registration number and the PDF button |
 | `/status` | Check an application | Registration number + mobile → current status |
 | `/pledges` | অঙ্গীকারনামা | `content/pledges.json`; anchors `#student`, `#guardian` |
@@ -26,24 +28,15 @@ Two route groups: `(site)` is public and static; `admin` is for staff. All text 
 | `/admin/settings` | Settings | Registration switch, session, exam defaults, departments and classes |
 | `/admin/account` | My account | Name, password, authenticator |
 
-`robots.ts` disallows `/admin` and `/api`; `sitemap.ts` lists the six public pages.
+`robots.ts` disallows `/admin` and `/api`; `sitemap.ts` lists the eight public pages (`/`, `/en`, `/ar`, `/apply`, `/status`, `/pledges`, `/terms`, `/privacy`), with `hreflang` alternates for the three home pages.
 
-## Public layout
+## Public layout and Home (`/`, `/en`, `/ar`)
 
-- **Header** (on `--bg-dark`): the madrasa's name (logo when supplied), links ভর্তির আবেদন, আবেদনের অবস্থা, অঙ্গীকারনামা, the theme switch. On phones: a menu button opening a sheet.
-- **Footer** (on `--bg-dark`): name, address, phones as `tel:` links, links to the pledges, terms and privacy pages, a small "অ্যাডমিন লগইন" link.
-- Skip link, `lang="bn"`.
-
-## Home (`/`)
-
-1. **Hero** on the dark band: the Arabic name (Amiri, gold), heading and text, the session line, a badge "রেজিস্ট্রেশন চলছে" or "রেজিস্ট্রেশন এখন বন্ধ" (from `getPublicConfig()`), primary button to `/apply`, outline button to `/status`. When closed, the primary button becomes the phone numbers.
-2. **Steps**: the five steps of `home.json` (a real sequence, so numbered).
-3. **What to keep ready** before applying.
-4. **Contact**: address and phones.
+Replaced by `11-HOMEPAGE.md` (owner's decisions of 2026-12-11): the top bar, header, menu sheet, footer and every section of the home page, in three languages, built to `DESIGN.md` version 2. The other public pages (`/apply`, `/apply/success`, `/status`, `/pledges`, `/terms`, `/privacy`) are Bengali and share the Bengali home page's header and footer, without the language switch.
 
 ## Admission form (`/apply`)
 
-One page, sections in the order of `content/form.json`: ভর্তির ধরন → শিক্ষার্থী → অভিভাবক ও যোগাযোগ → স্থায়ী ঠিকানা → বর্তমান ঠিকানা → পূর্বের শিক্ষা → অঙ্গীকার. A progress strip at the top shows the sections and jumps to them.
+One page. It opens with the five admission steps (a numbered sequence, `DESIGN.md` §7 → Steps) and the "what to keep ready" list, which moved here from the old home page (`11-HOMEPAGE.md` §6). Then the form, sections in the order of `content/form.json`: ভর্তির ধরন → শিক্ষার্থী → অভিভাবক ও যোগাযোগ → স্থায়ী ঠিকানা → বর্তমান ঠিকানা → পূর্বের শিক্ষা → অঙ্গীকার. A progress strip at the top shows the sections and jumps to them.
 
 Behaviour:
 

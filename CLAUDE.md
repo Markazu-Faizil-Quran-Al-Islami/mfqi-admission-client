@@ -1,7 +1,7 @@
 # CLAUDE.md — mfqi-admission
 
-Online admission system for **মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা** (Markazu Faizil Quran Al Islami Dhaka), a madrasa in Mirpur-1, Dhaka.
-Two parts: a public Bengali site where a family applies and follows its application, and a staff admin that runs the whole admission from application to enrolment.
+Website and online admission system for **মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা** (Markazu Faizil Quran Al Islami Dhaka), a madrasa in Mirpur-1, Dhaka.
+Three parts: the madrasa's public website as the home page (Bengali, English, Arabic; `docs/11-HOMEPAGE.md`), the Bengali pages where a family applies and follows its application, and a staff admin that runs the whole admission from application to enrolment.
 Three standards, always: fast, safe with children's data, and clear enough for a guardian on a low-cost phone.
 
 ---
@@ -15,19 +15,19 @@ Most applicants use an Android phone on mobile data. Full rules: `docs/00-PERFOR
 - **Only these run on the server per request:** the three public Server Actions (submit application, check status, PDF download route) and everything under `/admin`.
 - **Applicant data is never cached** in any shared cache. Admin pages and PDF responses are `private, no-store`.
 - **`src/proxy.ts` matches `/admin/:path*` only.** Public requests never pass through it.
-- **Fonts** through `next/font` only (three families, `docs/00-PERFORMANCE.md` §3). **Images** through `next/image`. **JavaScript:** Server Components by default; `"use client"` only for the form, the status checker, the theme switch, and admin tables, dialogs and charts. Charts and Turnstile load late and never on the home page.
+- **Fonts** through `next/font` only (four families, loaded by route: `DESIGN.md` §4, `docs/00-PERFORMANCE.md` §3). **Images** through `next/image`; on the home page only the hero logo is `priority`, every other picture is lazy and sized. **JavaScript:** Server Components by default; `"use client"` only for the form, the status checker, the theme switch, the home page parts listed in `docs/11-HOMEPAGE.md` §8, and admin tables, dialogs and charts. Charts and Turnstile load late and never on the home page.
 - **Budget on every public page (Lighthouse mobile):** Performance ≥ 95, LCP ≤ 2.0 s, CLS ≤ 0.05, TBT ≤ 150 ms. A page over budget is not done. Fix the cause; never raise the budget.
 
 ---
 
 ## 1. Source of truth (highest first)
 
-1. `content/*.json` and `content/pages/*.json` — every Bengali word a visitor reads, the form's fields, the pledges, the email and WhatsApp wording.
-2. `docs/01-PROJECT.md` — scope, roles, the admission workflow, confirmed facts, owner decisions. `docs/10-OPEN-ITEMS.md` — what is still unknown.
+1. `content/` — every word a visitor reads, the form's fields, the pledges, the email and WhatsApp wording. The home page's words come from the madrasa's old site, kept unchanged in `docs/handoff/old-site/`.
+2. `docs/01-PROJECT.md` — scope, roles, the admission workflow, confirmed facts, owner decisions. `docs/11-HOMEPAGE.md` — the owner's decisions of 2026-12-11 and the home page, section by section. `docs/10-OPEN-ITEMS.md` — what is still unknown.
 3. `docs/00-PERFORMANCE.md` (priority 1), `docs/02-SITE-STRUCTURE.md` (routes, screens, the form, the dashboard), `docs/03-CONTENT.md` (language and content rules).
 4. `DESIGN.md` — tokens and visual rules, light and dark.
 5. `docs/04-ARCHITECTURE.md`, `docs/05-DATABASE.md`, `docs/06-SECURITY.md` — how it is built and protected.
-6. `docs/handoff/` — the owner's original material: the paper admission form (`admission-form.png`), his brief (`owner-brief-bn.txt`), the frontend pipeline pack. Reference. Where it disagrees with 1–5, 1–5 win.
+6. `docs/handoff/` — the owner's original material: the paper admission form (`admission-form.png`), his brief (`owner-brief-bn.txt`), the frontend pipeline pack, the old website (`old-site/`) and the approved design sample (`design-sample/`). Reference. Where it disagrees with 1–5, 1–5 win, except that the old site's wording always wins for the home page.
 7. Skill output (Impeccable, taste, web-design-guidelines, ui-ux-pro-max) — advisory only. If a skill suggestion contradicts 1–5, keep 1–5.
 
 If `AGENTS.md` exists in the root (create-next-app writes it), follow it for Next.js version specifics: this Next.js has breaking changes, so read the guide in `node_modules/next/dist/docs/` before using an API.
@@ -41,7 +41,7 @@ Build order and "done" conditions: `docs/07-BUILD-PLAN.md`.
 - If a fact is missing, it stays a `{{TODO: ...}}` marker. If a decision is missing, stop and ask. Do not guess.
 - Check `src/components` before creating a new component.
 - Build mobile-first at 375, then 1440. Check both light and dark mode.
-- The paper form is the list of what to ask, not how the page must look. Build the public site to the standard of a well-made government or university admission portal, and the admin to the standard of a modern SaaS dashboard.
+- The paper form is the list of what to ask, not how the page must look. The old site is the list of what the home page says, not how it must look. Build the home page to the approved sample, the admission pages to the standard of a well-made government or university admission portal, and the admin to the standard of a modern SaaS dashboard.
 
 ---
 
@@ -60,13 +60,14 @@ Build order and "done" conditions: `docs/07-BUILD-PLAN.md`.
 
 ## 4. Language and content rules
 
-- **The whole interface is Bengali:** public site, admin, emails, PDFs, WhatsApp messages, error messages. Code, comments, commit messages and these documents stay English.
+- **The home page is in three languages** (`/` Bengali, `/en` English, `/ar` Arabic, right to left). **Everything else is Bengali:** the admission form, status page, pledges, terms, privacy, admin, emails, PDFs, WhatsApp messages, error messages. Code, comments, commit messages and these documents stay English.
+- **The home page says what the old site says, in all three languages, and nothing else.** Every section and item of the old site appears (`docs/11-HOMEPAGE.md` §3 is the checklist). Copy the words character for character from `docs/handoff/old-site/`; never reword, re-translate, shorten or add. The only new words are those listed in `docs/11-HOMEPAGE.md` §6.
 - All visible text comes from `content/`. Never hard-code copy in components.
-- **Numbers and dates shown to people are Bengali** (`১২ ডিসেম্বর, ২০২৬`, `০১৭…`), formatted with `Intl` (`bn-BD`, time zone `Asia/Dhaka`). Registration numbers (`MFQ-26-0001`), email addresses and stored values stay Latin. Inputs accept Bengali digits and store Latin digits.
+- **Numbers and dates shown to people are Bengali** (`১২ ডিসেম্বর, ২০২৬`, `০১৭…`), formatted with `Intl` (`bn-BD`, time zone `Asia/Dhaka`). On `/en` and `/ar` the digits are the ones the old site's text already uses. Registration numbers (`MFQ-26-0001`), email addresses and stored values stay Latin. Inputs accept Bengali digits and store Latin digits.
 - **Never reword the pledges** (`content/pledges.json`): they are the madrasa's own text from the paper form.
-- Never invent facts about the madrasa: departments, classes, fees, dates, phone numbers, an ayah or hadith. Arabic lines come only from `content/site.json` and are shown exactly as written there.
+- Never invent facts about the madrasa: departments, classes, fees, dates, phone numbers, results, names, an ayah or hadith. Arabic comes only from the old site's Arabic text, `content/site.json` and the form's Arabic labels, shown exactly as written.
 - Never set `"reviewed": true`. Only the madrasa approves a text, in writing.
-- Islamic etiquette: respectful wording, no images of people as decoration, no music or sound, calligraphy and geometric pattern only where `DESIGN.md` allows.
+- Islamic etiquette: respectful wording, no music or sound, no arches, domes or minarets as decoration. The only photographs are the madrasa's own from the old site (`public/images/home/`), shown as content where the old site shows them, never as decoration or background, and never on the admission pages or in the admin.
 
 ## 5. Security rules
 
@@ -82,10 +83,10 @@ Build order and "done" conditions: `docs/07-BUILD-PLAN.md`.
 
 ## 6. Design rules
 
-- Follow `DESIGN.md` exactly: emerald `#0B5D4B`, gold `#A9782A` as a thin accent, page background `#EEF2EE`, the dark green band `#0A2F28`; every token has a dark-mode value. Fonts: Noto Serif Bengali (headings), Noto Sans Bengali (text and interface), Amiri (Arabic).
+- Follow `DESIGN.md` (version 2) exactly: the logo's colors — teal `#0E6A86`, the dark band `#0A3F52`, lime `#B7D748` as the one bright accent, green `#0B6B45` for the primary button, page background `#F3F8FA`; every token has a dark-mode value. Fonts: Anek Bangla (Bengali and English), and for Arabic Aref Ruqaa (the name), Amiri (headings) and Noto Naskh Arabic (text). The approved sample is in `docs/handoff/design-sample/`.
 - Light and dark mode both ship, through `next-themes` with the `class` strategy; the switch is in the header and in the admin top bar. Never rely on color alone for a status: a status badge has an icon and a label.
 - Charts follow `DESIGN.md` §10: fixed series colors, legend, tooltip, table view, never a dual axis.
-- No sliders, countdown timers, or animated "0+" counters. One primary button per section. Buttons are at least 48px tall on phones.
+- No sliders, countdown timers, or animated "0+" counters. No emoji as icons: the old site's emoji become line icons (`docs/11-HOMEPAGE.md` §4). One primary button per section. Buttons are at least 48px tall on phones.
 - Do not change branding, wording or visual design unless asked.
 - A component added later with `shadcn add` is restyled to the DESIGN.md tokens before it is used: shadcn's own color names (`bg-background`, `text-muted-foreground`, `border-input`, `ring-ring` and the rest) fail `npm run test`.
 

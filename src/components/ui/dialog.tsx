@@ -7,7 +7,7 @@ import { XIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-// DESIGN.md §7: surface, 10px radius, close button 44×44 with a label for screen readers,
+// DESIGN.md §7: surface, --radius-card (22px), close button 44×44 with a label for screen readers,
 // focus trapped, Escape closes (Base UI does both).
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -60,7 +60,7 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] overscroll-contain w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 overflow-y-auto rounded-md border border-line bg-surface p-6 text-body shadow-md duration-200 md:max-w-lg data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 grid max-h-[calc(100dvh-2rem)] overscroll-contain w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 overflow-y-auto rounded-lg border border-line bg-surface p-6 text-body shadow-lg duration-200 md:max-w-lg data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
           className
         )}
         data-close-button={showCloseButton || undefined}
@@ -70,7 +70,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            render={<Button variant="ghost" size="icon" className="absolute top-3 right-3 size-11" />}
+            render={<Button variant="ghost" size="icon" className="absolute end-3 top-3 size-11" />}
           >
             <XIcon aria-hidden />
             <span className="sr-only">{closeLabel}</span>
@@ -109,7 +109,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
     <DialogPrimitive.Title
       data-slot="dialog-title"
       // Room for the 44px close button beside the title only; the text below keeps the full width.
-      className={cn("font-heading text-lg font-semibold text-heading in-data-close-button:pr-12", className)}
+      className={cn("text-4xl font-bold text-heading in-data-close-button:pe-12", className)}
       {...props}
     />
   )

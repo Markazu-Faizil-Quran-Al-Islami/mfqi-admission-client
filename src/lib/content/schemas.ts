@@ -126,7 +126,6 @@ export const siteSchema = z.strictObject({
     basmala: text,
     form_title_ar: text,
     student_details_ar: text,
-    hero_ayah: text,
   }),
 });
 
