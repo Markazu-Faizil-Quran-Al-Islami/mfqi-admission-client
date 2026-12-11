@@ -17,7 +17,9 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run test -- --passWithNoTests
+      # Unit tests and the database rules of docs/05-DATABASE.md (PGlite, no network).
+      - run: npm run test
+      # prebuild runs npm run content:check first (CONTENT_MODE defaults to preview).
       # The build needs no secrets: without the Supabase variables the public pages use the
       # content defaults (docs/04-ARCHITECTURE.md). ensureStatic fails the build if a public
       # page turns dynamic. The forms get Cloudflare's documented Turnstile testing sitekey.
@@ -25,4 +27,20 @@ jobs:
         env:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
           NEXT_PUBLIC_TURNSTILE_ADMIN_SITE_KEY: 1x00000000000000000000AA
+      # Lighthouse, mobile, 3 runs per page: performance, LCP, CLS and TBT against the budget
+      # of docs/00-PERFORMANCE.md §4 (lighthouserc.json). Reports stay in this run as an
+      # artifact; nothing is uploaded to Lighthouse's public report storage.
+      - id: lighthouse
+        run: npx lhci autorun
+      # The JavaScript budget, brotli as Vercel serves it, for the scripts those runs loaded.
+      - if: ${{ !cancelled() && steps.lighthouse.outcome != 'skipped' }}
+        run: npm run perf:js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/
+          if-no-files-found: ignore
+          include-hidden-files: true
+          retention-days: 14
       - run: npm audit --audit-level=high

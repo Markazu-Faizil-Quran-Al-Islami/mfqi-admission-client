@@ -25,6 +25,18 @@
     "time_zone": "Asia/Dhaka",
     "week_starts_on": "saturday"
   },
+  "datetime": {
+    "_note": "Words for the part of the day in times shown to people, e.g. \"১২ ডিসেম্বর, ২০২৬, সকাল ৯:০০\" (12-hour clock, Asia/Dhaka). Each entry applies from its hour (0-23) until the next entry's hour. Used by src/lib/bn.ts. Approved by the owner on 2026-12-11.",
+    "day_periods": [
+      { "from_hour": 0, "label": "রাত" },
+      { "from_hour": 4, "label": "ভোর" },
+      { "from_hour": 6, "label": "সকাল" },
+      { "from_hour": 12, "label": "দুপুর" },
+      { "from_hour": 15, "label": "বিকাল" },
+      { "from_hour": 18, "label": "সন্ধ্যা" },
+      { "from_hour": 20, "label": "রাত" }
+    ]
+  },
   "calligraphy": {
     "_note": "Arabic text for decoration. Set in Amiri, dir=rtl, lang=ar. Each line needs the owner's approval before launch (docs/10-OPEN-ITEMS.md).",
     "basmala": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ",

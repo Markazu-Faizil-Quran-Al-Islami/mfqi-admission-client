@@ -46,3 +46,6 @@ CLAUDE.old.md
 
 .vercel
 .env*
+
+# Lighthouse CI reports
+.lighthouseci/
