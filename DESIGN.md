@@ -96,7 +96,7 @@ No gradients on text. No purple, no blue-to-purple, no neon. No colors outside t
 
 ## 5. Layout and spacing
 
-- Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96. Nothing in between.
+- Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96. Nothing in between. The scale governs the gaps and padding between elements; component dimensions written in §7 (button padding 10px 20px, field 48px, table row 56px, and so on) stand as written.
 - Public site: max content width 1120px, side padding 20px (16px on phones). Form and reading column 760px. Section spacing 72px (48px on phones).
 - Admin: sidebar 264px on `--bg-dark` (a sheet on phones and tablets ≤ 1080px), top bar 64px, content max width 1440px with 24px padding (16px on phones).
 - Breakpoints: tablet ≤ 1080px, phone ≤ 760px.
@@ -128,7 +128,7 @@ Disabled: 50% opacity, no hover. **Loading: a `<Spinner />` before the label, th
 
 - **Form fields:** label above the field, 15px/500. Field 48px tall, 1px `--field-border`, `--radius-sm`, `--bg-surface`. Required mark `*` in `--error` plus the word in the label's `aria-required`. Hint below in `--text-muted`. Error: border `--error`, message below with an icon, `aria-describedby`. A bilingual label shows the Arabic word small and muted on the right (`content/form.json` → `label_ar`), `aria-hidden`.
 - **Form sections:** a card per section; its title bar is `--bg-muted` with a 3px `--color-primary` line on the left and the Arabic title on the right in `--accent-text`.
-- **Status badge:** icon + Bengali label, state text color on its state background, `--radius-sm`, 13px/600. Mapping: pending → info (clock), exam_scheduled → warning (calendar), passed → success (check), failed → error (x), absent → error (user-x), admitted → success filled `--color-primary` with `--on-primary` (badge-check), cancelled → muted grey text on `--bg-muted` (ban).
+- **Status badge:** icon + Bengali label, state text color on its state background, `--radius-sm`, 13px/600. Mapping: pending → info (clock), exam_scheduled → warning (calendar), passed → success (check), failed → error (x), absent → error (user-x), admitted → success filled `--color-primary` with `--on-primary` (badge-check), cancelled → muted grey text on `--bg-muted` (ban). `exam_done` (shown on `/status` while the exam is over and the result is not yet published) → info (hourglass).
 - **Tables (admin):** header `--bg-muted` 13px/600, rows 56px, row hover `--bg-muted`, selected row a 3px `--color-primary` line on the left. On phones a row becomes a card. A sticky bulk-action bar appears at the bottom when rows are selected.
 - **Stat tile:** label 14px muted, number 32px/700 `--text-heading` tabular, one line of change text with an arrow icon (never color alone). No icon tile above it.
 - **Dialogs and sheets:** `--bg-surface`, `--radius`, close button 44×44 with a visible label for screen readers; focus trapped; Escape closes.
@@ -171,7 +171,7 @@ Built with Recharts through the shadcn `chart` component. Rules:
 
   This is a validated eight-color categorical set (adjacent pairs separated for color-blind readers in both modes). Keep the order above in every legend and stack.
 - One y-axis per chart. Never a dual axis. Two measures of different scale → two charts.
-- Bars: 4px rounded top, 2px gap between adjacent bars and between stacked segments. Lines 2px. Grid lines `--border`, axis text 12px `--text-muted`, Bengali digits on the axes.
+- Bars: 4px rounded top, 2px gap between adjacent bars and between stacked segments. Lines 2px. Grid lines `--border`, axis text 13px `--text-muted`, Bengali digits on the axes.
 - Every chart has a title that says what it shows, a legend when there are two or more series, a tooltip on hover and focus, and a "টেবিল আকারে দেখুন" (view as table) toggle with the same numbers.
 - Text in a chart wears text tokens, never the series color.
 - Forms: weekly applications → bars over time; by department → grouped bars (exam taken, passed, failed, absent); by status → one horizontal stacked bar with a legend (not a pie); by home division → horizontal bars sorted by count; the funnel (applied → scheduled → examined → passed → admitted) → horizontal bars with the count and the share of the first step.

@@ -1,0 +1,43 @@
+"use client";
+
+import { MoonIcon, SunIcon } from "lucide-react";
+import { useTheme } from "next-themes";
+
+import { cn } from "@/lib/utils";
+
+type Props = {
+  /** content/ui.json → theme.to_dark, shown in light mode */
+  toDark: string;
+  /** content/ui.json → theme.to_light, shown in dark mode */
+  toLight: string;
+  /** "band" on the dark band (header, sidebar): white icon and white focus ring */
+  tone?: "surface" | "band";
+  className?: string;
+};
+
+/**
+ * One 44×44 button that switches between light and dark mode. What it shows is decided by
+ * the `.dark` class in CSS, not by React state, so the first paint is right before the
+ * script runs and there is no hydration mismatch.
+ */
+export function ThemeSwitch({ toDark, toLight, tone = "surface", className }: Props) {
+  const { resolvedTheme, setTheme } = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      className={cn(
+        "inline-flex size-12 shrink-0 md:size-11 items-center justify-center rounded-sm transition-colors [&_svg]:size-5",
+        tone === "band"
+          ? "text-inverse hover:bg-hover-on-dark"
+          : "text-body hover:bg-surface-muted hover:text-heading",
+        className,
+      )}
+    >
+      <MoonIcon aria-hidden className="dark:hidden" />
+      <SunIcon aria-hidden className="hidden dark:block" />
+      <span className="sr-only dark:hidden">{toDark}</span>
+      <span className="sr-only hidden dark:inline">{toLight}</span>
+    </button>
+  );
+}

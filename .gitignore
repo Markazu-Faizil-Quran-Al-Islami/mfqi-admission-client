@@ -49,3 +49,6 @@ CLAUDE.old.md
 
 # Lighthouse CI reports
 .lighthouseci/
+
+# Playwright MCP screenshots and logs (local QA only)
+.playwright-mcp/

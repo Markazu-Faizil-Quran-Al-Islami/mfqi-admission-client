@@ -87,6 +87,7 @@ Build order and "done" conditions: `docs/07-BUILD-PLAN.md`.
 - Charts follow `DESIGN.md` §10: fixed series colors, legend, tooltip, table view, never a dual axis.
 - No sliders, countdown timers, or animated "0+" counters. One primary button per section. Buttons are at least 48px tall on phones.
 - Do not change branding, wording or visual design unless asked.
+- A component added later with `shadcn add` is restyled to the DESIGN.md tokens before it is used: shadcn's own color names (`bg-background`, `text-muted-foreground`, `border-input`, `ring-ring` and the rest) fail `npm run test`.
 
 ---
 

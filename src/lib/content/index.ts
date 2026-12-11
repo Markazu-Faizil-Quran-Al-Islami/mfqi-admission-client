@@ -16,6 +16,7 @@ import homeJson from "../../../content/pages/home.json";
 import legalJson from "../../../content/pages/legal.json";
 import pledgesJson from "../../../content/pledges.json";
 import siteJson from "../../../content/site.json";
+import uiJson from "../../../content/ui.json";
 
 import { parseContent } from "./schemas";
 
@@ -26,6 +27,7 @@ export const locations = parseContent("locations.json", locationsJson);
 export const messages = parseContent("messages.json", messagesJson);
 export const homePage = parseContent("pages/home.json", homeJson);
 export const legalPages = parseContent("pages/legal.json", legalJson);
+export const ui = parseContent("ui.json", uiJson);
 /** Sample departments for local work and tests only; never shown as the madrasa's real list. */
 export const sampleDepartments = parseContent("departments.sample.json", departmentsJson);
 
@@ -39,4 +41,5 @@ export type {
   PledgesContent,
   SampleDepartmentsContent,
   SiteContent,
+  UiContent,
 } from "./schemas";
