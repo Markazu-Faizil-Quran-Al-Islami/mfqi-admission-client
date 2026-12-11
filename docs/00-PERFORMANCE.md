@@ -57,6 +57,6 @@ A page over budget is not done. Fix the cause; never raise the budget.
 ## 5. How it is enforced
 
 - `ensureStatic` fails the build if a public page turns dynamic.
-- Lighthouse CI (`@lhci/cli`) runs in GitHub Actions on `/`, `/apply`, `/status`, `/pledges`, `/terms`, `/privacy` with the budget above (added in Phase 0).
+- Lighthouse CI (`@lhci/cli`, `lighthouserc.json`) runs in GitHub Actions with the budget above (added in Phase 0, auditing `/`). Each public page joins its `url` list in the phase that builds it: `/pledges`, `/terms`, `/privacy` in Phase 2, `/apply` in Phase 3, `/status` in Phase 7 (`07-BUILD-PLAN.md`). The JavaScript budgets are compressed transfer sizes in KiB (130 KiB = 133120 bytes).
 - `npm run build` output is read in every pull request: every public route must be listed as static.
 - Bulk email runs in batches of 10 per request with progress shown in the browser, so no request runs long (`04-ARCHITECTURE.md` → "Bulk email").

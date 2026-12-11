@@ -6,12 +6,12 @@ Ten phases. Each ends with a condition that can be checked, and each has the pro
 |---|---|---|
 | 0. Setup | `08-SETUP.md` steps; then the content loader with Zod schemas, `scripts/check-content.ts`, the `content:check` and `prebuild` scripts; `src/lib/bn.ts` with unit tests; `(site)/layout.tsx` with `ensureStatic = "navigation"`; `tests/db/` (the access and status checks of `05-DATABASE.md` in PGlite); Lighthouse CI with the budget of `00-PERFORMANCE.md` §4 | An empty site opens on a Vercel preview, CI is green, `npm run content:check` prints its lists, the database tests pass |
 | 1. Design system | `DESIGN.md` tokens in `globals.css` for light and dark, the three fonts through `next/font`, `next-themes`, shadcn components restyled to the tokens, Spinner, StatusBadge, form fields with every state, the star pattern and the arch; a `/dev/components` page showing every component in every state in both modes | Every `DESIGN.md` value is a token; no loose hex in the code; both modes pass contrast |
-| 2. Public layout and pages | Header, mobile menu, footer, theme switch; Home, Pledges, Terms, Privacy; `getPublicConfig()`; `sitemap.ts`, `robots.ts` | Every public page renders from its JSON, is static, meets the budget at 375 and 1440 in both modes |
-| 3. Admission form | `/apply` with every section and behaviour of `02-SITE-STRUCTURE.md`, the Zod schema, the photo picker, Turnstile, `submitApplication`, `/apply/success`, the closed state | A test application is stored with a registration number; closed registration refuses it; a duplicate is refused; axe shows zero serious issues |
+| 2. Public layout and pages | Header, mobile menu, footer, theme switch; Home, Pledges, Terms, Privacy; `getPublicConfig()`; `sitemap.ts`, `robots.ts`; add `/pledges`, `/terms`, `/privacy` to `lighthouserc.json` | Every public page renders from its JSON, is static, meets the budget at 375 and 1440 in both modes |
+| 3. Admission form | `/apply` with every section and behaviour of `02-SITE-STRUCTURE.md`, the Zod schema, the photo picker, Turnstile, `submitApplication`, `/apply/success`, the closed state; add `/apply` to `lighthouserc.json` | A test application is stored with a registration number; closed registration refuses it; a duplicate is refused; axe shows zero serious issues |
 | 4. Email and PDF | Nodemailer transport, the email template and the seven emails, `email_log`; the application PDF and the result sheet PDF; the PDF routes; the registration email after submit | Submitting the form sends a real email with a correct Bengali PDF; a wrong SMTP password is logged as failed and the application is still saved |
 | 5. Admin base | Sign-in, invitation, password, authenticator; `proxy.ts`, `requireStaff`; sidebar and top bar; `content/admin.json`; users screen; settings screen (registration switch, session, exam defaults, departments and classes); my account | No admin page opens without a session; each role sees only its menu; closing registration changes the public pages at once |
 | 6. Applications | The list (tabs, search, filters, pagination, selection), one application's page with its history, bulk exam scheduling with email and progress, WhatsApp button, notes, cancel, restore, delete, CSV export, email log | 30 selected applicants get the exam email in one action with a correct summary; every action appears in the history |
-| 7. Exam day, results, enrolment, dashboard | `/admin/exams`, mark absent, save result, publish results with the PDF, confirm enrolment; `/status` for the family; the dashboard's tiles and five charts with table views; audit log screen | The whole workflow of `01-PROJECT.md` runs end to end on the preview; the dashboard numbers match the list's counts |
+| 7. Exam day, results, enrolment, dashboard | `/admin/exams`, mark absent, save result, publish results with the PDF, confirm enrolment; `/status` for the family; the dashboard's tiles and five charts with table views; audit log screen; add `/status` to `lighthouserc.json` | The whole workflow of `01-PROJECT.md` runs end to end on the preview; the dashboard numbers match the list's counts |
 | 8. Security, speed, accessibility | Every row of `06-SECURITY.md` → "Pre-launch checks"; CSP; a full Lighthouse pass; axe and a keyboard pass on every screen; e2e tests of the workflow for each role | All checks pass; every public page meets the budget |
 | 9. Information, approval, launch | Remaining `{{TODO}}` values, the logo, the real departments and classes, approval of the pledges page, emails and legal pages; then `09-LAUNCH-CHECKLIST.md` | `CONTENT_MODE=production npm run content:check` passes and the checklist is complete |
 
@@ -57,6 +57,7 @@ Plan first and wait for my approval. After building: /impeccable critique, the w
 Read CLAUDE.md, DESIGN.md, docs/00-PERFORMANCE.md and docs/02-SITE-STRUCTURE.md.
 Do Phase 2 of docs/07-BUILD-PLAN.md: public header, mobile menu, footer, theme switch, Home, Pledges, Terms and Privacy from their content files, getPublicConfig() as docs/00-PERFORMANCE.md §1 describes, sitemap.ts and robots.ts.
 Every page must stay static (ensureStatic) and meet the budget.
+Add /pledges, /terms and /privacy to the "url" list of lighthouserc.json, so Lighthouse CI checks them against the budget.
 Plan first (sections per page, which parts are client components and why) and wait for my approval. Finish with the full workflow of CLAUDE.md §3, including Lighthouse scores.
 ```
 
@@ -66,6 +67,7 @@ Plan first (sections per page, which parts are client components and why) and wa
 Read CLAUDE.md, DESIGN.md, docs/02-SITE-STRUCTURE.md (the "Admission form" part), docs/04-ARCHITECTURE.md ("A family applies"), docs/05-DATABASE.md, docs/06-SECURITY.md, content/form.json, content/pledges.json and content/locations.json.
 Do Phase 3 of docs/07-BUILD-PLAN.md: the admission form, its Zod schema (browser + server), the photo picker, Turnstile, the submitApplication action, /apply/success and the closed state. No email yet (Phase 4).
 Plan first: the schema, the component tree, each behaviour in docs/02 and how you will test it. Wait for my approval.
+Add /apply to the "url" list of lighthouserc.json (its 190 KB JavaScript budget is already in the file).
 Finish with /impeccable harden, axe, and Playwright at 375 and 1440 in both modes: fill the whole form, submit, check the registration number.
 ```
 
@@ -98,6 +100,7 @@ Plan first and wait for my approval. Seed 200 realistic Bengali sample applicati
 ```text
 Read CLAUDE.md, DESIGN.md §10, docs/01-PROJECT.md ("The admission workflow"), docs/02-SITE-STRUCTURE.md ("Dashboard", "Exam day", "Status") and docs/05-DATABASE.md ("Status rules").
 Do Phase 7 of docs/07-BUILD-PLAN.md: the exam-day screen, mark absent, save result, publish results with the result sheet PDF, confirm enrolment, the family's /status page, the dashboard (tiles + five charts with table views, loaded with next/dynamic), and the audit log screen.
+Add /status to the "url" list of lighthouserc.json, so Lighthouse CI checks it against the budget.
 Plan first and wait for my approval. Then run the whole workflow end to end with Playwright for each role.
 ```
 
