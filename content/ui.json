@@ -9,7 +9,7 @@
   "error_prefix": "ত্রুটি",
   "theme": {
     "_note": "The theme switch is one button: in light mode it offers dark mode, in dark mode it offers light mode.",
-    "to_dark": "ডার্ক মোড",
-    "to_light": "লাইট মোড"
+    "to_dark": "ডার্ক মোড চালু করুন",
+    "to_light": "লাইট মোড চালু করুন"
   }
 }

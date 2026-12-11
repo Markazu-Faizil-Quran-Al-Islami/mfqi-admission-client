@@ -41,6 +41,12 @@ type ButtonProps = ButtonPrimitive.Props &
      * The button keeps its full colour, so it does not read as "not allowed", and keeps focus.
      */
     loading?: boolean
+    /**
+     * Words a screen reader hears while the button loads, such as content/form.json →
+     * submit_pending. The visible label never changes (DESIGN.md §7); these words go to a status
+     * region beside the button, which is always present so the change is announced.
+     */
+    loadingLabel?: string
   }
 
 function Button({
@@ -48,11 +54,12 @@ function Button({
   variant = "primary",
   size = "default",
   loading = false,
+  loadingLabel,
   disabled,
   children,
   ...props
 }: ButtonProps) {
-  return (
+  const button = (
     <ButtonPrimitive
       data-slot="button"
       data-loading={loading || undefined}
@@ -65,6 +72,15 @@ function Button({
       {loading && <Spinner />}
       {children}
     </ButtonPrimitive>
+  )
+  if (loadingLabel === undefined) return button
+  return (
+    <>
+      {button}
+      <span role="status" data-slot="button-status" className="sr-only">
+        {loading ? loadingLabel : ""}
+      </span>
+    </>
   )
 }
 

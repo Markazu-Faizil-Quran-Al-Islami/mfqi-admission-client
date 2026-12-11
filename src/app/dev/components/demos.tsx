@@ -76,9 +76,9 @@ export function InteractiveDemos({ words }: { words: Words }) {
     <TooltipProvider>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Panel>
-          <Caption>Async button: click to see the loading state, then a success toast</Caption>
+          <Caption>Async button: click to see the loading state, then a success toast. Screen readers hear “{words.pending}” while it loads.</Caption>
           <div>
-            <Button loading={saving} onClick={save}>
+            <Button loading={saving} loadingLabel={words.pending} onClick={save}>
               {words.submit}
             </Button>
           </div>

@@ -42,6 +42,27 @@ describe("StatusBadge (DESIGN.md §7)", () => {
       cancelled: "muted",
     });
   });
+
+  it("shows failed as neutral where a family reads it, with the same icon and label", () => {
+    const staff = render(<StatusBadge status="failed" label={labels.failed} />).container.firstElementChild!;
+    const family = render(<StatusBadge status="failed" audience="family" label={labels.failed} />).container
+      .firstElementChild!;
+    expect(staff.className.split(" ")).toContain("text-error");
+    expect(family.className.split(" ")).toContain("text-muted");
+    expect(family.className.split(" ")).toContain("bg-surface-muted");
+    expect(family.className.split(" ")).not.toContain("text-error");
+    expect(family).toHaveTextContent(labels.failed);
+    expect(family.querySelector("svg")?.outerHTML).toBe(staff.querySelector("svg")?.outerHTML);
+  });
+
+  it("keeps every other status as in the admin on family pages", () => {
+    for (const status of statuses.filter((s) => s !== "failed")) {
+      const staff = render(<StatusBadge status={status} label={labels[status]} />).container.firstElementChild!;
+      const family = render(<StatusBadge status={status} audience="family" label={labels[status]} />).container
+        .firstElementChild!;
+      expect(family.className, status).toBe(staff.className);
+    }
+  });
 });
 
 describe("Field", () => {
@@ -143,6 +164,21 @@ describe("Button", () => {
     expect(spinner).not.toBeNull();
     expect(spinner).toHaveAttribute("aria-hidden", "true");
     expect(button.firstElementChild).toBe(spinner);
+  });
+
+  it("tells screen readers the pending words from a status region; the visible label stays", () => {
+    const { rerender } = render(<Button loadingLabel="জমা হচ্ছে…">আবেদন জমা দিন</Button>);
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("");
+    rerender(
+      <Button loading loadingLabel="জমা হচ্ছে…">
+        আবেদন জমা দিন
+      </Button>,
+    );
+    expect(screen.getByRole("status")).toBe(status);
+    expect(status).toHaveTextContent("জমা হচ্ছে…");
+    expect(status).toHaveClass("sr-only");
+    expect(screen.getByRole("button")).toHaveAccessibleName("আবেদন জমা দিন");
   });
 
   it("is not busy when not loading", () => {

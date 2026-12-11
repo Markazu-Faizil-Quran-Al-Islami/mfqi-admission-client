@@ -97,7 +97,7 @@ No gradients on text. No purple, no blue-to-purple, no neon. No colors outside t
 ## 5. Layout and spacing
 
 - Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96. Nothing in between. The scale governs the gaps and padding between elements; component dimensions written in §7 (button padding 10px 20px, field 48px, table row 56px, and so on) stand as written.
-- Public site: max content width 1120px, side padding 20px (16px on phones). Form and reading column 760px. Section spacing 72px (48px on phones).
+- Public site: max content width 1120px, side padding 24px (16px on phones). Form and reading column 760px. Section spacing 64px (48px on phones).
 - Admin: sidebar 264px on `--bg-dark` (a sheet on phones and tablets ≤ 1080px), top bar 64px, content max width 1440px with 24px padding (16px on phones).
 - Breakpoints: tablet ≤ 1080px, phone ≤ 760px.
 
@@ -122,13 +122,13 @@ No gradients on text. No purple, no blue-to-purple, no neon. No colors outside t
 | Ghost (admin tables, icon buttons) | no box, text `--text-body` | background `--bg-muted` |
 | Danger | `--error` text and border; filled `--error` only inside a confirm dialog | `--error-bg` |
 
-Disabled: 50% opacity, no hover. **Loading: a `<Spinner />` before the label, the label stays, the button is disabled; every async button has this state.**
+Disabled: 50% opacity, no hover. **Loading: a `<Spinner />` before the label, the label stays, the button is disabled; every async button has this state.** Screen readers hear the pending words (the form's submit button: `content/form.json` → `submit_pending`) from a status region beside the button; they are never shown.
 
 **Other parts**
 
 - **Form fields:** label above the field, 15px/500. Field 48px tall, 1px `--field-border`, `--radius-sm`, `--bg-surface`. Required mark `*` in `--error` plus the word in the label's `aria-required`. Hint below in `--text-muted`. Error: border `--error`, message below with an icon, `aria-describedby`. A bilingual label shows the Arabic word small and muted on the right (`content/form.json` → `label_ar`), `aria-hidden`.
 - **Form sections:** a card per section; its title bar is `--bg-muted` with a 3px `--color-primary` line on the left and the Arabic title on the right in `--accent-text`.
-- **Status badge:** icon + Bengali label, state text color on its state background, `--radius-sm`, 13px/600. Mapping: pending → info (clock), exam_scheduled → warning (calendar), passed → success (check), failed → error (x), absent → error (user-x), admitted → success filled `--color-primary` with `--on-primary` (badge-check), cancelled → muted grey text on `--bg-muted` (ban). `exam_done` (shown on `/status` while the exam is over and the result is not yet published) → info (hourglass).
+- **Status badge:** icon + Bengali label, state text color on its state background, `--radius-sm`, 13px/600. Mapping: pending → info (clock), exam_scheduled → warning (calendar), passed → success (check), failed → error (x), absent → error (user-x), admitted → success filled `--color-primary` with `--on-primary` (badge-check), cancelled → muted grey text on `--bg-muted` (ban). `exam_done` (shown on `/status` while the exam is over and the result is not yet published) → info (hourglass). Where a family reads the result (`/status` and the result sheet), failed is neutral: muted text on `--bg-muted`, the same x icon and label. In the admin, failed and absent stay error.
 - **Tables (admin):** header `--bg-muted` 13px/600, rows 56px, row hover `--bg-muted`, selected row a 3px `--color-primary` line on the left. On phones a row becomes a card. A sticky bulk-action bar appears at the bottom when rows are selected.
 - **Stat tile:** label 14px muted, number 32px/700 `--text-heading` tabular, one line of change text with an arrow icon (never color alone). No icon tile above it.
 - **Dialogs and sheets:** `--bg-surface`, `--radius`, close button 44×44 with a visible label for screen readers; focus trapped; Escape closes.
@@ -141,7 +141,7 @@ Disabled: 50% opacity, no hover. **Loading: a `<Spinner />` before the label, th
 Three devices, each with one job. Nothing else decorative.
 
 1. **The dark band** (`--bg-dark`): public header + hero, admin sidebar, footer. The hero carries the madrasa's Arabic name in Amiri, `--color-accent-soft`, above the Bengali heading, inside a thin gold double-line frame (1px + 1px, 4px apart) echoing the frame of the paper form.
-2. **The mihrab arch** (`--radius-arch`): one use on the public site (the hero's frame or the success panel) and one in the admin (the sign-in card). Not on cards in general.
+2. **The mihrab arch** (`--radius-arch`): one use on the public site (the hero's frame or the success panel) and one in the admin (the sign-in card). Not on cards in general. It reads as a niche: a semicircle on straight sides, taller than wide (at least 3:4), with the content below the curve.
 3. **The eight-point star pattern**: an inline SVG `<pattern>` (two overlapped squares), stroke `--color-accent-soft` at 8% opacity, on `--bg-dark` only. Never behind text on light surfaces, never animated.
 
 Calligraphy: only the Arabic lines in `content/site.json`. Arabic section titles from `content/form.json` sit beside the Bengali title, as on the paper form. No clip-art mosques, crescents, lanterns or photos of people.

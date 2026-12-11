@@ -153,7 +153,7 @@ export default function ComponentsPage() {
         </div>
       </Band>
 
-      <main id="main" className="mx-auto flex w-full max-w-content flex-col gap-12 px-4 py-12 md:px-5">
+      <main id="main" className="mx-auto flex w-full max-w-content flex-col gap-12 px-4 py-12 md:gap-16 md:px-6 md:py-16">
         <p className="max-w-reading text-sm text-muted">
           Every component of DESIGN.md in its states. Hover, active and focus-visible need a real pointer or
           keyboard: tab through this page or point at a control. Switch the mode with the button in the band.
@@ -422,10 +422,17 @@ export default function ComponentsPage() {
         </Section>
 
         <Section id="status" title="Status badges" note="Icon + label for every status, never color alone. Labels from content/messages.json.">
-          <div className="flex flex-wrap gap-3 rounded-md border border-line bg-surface p-4 shadow-md md:p-6">
-            {STATUSES.map((s) => (
-              <StatusBadge key={s} status={s} label={messages.status_labels[s]} />
-            ))}
+          <div className="flex flex-col gap-4 rounded-md border border-line bg-surface p-4 shadow-md md:p-6">
+            <Caption>Admin (staff)</Caption>
+            <div className="flex flex-wrap gap-3">
+              {STATUSES.map((s) => (
+                <StatusBadge key={s} status={s} label={messages.status_labels[s]} />
+              ))}
+            </div>
+            <Caption>Family-facing (/status, result sheet): failed is neutral, the rest as in the admin</Caption>
+            <div className="flex flex-wrap gap-3">
+              <StatusBadge status="failed" audience="family" label={messages.status_labels.failed} />
+            </div>
           </div>
         </Section>
 

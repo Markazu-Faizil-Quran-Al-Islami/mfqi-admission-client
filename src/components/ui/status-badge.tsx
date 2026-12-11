@@ -34,17 +34,27 @@ export const STATUS_LOOK: Record<DisplayStatus, Look> = {
   cancelled: { variant: "muted", icon: BanIcon },
 }
 
+/**
+ * DESIGN.md §7: where a family reads the result (/status and the result sheet), "failed" is
+ * neutral: muted text on --bg-muted, the same icon and label. The admin keeps the error look.
+ */
+const FAMILY_LOOK: Partial<Record<DisplayStatus, Look>> = {
+  failed: { variant: "muted", icon: XIcon },
+}
+
 type Props = {
   status: DisplayStatus
   /** content/messages.json → status_labels[status] */
   label: string
+  /** "family" on pages a family reads (/status, the result sheet); "staff" (default) in the admin */
+  audience?: "staff" | "family"
   className?: string
 }
 
-export function StatusBadge({ status, label, className }: Props) {
-  const { variant, icon: Icon } = STATUS_LOOK[status]
+export function StatusBadge({ status, label, audience = "staff", className }: Props) {
+  const { variant, icon: Icon } = (audience === "family" && FAMILY_LOOK[status]) || STATUS_LOOK[status]
   return (
-    <Badge variant={variant} data-status={status} className={className}>
+    <Badge variant={variant} data-status={status} data-audience={audience} className={className}>
       <Icon aria-hidden strokeWidth={2.5} />
       {label}
     </Badge>

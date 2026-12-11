@@ -43,15 +43,16 @@ type ArchProps = {
 }
 
 /**
- * The mihrab arch (DESIGN.md §8.2): a box whose top is a full semicircle. The content starts
- * below the curve. Not for cards in general.
+ * The mihrab arch (DESIGN.md §8.2): a niche, a full semicircle on straight sides. It is at least
+ * 3:4 (taller than wide) and grows with its content; the content sits in the shaft below the
+ * curve. Not for cards in general.
  */
 export function Arch({ framed = false, tone = "surface", className, children }: ArchProps) {
   const body = (
     <div
       data-slot="arch"
       className={cn(
-        "rounded-arch px-6 pt-[max(3rem,25%)] pb-8",
+        "flex aspect-[3/4] flex-col justify-center rounded-arch px-6 pt-[40%] pb-8",
         tone === "surface" ? "bg-surface text-body" : "text-inverse",
         !framed && className,
       )}
