@@ -294,6 +294,41 @@ describe("Rings (DESIGN.md §8.2)", () => {
     expect(svg.querySelectorAll(".stroke-lime")).toHaveLength(1);
     expect(svg.querySelectorAll(".stroke-cyan")).toHaveLength(0);
   });
+
+  // Owner, 2026-12-12 (DESIGN.md §8.2).
+  const classes = (svg: Element) => (svg.getAttribute("class") ?? "").split(" ");
+
+  it("never mirrors the hero rings in right to left, like the logo", () => {
+    const { container } = render(
+      <div dir="rtl">
+        <Rings />
+      </div>,
+    );
+    expect(classes(container.querySelector("svg")!).filter((c) => /rtl:|scale/.test(c))).toEqual([]);
+  });
+
+  it("mirrors the admission band's rings in right to left, so the lime arc faces the text", () => {
+    const { container } = render(<Rings variant="band" />);
+    expect(classes(container.querySelector("svg")!)).toContain("rtl:-scale-x-100");
+  });
+
+  it("puts the admission band's rings at the far end; on phones smaller, in the bottom far corner", () => {
+    const { container } = render(<Rings variant="band" />);
+    expect(classes(container.querySelector("svg")!)).toEqual(
+      expect.arrayContaining([
+        // phones: 180px, 60px past the far edge and the bottom edge
+        "size-45",
+        "-end-15",
+        "-bottom-15",
+        // from 761px: 560px, 140px past the far edge, vertically centered
+        "md:size-140",
+        "md:-end-35",
+        "md:top-1/2",
+        "md:bottom-auto",
+        "md:-translate-y-1/2",
+      ]),
+    );
+  });
 });
 
 describe("Logo (DESIGN.md §2)", () => {

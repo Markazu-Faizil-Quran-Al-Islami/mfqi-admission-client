@@ -4,8 +4,10 @@ type Props = {
   /**
    * "hero": three rings, the lime arc and the cyan arc ending in a dot, behind the hero logo and
    * behind the admin sign-in card. It fills its positioned, square parent.
-   * "band": two rings and a wider lime arc, at the far end of the admission band, half off the
-   * edge; place and size it with `className`.
+   * "band": two rings and a wider lime arc for the admission band. It places itself (the band
+   * must be `relative` and `overflow-hidden`): 560px, 140px past the far end, vertically
+   * centered; on phones 180px in the bottom far corner, 60px past both edges, below the content
+   * (the band keeps at least 144px of bottom padding there, DESIGN.md §8.2).
    */
   variant?: "hero" | "band";
   className?: string;
@@ -14,8 +16,12 @@ type Props = {
 /**
  * The rings and the crescent arc of the logo (DESIGN.md §8.2), copied from the approved sample
  * (docs/handoff/design-sample/home-bn-light.html). Inline SVG on a 480 grid, hidden from screen
- * readers, never animated. Only on --bg-dark. Never mirrored in right to left, like the logo:
- * the lime arc stays lower left and the cyan arc upper right.
+ * readers, never animated. Only on --bg-dark.
+ * - "hero" is never mirrored in right to left, like the logo: the lime arc stays lower left and
+ *   the cyan arc upper right.
+ * - "band" is mirrored in right to left (owner, 2026-12-12): it sits at the far end, so on /ar it
+ *   is at the left edge and its lime arc turns to face the text and shows whole, a mirror image of
+ *   the Bengali page.
  */
 export function Rings({ variant = "hero", className }: Props) {
   return (
@@ -28,6 +34,8 @@ export function Rings({ variant = "hero", className }: Props) {
       className={cn(
         "pointer-events-none text-inverse",
         variant === "hero" && "absolute inset-0 size-full",
+        variant === "band" &&
+          "absolute -end-15 -bottom-15 size-45 rtl:-scale-x-100 md:top-1/2 md:bottom-auto md:-end-35 md:size-140 md:-translate-y-1/2",
         className,
       )}
     >
@@ -91,7 +99,7 @@ export function Rings({ variant = "hero", className }: Props) {
             strokeOpacity="0.14"
             strokeWidth="1"
           />
-          {/* Lime arc on the inner ring, about 140°, on the left */}
+          {/* Lime arc on the inner ring, about 140°, on the left (on the right in right to left) */}
           <path
             d="M175.0 418.5 A190 190 0 0 1 175.0 61.5"
             className="stroke-lime"

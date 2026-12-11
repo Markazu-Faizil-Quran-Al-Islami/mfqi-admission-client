@@ -380,8 +380,11 @@ describe("fonts load by route (docs/00-PERFORMANCE.md §3)", () => {
 });
 
 describe("the rings (DESIGN.md §8.2)", () => {
-  it("are never mirrored in right to left", () => {
+  it("mirror only the admission band's rings in right to left, through one class", () => {
+    // The hero rings are never mirrored, like the logo; the band's are (owner, 2026-12-12).
+    // tests/components/components.test.tsx checks which variant carries the class.
     const rings = read("src/components/decor/rings.tsx");
-    expect(rings).not.toMatch(/rtl:|scale-x|scaleX|transform=/);
+    expect(rings.match(/rtl:[\w-]+/g)).toEqual(["rtl:-scale-x-100"]);
+    expect(rings).not.toMatch(/scaleX|transform=/);
   });
 });

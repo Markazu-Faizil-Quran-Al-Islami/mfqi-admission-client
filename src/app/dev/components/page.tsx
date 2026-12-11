@@ -1000,12 +1000,10 @@ export default function ComponentsPage() {
             </div>
           </Band>
 
-          {/* The admission band: rings and the lime arc at the far end, half off the edge. */}
-          <Band className="overflow-hidden rounded-lg px-4 py-16 md:px-10">
-            <Rings
-              variant="band"
-              className="absolute top-1/2 -end-35 size-140 -translate-y-1/2"
-            />
+          {/* The admission band: rings and the lime arc at the far end, half off the edge; on phones in
+              the bottom far corner, below the content (pb-36). */}
+          <Band className="overflow-hidden rounded-lg px-4 pt-16 pb-36 md:px-10 md:py-16">
+            <Rings variant="band" />
             <div className="relative flex max-w-reading flex-col gap-4">
               <SectionLabel tone="dark">{homePage.steps.heading}</SectionLabel>
               <h3 className="text-8xl text-inverse">{form.title}</h3>
@@ -1043,7 +1041,8 @@ export default function ComponentsPage() {
         </Section>
 
         {/* Right to left (DESIGN.md §5): one set of components with logical properties. The Arabic is
-            the old site's own (old-site-ar.ts). The rings are not mirrored, like the logo. */}
+            the old site's own (old-site-ar.ts). The hero rings are not mirrored, like the logo;
+            the admission band's rings are. */}
         <section
           aria-labelledby="rtl"
           className="flex flex-col gap-6 border-t border-line pt-12"
@@ -1055,8 +1054,9 @@ export default function ComponentsPage() {
             <p className="max-w-reading text-sm text-muted">
               lang=ar dir=rtl. Aref Ruqaa for the name, Amiri for headings and
               figures, Noto Naskh Arabic for text (19px, 17px on phones). Words
-              from docs/handoff/old-site/i18n.json until Phase 2A. The rings
-              stay unmirrored.
+              from docs/handoff/old-site/i18n.json until Phase 2A. The hero rings
+              stay unmirrored; the admission band&apos;s rings are mirrored, so their arc
+              faces the text.
             </p>
           </div>
           <div
@@ -1144,11 +1144,8 @@ export default function ComponentsPage() {
               />
             </div>
 
-            <Band className="overflow-hidden rounded-lg px-4 py-16 md:px-10">
-              <Rings
-                variant="band"
-                className="absolute top-1/2 -end-35 size-140 -translate-y-1/2"
-              />
+            <Band className="overflow-hidden rounded-lg px-4 pt-16 pb-36 md:px-10 md:py-16">
+              <Rings variant="band" />
               <div className="relative flex max-w-reading flex-col gap-4">
                 <SectionLabel tone="dark">{oldSiteAr.admEyebrow}</SectionLabel>
                 <h3 className="text-8xl text-inverse">{oldSiteAr.admTitle}</h3>
