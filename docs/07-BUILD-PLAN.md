@@ -67,7 +67,7 @@ Plan first (sections per page, which parts are client components and why) and wa
 Read CLAUDE.md, DESIGN.md, docs/02-SITE-STRUCTURE.md (the "Admission form" part), docs/04-ARCHITECTURE.md ("A family applies"), docs/05-DATABASE.md, docs/06-SECURITY.md, content/form.json, content/pledges.json and content/locations.json.
 Do Phase 3 of docs/07-BUILD-PLAN.md: the admission form, its Zod schema (browser + server), the photo picker, Turnstile, the submitApplication action, /apply/success and the closed state. No email yet (Phase 4).
 Plan first: the schema, the component tree, each behaviour in docs/02 and how you will test it. Wait for my approval.
-Add /apply to the "url" list of lighthouserc.json (its 190 KB JavaScript budget is already in the file).
+Add /apply to the "url" list of lighthouserc.json (its 190 KiB brotli JavaScript budget is already in scripts/js-budget.ts).
 Finish with /impeccable harden, axe, and Playwright at 375 and 1440 in both modes: fill the whole form, submit, check the registration number.
 ```
 

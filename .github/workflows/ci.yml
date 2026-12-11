@@ -27,10 +27,14 @@ jobs:
         env:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
           NEXT_PUBLIC_TURNSTILE_ADMIN_SITE_KEY: 1x00000000000000000000AA
-      # Lighthouse, mobile, 3 runs per page, with the budget of docs/00-PERFORMANCE.md §4
-      # (lighthouserc.json). Reports stay in this run as an artifact; nothing is uploaded
-      # to Lighthouse's public report storage.
-      - run: npx lhci autorun
+      # Lighthouse, mobile, 3 runs per page: performance, LCP, CLS and TBT against the budget
+      # of docs/00-PERFORMANCE.md §4 (lighthouserc.json). Reports stay in this run as an
+      # artifact; nothing is uploaded to Lighthouse's public report storage.
+      - id: lighthouse
+        run: npx lhci autorun
+      # The JavaScript budget, brotli as Vercel serves it, for the scripts those runs loaded.
+      - if: ${{ !cancelled() && steps.lighthouse.outcome != 'skipped' }}
+        run: npm run perf:js
       - uses: actions/upload-artifact@v4
         if: always()
         with:

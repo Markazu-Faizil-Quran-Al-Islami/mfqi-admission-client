@@ -47,8 +47,12 @@ The owner's rule: everything loads fast, built the way a modern SaaS product is 
 | Largest Contentful Paint | ≤ 2.0 s |
 | Cumulative Layout Shift | ≤ 0.05 |
 | Total Blocking Time | ≤ 150 ms |
-| JavaScript on `/` (first load, compressed) | ≤ 130 KB |
-| JavaScript on `/apply` (first load, compressed) | ≤ 190 KB |
+| JavaScript on `/` (first load, brotli) | ≤ 150 KiB |
+| JavaScript on `/apply` (first load, brotli) | ≤ 190 KiB |
+
+**JavaScript sizes are brotli, as Vercel serves them:** the scripts a page loads on first visit (not `noModule` polyfills, which modern browsers skip), each compressed with brotli quality 3. On 2026-12-11 that matched the bytes Vercel sent for the home page on registration.mfqi.org to within 3 bytes (145,910 computed, 145,913 served). Vercel's brotli is about the size of gzip, not maximum-quality brotli.
+
+**Measured baseline (2026-12-11, Next.js 16.5.1, React 19.3.1):** a page with no client components sends **136.3 KiB** (139,611 bytes) of JavaScript: the framework's own runtime (React DOM and the router). The create-next-app starter page sends 142.3 KiB. The budget for `/` was 130 KB, written before this was measured; the owner set it to **150 KiB** on 2026-12-11. That leaves about 14 KiB above the framework for the home page's own code.
 
 Admin screens: first paint of the shell under 1 s on a laptop; a filtered list of 25 rows under 400 ms server time with 5,000 applications in the table.
 
@@ -57,6 +61,7 @@ A page over budget is not done. Fix the cause; never raise the budget.
 ## 5. How it is enforced
 
 - `ensureStatic` fails the build if a public page turns dynamic.
-- Lighthouse CI (`@lhci/cli`, `lighthouserc.json`) runs in GitHub Actions with the budget above (added in Phase 0, auditing `/`). Each public page joins its `url` list in the phase that builds it: `/pledges`, `/terms`, `/privacy` in Phase 2, `/apply` in Phase 3, `/status` in Phase 7 (`07-BUILD-PLAN.md`). The JavaScript budgets are compressed transfer sizes in KiB (130 KiB = 133120 bytes).
+- Lighthouse CI (`@lhci/cli`, `lighthouserc.json`) runs in GitHub Actions with the performance, LCP, CLS and TBT budgets above (added in Phase 0, auditing `/`). Each public page joins its `url` list in the phase that builds it: `/pledges`, `/terms`, `/privacy` in Phase 2, `/apply` in Phase 3, `/status` in Phase 7 (`07-BUILD-PLAN.md`).
+- The JavaScript budget is checked after Lighthouse by `npm run perf:js` (`scripts/check-js-budget.ts`; the budgets are in `scripts/js-budget.ts`). Lighthouse runs against `next start`, which sends gzip, so it measures the scripts each run loaded again as Vercel serves them (brotli).
 - `npm run build` output is read in every pull request: every public route must be listed as static.
 - Bulk email runs in batches of 10 per request with progress shown in the browser, so no request runs long (`04-ARCHITECTURE.md` → "Bulk email").
