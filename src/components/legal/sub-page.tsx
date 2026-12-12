@@ -22,7 +22,7 @@ export function SubPage({ title, children }: { title: string; children: React.Re
     <>
       <a
         href="#main"
-        className="sr-only z-50 rounded-full bg-surface px-5 py-3 font-bold text-primary shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+        className="sr-only z-50 rounded-full bg-surface px-5 py-3 font-bold text-primary shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:px-5 focus:py-3"
       >
         {c.ui.skip}
       </a>

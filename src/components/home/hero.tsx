@@ -74,7 +74,7 @@ export function Hero({ lang }: { lang: HomeLang }) {
           {/* The two cards: on the rings above 760px (the first at the upper start, the second
               at the lower end, clear of the logo's calligraphy; mirrored on /ar), side by side
               below the logo on phones. */}
-          <ul className="mt-2 grid grid-cols-2 gap-3 md:contents">
+          <ul className="mt-2 grid grid-cols-2 gap-3 max-[22.5rem]:grid-cols-1 md:contents">
             {c.hero.figures.map((f, i) => (
               <li
                 key={f.figure}
@@ -83,7 +83,7 @@ export function Hero({ lang }: { lang: HomeLang }) {
                   i === 0 ? "md:-start-[6%] md:top-[2%]" : "md:-end-[6%] md:bottom-[4%]",
                 )}
               >
-                <div className="hero-card-face flex h-full items-center gap-3 rounded-lg bg-surface px-4 py-3 shadow-lg">
+                <div className="hero-card-face flex h-full items-center gap-2 rounded-lg bg-surface px-3 py-3 shadow-lg md:gap-3 md:px-4">
                   <Icon name={homeData.hero.figure_icons[i]} className="size-6" />
                   <span className="flex min-w-0 flex-col">
                     <span className={cn("text-xl leading-snug font-bold text-heading", face.numeral)}>

@@ -30,16 +30,37 @@ export function ContactForm({
   // The required mark of DESIGN.md §7 (Form fields); the field's own `required` tells screen readers.
   const mark = <span aria-hidden className="ms-1 text-error">*</span>;
   return (
+    // Without JavaScript the form still goes to WhatsApp with the message (`text`), never to
+    // this site, so no visitor's details land in its address or its logs.
     <form
+      action={whatsapp.to}
+      method="get"
+      target="_blank"
+      rel="noopener"
       className="flex flex-col gap-4"
       onSubmit={(event) => {
         event.preventDefault();
         const form = event.currentTarget;
+        // A field of spaces only is empty: trimmed, the browser's own check refuses it.
+        for (const field of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")) {
+          field.value = field.value.trim();
+        }
+        if (!form.reportValidity()) return;
         const data = new FormData(form);
-        const text = `${whatsapp.greeting}\n${whatsapp.name} ${data.get("name")}\n${whatsapp.phone} ${data.get("phone")}\n\n${data.get("message")}`;
-        window.open(`${whatsapp.to}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-        setDone(true);
-        form.reset();
+        const text = `${whatsapp.greeting}\n${whatsapp.name} ${data.get("name")}\n${whatsapp.phone} ${data.get("phone")}\n\n${data.get("text")}`;
+        const url = `${whatsapp.to}?text=${encodeURIComponent(text)}`;
+        // Opened without "noopener" so the result tells whether a tab opened; the new tab's link
+        // back to this page is cut at once. Where no tab opens (a blocked pop-up, an in-app
+        // browser), this page goes to WhatsApp itself, and nothing is erased.
+        const tab = window.open(url, "_blank");
+        if (tab) {
+          tab.opener = null;
+          setDone(true);
+          form.reset();
+        } else {
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- wa.me, not a page of this site
+          window.location.assign(url);
+        }
       }}
       onInput={() => setDone(false)}
     >
@@ -64,6 +85,8 @@ export function ContactForm({
             autoComplete="tel"
             required
             maxLength={20}
+            // Digits (Latin or Bengali), +, - and spaces; otherwise the browser's own message.
+            pattern="[0-9০-৯+\-\s]{6,20}"
             dir="ltr"
             className={`${fieldControl} h-12 rtl:text-right`}
           />
@@ -74,7 +97,7 @@ export function ContactForm({
           {labels[2]}
           {mark}
         </label>
-        <textarea id="contact-message" name="message" rows={4} required maxLength={1000} className={`${fieldControl} min-h-28 py-3`} />
+        <textarea id="contact-message" name="text" rows={4} required maxLength={1000} className={`${fieldControl} min-h-28 py-3`} />
       </div>
       <button type="submit" className={buttonClass}>
         {icon}

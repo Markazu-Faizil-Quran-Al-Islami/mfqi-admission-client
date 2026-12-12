@@ -58,6 +58,7 @@ export function TopBar({ lang, subpage = false }: { lang: HomeLang; subpage?: bo
                       "relative flex h-7.5 items-center rounded-full px-2.5 transition-colors before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-[''] max-[22.5rem]:px-2 md:px-3.5 hover:text-inverse",
                       item.lang !== "ar" && "font-sans",
                       "aria-[current=page]:bg-lime aria-[current=page]:font-semibold aria-[current=page]:text-on-lime",
+                      "forced-colors:aria-[current=page]:outline-2 forced-colors:aria-[current=page]:outline-solid",
                     )}
                   >
                     {item.label}

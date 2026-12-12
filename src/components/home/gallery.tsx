@@ -63,7 +63,7 @@ export function Gallery({ lang }: { lang: HomeLang }) {
         width={photo.width}
         height={photo.height}
         sizes="(max-width: 1240px) calc(100vw - 32px), 1100px"
-        className="mx-auto h-auto max-h-[72dvh] w-auto max-w-full rounded-md object-contain"
+        className="mx-auto h-auto max-h-[72dvh] w-full rounded-md object-contain"
       />
       <figcaption className="text-body">
         {g.items[i].title} — {g.items[i].line}

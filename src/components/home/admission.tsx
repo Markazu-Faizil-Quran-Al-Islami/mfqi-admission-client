@@ -114,7 +114,7 @@ export function Admission({ lang }: { lang: HomeLang }) {
           </summary>
           <ul className="grid gap-x-8 border-t py-6 md:grid-cols-2 lg:grid-cols-3">
             {a.syllabus.classes.map((item) => (
-              <li key={item.name} className="flex flex-col gap-1 border-b py-4">
+              <li key={item.name} className="flex flex-col gap-1 border-b py-4 max-md:last:border-b-0">
                 <span className="font-bold text-heading">{item.name}</span>
                 <span className="text-muted">{item.subjects}</span>
               </li>

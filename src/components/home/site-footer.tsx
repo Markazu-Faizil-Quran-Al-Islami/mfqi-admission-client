@@ -79,7 +79,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
                     href={run.href}
                     dir="ltr"
                     translate={run.kind === "email" ? "no" : undefined}
-                    className="text-inverse underline decoration-line-on-dark underline-offset-4 transition-colors hover:decoration-lime"
+                    className="relative text-inverse underline decoration-line-on-dark underline-offset-4 transition-colors before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-[''] hover:decoration-lime"
                   >
                     {run.text}
                   </a>

@@ -63,6 +63,11 @@ export function Icon({ name, className }: { name: HomeIcon; className?: string }
   return <Component aria-hidden className={cn("size-6 shrink-0 text-primary", className)} />;
 }
 
+/** The text with each @handle isolated, so it reads "@name" inside Arabic too (not "name@"). */
+export function withHandles(text: string) {
+  return text.split(/(@[\w.]+)/).map((part, i) => (i % 2 ? <bdi key={i}>{part}</bdi> : part));
+}
+
 /** A sentence that held HTML on the old site, as text runs (docs/11-HOMEPAGE.md §1). */
 export function Rich({ runs }: { runs: HomeRun[] }) {
   return runs.map((run, i) => {
@@ -104,7 +109,7 @@ export function SectionHeader({
 }) {
   return (
     <div className={cn("flex max-w-header flex-col gap-2", className)}>
-      <SectionLabel>{label}</SectionLabel>
+      <SectionLabel>{withHandles(label)}</SectionLabel>
       <h2 id={id}>
         {flag && <Flag code={flag} className="me-3 inline-block h-7 w-10.5 align-[-0.1em]" />}
         {title}
@@ -151,6 +156,8 @@ export const pillLabel = cn(
   "shadow-[inset_0_0_0_1.5px_var(--border)] hover:bg-surface-muted",
   "has-checked:bg-selected has-checked:text-on-selected has-checked:shadow-none",
   "has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid",
+  // Forced colours drop the fill and the inset line: a border, and an outline on the chosen one
+  "forced-colors:border forced-colors:has-checked:outline-3 forced-colors:has-checked:outline-solid",
 );
 
 /**

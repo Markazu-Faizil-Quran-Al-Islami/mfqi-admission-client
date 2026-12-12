@@ -15,7 +15,7 @@ export default function PledgesPage() {
     <SubPage title={page.title}>
       <p className="text-xl text-muted">{page.intro}</p>
       {(["guardian", "student"] as const).map((who) => (
-        <section key={who} id={who} aria-labelledby={`${who}-title`} className="flex scroll-mt-24 flex-col gap-5">
+        <section key={who} id={who} aria-labelledby={`${who}-title`} className="flex flex-col gap-5">
           <h2 id={`${who}-title`} className="text-6xl">
             {pledges[who].title}
           </h2>

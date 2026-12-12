@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { home, homeData, site, type HomeLang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-import { container, external, Icon, Rich, sectionY } from "./parts";
+import { container, external, Icon, Rich, sectionY, withHandles } from "./parts";
 import { VideoCard } from "./video-card";
 
 /**
@@ -65,7 +65,7 @@ export function Founder({ lang }: { lang: HomeLang }) {
               <li key={key}>
                 <a href={site.social[key]} {...external} className={buttonVariants({ variant: "outline" })}>
                   {i === 0 && <PlayIcon aria-hidden />}
-                  {c.buttons[i]}
+                  {withHandles(c.buttons[i])}
                 </a>
               </li>
             ))}

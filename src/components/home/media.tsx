@@ -3,7 +3,7 @@ import { ListVideoIcon } from "lucide-react";
 import { home, homeData, type HomeLang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-import { container, external, FacebookIcon, FilterPills, sectionY, SectionHeader, YoutubeIcon } from "./parts";
+import { container, external, FacebookIcon, FilterPills, sectionY, SectionHeader, withHandles, YoutubeIcon } from "./parts";
 import { chip } from "./press";
 import { VideoCard } from "./video-card";
 
@@ -70,9 +70,9 @@ export function Media({ lang }: { lang: HomeLang }) {
                   className="group flex h-full items-start gap-4 rounded-lg bg-page p-6 ring-1 ring-line"
                 >
                   <BrandIcon className="mt-0.5 size-6 text-primary" />
-                  <span className="flex flex-col gap-1">
+                  <span className="flex min-w-0 flex-col gap-1">
                     <span className="text-2xl font-bold text-heading group-hover:text-primary">{card.title}</span>
-                    <span className="text-muted">{card.line}</span>
+                    <span className="text-muted [overflow-wrap:anywhere]">{withHandles(card.line)}</span>
                   </span>
                 </a>
               </li>
