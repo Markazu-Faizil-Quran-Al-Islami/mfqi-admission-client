@@ -16,7 +16,6 @@ What is still missing. Nothing here may be guessed. When an item is answered, pu
 | I-12 | The pledges compared word for word against the paper form by someone at the madrasa (they were typed from a photo of the form) | `content/pledges.json` → `reviewed` | Launch |
 | I-13 | Who the first users are: names, emails and roles (at least two super admins) | `/admin/users` | Phase 5 live test |
 | I-15 | Approval of the words that are not on the old site (`11-HOMEPAGE.md` §6: the admission button, menu, close, lightbox, theme switch, language label, news strip pause, skip link, back to top, footer system links) in Bengali, English and Arabic | `content/home/*.json` → `reviewed` | Launch |
-| I-16 | Should `mfqi.org` itself show this site, instead of only `registration.mfqi.org`? | Domains (Vercel, Cloudflare) | Deploy |
 | I-17 | The old site's facts (results, ranks, names, numbers, dates, phone numbers) re-read by the madrasa before launch: they are copied unchanged, and where the old site gives one fact two values both are kept and listed in the pull request | `content/home/*.json` → `reviewed` | Launch |
 
 ## Decisions to confirm (proposed in this pack, not yet confirmed by the owner)
@@ -38,7 +37,8 @@ What is still missing. Nothing here may be guessed. When an item is answered, pu
 
 | # | Item | Answer | Date |
 |---|---|---|---|
-| I-7 | The domain of the site | `https://registration.mfqi.org` (live). `NEXT_PUBLIC_SITE_URL` in Vercel's Production environment; a preview deployment without it falls back to its own Vercel address (owner) | 2026-12-12 |
+| I-7 | The domain of the site | `https://mfqi.org`, the main domain (owner, 2026-12-12). The admission pages and the admin are paths on it (`/apply`, `/status`, `/admin`), not subdomains; `registration.mfqi.org` is no longer the address. The address comes only from `NEXT_PUBLIC_SITE_URL` in Vercel's Production environment, which the owner sets; a preview deployment without it falls back to its own Vercel address. No code names a domain | 2026-12-12 |
+| I-16 | Should `mfqi.org` itself show this site? | Yes: `https://mfqi.org` is the site's address (I-7) (owner) | 2026-12-12 |
 | — | WhatsApp method | One-click `wa.me` link (owner) | 2026-12-10 |
 | — | Email service | Hosting SMTP (owner) | 2026-12-10 |
 | — | Photo storage | Supabase Storage (owner) | 2026-12-10 |

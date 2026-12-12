@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 import "@/app/globals.css";
 
 /**
- * The address the site is served from (NEXT_PUBLIC_SITE_URL; production
- * https://registration.mfqi.org). A preview deployment without it falls back to its own Vercel
+ * The address the site is served from (NEXT_PUBLIC_SITE_URL; production https://mfqi.org,
+ * docs/10-OPEN-ITEMS.md I-7). A preview deployment without it falls back to its own Vercel
  * address, local work to localhost. Used for hreflang alternates and absolute URLs.
  */
 export const siteUrl = new URL(

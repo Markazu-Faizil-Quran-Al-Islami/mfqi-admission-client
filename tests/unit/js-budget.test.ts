@@ -50,9 +50,9 @@ describe("the JavaScript budget", () => {
     files["chunks/%5Bx%5D.js"] = Buffer.from("x");
     files["chunks/[x].js"] = Buffer.from("y".repeat(10));
     const [r] = measureRoutes(
-      [lhr("https://registration.mfqi.org/", [
-        { url: "https://registration.mfqi.org/_next/static/immutable/chunks/a.js" },
-        { url: "https://registration.mfqi.org/_next/static/chunks/%5Bx%5D.js" },
+      [lhr("https://mfqi.org/", [
+        { url: "https://mfqi.org/_next/static/immutable/chunks/a.js" },
+        { url: "https://mfqi.org/_next/static/chunks/%5Bx%5D.js" },
       ])],
       read,
     );
