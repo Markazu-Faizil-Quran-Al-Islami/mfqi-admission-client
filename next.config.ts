@@ -47,6 +47,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Quality 90 for the gallery and its lightbox (owner, 2026-12-12); 75 everywhere else.
+    qualities: [75, 90],
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

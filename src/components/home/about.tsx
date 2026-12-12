@@ -23,7 +23,7 @@ function Feature({
 }) {
   const Title = heading ? "h3" : "p";
   return (
-    <div className={cn("flex flex-col gap-2 rounded-lg p-6 ring-1 ring-line", className)}>
+    <div className={cn("flex flex-col gap-2 rounded-lg p-6 ring-1 ring-line max-md:items-center max-md:text-center", className)}>
       {icon && <Icon name={icon} />}
       <Title className="text-2xl font-bold text-heading">{title}</Title>
       <p className="text-muted">{text}</p>
@@ -46,7 +46,7 @@ export function About({ lang }: { lang: HomeLang }) {
     >
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col gap-6">
-          <SectionHeader id="about-title" label={c.label} title={c.title} />
+          <SectionHeader id="about-title" label={c.label} title={c.title} inColumn />
           <p>
             <Rich runs={c.lead} />
           </p>

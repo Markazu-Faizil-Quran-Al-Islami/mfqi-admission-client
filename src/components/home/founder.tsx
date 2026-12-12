@@ -42,7 +42,7 @@ export function Founder({ lang }: { lang: HomeLang }) {
           <p>{c.bio}</p>
         </div>
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 max-md:items-center max-md:text-center">
             <SectionLabel>{c.label}</SectionLabel>
             <h2 id="founder-title">{c.name}</h2>
           </div>
@@ -60,10 +60,15 @@ export function Founder({ lang }: { lang: HomeLang }) {
               </span>
             </li>
           </ul>
-          <ul className="flex flex-wrap gap-3">
+          {/* On phones one button per row, full width (owner, 2026-12-12). */}
+          <ul className="flex flex-wrap gap-3 max-md:flex-col">
             {d.buttons.map((key, i) => (
               <li key={key}>
-                <a href={site.social[key]} {...external} className={buttonVariants({ variant: "outline" })}>
+                <a
+                  href={site.social[key]}
+                  {...external}
+                  className={cn(buttonVariants({ variant: "outline" }), "max-md:w-full max-md:whitespace-normal")}
+                >
                   {i === 0 && <PlayIcon aria-hidden />}
                   {withHandles(c.buttons[i])}
                 </a>
@@ -116,8 +121,8 @@ function Sermons({ lang }: { lang: HomeLang }) {
   const d = homeData.founder.sermons;
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 max-md:flex-col max-md:items-center max-md:text-center">
+        <div className="flex flex-col gap-2 max-md:items-center">
           <SectionLabel>{c.label}</SectionLabel>
           <h3>{c.title}</h3>
         </div>

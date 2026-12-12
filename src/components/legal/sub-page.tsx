@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { SiteFooter } from "@/components/home/site-footer";
-import { SiteHeader, TopBar } from "@/components/home/site-header";
+import { SiteHeader } from "@/components/home/site-header";
 import { container } from "@/components/home/parts";
 import { home, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,6 @@ export function SubPage({ title, children }: { title: string; children: React.Re
       >
         {c.ui.skip}
       </a>
-      <TopBar lang="bn" subpage />
       <SiteHeader lang="bn" subpage />
       <main id="main" tabIndex={-1} className="outline-none">
         <article className={cn(container, "flex max-w-reading flex-col gap-10 py-16 md:py-24")}>

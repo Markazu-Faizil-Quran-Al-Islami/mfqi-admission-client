@@ -1,14 +1,13 @@
-import { PlayIcon } from "lucide-react";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 
-import { external, Flag } from "./parts";
+import { external, Flag, PlayBadge } from "./parts";
 
 /**
  * The video card of DESIGN.md §7 (by analogy): one link to YouTube in a new tab (docs/11-HOMEPAGE.md
  * §4); the local thumbnail (public/images/home/yt-<id>.jpg, 480×360) cut to 16:9 with a round play
- * mark and a chip on its bottom start corner; the title. The thumbnail's alt is empty: the title
+ * button (PlayBadge) and a chip on its bottom start corner; the title. The thumbnail's alt is empty: the title
  * names the video (owner, 2026-12-12).
  */
 export function VideoCard({
@@ -53,12 +52,7 @@ export function VideoCard({
           sizes={sizes}
           className="aspect-video h-auto w-full object-cover"
         />
-        <span
-          aria-hidden
-          className="absolute start-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-band/72 text-inverse transition-colors group-hover:bg-band rtl:translate-x-1/2"
-        >
-          <PlayIcon className="size-6" />
-        </span>
+        <PlayBadge />
         <span
           lang={chipLang}
           className="absolute start-3 bottom-3 flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-body"
@@ -67,7 +61,7 @@ export function VideoCard({
           {chip}
         </span>
       </span>
-      <span className="flex flex-col gap-1.5 p-5">
+      <span className="flex flex-col gap-1.5 p-5 max-md:items-center max-md:text-center">
         <Heading className="text-2xl font-semibold text-balance text-heading group-hover:text-primary">
           {title}
         </Heading>

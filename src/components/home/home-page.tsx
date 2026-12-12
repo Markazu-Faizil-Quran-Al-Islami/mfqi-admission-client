@@ -14,7 +14,7 @@ import { Media } from "./media";
 import { NewsStrip } from "./news-strip";
 import { Departments, Press } from "./press";
 import { SiteFooter } from "./site-footer";
-import { SiteHeader, TopBar } from "./site-header";
+import { SiteHeader } from "./site-header";
 import { SupportFaq } from "./support-faq";
 
 const PATHS: Record<HomeLang, "/" | "/en" | "/ar"> = { bn: "/", en: "/en", ar: "/ar" };
@@ -47,7 +47,6 @@ export function HomePage({ lang }: { lang: HomeLang }) {
       >
         {c.ui.skip}
       </a>
-      <TopBar lang={lang} />
       <SiteHeader lang={lang} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero lang={lang} />
