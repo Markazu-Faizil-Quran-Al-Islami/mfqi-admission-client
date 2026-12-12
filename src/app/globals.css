@@ -533,24 +533,26 @@
   /* The two cards on the hero logo (DESIGN.md §7, §9; owner, 2026-12-12): each fades and rises
    * in once, the second 150ms after the first, then floats about 5px over 5s, once, and rests
    * (WCAG 2.2.2: nothing moves by itself for more than 5 seconds). The second goes down while
-   * the first goes up. They float again while the pointer is over the logo column: a second,
-   * paused copy of the float runs on hover and pauses where it is when the pointer leaves, so
-   * the cards never jump. Its keyframes take the underlying value at 0% and 100%, so while it
-   * is paused at its start it changes nothing. The entrance moves `translate` and the floats
-   * `transform`, so they never fight. On phones only the entrance; with reduced motion neither. */
+   * the first goes up. They float again while the pointer is over the logo column: the card's
+   * face inside it carries a second, paused copy of the float, which runs on hover and pauses
+   * where it is when the pointer leaves, so the cards never jump. The two floats are on two
+   * elements, so they never override each other; the entrance moves `translate` and the float
+   * `transform`. On phones only the entrance; with reduced motion neither. */
   .hero-card {
     --hero-float: -5px;
     animation:
       hero-card-in 500ms ease-out both,
-      hero-card-float 5s ease-in-out,
-      hero-card-float 5s ease-in-out infinite paused;
+      hero-card-float 5s ease-in-out;
   }
   .hero-card + .hero-card {
     --hero-float: 5px;
-    animation-delay: 150ms, 0s, 0s;
+    animation-delay: 150ms, 0s;
+  }
+  .hero-card-face {
+    animation: hero-card-float 5s ease-in-out infinite paused;
   }
   @media (hover: hover) {
-    .hero-logo-area:hover .hero-card {
+    .hero-logo-area:hover .hero-card-face {
       animation-play-state: running;
     }
   }
@@ -561,10 +563,14 @@
     .hero-card + .hero-card {
       animation-delay: 150ms;
     }
+    .hero-card-face {
+      animation: none;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-card,
-    .hero-card + .hero-card {
+    .hero-card + .hero-card,
+    .hero-card-face {
       animation: none;
     }
   }

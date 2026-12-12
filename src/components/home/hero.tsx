@@ -79,17 +79,19 @@ export function Hero({ lang }: { lang: HomeLang }) {
               <li
                 key={f.figure}
                 className={cn(
-                  "hero-card flex items-center gap-3 rounded-lg bg-surface px-4 py-3 shadow-lg md:absolute md:max-w-[62%]",
+                  "hero-card md:absolute md:max-w-[62%]",
                   i === 0 ? "md:-start-[6%] md:top-[2%]" : "md:-end-[6%] md:bottom-[4%]",
                 )}
               >
-                <Icon name={homeData.hero.figure_icons[i]} className="size-6" />
-                <span className="flex min-w-0 flex-col">
-                  <span className={cn("text-xl leading-snug font-bold text-heading", face.numeral)}>
-                    {f.figure}
+                <div className="hero-card-face flex h-full items-center gap-3 rounded-lg bg-surface px-4 py-3 shadow-lg">
+                  <Icon name={homeData.hero.figure_icons[i]} className="size-6" />
+                  <span className="flex min-w-0 flex-col">
+                    <span className={cn("text-xl leading-snug font-bold text-heading", face.numeral)}>
+                      {f.figure}
+                    </span>
+                    <span className="text-sm leading-snug text-muted">{f.line}</span>
                   </span>
-                  <span className="text-sm leading-snug text-muted">{f.line}</span>
-                </span>
+                </div>
               </li>
             ))}
           </ul>
