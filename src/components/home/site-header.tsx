@@ -104,7 +104,7 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
         style={{ "--links-k": LINKS_K[lang], ...PHONE_FIT[lang] } as unknown as React.CSSProperties}
         className="phone-fit @container mx-auto flex w-full max-w-content items-center gap-1 px-2 py-2 md:gap-2 md:px-8 md:py-3">
         {/* Phones: first in the row; from 761px after the name, at the end with the button. */}
-        <div className={cn("flex shrink-0 md:order-2 md:ms-auto", LINKS_FROM[lang].menu)}>
+        <div className={cn("flex shrink-0 md:order-2 md:ms-auto max-md:me-[calc(var(--g)_-_4px)]", LINKS_FROM[lang].menu)}>
         <MenuSheet
           label={c.ui.menu}
           closeLabel={c.ui.close}
@@ -124,7 +124,7 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
         </div>
         <a
           href={subpage ? "/" : "#home"}
-          className="flex h-11 min-w-0 shrink-0 items-center gap-1.5 text-heading md:order-1 md:h-14 md:gap-3.5"
+          className="flex h-11 min-w-0 shrink-0 items-center gap-1.5 text-heading max-md:gap-(--g) md:order-1 md:h-14 md:gap-3.5"
         >
           <Logo alt="" sizes="56px" className="size-8 md:size-14" />
           {/* The madrasa's name is never machine-translated (translate="no"). */}

@@ -58,9 +58,9 @@ export function Gallery({ lang }: { lang: HomeLang }) {
                 />
               </button>
               {/* Over the picture; a click on it goes through to the button under it. */}
-              <figcaption className="gallery-caption pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-0.5 rounded-b-lg px-4 pt-9 pb-3.5 text-center">
-                <span className="text-md leading-snug font-bold text-lime">{g.items[i].title}</span>
-                <span className="text-sm leading-snug text-inverse">{g.items[i].line}</span>
+              <figcaption className="gallery-caption pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-0.5 rounded-b-lg px-4 py-3 text-start">
+                <span className="text-md leading-snug font-bold text-heading">{g.items[i].title}</span>
+                <span className="text-sm leading-snug text-body">{g.items[i].line}</span>
               </figcaption>
             </figure>
           </li>

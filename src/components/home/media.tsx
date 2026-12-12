@@ -67,17 +67,21 @@ export function Media({ lang }: { lang: HomeLang }) {
           {c.social.map((card, i) => {
             const s = d.social[i];
             const BrandIcon = s.icon === "facebook" ? FacebookIcon : YoutubeIcon;
+            // As on the old site (owner, 2026-12-13): a solid card per channel (YouTube red,
+            // Facebook blue, --bg-dark for the partner channel), a large white icon at the start,
+            // white text, start-aligned. No gradient.
+            const background = ["bg-youtube", "bg-facebook", "bg-band"][i];
             return (
               <li key={s.href}>
                 <a
                   href={s.href}
                   {...external}
-                  className="group flex h-full flex-col items-center gap-3 rounded-lg bg-page p-6 text-center ring-1 ring-line"
+                  className={cn("group flex h-full items-center gap-4 rounded-lg p-6 text-start text-inverse transition-[filter] hover:brightness-90", background)}
                 >
-                  <BrandIcon className="size-6 text-primary" />
-                  <span className="flex min-w-0 flex-col items-center gap-1">
-                    <span className="text-2xl font-bold text-heading group-hover:text-primary">{card.title}</span>
-                    <span className="text-muted [overflow-wrap:anywhere]">{withHandles(card.line)}</span>
+                  <BrandIcon className="size-11.5 shrink-0 text-inverse" />
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="text-2xl font-bold group-hover:underline group-hover:underline-offset-4">{card.title}</span>
+                    <span className="[overflow-wrap:anywhere]">{withHandles(card.line)}</span>
                   </span>
                 </a>
               </li>

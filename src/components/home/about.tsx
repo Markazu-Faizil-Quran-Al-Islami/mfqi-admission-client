@@ -6,6 +6,9 @@ import { cn } from "@/lib/utils";
 
 import { arabicFace, container, Icon, Rich, SectionHeader, sectionY } from "./parts";
 
+/** The leaders title's width per 1px of font size (measured 2026-12-13). */
+const LEADERS_TITLE_K = { bn: 13.213, en: 18.015, ar: 9.378 } as const;
+
 /** A feature card (DESIGN.md §7): a 24px line icon, the title 19px/700, the text muted. */
 function Feature({
   icon,
@@ -89,7 +92,12 @@ export function About({ lang }: { lang: HomeLang }) {
         </div>
       </div>
       <div className="flex flex-col gap-6">
-        <h3 className="flex items-center justify-center gap-3 text-center">
+        {/* One line from 375px (owner, 2026-12-13): on phones its text as large as fits beside the 24px icon
+            and the 12px gap; --lt-k is its width per 1px of font size (measured). */}
+        <h3
+          style={{ "--lt-k": LEADERS_TITLE_K[lang] } as React.CSSProperties}
+          className="flex items-center justify-center gap-3 text-center min-[23.4375rem]:whitespace-nowrap max-md:[font-size:clamp(0.875rem,calc((100vw_-_70px)/var(--lt-k)),1.5rem)]"
+        >
           <Icon name={d.leaders_icon} />
           {c.leaders.title}
         </h3>

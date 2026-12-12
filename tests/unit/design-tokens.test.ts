@@ -116,7 +116,7 @@ function hovers(p: Palette, mode: Mode): Palette {
 describe("design tokens: globals.css matches DESIGN.md", () => {
   it("reads every token of DESIGN.md §3 and the eight chart series of §10", () => {
     // §3: 15 brand and surface tokens, 8 text and line tokens, 8 state tokens; §10: 8 series.
-    expect(Object.keys(fromDesign.light)).toHaveLength(41);
+    expect(Object.keys(fromDesign.light)).toHaveLength(43);
     expect(Object.values(fromDesign.light).every(Boolean)).toBe(true);
     expect(Object.values(fromDesign.dark).every(Boolean)).toBe(true);
   });
@@ -212,6 +212,8 @@ describe("contrast (WCAG 2.1 AA) in both modes", () => {
     ["--color-cyan", "--bg-dark", UI], // the thin arc
     ["--text-inverse", "--color-video", UI], // the play button's triangle
     ["--border-map", "--bg-surface", UI], // the map's border, one value in both modes
+    ["--text-inverse", "--brand-youtube", TEXT], // the YouTube social card
+    ["--text-inverse", "--brand-facebook", TEXT], // the Facebook social card
     ["--color-selected", "--bg-surface", UI], // checked box and radio against the card
     ["--field-border", "--bg-surface", UI], // field boundary
     ["--focus", "--bg-page", UI],

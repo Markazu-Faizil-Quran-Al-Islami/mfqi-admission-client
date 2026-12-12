@@ -53,14 +53,16 @@ export function SupportFaq({ lang }: { lang: HomeLang }) {
 
       <div className="flex flex-col gap-10">
         <SectionHeader id="faq-title" label={c.faq.label} title={c.faq.title} inColumn />
-        <div className="divide-y rounded-lg bg-surface px-6 ring-1 ring-line">
+        {/* Questions and answers start-aligned; each item as tall as its content; on desktop the
+            column keeps its earlier width, 1176px (owner, 2026-12-13). */}
+        <div className="mx-auto w-full max-w-[73.5rem] divide-y rounded-lg bg-surface px-6 ring-1 ring-line">
           {c.faq.items.map((item, i) => (
             <details key={item.question} open={i === 0} className="group">
-              <summary className={cn(summary, "justify-center py-3 text-center")}>
+              <summary className={cn(summary, "min-h-0 py-3 text-start")}>
                 <h3 className="text-2xl font-semibold">{item.question}</h3>
                 <ChevronDownIcon aria-hidden className={chevron} />
               </summary>
-              <p className="mx-auto max-w-[75ch] pb-5 text-center text-muted">{item.answer}</p>
+              <p className="max-w-[75ch] pb-5 text-muted">{item.answer}</p>
             </details>
           ))}
         </div>

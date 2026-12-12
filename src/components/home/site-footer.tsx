@@ -15,12 +15,19 @@ const BUILD_YEAR = Number(process.env.BUILD_YEAR);
 
 /** The year in the page's own digits, as the old site wrote it (docs/11-HOMEPAGE.md §2). */
 const year = (lang: HomeLang) => formatNumber(lang, BUILD_YEAR);
+/** The bottom row's widths per 1px of font size (measured 2026-12-13): the whole copyright line,
+ * and the four page links together. */
+const BOTTOM_K = {
+  bn: { copy: 28.362, links: 22.212 },
+  en: { copy: 26.664, links: 19.04 },
+  ar: { copy: 22.566, links: 16.32 },
+} as const;
 
 const link = "rounded-sm text-inverse-muted underline-offset-4 transition-colors hover:text-inverse hover:underline";
 /** The footer's outlined pill (owner, 2026-12-12): a 1.5px --edge-on-dark outline (4.5:1 on the
  * band), 44px tall. */
 const pill =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-inverse-muted shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] transition-colors hover:bg-hover-on-dark hover:text-inverse";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 max-md:px-[13px] text-inverse-muted shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] transition-colors hover:bg-hover-on-dark hover:text-inverse";
 
 /**
  * The footer (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 18): the name and description, quick
@@ -123,33 +130,38 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             (the "·" goes down with it); under it the four links in their outline (wrapping inside
             it where the screen is too narrow), then admin login and back to top, their outer
             edges on the outline's edges (owner, 2026-12-12, second round). Centered at every width. */}
+        {/* Phones (owner, 2026-12-13): the copyright on one line from 375px and the four links on
+            one line, their text as large as fits (11px at least; --copy-k and --fl-k are their
+            widths per 1px of font size, measured). The box and the two pills are 44px tall with
+            13px between the outline and the text on all four sides. */}
         <div
+          style={{ "--copy-k": BOTTOM_K[lang].copy, "--fl-k": BOTTOM_K[lang].links } as React.CSSProperties}
           className={cn(
             container,
             "flex flex-wrap items-center justify-center gap-x-6 gap-y-4 py-4 text-center text-sm text-inverse-muted max-md:flex-col max-md:text-xs",
           )}
         >
-          <p>
+          <p className="max-md:[font-size:clamp(11px,calc((100vw_-_34px)/var(--copy-k)),13px)]">
             <span className="inline-block">
               © {year(lang)} {copyright[0]}
             </span>{" "}
             {copyright[1] && <span className="inline-block whitespace-nowrap">· {copyright[1]}</span>}
           </p>
           {/* Phones: as wide as the outline (at most the row), so the pills below end on its edges. */}
-          <div className="flex flex-wrap items-center justify-center gap-3 max-md:max-w-full max-md:flex-col max-md:items-stretch">
+          <div className="flex flex-wrap items-center justify-center gap-3 max-md:max-w-full max-md:flex-col max-md:items-stretch max-md:[font-size:clamp(11px,calc((100vw_-_108px)/var(--fl-k)),13px)]">
             {/* The outline shrinks to its links. A divider sits 1px before each link and the list
                 clips it, so a line that wraps never starts with a divider. */}
-            <div className="max-w-full rounded-lg px-1 shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)]">
+            <div className="max-w-full rounded-lg px-1 shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] max-md:px-[13px]">
             <ul className="flex flex-wrap items-center overflow-hidden">
               {homeData.footer.system.slice(0, 4).map((href, i) => (
                 <li
                   key={href}
-                  className="relative before:absolute before:start-[-1px] before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-line-on-dark before:content-['']"
+                  className="relative max-md:first:[&>a]:ps-0 max-md:last:[&>a]:pe-0 before:absolute before:start-[-1px] before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-line-on-dark before:content-['']"
                 >
                   <a
                     href={href}
                     hrefLang="bn"
-                    className={cn(link, "inline-flex min-h-11 items-center px-1 focus-visible:-outline-offset-2 min-[25rem]:px-2 md:px-3")}
+                    className={cn(link, "inline-flex min-h-11 items-center px-2 focus-visible:-outline-offset-2 md:px-3")}
                   >
                     {c.ui.system_links[i]}
                   </a>

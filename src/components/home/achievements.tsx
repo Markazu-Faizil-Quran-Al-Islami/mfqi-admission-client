@@ -92,8 +92,8 @@ function AchievementCard({
           <RankChip rank={t.rank_text} first={w.rank === 1} onPicture />
         </span>
       </div>
-      <div className="flex flex-1 flex-col items-center gap-2 p-6 text-center">
-        <p className="flex items-center justify-center gap-2 font-semibold text-muted">
+      <div className="flex flex-1 flex-col items-start gap-2 p-6 text-start">
+        <p className="flex items-center gap-2 font-semibold text-muted">
           <Flag code={homeData.achievements.flags[w.country]} />
           {c.achievements.countries[w.country]}
         </p>
@@ -107,7 +107,7 @@ function AchievementCard({
           {...external}
           aria-describedby={nameId}
           // The link also covers the picture: its ::after spans the card's top 16:9.
-          className="mt-auto inline-flex min-h-11 items-center gap-2 self-center font-bold text-primary underline-offset-4 after:absolute after:inset-x-0 after:top-0 after:aspect-video hover:underline"
+          className="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-bold text-primary underline-offset-4 after:absolute after:inset-x-0 after:top-0 after:aspect-video hover:underline"
         >
           {"youtube" in w && w.youtube ? (
             <PlayIcon aria-hidden className="size-4.5" />

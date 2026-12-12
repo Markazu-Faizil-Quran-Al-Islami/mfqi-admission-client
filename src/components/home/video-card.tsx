@@ -61,8 +61,9 @@ export function VideoCard({
           {chip}
         </span>
       </span>
-      <span className="flex flex-col items-center gap-1.5 p-5 text-center">
-        <Heading className="text-2xl font-semibold text-balance text-heading group-hover:text-primary">
+      {/* Start-aligned at every width; the title 15px on phones, wrapped naturally (owner, 2026-12-13). */}
+      <span className="flex flex-col items-start gap-1.5 p-5 text-start">
+        <Heading className="text-2xl font-semibold text-heading group-hover:text-primary max-md:text-md">
           {title}
         </Heading>
         {text && <span className="text-muted">{text}</span>}
