@@ -111,15 +111,17 @@ export function WorldStage({ lang }: { lang: HomeLang }) {
   return (
     <section aria-labelledby="world-title" className={cn(container, "relative -mt-28")}>
       <div className="flex flex-col gap-7 rounded-lg bg-surface px-4 py-8 shadow-lg md:px-10">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <div className="flex flex-col items-center gap-2 text-center">
           <h2 id="world-title" className="text-5xl">
             {c.world.title}
           </h2>
           <p className="text-muted">{c.world.text}</p>
         </div>
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(84px,100%),1fr))] gap-x-3 gap-y-6">
+        {/* Phones: rows of 84px items, centered, so the seventh flag sits alone in the middle of
+            the last row (owner, 2026-12-12, second round); from 761px one row as before. */}
+        <ul className="flex flex-wrap justify-center gap-x-3 gap-y-6 md:grid md:grid-cols-[repeat(auto-fit,minmax(84px,1fr))]">
           {c.world.countries.map((country, i) => (
-            <li key={homeData.world.flags[i]}>
+            <li key={homeData.world.flags[i]} className="w-21 md:w-auto">
               <a
                 href={homeData.world.href}
                 className="group flex flex-col items-center gap-2.5 rounded-sm text-center text-heading"

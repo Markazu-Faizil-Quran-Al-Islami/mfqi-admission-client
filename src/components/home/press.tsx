@@ -37,17 +37,18 @@ export function Press({ lang }: { lang: HomeLang }) {
                 text={video.text}
                 chip={video.source}
                 heading="h3"
-                sizes="(max-width: 1100px) calc(100vw - 64px), 376px"
+                sizes="(max-width: 1100px) calc(100vw - 64px), 398px"
                 className="bg-page"
               />
             </li>
           ))}
-          <li className="flex flex-col gap-4 rounded-lg bg-page p-6 ring-1 ring-line">
-            <h3 className="flex items-center gap-3 text-2xl">
+          <li className="flex flex-col items-center gap-4 rounded-lg bg-page p-6 text-center ring-1 ring-line">
+            <h3 className="flex items-center justify-center gap-3 text-2xl">
               <LandmarkIcon aria-hidden className="size-6 shrink-0 text-primary" />
               {c.receptions.title}
             </h3>
-            <ul className="flex list-disc flex-col gap-3 ps-5 text-muted marker:text-primary [&_strong]:text-heading">
+            {/* No bullets: each point is its own centered text (owner, 2026-12-12, second round). */}
+            <ul role="list" className="flex flex-col gap-3 text-muted [&_strong]:text-heading">
               {c.receptions.points.map((runs, i) => (
                 <li key={i}>
                   <Rich runs={runs} />
@@ -100,7 +101,7 @@ export function Departments({ lang }: { lang: HomeLang }) {
         {c.items.map((item, i) => (
           <li
             key={item.number}
-            className="relative flex flex-col gap-3 overflow-hidden rounded-lg bg-surface px-6 pt-8 pb-5 ring-1 ring-line before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-lime before:content-[''] max-md:items-center max-md:text-center"
+            className="relative flex flex-col gap-3 overflow-hidden rounded-lg bg-surface px-6 pt-8 pb-5 ring-1 ring-line before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-lime before:content-[''] items-center text-center"
           >
             <span aria-hidden className="absolute end-4 top-2 text-9xl leading-none font-extrabold text-heading/8">
               {item.number}
@@ -120,14 +121,13 @@ export function Departments({ lang }: { lang: HomeLang }) {
               </svg>
             </span>
             <h3 className="text-3xl">{item.title}</h3>
-            {/* Longer than three lines on phones: start-aligned (owner, 2026-12-12). */}
-            <p className="text-muted max-md:self-stretch max-md:text-start">{item.text}</p>
-            <ul className="mt-auto flex flex-wrap gap-x-4 max-md:justify-center">
+            <p className="text-muted">{item.text}</p>
+            <ul className="mt-auto flex flex-wrap justify-center gap-x-4">
               {homeData.departments.phones[i].map((phone, j) => (
                 <li key={phone}>
                   <a
                     href={tel(phone)}
-                    className="inline-flex min-h-11 items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center gap-2 font-bold text-primary"
                   >
                     <PhoneIcon aria-hidden className="size-4.5" />
                     <span dir="ltr">{item.phones[j]}</span>

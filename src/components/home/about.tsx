@@ -23,7 +23,7 @@ function Feature({
 }) {
   const Title = heading ? "h3" : "p";
   return (
-    <div className={cn("flex flex-col gap-2 rounded-lg p-6 ring-1 ring-line max-md:items-center max-md:text-center", className)}>
+    <div className={cn("flex flex-col items-center gap-2 rounded-lg p-6 text-center ring-1 ring-line", className)}>
       {icon && <Icon name={icon} />}
       <Title className="text-2xl font-bold text-heading">{title}</Title>
       <p className="text-muted">{text}</p>
@@ -45,7 +45,7 @@ export function About({ lang }: { lang: HomeLang }) {
       className={cn(container, sectionY, "render-later flex flex-col gap-12")}
     >
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 text-center">
           <SectionHeader id="about-title" label={c.label} title={c.title} inColumn />
           <p>
             <Rich runs={c.lead} />
@@ -71,7 +71,7 @@ export function About({ lang }: { lang: HomeLang }) {
             lang={lang === "bn" ? undefined : "bn"}
             width={d.banner.width}
             height={d.banner.height}
-            sizes="(max-width: 1100px) 100vw, 580px"
+            sizes="(max-width: 1100px) 100vw, 588px"
             className="h-auto w-full rounded-lg"
           />
           <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-4">
@@ -89,7 +89,7 @@ export function About({ lang }: { lang: HomeLang }) {
         </div>
       </div>
       <div className="flex flex-col gap-6">
-        <h3 className="flex items-center gap-3">
+        <h3 className="flex items-center justify-center gap-3 text-center">
           <Icon name={d.leaders_icon} />
           {c.leaders.title}
         </h3>
@@ -98,7 +98,7 @@ export function About({ lang }: { lang: HomeLang }) {
           {c.leaders.people.map((p) => (
             <li
               key={p.name}
-              className="flex flex-col gap-1 border-b py-3 last:border-b-0 md:gap-2 md:rounded-lg md:border-b-0 md:bg-surface md:p-6 md:ring-1 md:ring-line"
+              className="flex flex-col items-center gap-1 border-b py-3 text-center last:border-b-0 md:gap-2 md:rounded-lg md:border-b-0 md:bg-surface md:p-6 md:ring-1 md:ring-line"
             >
               <p className="text-2xl font-bold text-heading">{p.name}</p>
               <p className="text-muted">{p.role}</p>

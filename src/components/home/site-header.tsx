@@ -12,15 +12,38 @@ import { arabicFace } from "./parts";
 
 /**
  * Where the eight links show in the bar instead of the menu button, per language: the first window
- * width at which the whole row fits on one line, no link wrapping (measured 2026-12-12: the row
- * needs 1114px in Bengali, 1125px in English, 859px in Arabic, plus the page's 64px of sides and up
- * to 17px of scrollbar, which a media query counts as window width; DESIGN.md §5).
- * Literal class names, so Tailwind generates them.
+ * width at which the whole row fits on one line, no link wrapping, the links at their tightest
+ * (3px sides, 2px gap) (measured 2026-12-12: the row then needs 1112px in Bengali, 1123px in
+ * English, 857px in Arabic, plus the page's 64px of sides and up to 17px of scrollbar, which a
+ * media query counts as window width; DESIGN.md §5). Literal class names, so Tailwind
+ * generates them.
  */
 const LINKS_FROM = {
   bn: { bar: "max-[75rem]:hidden", menu: "min-[75rem]:hidden" }, // 1200px
   en: { bar: "max-[75.5rem]:hidden", menu: "min-[75.5rem]:hidden" }, // 1208px
   ar: { bar: "max-[59rem]:hidden", menu: "min-[59rem]:hidden" }, // 944px
+} as const;
+
+/**
+ * The fluid link spacing (owner, 2026-12-12, second round; globals.css, .header-links): each
+ * link's side padding is clamp(3px, (100cqi − K) / 16, 10px), where 100cqi is the header row's
+ * own width and K what the rest of the row takes in that language (the row without the links'
+ * padding, plus the 2px gaps and 4px to spare). So the padding is 3px where the links first
+ * show and grows to Phase 2B's 10px as the row widens; the row never overflows.
+ */
+const LINKS_K = { bn: "1068px", en: "1079px", ar: "813px" } as const;
+
+/**
+ * The phone row (owner, 2026-12-12, second round, G): the apply button always on one line, from
+ * 320px. The row has 8px sides and 4px gaps on phones; where that is not enough, the button's text
+ * shrinks first (to 11px), then the name's first line (globals.css, .phone-fit: both sizes follow
+ * the row's own width, 100cqi). These are the measured widths per 1px of font size of the name's
+ * first line and of the button's label.
+ */
+const PHONE_FIT = {
+  bn: { "--n-k": 10.667, "--a-k": 5.481 },
+  en: { "--n-k": 9.095, "--a-k": 8.765 },
+  ar: { "--n-k": 5.149, "--a-k": 4.281 },
 } as const;
 
 /** The eight in-page links, highlighted while their section is on screen (globals.css,
@@ -30,7 +53,7 @@ function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" 
     <ul
       className={cn(
         "section-nav",
-        variant === "bar" ? "flex items-center" : "flex flex-col gap-1",
+        variant === "bar" ? "header-links flex items-center" : "flex flex-col gap-1",
       )}
     >
       {home[lang].nav.map((label, i) => (
@@ -39,8 +62,8 @@ function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" 
             href={base + homeData.nav[i]}
             className={cn(
               "flex items-center rounded-sm font-medium text-heading transition-colors hover:bg-surface-muted",
-              // The bar: 15px, 4px sides, no gap, never wrapped, so the row fits (DESIGN.md §7).
-              variant === "bar" ? "min-h-11 px-1 text-md whitespace-nowrap" : "min-h-12 px-4 text-xl",
+              // The bar: 15px, never wrapped; its side padding is fluid (.header-links; DESIGN.md §7).
+              variant === "bar" ? "min-h-11 text-md whitespace-nowrap" : "min-h-12 px-4 text-xl",
             )}
           >
             {label}
@@ -75,8 +98,11 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
       <style href="section-nav" precedence="default">
         {".section-nav a:target-current{color:var(--color-primary);text-decoration:underline 2px;text-underline-offset:.4em}"}
       </style>
-      {/* The row lines up with the page: the 1240px content width. */}
-      <div className="mx-auto flex w-full max-w-content items-center gap-1.5 px-4 py-2 md:gap-2 md:px-8 md:py-3">
+      {/* The row lines up with the page: the same 1304px content width. It is a size container, so
+          the links' padding can follow its width (100cqi). */}
+      <div
+        style={{ "--links-k": LINKS_K[lang], ...PHONE_FIT[lang] } as unknown as React.CSSProperties}
+        className="phone-fit @container mx-auto flex w-full max-w-content items-center gap-1 px-2 py-2 md:gap-2 md:px-8 md:py-3">
         {/* Phones: first in the row; from 761px after the name, at the end with the button. */}
         <div className={cn("flex shrink-0 md:order-2 md:ms-auto", LINKS_FROM[lang].menu)}>
         <MenuSheet
@@ -98,12 +124,12 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
         </div>
         <a
           href={subpage ? "/" : "#home"}
-          className="flex h-11 min-w-0 shrink-0 items-center gap-2 text-heading md:order-1 md:h-14 md:gap-3.5"
+          className="flex h-11 min-w-0 shrink-0 items-center gap-1.5 text-heading md:order-1 md:h-14 md:gap-3.5"
         >
           <Logo alt="" sizes="56px" className="size-8 md:size-14" />
           {/* The madrasa's name is never machine-translated (translate="no"). */}
           <span translate="no" className="flex flex-col leading-tight whitespace-nowrap">
-            <span className={cn("text-xs font-bold min-[22.5rem]:text-sm md:text-3xl", arabicFace(lang).name)}>
+            <span className={cn("font-bold max-md:[font-size:var(--n-fs)] md:text-3xl", arabicFace(lang).name)}>
               {c.brand.main}
             </span>
             <span className="text-xs text-muted md:text-md">{c.brand.sub}</span>
@@ -117,8 +143,9 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
           hrefLang="bn"
           className={cn(
             buttonVariants({ variant: "primary", size: "header" }),
-            // Phones: as small as the row needs; the label may take two lines on the narrowest.
-            "min-w-0 max-md:ms-auto max-md:min-h-11 md:order-3 md:px-5 max-md:shrink max-md:px-3 max-md:text-xs max-md:leading-tight max-md:whitespace-normal max-md:text-balance",
+            // Phones: always one line (PHONE_FIT). The same 8px padding on all four sides (owner,
+            // 2026-12-12, second round); an invisible ::before makes the tap area 44px tall.
+            "max-md:relative max-md:ms-auto max-md:min-h-0 md:order-3 md:px-5 max-md:p-2 max-md:leading-tight max-md:[font-size:var(--a-fs)] max-md:before:absolute max-md:before:inset-x-0 max-md:before:top-1/2 max-md:before:h-11 max-md:before:-translate-y-1/2 max-md:before:content-['']",
           )}
         >
           {c.ui.apply}

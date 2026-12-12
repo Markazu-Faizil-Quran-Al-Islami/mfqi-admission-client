@@ -19,12 +19,12 @@ export function Media({ lang }: { lang: HomeLang }) {
     <section id="media" aria-labelledby="media-title" className="render-later border-y bg-surface">
       <div className={cn(container, sectionY, "filter flex flex-col gap-10")}>
         <SectionHeader id="media-title" label={c.label} title={c.title} text={c.text} />
-        <nav aria-labelledby="playlists-label" className="flex flex-col gap-4 rounded-lg bg-page p-6 ring-1 ring-line">
-          <p id="playlists-label" className="flex items-center gap-2.5 font-bold text-heading">
+        <nav aria-labelledby="playlists-label" className="flex flex-col items-center gap-4 rounded-lg bg-page p-6 text-center ring-1 ring-line">
+          <p id="playlists-label" className="flex items-center justify-center gap-2.5 font-bold text-heading">
             <ListVideoIcon aria-hidden className="size-5.5 text-primary" />
             {c.playlists.label}
           </p>
-          <ul className="flex flex-wrap gap-2.5">
+          <ul className="flex flex-wrap justify-center gap-2.5">
             {c.playlists.names.map((name, i) => (
               <li key={name}>
                 <a
@@ -56,7 +56,7 @@ export function Media({ lang }: { lang: HomeLang }) {
                   chipLang={lang === "bn" ? undefined : "bn"}
                   chipFlag={v.flag}
                   heading="h3"
-                  sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) calc(50vw - 44px), 276px"
+                  sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) calc(50vw - 44px), 292px"
                   className="bg-page"
                 />
               </li>
@@ -72,10 +72,10 @@ export function Media({ lang }: { lang: HomeLang }) {
                 <a
                   href={s.href}
                   {...external}
-                  className="group flex h-full items-start gap-4 rounded-lg bg-page p-6 ring-1 ring-line"
+                  className="group flex h-full flex-col items-center gap-3 rounded-lg bg-page p-6 text-center ring-1 ring-line"
                 >
-                  <BrandIcon className="mt-0.5 size-6 text-primary" />
-                  <span className="flex min-w-0 flex-col gap-1">
+                  <BrandIcon className="size-6 text-primary" />
+                  <span className="flex min-w-0 flex-col items-center gap-1">
                     <span className="text-2xl font-bold text-heading group-hover:text-primary">{card.title}</span>
                     <span className="text-muted [overflow-wrap:anywhere]">{withHandles(card.line)}</span>
                   </span>

@@ -8,11 +8,11 @@ import { Lightbox } from "./lightbox";
 import { container, sectionY, SectionHeader } from "./parts";
 
 /** The width a tile is shown at (sizes, for next/image): four 16px-gapped columns in the 1240px
- * content from 1101px, two from 761px, one on phones; a wide tile spans two columns. */
+ * inside the 1304px content from 1101px, two from 761px, one on phones; a wide tile spans two. */
 const tileSizes = {
-  wide: "(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) calc(100vw - 64px), (max-width: 1240px) calc(50vw - 40px), 580px",
+  wide: "(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) calc(100vw - 64px), (max-width: 1304px) calc(50vw - 40px), 612px",
   normal:
-    "(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) calc(50vw - 40px), (max-width: 1240px) calc(25vw - 28px), 282px",
+    "(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) calc(50vw - 40px), (max-width: 1304px) calc(25vw - 28px), 298px",
 };
 
 /**
@@ -58,7 +58,7 @@ export function Gallery({ lang }: { lang: HomeLang }) {
                 />
               </button>
               {/* Over the picture; a click on it goes through to the button under it. */}
-              <figcaption className="gallery-caption pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-0.5 rounded-b-lg px-4 pt-9 pb-3.5 text-start">
+              <figcaption className="gallery-caption pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-0.5 rounded-b-lg px-4 pt-9 pb-3.5 text-center">
                 <span className="text-md leading-snug font-bold text-lime">{g.items[i].title}</span>
                 <span className="text-sm leading-snug text-inverse">{g.items[i].line}</span>
               </figcaption>
@@ -82,7 +82,7 @@ export function Gallery({ lang }: { lang: HomeLang }) {
         style={{ maxWidth: photo.width, maxHeight: `min(72dvh, ${photo.height}px)` }}
         className="mx-auto h-auto w-full rounded-md object-contain"
       />
-      <figcaption className="text-body">
+      <figcaption className="text-center text-body">
         {g.items[i].title} — {g.items[i].line}
       </figcaption>
     </figure>

@@ -38,10 +38,10 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
       <div
         className={cn(
           container,
-          "grid gap-10 py-16 max-md:text-center md:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)] lg:gap-16",
+          "grid gap-10 py-16 text-center md:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)] lg:gap-16",
         )}
       >
-        <div className="flex flex-col gap-4 max-md:items-center">
+        <div className="flex flex-col items-center gap-4">
           <p className="flex items-center gap-3.5 text-start">
             <Logo alt="" sizes="56px" className="size-14" />
             <span translate="no" className="flex flex-col leading-tight">
@@ -57,11 +57,11 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             {f.description[1]}
           </p>
         </div>
-        <nav aria-labelledby="footer-quick" className="flex flex-col gap-3 max-md:items-center">
+        <nav aria-labelledby="footer-quick" className="flex flex-col items-center gap-3">
           <h2 id="footer-quick" className="text-2xl text-inverse">
             {f.quick.title}
           </h2>
-          <ul className="flex flex-col max-md:items-center">
+          <ul className="flex flex-col items-center">
             {f.quick.links.map((label, i) => (
               <li key={homeData.footer.quick[i]}>
                 <a href={(subpage ? "/" : "") + homeData.footer.quick[i]} className={cn(link, "inline-flex min-h-11 items-center")}>
@@ -71,7 +71,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             ))}
           </ul>
         </nav>
-        <div className="flex flex-col gap-3 max-md:items-center">
+        <div className="flex flex-col items-center gap-3">
           <h2 className="text-2xl text-inverse">{f.contact.title}</h2>
           {f.contact.lines.map((line) => (
             <p
@@ -85,7 +85,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
                     href={run.href}
                     dir="ltr"
                     translate={run.kind === "email" ? "no" : undefined}
-                    className="relative text-inverse underline decoration-line-on-dark underline-offset-4 transition-colors before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-[''] hover:decoration-lime"
+                    className="relative text-inverse transition-colors hover:text-lime before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-['']"
                   >
                     {run.text}
                   </a>
@@ -97,7 +97,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
           ))}
           {/* Phones: outlined pills, two rows of two equal pills: the four in one row would need
               text under 13px (owner, 2026-12-12). From 761px they are text links. */}
-          <ul className="mt-2 flex flex-wrap gap-x-5 max-md:grid max-md:w-full max-md:grid-cols-2 max-md:gap-2">
+          <ul className="mt-2 flex flex-wrap justify-center gap-x-5 max-md:grid max-md:w-full max-md:grid-cols-2 max-md:gap-2">
             {homeData.footer.social.map((key, i) => (
               <li key={key}>
                 <a
@@ -121,21 +121,22 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             outline with thin dividers, the admin login and back to top as outlined pills. On phones
             the copyright on one line at 13px where it fits, else broken before its last phrase
             (the "·" goes down with it); under it the four links in their outline (wrapping inside
-            it where the screen is too narrow), then admin login at the start and back to top at
-            the far end. */}
+            it where the screen is too narrow), then admin login and back to top, their outer
+            edges on the outline's edges (owner, 2026-12-12, second round). Centered at every width. */}
         <div
           className={cn(
             container,
-            "flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-4 text-sm text-inverse-muted max-md:flex-col max-md:text-xs",
+            "flex flex-wrap items-center justify-center gap-x-6 gap-y-4 py-4 text-center text-sm text-inverse-muted max-md:flex-col max-md:text-xs",
           )}
         >
-          <p className="max-md:text-center">
+          <p>
             <span className="inline-block">
               © {year(lang)} {copyright[0]}
             </span>{" "}
             {copyright[1] && <span className="inline-block whitespace-nowrap">· {copyright[1]}</span>}
           </p>
-          <div className="flex flex-wrap items-center gap-3 max-md:w-full max-md:flex-col">
+          {/* Phones: as wide as the outline (at most the row), so the pills below end on its edges. */}
+          <div className="flex flex-wrap items-center justify-center gap-3 max-md:max-w-full max-md:flex-col max-md:items-stretch">
             {/* The outline shrinks to its links. A divider sits 1px before each link and the list
                 clips it, so a line that wraps never starts with a divider. */}
             <div className="max-w-full rounded-lg px-1 shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)]">

@@ -12,8 +12,8 @@ type Winner = (typeof homeData.winners)[number];
 /** The card grid: three columns of at least 330px (DESIGN.md §5). auto-fill, not auto-fit, so a
  * group of two cards keeps the column width instead of stretching. */
 const cardGrid = "grid grid-cols-[repeat(auto-fill,minmax(min(330px,100%),1fr))] gap-6";
-/** The width a card is shown at: one column on phones, two on tablets, three of 376px. */
-const CARD_WIDTH = { phone: "calc(100vw - 32px)", tablet: "calc(50vw - 44px)", desktop: 376 };
+/** The width a card is shown at: one column on phones, two on tablets, three of 398px. */
+const CARD_WIDTH = { phone: "calc(100vw - 32px)", tablet: "calc(50vw - 44px)", desktop: 398 };
 
 /** "৮টি অর্জন", "8 Honors", "٨ إنجازات": the count in the page's digits and the old unit. */
 function count(lang: HomeLang, n: number) {
@@ -92,8 +92,8 @@ function AchievementCard({
           <RankChip rank={t.rank_text} first={w.rank === 1} onPicture />
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-6 max-md:items-center max-md:text-center">
-        <p className="flex items-center gap-2 font-semibold text-muted">
+      <div className="flex flex-1 flex-col items-center gap-2 p-6 text-center">
+        <p className="flex items-center justify-center gap-2 font-semibold text-muted">
           <Flag code={homeData.achievements.flags[w.country]} />
           {c.achievements.countries[w.country]}
         </p>
@@ -107,7 +107,7 @@ function AchievementCard({
           {...external}
           aria-describedby={nameId}
           // The link also covers the picture: its ::after spans the card's top 16:9.
-          className="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-bold max-md:self-center text-primary underline-offset-4 after:absolute after:inset-x-0 after:top-0 after:aspect-video hover:underline"
+          className="mt-auto inline-flex min-h-11 items-center gap-2 self-center font-bold text-primary underline-offset-4 after:absolute after:inset-x-0 after:top-0 after:aspect-video hover:underline"
         >
           {"youtube" in w && w.youtube ? (
             <PlayIcon aria-hidden className="size-4.5" />
@@ -142,8 +142,8 @@ function Group({
 }) {
   return (
     <div data-group={group} className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <h3 className="flex items-center gap-3 text-4xl">
+      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
+        <h3 className="flex items-center justify-center gap-3 text-4xl">
           {flag && <Flag code={flag} className="h-6 w-9" />}
           {title}
         </h3>
@@ -161,6 +161,18 @@ function Group({
     </div>
   );
 }
+
+/**
+ * The playlist button on phones (owner, 2026-12-12, second round): one line, its text as large as
+ * fits, down to 12px. k is the label's width per 1px of font size (measured in the button);
+ * 68px are the page's two 16px sides, the button's 8px sides, the 4px gap, the 14px icon and 2px
+ * to spare. Below "wrapUnder" even 12px does not fit one line, so the label wraps there.
+ */
+const PLAYLIST_PHONE = {
+  bn: { k: 25.4, max: "1rem", wrapUnder: "max-[23.3125rem]:whitespace-normal" }, // < 373px
+  en: { k: 24.5, max: "1rem", wrapUnder: "max-[22.625rem]:whitespace-normal" }, // < 362px
+  ar: { k: 18.3, max: "1.0625rem", wrapUnder: "" },
+} as const;
 
 const byCountry = (country: string) =>
   homeData.winners.flatMap((w, i) => (w.country === country ? [i] : []));
@@ -237,7 +249,13 @@ export function International({ lang }: { lang: HomeLang }) {
         <a
           href={d.playlist}
           {...external}
-          className={cn(buttonVariants({ variant: "outline" }), "self-start whitespace-normal")}
+          // Centered; on phones one line, its text as small as 12px for that (PLAYLIST_PHONE).
+          style={{ "--pl-k": PLAYLIST_PHONE[lang].k, "--pl-max": PLAYLIST_PHONE[lang].max } as React.CSSProperties}
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "self-center whitespace-normal max-md:gap-1 max-md:px-2 max-md:whitespace-nowrap max-md:[font-size:clamp(0.75rem,calc((100vw_-_68px)/var(--pl-k)),var(--pl-max))] max-md:[&_svg]:size-3.5",
+            PLAYLIST_PHONE[lang].wrapUnder,
+          )}
         >
           <PlayIcon aria-hidden />
           {c.playlist}
@@ -272,8 +290,8 @@ export function National({ lang }: { lang: HomeLang }) {
             idPrefix="national"
           />
         ))}
-        <div className="flex items-start gap-4 rounded-lg bg-surface p-6 ring-1 ring-line">
-          <TvIcon aria-hidden className="mt-0.5 size-6 shrink-0 text-primary" />
+        <div className="flex items-center gap-4 rounded-lg bg-surface p-6 text-center ring-1 ring-line max-md:flex-col md:justify-center">
+          <TvIcon aria-hidden className="size-6 shrink-0 text-primary" />
           <div className="flex flex-col gap-1">
             <p className="text-2xl font-bold text-heading">{c.highlight.title}</p>
             <p className="text-muted">{c.highlight.line}</p>

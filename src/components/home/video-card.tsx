@@ -61,7 +61,7 @@ export function VideoCard({
           {chip}
         </span>
       </span>
-      <span className="flex flex-col gap-1.5 p-5 max-md:items-center max-md:text-center">
+      <span className="flex flex-col items-center gap-1.5 p-5 text-center">
         <Heading className="text-2xl font-semibold text-balance text-heading group-hover:text-primary">
           {title}
         </Heading>

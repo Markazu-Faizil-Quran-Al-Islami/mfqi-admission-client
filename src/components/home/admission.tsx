@@ -27,21 +27,21 @@ export function Admission({ lang }: { lang: HomeLang }) {
   const c = home[lang];
   const a = c.admission;
   const d = homeData.admission;
-  const panel = "flex flex-col gap-3 rounded-md border-s-4 border-lime bg-hover-on-dark px-5 py-4";
-  const panelTitle = "flex items-center gap-3 text-2xl text-inverse max-md:justify-center";
+  const panel = "flex flex-col items-center gap-3 text-center rounded-md border-s-4 border-lime bg-hover-on-dark px-5 py-4";
+  const panelTitle = "flex items-center justify-center gap-3 text-2xl text-inverse";
   return (
     <section id="admission" aria-labelledby="admission-title" className="render-later">
       <Band>
         <div className={cn(container, sectionY, "flex flex-col gap-10")}>
           <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
             <div className="flex flex-col gap-6">
-              <div className="flex flex-col gap-4 max-md:items-center max-md:text-center">
+              <div className="flex flex-col items-center gap-4 text-center">
                 <SectionLabel tone="dark">{a.label}</SectionLabel>
                 <h2 id="admission-title" className="text-balance text-inverse">
                   {a.title}
                 </h2>
-                <p className="text-xl text-inverse-muted max-md:text-start">{a.text}</p>
-                <div className="flex flex-wrap items-center gap-3 pt-2 max-md:justify-center">
+                <p className="text-xl text-inverse-muted">{a.text}</p>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                   <a href="/apply" hrefLang="bn" className={buttonVariants({ variant: "primary-on-dark", size: "lg" })}>
                     {c.ui.apply}
                   </a>
@@ -55,7 +55,8 @@ export function Admission({ lang }: { lang: HomeLang }) {
                   <FileTextIcon aria-hidden className="size-6 shrink-0 text-lime" />
                   {a.documents.title}
                 </h3>
-                <ul className="flex list-disc flex-col gap-2 ps-5 text-inverse-muted marker:text-lime">
+                {/* No bullets: each point is its own centered text (owner, 2026-12-12, second round). */}
+                <ul role="list" className="flex flex-col gap-2 text-inverse-muted">
                   {a.documents.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -73,20 +74,20 @@ export function Admission({ lang }: { lang: HomeLang }) {
             </div>
 
             <div className="flex flex-col gap-4 rounded-lg bg-surface p-6 shadow-lg md:p-8">
-              <h3 className="flex items-center gap-3 text-2xl max-md:justify-center">
+              <h3 className="flex items-center justify-center gap-3 text-2xl">
                 <PhoneIcon aria-hidden className="size-6 shrink-0 text-primary" />
                 {a.phones.title}
               </h3>
               <dl className="flex flex-col divide-y">
                 {a.phones.rows.map((row, i) => (
-                  <div key={row.label} className="flex flex-col gap-1 py-3 first:pt-0 max-md:items-center max-md:text-center">
+                  <div key={row.label} className="flex flex-col items-center gap-1 py-3 text-center first:pt-0">
                     <dt className="font-semibold text-heading">{row.label}</dt>
-                    <dd className="flex flex-wrap gap-x-5 max-md:justify-center">
+                    <dd className="flex flex-wrap justify-center gap-x-5">
                       {d.phones[i].map((phone, j) => (
                         <a
                           key={phone}
                           href={tel(phone)}
-                          className="inline-flex min-h-11 items-center font-bold text-primary underline-offset-4 hover:underline"
+                          className="inline-flex min-h-11 items-center font-bold text-primary"
                         >
                           <span dir="ltr">{row.numbers[j]}</span>
                         </a>
@@ -107,7 +108,7 @@ export function Admission({ lang }: { lang: HomeLang }) {
           </div>
 
           <details id="syllabus" open className="group rounded-lg px-5 ring-1 ring-line-on-dark md:px-6">
-            <summary className={cn(summary, "flex-wrap py-3 text-inverse max-md:justify-center max-md:text-center")}>
+            <summary className={cn(summary, "flex-wrap justify-center py-3 text-center text-inverse")}>
               <h3 className="text-3xl text-inverse">{a.syllabus.title}</h3>
               <span className="inline-flex items-center gap-2 text-lime">
                 <span className="group-open:hidden">{a.syllabus.show}</span>
@@ -117,7 +118,7 @@ export function Admission({ lang }: { lang: HomeLang }) {
             </summary>
             <ul className="grid gap-3 border-t border-line-on-dark py-5 md:grid-cols-2 lg:grid-cols-3">
               {a.syllabus.classes.map((item) => (
-                <li key={item.name} className="flex flex-col gap-1 rounded-md bg-hover-on-dark px-4 py-3.5">
+                <li key={item.name} className="flex flex-col items-center gap-1 rounded-md bg-hover-on-dark px-4 py-3.5 text-center">
                   <span className="font-bold text-inverse">{item.name}</span>
                   <span className="text-inverse-muted">{item.subjects}</span>
                 </li>

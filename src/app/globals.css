@@ -37,6 +37,7 @@
   --on-lime: #1f3a06;
   --color-cyan: #20b5dd;
   --color-video: #e62117; /* the play button on video pictures (owner, 2026-12-12): white on it 4.5:1 */
+  --border-map: #1b8daf; /* the map's 2px border, one value in both modes (owner, 2026-12-12): 3.8:1 on --bg-surface */
 
   /* Text and lines */
   --text-heading: #0b2a33;
@@ -108,6 +109,7 @@
   --color-selected: #20b5dd;
   --on-selected: #052029;
   --color-video: #ff4e45; /* white on it 3.3:1 */
+  --border-map: #1b8daf; /* the same value: 3.8:1 on the dark --bg-surface */
 
   --text-heading: #e8f3f6;
   --text-body: #e8f3f6;
@@ -169,6 +171,7 @@
   --color-on-lime: var(--on-lime);
   --color-cyan: var(--color-cyan);
   --color-video: var(--color-video);
+  --color-map: var(--border-map);
 
   --color-heading: var(--text-heading);
   --color-body: var(--text-body);
@@ -290,7 +293,8 @@
   /* §5 widths (padding included) */
   --container-reading: 47.5rem; /* 760px: form and reading column */
   --container-header: 51.25rem; /* 820px: a section header */
-  --container-content: 77.5rem; /* 1240px: public content */
+  --container-content: 81.5rem; /* 1304px: public content and the header row; 1240px inside the
+   * 32px sides, what the header needs with its links at full spacing (owner, 2026-12-12, second round) */
   --container-admin: 90rem; /* 1440px: admin content */
 
   /* §9: 150–200ms, ease-out */
@@ -435,6 +439,17 @@
   p a:not([class]):hover,
   li a:not([class]):hover {
     text-decoration-thickness: 2px;
+  }
+  /* No underline under a phone number or an email address anywhere, also on hover (owner,
+   * 2026-12-12, second round); the focus ring stays. */
+  :is(p, li, span) a:is([href^="tel:"], [href^="mailto:"]),
+  a:is([href^="tel:"], [href^="mailto:"]) {
+    text-decoration-line: none;
+  }
+  /* Inside a line of text such a link is semibold, so it is told apart by more than its colour
+   * (WCAG 1.4.1); the standalone ones are bold already. */
+  :is(p, li, span) a:is([href^="tel:"], [href^="mailto:"]) {
+    font-weight: 600;
   }
 
   /* §3: focus ring 3px solid, 2px offset; white on the band and the top bar (.band) */
@@ -587,7 +602,9 @@
   .flip-inner {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0.5rem;
+    text-align: center;
     height: 100%;
     padding: 1.5rem;
     border-radius: var(--radius-card);
@@ -597,7 +614,9 @@
   .flip-back {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 0.5rem;
+    text-align: center;
   }
   .flip-number {
     font-size: var(--text-3xl);
@@ -781,6 +800,34 @@
       var(--shadow-raised),
       inset 0 0 0 1px var(--border);
   }
+  /* The phone header row (owner, 2026-12-12, second round, G; site-header.tsx, PHONE_FIT): the
+   * apply button always on one line. The name's first line keeps its size (13px, 14px from
+   * 360px) unless even an 11px button leaves too little room, then it shrinks, never below 11px;
+   * the button takes the rest, between 11px and 13px. 100cqi is the row's inner width; 100px are
+   * the menu button (36), the logo (32) and its 6px gap, the two 4px gaps, the button's 16px
+   * padding and 2px to spare. --n-k and --a-k are the two labels' widths per 1px of font size. */
+  @media (width < 47.5625rem) {
+    .phone-fit {
+      --n-max: 13px;
+      --n-fs: min(var(--n-max), max(11px, calc((100cqi - 100px - 11px * var(--a-k)) / var(--n-k))));
+      --a-fs: clamp(11px, calc((100cqi - 100px - var(--n-fs) * var(--n-k)) / var(--a-k)), 13px);
+    }
+  }
+  @media (22.5rem <= width < 47.5625rem) {
+    .phone-fit {
+      --n-max: 14px;
+    }
+  }
+
+  /* The header's eight links (owner, 2026-12-12, second round): a 2px gap, and side padding that
+   * grows with the header row's width from 3px to Phase 2B's 10px (site-header.tsx, LINKS_K). */
+  .header-links {
+    gap: 2px;
+  }
+  .header-links a {
+    padding-inline: clamp(0.1875rem, (100cqi - var(--links-k)) / 16, 0.625rem);
+  }
+
   .lang-menu-sheet {
     top: 4.25rem;
     inset-inline-end: auto;
