@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { fieldControl } from "@/components/ui/input"
+import { fieldControl } from "@/components/ui/field-control"
 import { cn } from "@/lib/utils"
 
 function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {

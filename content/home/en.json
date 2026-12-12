@@ -901,8 +901,8 @@
     "whatsapp": "Contact via WhatsApp",
     "syllabus": {
       "title": "Department & Class-Wise Entrance Exam Syllabus",
-      "show": "View Full Syllabus ▾",
-      "hide": "Hide Syllabus ▴",
+      "show": "View Full Syllabus",
+      "hide": "Hide Syllabus",
       "classes": [
         {
           "name": "Ifta Department",

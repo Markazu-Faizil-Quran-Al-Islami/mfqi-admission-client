@@ -3,12 +3,19 @@ import type { Metadata } from "next";
 import { home, type HomeLang } from "@/lib/content";
 
 import { About, Philosophy } from "./about";
+import { International, National } from "./achievements";
+import { Admission } from "./admission";
 import { BoardResults } from "./board-results";
+import { Contact } from "./contact";
 import { Founder } from "./founder";
+import { Gallery } from "./gallery";
 import { Hero, WorldStage } from "./hero";
+import { Media } from "./media";
 import { NewsStrip } from "./news-strip";
+import { Departments, Press } from "./press";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader, TopBar } from "./site-header";
+import { SupportFaq } from "./support-faq";
 
 const PATHS: Record<HomeLang, "/" | "/en" | "/ar"> = { bn: "/", en: "/en", ar: "/ar" };
 
@@ -27,8 +34,8 @@ export function homeMetadata(lang: HomeLang): Metadata {
 
 /**
  * The madrasa's website, redesigned (docs/11-HOMEPAGE.md): the same page in Bengali (/),
- * English (/en) and Arabic (/ar, right to left). Phase 2A: the top bar, header, sections 2 to 8
- * of §3 and the footer. Everything is rendered at build time.
+ * English (/en) and Arabic (/ar, right to left): every section of §3, in the old order.
+ * Everything is rendered at build time.
  */
 export function HomePage({ lang }: { lang: HomeLang }) {
   const c = home[lang];
@@ -50,6 +57,15 @@ export function HomePage({ lang }: { lang: HomeLang }) {
         <About lang={lang} />
         <Philosophy lang={lang} />
         <Founder lang={lang} />
+        <International lang={lang} />
+        <National lang={lang} />
+        <Press lang={lang} />
+        <Departments lang={lang} />
+        <Media lang={lang} />
+        <Gallery lang={lang} />
+        <Admission lang={lang} />
+        <SupportFaq lang={lang} />
+        <Contact lang={lang} />
       </main>
       <SiteFooter lang={lang} />
     </>

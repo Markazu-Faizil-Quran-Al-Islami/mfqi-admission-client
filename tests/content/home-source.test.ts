@@ -5,6 +5,8 @@
 // <strong>, <a>, <br> …), and the emoji and arrows of §4 are removed; what is left must be equal,
 // piece by piece, character for character. winners.json (the 21 achievement cards) is compared
 // the same way, and the few words that only the rendered page has are compared with the DOM files.
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import ar from "../../content/home/ar.json";
@@ -18,7 +20,7 @@ import { homeDataSchema, homeLanguageSchema, type HomeContent } from "../../src/
 const LANGS = { bn, en, ar } as const;
 type Lang = keyof typeof LANGS;
 
-const EMOJI_AND_ARROWS = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}→←▶▷►]/gu;
+const EMOJI_AND_ARROWS = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}→←▶▷►▾▴]/gu;
 const tidy = (s: string) => s.replace(EMOJI_AND_ARROWS, "").replace(/\s+/g, " ").trim();
 /** An old-site string, cut where it held a tag. */
 const pieces = (s: string) => s.split(/<[^>]+>/).map(tidy).filter(Boolean);
@@ -332,6 +334,16 @@ describe("words that are not from i18n.json", () => {
       c.media.videos.map((v) => v.views),
     );
     expect(all("contact").find((n) => n.tag === "iframe")?.title).toBe(c.contact.map_title);
+  });
+
+  it("the contact form's WhatsApp message is the old script's", () => {
+    const script = readFileSync("docs/handoff/old-site/script.js", "utf8");
+    const w = data.contact.whatsapp;
+    const line = script.split("\n").find((l) => l.includes("const text = "))!.trim();
+    // const text = `আসসালামু আলাইকুম।\nনাম: ${f.name.value}\nমোবাইল: ${f.phone.value}\n\n${f.message.value}`;
+    const [greeting, name, phone] = line.slice(line.indexOf("`") + 1).split("\\n");
+    expect([greeting, name.split(" $")[0], phone.split(" $")[0]]).toEqual([w.greeting, w.name, w.phone]);
+    expect(script).toContain("window.open(`" + w.to + "?text=");
   });
 
   it("the gallery's Bengali alt texts are the old page's", () => {

@@ -6,7 +6,7 @@ import { home, homeData, site, type HomeLang } from "@/lib/content";
 import { contactRuns } from "@/lib/content/contact-runs";
 import { cn } from "@/lib/utils";
 
-import { arabicFace, container, external } from "./parts";
+import { arabicFace, container, external, formatNumber } from "./parts";
 
 /** The year the site was built, in the Asia/Dhaka calendar (next.config.ts → BUILD_YEAR): a
  * static page can only show the year it was made, and every deploy renews it (owner,
@@ -14,9 +14,7 @@ import { arabicFace, container, external } from "./parts";
 const BUILD_YEAR = Number(process.env.BUILD_YEAR);
 
 /** The year in the page's own digits, as the old site wrote it (docs/11-HOMEPAGE.md §2). */
-const NUMBERING: Record<HomeLang, string> = { bn: "bn-BD", en: "en", ar: "ar-u-nu-arab" };
-const year = (lang: HomeLang) =>
-  new Intl.NumberFormat(NUMBERING[lang], { useGrouping: false }).format(BUILD_YEAR);
+const year = (lang: HomeLang) => formatNumber(lang, BUILD_YEAR);
 
 const link = "rounded-sm text-inverse-muted underline-offset-4 transition-colors hover:text-inverse hover:underline";
 

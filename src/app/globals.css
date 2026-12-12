@@ -474,6 +474,52 @@
     .radio-tabs:has([data-tab="2"]:checked) [data-panel]:not([data-panel="2"]) {
       display: none;
     }
+
+    /* Filters (DESIGN.md §7, docs/11-HOMEPAGE.md §4): the checked pill n (1 and up; 0 is "all")
+     * hides every group or card of another index: the achievements by rank or by country, the
+     * national ranks, the video categories. Ten is the most a filter has (the countries). */
+    .filter:has([data-filter="1"]:checked) [data-group]:not([data-group="1"]),
+    .filter:has([data-filter="2"]:checked) [data-group]:not([data-group="2"]),
+    .filter:has([data-filter="3"]:checked) [data-group]:not([data-group="3"]),
+    .filter:has([data-filter="4"]:checked) [data-group]:not([data-group="4"]),
+    .filter:has([data-filter="5"]:checked) [data-group]:not([data-group="5"]),
+    .filter:has([data-filter="6"]:checked) [data-group]:not([data-group="6"]),
+    .filter:has([data-filter="7"]:checked) [data-group]:not([data-group="7"]),
+    .filter:has([data-filter="8"]:checked) [data-group]:not([data-group="8"]),
+    .filter:has([data-filter="9"]:checked) [data-group]:not([data-group="9"]),
+    .filter:has([data-filter="10"]:checked) [data-group]:not([data-group="10"]) {
+      display: none;
+    }
+
+    /* The two arrangements of the international achievements: by rank, or the hidden copy by
+     * country (owner, 2026-12-12). */
+    .modes:has([data-mode="0"]:checked) [data-mode-panel="1"],
+    .modes:has([data-mode="1"]:checked) [data-mode-panel="0"] {
+      display: none;
+    }
+  }
+
+  /* The gallery's lightbox (DESIGN.md §7): a modal <dialog> on --bg-surface; only the current
+   * picture shows (lightbox.tsx marks it). */
+  .lightbox {
+    width: min(72rem, 100vw - 2rem);
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--radius-card);
+    background-color: var(--bg-surface);
+    color: var(--text-body);
+    box-shadow: var(--shadow-raised);
+  }
+  .lightbox::backdrop {
+    background-color: color-mix(in srgb, var(--bg-dark) 80%, transparent);
+  }
+  .lightbox [data-slide]:not([data-current]) {
+    display: none;
   }
 
   /* The current section in the menu (docs/11-HOMEPAGE.md §4), a progressive enhancement: the

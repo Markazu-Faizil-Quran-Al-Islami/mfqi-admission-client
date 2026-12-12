@@ -705,12 +705,23 @@ export const homeDataSchema = z.strictObject({
       .length(24),
     social: z.array(z.strictObject({ href: z.url(), icon: z.enum(["youtube", "facebook"]) })).length(3),
   }),
-  gallery: z.array(picture.extend({ alt_bn: text, wide: z.literal(true).optional() })).length(10),
+  /** wide: two columns, as the old g-item.wide; top: cropped from the top, as the old img.top */
+  gallery: z
+    .array(picture.extend({ alt_bn: text, wide: z.literal(true).optional(), top: z.literal(true).optional() }))
+    .length(10),
   admission: z.strictObject({ phones: z.array(z.array(mobile).min(1)).length(2), whatsapp: z.url() }),
   support: z.strictObject({ phone: mobile, whatsapp: z.url() }),
   contact: z.strictObject({
     phones: z.array(mobile).length(3),
     map: z.url().startsWith("https://maps.google.com/maps?"),
+    /** The contact form opens WhatsApp with the old script's message, in Bengali on all three
+     * pages (owner, 2026-12-12): the greeting, then "নাম: …", "মোবাইল: …", a blank line, the message. */
+    whatsapp: z.strictObject({
+      to: z.url().startsWith("https://wa.me/"),
+      greeting: text,
+      name: text,
+      phone: text,
+    }),
   }),
   footer: z.strictObject({
     quick: z.array(anchor).length(5),

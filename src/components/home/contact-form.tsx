@@ -1,0 +1,83 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+
+import { fieldControl } from "@/components/ui/field-control";
+
+/**
+ * The contact form (docs/11-HOMEPAGE.md §3 row 17), as the old script: it sends nothing to this
+ * site. It opens WhatsApp in a new tab with the message "আসসালামু আলাইকুম।", the name, the mobile
+ * number, a blank line and the message, then shows the thank-you line and empties the form. The old
+ * placeholders are visible labels above the fields (owner, 2026-12-12).
+ */
+export function ContactForm({
+  labels,
+  submit,
+  sent,
+  whatsapp,
+  icon,
+  buttonClass,
+}: {
+  labels: string[];
+  submit: string;
+  sent: string;
+  whatsapp: { to: string; greeting: string; name: string; phone: string };
+  icon: ReactNode;
+  buttonClass: string;
+}) {
+  const [done, setDone] = useState(false);
+  const label = "font-semibold text-heading";
+  return (
+    <form
+      className="flex flex-col gap-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const data = new FormData(form);
+        const text = `${whatsapp.greeting}\n${whatsapp.name} ${data.get("name")}\n${whatsapp.phone} ${data.get("phone")}\n\n${data.get("message")}`;
+        window.open(`${whatsapp.to}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        setDone(true);
+        form.reset();
+      }}
+      onInput={() => setDone(false)}
+    >
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <label htmlFor="contact-name" className={label}>
+            {labels[0]}
+          </label>
+          <input id="contact-name" name="name" type="text" autoComplete="name" required maxLength={80} className={`${fieldControl} h-12`} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <label htmlFor="contact-phone" className={label}>
+            {labels[1]}
+          </label>
+          <input
+            id="contact-phone"
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            required
+            maxLength={20}
+            dir="ltr"
+            className={`${fieldControl} h-12 rtl:text-right`}
+          />
+        </div>
+      </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="contact-message" className={label}>
+          {labels[2]}
+        </label>
+        <textarea id="contact-message" name="message" rows={4} required maxLength={1000} className={`${fieldControl} min-h-28 py-3`} />
+      </div>
+      <button type="submit" className={buttonClass}>
+        {icon}
+        {submit}
+      </button>
+      <p role="status" className="min-h-6 font-semibold text-success">
+        {done ? sent : ""}
+      </p>
+    </form>
+  );
+}

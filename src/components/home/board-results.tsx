@@ -2,7 +2,7 @@ import { SectionLabel } from "@/components/ui/section-label";
 import { home, homeData, type HomeLang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-import { arabicFace, container, sectionY } from "./parts";
+import { arabicFace, container, pillLabel, sectionY } from "./parts";
 
 /**
  * Board results (docs/11-HOMEPAGE.md §3 row 4; DESIGN.md §7 "Tabs"): the year tabs are a radio
@@ -29,12 +29,7 @@ export function BoardResults({ lang }: { lang: HomeLang }) {
           {c.board.years.map((year, i) => (
             <label
               key={homeData.board.years[i]}
-              className={cn(
-                "inline-flex min-h-12 cursor-pointer items-center rounded-full px-5 font-semibold text-body transition-colors md:min-h-11.5",
-                "shadow-[inset_0_0_0_1.5px_var(--border)] hover:bg-surface-muted",
-                "has-checked:bg-selected has-checked:text-on-selected has-checked:shadow-none",
-                "has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-solid",
-              )}
+              className={pillLabel}
             >
               <input
                 type="radio"

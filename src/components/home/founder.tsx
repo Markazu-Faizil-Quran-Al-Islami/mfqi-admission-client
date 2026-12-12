@@ -7,6 +7,7 @@ import { home, homeData, site, type HomeLang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 import { container, external, Icon, Rich, sectionY } from "./parts";
+import { VideoCard } from "./video-card";
 
 /**
  * The founder (docs/11-HOMEPAGE.md §3 row 8; order by the owner, 2026-12-12; DESIGN.md §7): the
@@ -131,34 +132,13 @@ function Sermons({ lang }: { lang: HomeLang }) {
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-6">
         {c.videos.map((video, i) => (
           <li key={d.videos[i]} className="flex">
-            <a
-              href={`https://www.youtube.com/watch?v=${d.videos[i]}`}
-              {...external}
-              className="group flex flex-1 flex-col overflow-hidden rounded-lg bg-surface ring-1 ring-line"
-            >
-              <span className="relative block">
-                <Image
-                  src={`/images/home/yt-${d.videos[i]}.jpg`}
-                  alt=""
-                  width={480}
-                  height={360}
-                  sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 290px"
-                  className="aspect-video h-auto w-full object-cover"
-                />
-                <span
-                  aria-hidden
-                  className="absolute start-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-band/72 text-inverse transition-colors group-hover:bg-band rtl:translate-x-1/2"
-                >
-                  <PlayIcon className="size-6" />
-                </span>
-                <span className="absolute start-3 bottom-3 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-body">
-                  {video.chip}
-                </span>
-              </span>
-              <h4 className="p-5 text-2xl font-semibold text-balance text-heading group-hover:text-primary">
-                {video.title}
-              </h4>
-            </a>
+            <VideoCard
+              youtube={d.videos[i]}
+              title={video.title}
+              chip={video.chip}
+              sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 290px"
+              className="flex-1"
+            />
           </li>
         ))}
       </ul>

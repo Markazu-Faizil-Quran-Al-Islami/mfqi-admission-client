@@ -533,7 +533,8 @@
       "src": "/images/home/gallery/finale-2026.jpg",
       "width": 762,
       "height": 1096,
-      "alt_bn": "গ্র্যান্ড ফিনালে ২০২৬"
+      "alt_bn": "গ্র্যান্ড ফিনালে ২০২৬",
+      "top": true
     }
   ],
   "admission": {
@@ -558,7 +559,8 @@
       "01720107288",
       "01612222026"
     ],
-    "map": "https://maps.google.com/maps?q=Harirampur%2C%20Mirpur-1%2C%20Dhaka%201216&z=15&output=embed"
+    "map": "https://maps.google.com/maps?q=Harirampur%2C%20Mirpur-1%2C%20Dhaka%201216&z=15&output=embed",
+    "whatsapp": { "to": "https://wa.me/8801777754011", "greeting": "আসসালামু আলাইকুম।", "name": "নাম:", "phone": "মোবাইল:" }
   },
   "footer": {
     "quick": ["#about", "#achievements", "#departments", "#media", "#admission"],
