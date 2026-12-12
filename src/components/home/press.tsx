@@ -19,9 +19,11 @@ export function Press({ lang }: { lang: HomeLang }) {
     <section id="press" aria-labelledby="press-title" className="render-later border-y bg-surface">
       <div className={cn(container, sectionY, "flex flex-col gap-10")}>
         <SectionHeader id="press-title" label={c.label} title={c.title} text={c.text} />
-        <ul className="flex flex-wrap gap-2.5">
+        {/* All nine on one row from 1101px where they fit, centered; on phones smaller chips in
+            three or four centered rows (owner, 2026-12-12). They are text, not links. */}
+        <ul className="flex flex-wrap justify-center gap-1.5 md:gap-2">
           {c.names.map((name) => (
-            <li key={name} className={chip}>
+            <li key={name} className="inline-flex min-h-8 items-center rounded-full bg-surface-muted px-2.5 text-sm font-medium text-body md:min-h-10 md:px-3.5 md:text-base">
               {name}
             </li>
           ))}
@@ -59,9 +61,31 @@ export function Press({ lang }: { lang: HomeLang }) {
   );
 }
 
+/** The old site's line icon of each department (docs/handoff/old-site/index.html, .dept-icon). */
+const departmentIcons = [
+  <>
+    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+  </>,
+  <>
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+  </>,
+  <>
+    <path d="M12 19l7-7 3 3-7 7-3-3z" />
+    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+    <path d="M2 2l7.586 7.586" />
+    <circle cx="11" cy="11" r="2" />
+  </>,
+  <path key="scale" d="M12 3v18M5 8h14M5 8l-2 6h4l-2-6zm14 0l-2 6h4l-2-6zM8 21h8" />,
+];
+
 /**
- * The departments (docs/11-HOMEPAGE.md §3 row 12): four columns without a box (DESIGN.md §7),
- * each number its own phone link (owner, 2026-12-12).
+ * The departments (docs/11-HOMEPAGE.md §3 row 12; owner, 2026-12-12): four cards as the old
+ * site has them: --bg-surface, the 1px outline, a 4px lime line on top; the old line icon in
+ * lime on a 56px --bg-dark tile; the number large and faint in the top far corner; the title,
+ * the text, and the phone links at the bottom of the card, each number its own link. Four
+ * columns from 1101px, two from 761px, stacked and centered on phones.
  */
 export function Departments({ lang }: { lang: HomeLang }) {
   const c = home[lang].departments;
@@ -72,13 +96,33 @@ export function Departments({ lang }: { lang: HomeLang }) {
       className={cn(container, sectionY, "render-later flex flex-col gap-12")}
     >
       <SectionHeader id="departments-title" label={c.label} title={c.title} text={c.text} />
-      <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {c.items.map((item, i) => (
-          <li key={item.number} className="flex flex-col gap-3 border-t-2 border-heading pt-6">
-            <span className="text-3xl font-bold text-primary">{item.number}</span>
+          <li
+            key={item.number}
+            className="relative flex flex-col gap-3 overflow-hidden rounded-lg bg-surface px-6 pt-8 pb-5 ring-1 ring-line before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-lime before:content-[''] max-md:items-center max-md:text-center"
+          >
+            <span aria-hidden className="absolute end-4 top-2 text-9xl leading-none font-extrabold text-heading/8">
+              {item.number}
+            </span>
+            <span className="mb-1 flex size-14 items-center justify-center rounded-md bg-band text-lime">
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="size-7"
+              >
+                {departmentIcons[i]}
+              </svg>
+            </span>
             <h3 className="text-3xl">{item.title}</h3>
-            <p className="text-muted">{item.text}</p>
-            <ul className="mt-auto flex flex-wrap gap-x-5">
+            {/* Longer than three lines on phones: start-aligned (owner, 2026-12-12). */}
+            <p className="text-muted max-md:self-stretch max-md:text-start">{item.text}</p>
+            <ul className="mt-auto flex flex-wrap gap-x-4 max-md:justify-center">
               {homeData.departments.phones[i].map((phone, j) => (
                 <li key={phone}>
                   <a

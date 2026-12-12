@@ -1024,6 +1024,11 @@
         "Mobile Number",
         "Write your message"
       ],
+      "placeholders": [
+        "Enter your full name",
+        "01XXXXXXXXX",
+        "Write your message here"
+      ],
       "submit": "Send via WhatsApp",
       "sent": "JazakAllah! Your message is ready to send on WhatsApp."
     },

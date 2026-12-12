@@ -17,6 +17,10 @@ const BUILD_YEAR = Number(process.env.BUILD_YEAR);
 const year = (lang: HomeLang) => formatNumber(lang, BUILD_YEAR);
 
 const link = "rounded-sm text-inverse-muted underline-offset-4 transition-colors hover:text-inverse hover:underline";
+/** The footer's outlined pill (owner, 2026-12-12): a 1.5px --edge-on-dark outline (4.5:1 on the
+ * band), 44px tall. */
+const pill =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-inverse-muted shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] transition-colors hover:bg-hover-on-dark hover:text-inverse";
 
 /**
  * The footer (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 18): the name and description, quick
@@ -27,16 +31,18 @@ const link = "rounded-sm text-inverse-muted underline-offset-4 transition-colors
 export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?: boolean }) {
   const c = home[lang];
   const f = c.footer;
+  // The copyright's last phrase, after its " · ", may go to a second line with the dot.
+  const copyright = f.copyright.split(" · ");
   return (
     <Band as="footer" className="render-later mt-auto">
       <div
         className={cn(
           container,
-          "grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)] lg:gap-16",
+          "grid gap-10 py-16 max-md:text-center md:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)] lg:gap-16",
         )}
       >
-        <div className="flex flex-col gap-4">
-          <p className="flex items-center gap-3.5">
+        <div className="flex flex-col gap-4 max-md:items-center">
+          <p className="flex items-center gap-3.5 text-start">
             <Logo alt="" sizes="56px" className="size-14" />
             <span translate="no" className="flex flex-col leading-tight">
               <span className={cn("text-3xl font-bold text-inverse", arabicFace(lang).name)}>
@@ -51,11 +57,11 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             {f.description[1]}
           </p>
         </div>
-        <nav aria-labelledby="footer-quick" className="flex flex-col gap-3">
+        <nav aria-labelledby="footer-quick" className="flex flex-col gap-3 max-md:items-center">
           <h2 id="footer-quick" className="text-2xl text-inverse">
             {f.quick.title}
           </h2>
-          <ul className="flex flex-col">
+          <ul className="flex flex-col max-md:items-center">
             {f.quick.links.map((label, i) => (
               <li key={homeData.footer.quick[i]}>
                 <a href={(subpage ? "/" : "") + homeData.footer.quick[i]} className={cn(link, "inline-flex min-h-11 items-center")}>
@@ -65,7 +71,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             ))}
           </ul>
         </nav>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 max-md:items-center">
           <h2 className="text-2xl text-inverse">{f.contact.title}</h2>
           {f.contact.lines.map((line) => (
             <p
@@ -89,10 +95,20 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
               )}
             </p>
           ))}
-          <ul className="mt-2 flex flex-wrap gap-x-5">
+          {/* Phones: outlined pills, two rows of two equal pills: the four in one row would need
+              text under 13px (owner, 2026-12-12). From 761px they are text links. */}
+          <ul className="mt-2 flex flex-wrap gap-x-5 max-md:grid max-md:w-full max-md:grid-cols-2 max-md:gap-2">
             {homeData.footer.social.map((key, i) => (
               <li key={key}>
-                <a href={site.social[key]} {...external} className={cn(link, "inline-flex min-h-11 items-center font-semibold")}>
+                <a
+                  href={site.social[key]}
+                  {...external}
+                  className={cn(
+                    link,
+                    "inline-flex min-h-11 items-center font-semibold",
+                    "max-md:w-full max-md:justify-center max-md:rounded-full max-md:px-3 max-md:text-xs max-md:no-underline max-md:shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] max-md:hover:bg-hover-on-dark",
+                  )}
+                >
                   {f.social[i]}
                 </a>
               </li>
@@ -101,28 +117,55 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
         </div>
       </div>
       <div className="border-t border-line-on-dark">
+        {/* Owner, 2026-12-12. From 1101px one line: the copyright, the four page links inside one
+            outline with thin dividers, the admin login and back to top as outlined pills. On phones
+            the copyright on one line at 13px where it fits, else broken before its last phrase
+            (the "·" goes down with it); under it the four links in their outline (wrapping inside
+            it where the screen is too narrow), then admin login at the start and back to top at
+            the far end. */}
         <div
           className={cn(
             container,
-            "flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 text-sm text-inverse-muted",
+            "flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-4 text-sm text-inverse-muted max-md:flex-col max-md:text-xs",
           )}
         >
-          <p>
-            © {year(lang)} {f.copyright}
+          <p className="max-md:text-center">
+            <span className="inline-block">
+              © {year(lang)} {copyright[0]}
+            </span>{" "}
+            {copyright[1] && <span className="inline-block whitespace-nowrap">· {copyright[1]}</span>}
           </p>
-          <ul className="flex flex-wrap gap-x-5">
-            {homeData.footer.system.map((href, i) => (
-              <li key={href}>
-                <a href={href} hrefLang="bn" className={cn(link, "inline-flex min-h-11 items-center")}>
-                  {c.ui.system_links[i]}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href={subpage ? "#main" : "#home"} className={cn(link, "inline-flex min-h-11 items-center gap-2 font-semibold")}>
-            <ArrowUpIcon aria-hidden className="size-4" />
-            {c.ui.to_top}
-          </a>
+          <div className="flex flex-wrap items-center gap-3 max-md:w-full max-md:flex-col">
+            {/* The outline shrinks to its links. A divider sits 1px before each link and the list
+                clips it, so a line that wraps never starts with a divider. */}
+            <div className="max-w-full rounded-lg px-1 shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)]">
+            <ul className="flex flex-wrap items-center overflow-hidden">
+              {homeData.footer.system.slice(0, 4).map((href, i) => (
+                <li
+                  key={href}
+                  className="relative before:absolute before:start-[-1px] before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-line-on-dark before:content-['']"
+                >
+                  <a
+                    href={href}
+                    hrefLang="bn"
+                    className={cn(link, "inline-flex min-h-11 items-center px-1 focus-visible:-outline-offset-2 min-[25rem]:px-2 md:px-3")}
+                  >
+                    {c.ui.system_links[i]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            </div>
+            <div className="flex items-center gap-3 max-md:w-full max-md:justify-between">
+              <a href={homeData.footer.system[4]} hrefLang="bn" className={pill}>
+                {c.ui.system_links[4]}
+              </a>
+              <a href={subpage ? "#main" : "#home"} className={cn(pill, "font-semibold")}>
+                <ArrowUpIcon aria-hidden className="size-4" />
+                {c.ui.to_top}
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </Band>

@@ -4,6 +4,7 @@ import {
   GraduationCapIcon,
   LandmarkIcon,
   MicIcon,
+  PlayIcon,
   ShieldIcon,
   StarIcon,
   TargetIcon,
@@ -89,13 +90,19 @@ export function Rich({ runs }: { runs: HomeRun[] }) {
   });
 }
 
-/** The section header of DESIGN.md §7: the label, the H2, then the lead paragraph. */
+/**
+ * The section header of DESIGN.md §7: the label, the H2, then the lead paragraph. Centered at
+ * every width, the lead on one line where it fits the content width, otherwise two balanced
+ * lines (owner, 2026-12-12). `inColumn`: a header inside one column of a two-column section
+ * stays with its column from 761px, and is centered on phones.
+ */
 export function SectionHeader({
   id,
   label,
   title,
   text,
   flag,
+  inColumn = false,
   className,
 }: {
   /** The H2's id, for the section's aria-labelledby */
@@ -105,17 +112,40 @@ export function SectionHeader({
   text?: string;
   /** A flag before the title, as the old site had on "National Achievements" */
   flag?: string;
+  inColumn?: boolean;
   className?: string;
 }) {
   return (
-    <div className={cn("flex max-w-header flex-col gap-2", className)}>
+    <div
+      className={cn(
+        "flex flex-col gap-2 text-balance max-md:items-center max-md:text-center",
+        inColumn ? "max-w-header" : "items-center text-center",
+        className,
+      )}
+    >
       <SectionLabel>{withHandles(label)}</SectionLabel>
       <h2 id={id}>
         {flag && <Flag code={flag} className="me-3 inline-block h-7 w-10.5 align-[-0.1em]" />}
         {title}
       </h2>
-      {text && <p className="max-w-[60ch] text-xl text-muted">{text}</p>}
+      {text && <p className="text-xl text-balance text-muted">{text}</p>}
     </div>
+  );
+}
+
+/**
+ * The play button on every picture that opens a YouTube video (DESIGN.md §7; owner,
+ * 2026-12-12): round, --color-video with a white triangle, as on the old site. The picture's
+ * box must be `relative`.
+ */
+export function PlayBadge() {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute start-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-video text-inverse rtl:translate-x-1/2"
+    >
+      <PlayIcon className="size-6 fill-current" />
+    </span>
   );
 }
 
@@ -166,25 +196,39 @@ export const pillLabel = cn(
  * up; 0 is "all") hides every `[data-group]` whose list does not hold that index (globals.css).
  * With `kind="mode"` the radios switch `[data-mode-panel]` inside `.modes` instead.
  * The fieldset is named by its legend (the section's own words, for screen readers).
+ * `twoRowsOnPhones`: smaller pills (13px) in two centered rows on phones (the video filters; owner,
+ * 2026-12-12), every pill still 44px tall; below 360px a long label may take two lines.
  */
 export function FilterPills({
   name,
   legend,
   options,
   kind = "filter",
+  twoRowsOnPhones = false,
   className,
 }: {
   name: string;
   legend: string;
   options: { label: string; flag?: string }[];
   kind?: "filter" | "mode";
+  twoRowsOnPhones?: boolean;
   className?: string;
 }) {
   return (
-    <fieldset className={cn("filter-controls flex flex-wrap gap-2.5", className)}>
+    <fieldset
+      className={cn(
+        "filter-controls flex flex-wrap justify-center gap-2.5",
+        twoRowsOnPhones && "max-md:grid max-md:grid-cols-[repeat(2,auto)] max-md:justify-center max-md:gap-2",
+        className,
+      )}
+    >
       <legend className="sr-only">{legend}</legend>
       {options.map((option, i) => (
-        <label key={option.label} className={pillLabel}>
+        <label
+          key={option.label}
+          className={cn(pillLabel, twoRowsOnPhones &&
+              "max-md:min-h-11 max-md:justify-center max-md:px-3 max-md:text-xs max-md:leading-tight max-md:whitespace-nowrap max-[22.5rem]:text-center max-[22.5rem]:whitespace-normal")}
+        >
           <input
             type="radio"
             name={name}

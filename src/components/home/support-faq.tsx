@@ -27,18 +27,18 @@ export function SupportFaq({ lang }: { lang: HomeLang }) {
         aria-labelledby="support-title"
         className="grid gap-8 rounded-lg bg-surface p-6 ring-1 ring-line md:p-10 lg:grid-cols-[3fr_2fr] lg:gap-12"
       >
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 max-md:items-center max-md:text-center">
           <SectionLabel>{s.label}</SectionLabel>
           <h2 id="support-title" className="text-6xl">
             {s.title}
           </h2>
-          <p className="text-muted [&_strong]:text-heading">
+          <p className="text-muted max-md:text-start [&_strong]:text-heading">
             <Rich runs={s.text} />
           </p>
         </div>
-        <div className="flex flex-col justify-center gap-4">
+        <div className="flex flex-col justify-center gap-4 max-md:items-center max-md:text-center">
           <p className="font-medium text-heading">{s.note}</p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 max-md:justify-center">
             <a href={tel(homeData.support.phone)} className={buttonVariants({ variant: "primary" })}>
               <PhoneIcon aria-hidden className="size-5" />
               <span dir="ltr">{s.phone}</span>
@@ -52,7 +52,7 @@ export function SupportFaq({ lang }: { lang: HomeLang }) {
       </div>
 
       <div className="flex flex-col gap-10">
-        <SectionHeader id="faq-title" label={c.faq.label} title={c.faq.title} />
+        <SectionHeader id="faq-title" label={c.faq.label} title={c.faq.title} inColumn />
         <div className="divide-y rounded-lg bg-surface px-6 ring-1 ring-line">
           {c.faq.items.map((item, i) => (
             <details key={item.question} open={i === 0} className="group">

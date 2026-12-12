@@ -20,7 +20,7 @@ export function Contact({ lang }: { lang: HomeLang }) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="render-later border-y bg-surface">
       <div className={cn(container, sectionY, "flex flex-col gap-10")}>
-        <SectionHeader id="contact-title" label={c.label} title={c.title} />
+        <SectionHeader id="contact-title" label={c.label} title={c.title} inColumn />
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="flex flex-col gap-8">
             <ul className="flex flex-col gap-6">
@@ -66,11 +66,12 @@ export function Contact({ lang }: { lang: HomeLang }) {
             </ul>
             <ContactForm
               labels={c.form.fields}
+              placeholders={c.form.placeholders}
               submit={c.form.submit}
               sent={c.form.sent}
               whatsapp={d.whatsapp}
               icon={<MessageCircleIcon aria-hidden className="size-5" />}
-              buttonClass={cn(buttonVariants({ variant: "primary" }), "self-start whitespace-normal")}
+              buttonClass={cn(buttonVariants({ variant: "primary" }), "self-start whitespace-normal max-md:w-full max-md:self-stretch")}
             />
           </div>
           <iframe
