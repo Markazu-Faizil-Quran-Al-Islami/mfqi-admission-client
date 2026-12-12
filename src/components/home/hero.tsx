@@ -59,7 +59,8 @@ export function Hero({ lang }: { lang: HomeLang }) {
             </div>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[430px] min-w-0 flex-[0_1_430px]">
+        {/* The logo column: the pointer over it floats the two cards again (globals.css). */}
+        <div className="hero-logo-area relative mx-auto w-full max-w-[430px] min-w-0 flex-[0_1_430px]">
           <div className="relative flex aspect-square items-center justify-center">
             <Rings variant="hero" />
             <Logo

@@ -531,16 +531,28 @@
   }
 
   /* The two cards on the hero logo (DESIGN.md §7, §9; owner, 2026-12-12): each fades and rises
-   * in once, the second 150ms after the first, then floats about 5px up and down over 6s, the
-   * two out of step. The entrance moves `translate` and the float `transform`, so they never
-   * fight. On phones only the entrance; with reduced motion neither. */
+   * in once, the second 150ms after the first, then floats about 5px over 5s, once, and rests
+   * (WCAG 2.2.2: nothing moves by itself for more than 5 seconds). The second goes down while
+   * the first goes up. They float again while the pointer is over the logo column: a second,
+   * paused copy of the float runs on hover and pauses where it is when the pointer leaves, so
+   * the cards never jump. Its keyframes take the underlying value at 0% and 100%, so while it
+   * is paused at its start it changes nothing. The entrance moves `translate` and the floats
+   * `transform`, so they never fight. On phones only the entrance; with reduced motion neither. */
   .hero-card {
+    --hero-float: -5px;
     animation:
       hero-card-in 500ms ease-out both,
-      hero-card-float 6s ease-in-out infinite;
+      hero-card-float 5s ease-in-out,
+      hero-card-float 5s ease-in-out infinite paused;
   }
   .hero-card + .hero-card {
-    animation-delay: 150ms, -3s;
+    --hero-float: 5px;
+    animation-delay: 150ms, 0s, 0s;
+  }
+  @media (hover: hover) {
+    .hero-logo-area:hover .hero-card {
+      animation-play-state: running;
+    }
   }
   @media (width < 47.5625rem) {
     .hero-card {
@@ -587,6 +599,9 @@
   .flip-back h3 {
     font-size: var(--text-2xl);
   }
+  .flip-hint {
+    display: none;
+  }
   .flip-back p {
     color: var(--text-muted);
   }
@@ -620,6 +635,20 @@
     .flip-number {
       font-size: 4.5rem;
       line-height: 1;
+    }
+    .flip-front {
+      position: relative;
+    }
+    /* The hint that the card turns over (owner, 2026-12-12): a line icon in the front's top end
+     * corner, only where the cards turn. Hidden from screen readers; no words. */
+    .flip-hint {
+      display: block;
+      position: absolute;
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--text-muted);
     }
     .flip-back {
       justify-content: center;
@@ -759,6 +788,6 @@
 
 @keyframes hero-card-float {
   50% {
-    transform: translateY(-5px);
+    transform: translateY(var(--hero-float));
   }
 }
