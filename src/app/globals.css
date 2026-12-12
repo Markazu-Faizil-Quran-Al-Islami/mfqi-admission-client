@@ -286,7 +286,6 @@
   --breakpoint-md: 47.5625rem;
   --breakpoint-lg: 68.8125rem;
   --breakpoint-xl: 77.5625rem;
-  --breakpoint-2xl: 87.5rem; /* 1400px: the header's eight links fit beside its controls */
 
   /* §5 widths (padding included) */
   --container-reading: 47.5rem; /* 760px: form and reading column */
@@ -770,7 +769,7 @@
     position: fixed;
     inset: auto;
     top: 5.25rem;
-    inset-inline-end: max(2rem, calc((100% - var(--container-admin)) / 2 + 2rem));
+    inset-inline-end: max(2rem, calc((100% - var(--container-content)) / 2 + 2rem));
     margin: 0;
     min-width: 11rem;
     padding: 0.5rem;

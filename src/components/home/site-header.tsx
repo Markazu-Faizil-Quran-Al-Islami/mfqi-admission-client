@@ -10,6 +10,19 @@ import { LanguageMenu } from "./language-menu";
 import { MenuSheet } from "./menu-sheet";
 import { arabicFace } from "./parts";
 
+/**
+ * Where the eight links show in the bar instead of the menu button, per language: the first window
+ * width at which the whole row fits on one line, no link wrapping (measured 2026-12-12: the row
+ * needs 1114px in Bengali, 1125px in English, 859px in Arabic, plus the page's 64px of sides and up
+ * to 17px of scrollbar, which a media query counts as window width; DESIGN.md §5).
+ * Literal class names, so Tailwind generates them.
+ */
+const LINKS_FROM = {
+  bn: { bar: "max-[75rem]:hidden", menu: "min-[75rem]:hidden" }, // 1200px
+  en: { bar: "max-[75.5rem]:hidden", menu: "min-[75.5rem]:hidden" }, // 1208px
+  ar: { bar: "max-[59rem]:hidden", menu: "min-[59rem]:hidden" }, // 944px
+} as const;
+
 /** The eight in-page links, highlighted while their section is on screen (globals.css,
  * .section-nav: CSS scroll-target-group; browsers without it show no highlight). */
 function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" | "sheet"; base: "" | "/" }) {
@@ -17,7 +30,7 @@ function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" 
     <ul
       className={cn(
         "section-nav",
-        variant === "bar" ? "flex items-center gap-0.5" : "flex flex-col gap-1",
+        variant === "bar" ? "flex items-center" : "flex flex-col gap-1",
       )}
     >
       {home[lang].nav.map((label, i) => (
@@ -26,9 +39,8 @@ function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" 
             href={base + homeData.nav[i]}
             className={cn(
               "flex items-center rounded-sm font-medium text-heading transition-colors hover:bg-surface-muted",
-              // The bar: 16px and 8px sides, as measured to keep the whole row on one line from 1400px
-              // in all three languages (DESIGN.md §7).
-              variant === "bar" ? "min-h-11 px-2 text-base" : "min-h-12 px-4 text-xl",
+              // The bar: 15px, 4px sides, no gap, never wrapped, so the row fits (DESIGN.md §7).
+              variant === "bar" ? "min-h-11 px-1 text-md whitespace-nowrap" : "min-h-12 px-4 text-xl",
             )}
           >
             {label}
@@ -41,9 +53,9 @@ function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" 
 
 /**
  * The header (DESIGN.md §7; owner, 2026-12-12): sticky, one row at every width; no top bar.
- * From 1400px: the logo and the name, the eight links, "ভর্তি আবেদন", the theme switch and the
- * language button. From 761px to 1399px the links are in the menu sheet and the menu button
- * takes their place. On phones (≤ 760px): the menu button, the logo, the name in two lines and
+ * From 1200px (Bengali), 1208px (English) or 944px (Arabic): the logo and the name, the eight links,
+ * "ভর্তি আবেদন", the theme switch and the language button (LINKS_FROM). Below that, from 761px,
+ * the links are in the menu sheet and the menu button takes their place. On phones (≤ 760px): the menu button, the logo, the name in two lines and
  * the apply button at the far end; the theme switch and the language button are in the sheet's
  * top row. Every target is 44px or more, through an invisible ::before where the button is drawn
  * smaller. On a sub-page (Bengali only) there is no language button, and the logo and the eight
@@ -63,11 +75,10 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
       <style href="section-nav" precedence="default">
         {".section-nav a:target-current{color:var(--color-primary);text-decoration:underline 2px;text-underline-offset:.4em}"}
       </style>
-      {/* The row is wider than the content (--container-admin, 1440px) so that the eight links,
-          the button and the two controls fit one line from 1400px. */}
-      <div className="mx-auto flex w-full max-w-admin items-center gap-1.5 px-4 py-2 md:gap-2 md:px-8 lg:gap-3 md:py-3">
+      {/* The row lines up with the page: the 1240px content width. */}
+      <div className="mx-auto flex w-full max-w-content items-center gap-1.5 px-4 py-2 md:gap-2 md:px-8 md:py-3">
         {/* Phones: first in the row; from 761px after the name, at the end with the button. */}
-        <div className="flex shrink-0 md:order-2 md:ms-auto 2xl:hidden">
+        <div className={cn("flex shrink-0 md:order-2 md:ms-auto", LINKS_FROM[lang].menu)}>
         <MenuSheet
           label={c.ui.menu}
           closeLabel={c.ui.close}
@@ -98,7 +109,7 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
             <span className="text-xs text-muted md:text-md">{c.brand.sub}</span>
           </span>
         </a>
-        <nav aria-label={c.ui.menu} className="ms-auto max-2xl:hidden md:order-2">
+        <nav aria-label={c.ui.menu} className={cn("ms-auto md:order-2", LINKS_FROM[lang].bar)}>
           <SectionLinks lang={lang} variant="bar" base={base} />
         </nav>
         <a
@@ -107,12 +118,12 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
           className={cn(
             buttonVariants({ variant: "primary", size: "header" }),
             // Phones: as small as the row needs; the label may take two lines on the narrowest.
-            "min-w-0 max-md:ms-auto max-md:min-h-11 md:order-3 max-md:shrink max-md:px-3 max-md:text-xs max-md:leading-tight max-md:whitespace-normal max-md:text-balance 2xl:ms-3",
+            "min-w-0 max-md:ms-auto max-md:min-h-11 md:order-3 md:px-5 max-md:shrink max-md:px-3 max-md:text-xs max-md:leading-tight max-md:whitespace-normal max-md:text-balance",
           )}
         >
           {c.ui.apply}
         </a>
-        <div className="flex shrink-0 items-center gap-2 max-md:hidden md:order-4">
+        <div className="flex shrink-0 items-center gap-1.5 max-md:hidden md:order-4">
           {theme()}
           {!subpage && <LanguageMenu lang={lang} id="lang-menu-bar" placement="bar" />}
         </div>

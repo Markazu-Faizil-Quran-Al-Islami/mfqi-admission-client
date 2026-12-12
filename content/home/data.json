@@ -2,11 +2,11 @@
   "_source": "The madrasa's old website (docs/handoff/old-site/dom-bn.json; read 2026-12-11): what does not change with the language. Links, picture files and sizes, YouTube ids, flags and the order of items. The words are in bn.json, en.json and ar.json; the social links, phones and emails in content/site.json.",
   "reviewed": false,
   "languages": {
-    "_note": "The language switch (DESIGN.md §7; owner, 2026-12-12: the approved sample, no flags). Each label in its own language; the old site's buttons said বাংলা, العربية and EN.",
+    "_note": "The language button and its list (DESIGN.md §7; owner, 2026-12-12: no flags). Each label in its own language; the old site's buttons said বাংলা, العربية and EN. 'short' is what the header's button shows (owner, 2026-12-12, second round); the list keeps the full names.",
     "items": [
-      { "lang": "bn", "label": "বাংলা", "href": "/" },
-      { "lang": "ar", "label": "العربية", "href": "/ar" },
-      { "lang": "en", "label": "English", "href": "/en" }
+      { "lang": "bn", "label": "বাংলা", "short": "বাং", "href": "/" },
+      { "lang": "ar", "label": "العربية", "short": "ع", "href": "/ar" },
+      { "lang": "en", "label": "English", "short": "EN", "href": "/en" }
     ]
   },
   "topbar": {

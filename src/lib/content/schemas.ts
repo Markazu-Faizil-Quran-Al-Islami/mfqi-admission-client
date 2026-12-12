@@ -627,7 +627,15 @@ export const homeDataSchema = z.strictObject({
   languages: z.strictObject({
     ...comment,
     items: z
-      .array(z.strictObject({ lang: z.enum(["bn", "en", "ar"]), label: text, href: z.enum(["/", "/en", "/ar"]) }))
+      .array(
+        z.strictObject({
+          lang: z.enum(["bn", "en", "ar"]),
+          label: text,
+          /** The header button's short name: বাং, EN, ع (owner, 2026-12-12) */
+          short: text,
+          href: z.enum(["/", "/en", "/ar"]),
+        }),
+      )
       .length(3),
   }),
   topbar: z.strictObject({ ...comment, social: z.array(socialKey).length(2) }),

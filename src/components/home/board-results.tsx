@@ -68,19 +68,22 @@ export function BoardResults({ lang }: { lang: HomeLang }) {
             ))}
           </ul>
           <div className="md:overflow-hidden md:rounded-lg md:bg-surface md:ring-1 md:ring-line">
-            <table className="w-full border-separate border-spacing-0">
+            {/* On phones each class is its own card, the class above its detail (owner, 2026-12-12).
+                The explicit roles keep it a table for screen readers (WebKit drops table semantics
+                when CSS changes the display of its parts). */}
+            <table role="table" className="w-full border-separate border-spacing-0">
               <caption className="sr-only">{year.tab}</caption>
-              {/* On phones each class is its own card, the class above its detail (owner, 2026-12-12). */}
-              <tbody className="max-md:flex max-md:flex-col max-md:gap-3">
+              <tbody role="rowgroup" className="max-md:flex max-md:flex-col max-md:gap-3">
                 {year.rows.map((row) => (
-                  <tr key={row.head} className="group max-md:block max-md:rounded-lg max-md:bg-surface max-md:px-4 max-md:py-3.5 max-md:ring-1 max-md:ring-line">
+                  <tr role="row" key={row.head} className="group max-md:block max-md:rounded-lg max-md:bg-surface max-md:px-4 max-md:py-3.5 max-md:ring-1 max-md:ring-line">
                     <th
                       scope="row"
+                      role="rowheader"
                       className="block text-start align-top font-bold md:table-cell md:w-[34%] md:border-b md:px-7 md:py-4 md:group-last:border-b-0"
                     >
                       {row.head}
                     </th>
-                    <td className="block pt-1 text-start align-top md:table-cell md:border-b md:px-7 md:py-4 md:group-last:border-b-0">
+                    <td role="cell" className="block pt-1 text-start align-top md:table-cell md:border-b md:px-7 md:py-4 md:group-last:border-b-0">
                       {row.detail}
                     </td>
                   </tr>
