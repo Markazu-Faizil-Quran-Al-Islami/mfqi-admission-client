@@ -1,4 +1,4 @@
-// Zod schemas for every file in content/ and content/pages/ (docs/03-CONTENT.md).
+// Zod schemas for every file in content/, content/pages/ and content/home/ (docs/03-CONTENT.md).
 // Unknown keys are errors (a typo like "requird" must fail the build); "_note" and "_source"
 // are the files' own comments and are allowed everywhere.
 //
@@ -98,8 +98,23 @@ export const siteSchema = z.strictObject({
     email: text,
     whatsapp_sender: text,
     existing_website: z.url(),
+    phones_by_department: z.strictObject({
+      ...comment,
+      hifz: z.array(mobile).min(1),
+      kitab: z.array(mobile).min(1),
+    }),
   }),
   brand: z.strictObject({ logo: text, logo_white: text }),
+  founder: z.strictObject({ ...comment, phone: mobile, email: z.email() }),
+  social: z.strictObject({
+    ...comment,
+    madrasa_facebook: z.url(),
+    media_facebook: z.url(),
+    media_youtube: z.url(),
+    founder_facebook_page: z.url(),
+    founder_facebook_profile: z.url(),
+    founder_youtube: z.url(),
+  }),
   registration_number: z.strictObject({
     prefix: z.literal("MFQ"),
     format: z.literal("MFQ-YY-NNNN"),
@@ -326,29 +341,209 @@ export const sampleDepartmentsSchema = z.strictObject({
 });
 
 // ---------------------------------------------------------------------------
-// content/pages/home.json
+// content/home/{bn,en,ar}.json — the home page's words in three languages, one shape
+// (docs/11-HOMEPAGE.md §7). Copied from the old site; the lengths are the counts of §3.
+// content/home/data.json — what does not change with the language.
 // ---------------------------------------------------------------------------
-export const homePageSchema = z.strictObject({
+/** A run of a sentence that held HTML on the old site (§1): plain, strong, em, or a link. */
+const run = z.strictObject({
+  text: z.string().min(1),
+  style: z.enum(["strong", "em"]).optional(),
+  /** A link whose address is in content/site.json → founder */
+  link: z.enum(["founder_phone", "founder_email"]).optional(),
+});
+const runs = z.array(run).min(1);
+const figure = z.strictObject({ figure: text, line: text });
+const titled = z.strictObject({ title: text, text });
+
+export const homeLanguageSchema = z.strictObject({
   ...comment,
   reviewed,
   meta: z.strictObject({ title: text, description: text }),
+  topbar: z.strictObject({ phones: z.array(text).length(2), address: text }),
+  brand: z.strictObject({ main: text, sub: text }),
+  nav: z.array(text).length(8),
   hero: z.strictObject({
-    arabic_from: text,
-    heading: text,
+    /** The H1: the name in two lines */
+    title: z.strictObject({ first: text, second: text }),
     text,
-    session_line: text,
-    primary_button: link,
-    secondary_button: link,
-    closed_badge: text,
-    open_badge: text,
+    /** To #achievements, #media, #admission (data.json → hero.buttons) */
+    buttons: z.array(text).length(3),
+    figures: z.array(figure).length(2),
   }),
+  world: z.strictObject({
+    title: text,
+    text,
+    countries: z.array(z.strictObject({ name: text, rank: text })).length(7),
+  }),
+  board: z.strictObject({
+    label: text,
+    title: text,
+    years: z
+      .array(
+        z.strictObject({
+          tab: text,
+          figures: z.array(figure).length(3),
+          rows: z.array(z.strictObject({ head: text, detail: text })).min(1),
+        }),
+      )
+      .length(3)
+      .refine(
+        (y) => y.map((x) => x.rows.length).join() === "7,2,2",
+        "the three years have 7, 2 and 2 rows (docs/11-HOMEPAGE.md §3)",
+      ),
+  }),
+  news: z.strictObject({ label: text, items: z.array(text).length(5) }),
+  about: z.strictObject({
+    label: text,
+    title: text,
+    lead: runs,
+    text,
+    features: z.array(titled).length(4),
+    mission: z.array(titled).length(2),
+    leaders: z.strictObject({
+      title: text,
+      people: z.array(z.strictObject({ name: text, role: text })).length(3),
+    }),
+  }),
+  philosophy: z.strictObject({
+    label: text,
+    title: text,
+    text,
+    principles: z.array(z.strictObject({ number: text, title: text, text })).length(5),
+  }),
+  founder: z.strictObject({
+    label: text,
+    name: text,
+    /** The first three role lines; the fourth is `contact` */
+    roles: z.array(text).length(3),
+    contact: runs,
+    book: z.strictObject({ tag: text, title: text, publisher: text }),
+    bio: text,
+    quote: text,
+    buttons: z.array(text).length(3),
+    sermons: z.strictObject({
+      label: text,
+      title: text,
+      videos: z.array(z.strictObject({ chip: text, title: text })).length(4),
+      all: text,
+    }),
+  }),
+  footer: z.strictObject({
+    description: z.array(text).length(2),
+    quick: z.strictObject({ title: text, links: z.array(text).length(5) }),
+    /** Address, email, the Hifz numbers, the Kitab number: the old site's three lines with the
+     * third split at its " · " (owner, 2026-12-12) */
+    contact: z.strictObject({ title: text, lines: z.array(text).length(4) }),
+    social: z.array(text).length(4),
+    copyright: text,
+  }),
+  /** docs/11-HOMEPAGE.md §6: the only words that are not on the old site */
+  ui: z.strictObject({
+    apply: text,
+    menu: text,
+    close: text,
+    previous_photo: text,
+    next_photo: text,
+    to_dark: text,
+    to_light: text,
+    language: text,
+    pause: text,
+    play: text,
+    skip: text,
+    to_top: text,
+    system_links: z.array(text).length(5),
+  }),
+});
+
+const anchor = z.string().regex(/^#[a-z-]+$/, "an anchor on the home page, like #about");
+const picture = z.strictObject({
+  src: z.string().regex(/^\/images\/home\/[\w./-]+\.(jpg|png|svg)$/),
+  width: z.int().positive(),
+  height: z.int().positive(),
+});
+const socialKey = z.enum([
+  "madrasa_facebook",
+  "media_facebook",
+  "media_youtube",
+  "founder_facebook_page",
+  "founder_facebook_profile",
+  "founder_youtube",
+]);
+/** Lucide line icons used where the old site had a symbol (docs/11-HOMEPAGE.md §4) */
+export const HOME_ICONS = [
+  "shield",
+  "graduation-cap",
+  "users",
+  "award",
+  "target",
+  "star",
+  "building",
+  "mic",
+  "landmark",
+  "trophy",
+] as const;
+const icon = z.enum(HOME_ICONS);
+const youtubeId = z.string().regex(/^[\w-]{11}$/);
+
+export const homeDataSchema = z.strictObject({
+  ...comment,
+  reviewed,
+  languages: z.strictObject({
+    ...comment,
+    items: z
+      .array(z.strictObject({ lang: z.enum(["bn", "en", "ar"]), label: text, href: z.enum(["/", "/en", "/ar"]) }))
+      .length(3),
+  }),
+  topbar: z.strictObject({ ...comment, social: z.array(socialKey).length(2) }),
+  nav: z.array(anchor).length(8),
+  hero: z.strictObject({
+    buttons: z.array(anchor).length(3),
+    /** The icons of the two cards on the logo: trophy, graduation cap (owner, 2026-12-12) */
+    figure_icons: z.array(icon).length(2),
+  }),
+  world: z.strictObject({
+    href: anchor,
+    flags: z.array(z.string().regex(/^[a-z]{2}$/)).length(7),
+    _first: z.string().optional(),
+    first: z.array(z.boolean()).length(7),
+  }),
+  board: z.strictObject({ years: z.array(z.string().regex(/^\d{4}$/)).length(3) }),
+  about: z.strictObject({
+    banner: picture.extend({ alt_bn: text }),
+    feature_icons: z.array(icon).length(4),
+    mission_icons: z.array(icon).length(2),
+    leaders_icon: icon,
+  }),
+  founder: z.strictObject({
+    photo: picture,
+    role_icons: z.array(icon).length(3),
+    book_cover: picture,
+    shops: z.array(z.strictObject({ name: text, href: z.url() })).length(2),
+    buttons: z.array(socialKey).length(3),
+    sermons: z.strictObject({ all: z.url(), videos: z.array(youtubeId).length(4) }),
+  }),
+  footer: z.strictObject({
+    quick: z.array(anchor).length(5),
+    social: z.array(socialKey).length(4),
+    system: z.array(sitePath).length(5),
+  }),
+});
+
+// ---------------------------------------------------------------------------
+// content/pages/apply.json — words for the top of /apply (Phase 3), moved from the old
+// admission landing page (docs/11-HOMEPAGE.md §6, "Moved, not deleted").
+// ---------------------------------------------------------------------------
+export const applyPageSchema = z.strictObject({
+  ...comment,
+  reviewed,
+  intro: z.strictObject({ heading: text, text, session_line: text }),
+  registration: z.strictObject({ open: text, closed: text }),
   steps: z.strictObject({
     heading: text,
     items: z.array(z.strictObject({ title: text, text })).length(5),
   }),
   bring: z.strictObject({ heading: text, items: z.array(text).min(1) }),
-  contact: z.strictObject({ heading: text, address_from: text, phones_from: text }),
-  footer: z.strictObject({ links: z.array(link).min(1) }),
 });
 
 // ---------------------------------------------------------------------------
@@ -386,6 +581,8 @@ export const uiSchema = z.strictObject({
   choose: text,
   close: text,
   error_prefix: text,
+  /** The 404 page (src/app/global-not-found.tsx). */
+  not_found: z.strictObject({ ...comment, text }),
   theme: z.strictObject({ ...comment, to_dark: text, to_light: text }),
 });
 
@@ -396,7 +593,11 @@ export const CONTENT_SCHEMAS = {
   "locations.json": locationsSchema,
   "messages.json": messagesSchema,
   "departments.sample.json": sampleDepartmentsSchema,
-  "pages/home.json": homePageSchema,
+  "home/bn.json": homeLanguageSchema,
+  "home/en.json": homeLanguageSchema,
+  "home/ar.json": homeLanguageSchema,
+  "home/data.json": homeDataSchema,
+  "pages/apply.json": applyPageSchema,
   "pages/legal.json": legalPagesSchema,
   "ui.json": uiSchema,
 } as const;
@@ -411,7 +612,11 @@ export type PledgesContent = z.infer<typeof pledgesSchema>;
 export type LocationsContent = z.infer<typeof locationsSchema>;
 export type MessagesContent = z.infer<typeof messagesSchema>;
 export type SampleDepartmentsContent = z.infer<typeof sampleDepartmentsSchema>;
-export type HomePageContent = z.infer<typeof homePageSchema>;
+export type HomeContent = z.infer<typeof homeLanguageSchema>;
+export type HomeData = z.infer<typeof homeDataSchema>;
+export type HomeRun = HomeContent["about"]["lead"][number];
+export type HomeIcon = (typeof HOME_ICONS)[number];
+export type ApplyPageContent = z.infer<typeof applyPageSchema>;
 export type LegalPagesContent = z.infer<typeof legalPagesSchema>;
 
 /** Validates one file's data; the error names the file and every wrong key. */

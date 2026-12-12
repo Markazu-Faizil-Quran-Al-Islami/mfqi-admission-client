@@ -23,7 +23,7 @@ export const SUPPLIED_PLACEHOLDERS = {
   "messages.json:whatsapp.templates.passed": ["marks", "assigned_class", "admission_deadline"],
   "messages.json:whatsapp.templates.failed": ["marks"],
   "messages.json:whatsapp.templates.admitted": ["admission_no", "assigned_class"],
-  "pages/home.json:hero.session_line": ["session_label"],
+  "pages/apply.json:intro.session_line": ["session_label"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type PlaceholderScope = keyof typeof SUPPLIED_PLACEHOLDERS;

@@ -69,7 +69,7 @@ Counts are from the rendered old page and are the same in the three languages. A
 | 15 | Admission (`#admission`) | Label, title, text, the "ভর্তি আবেদন" button (§5); the documents title and 3 documents; the directions title and text; the phone box title, 2 rows, 3 phone links and the WhatsApp button; the syllabus title, its show/hide control and **12 classes** | `admEyebrow`, `admTitle`, `admDesc`, `admDocsTitle`, `admDocs`, `admDirTitle`, `admDir`, `phoneBoxTitle`, `phoneLabels`, `waBtn`, `sylTitle`, `sylShow`, `sylHide`, `syllabus` |
 | 16 | Support and FAQ (`#support-faq`) | Support: label, title, text, the note, the phone button and the WhatsApp button. FAQ: label, title, **6 questions** | `lillahEyebrow`, `lillahTitle`, `lillahDesc`, `lillahNote`, `lillahWa`, `faqEyebrow`, `faqTitle`, `faqs` |
 | 17 | Contact (`#contact`) | Label, title; 3 info items (address, phones, email); the form (name, mobile, message, the button, the "sent" note); the map | `contactEyebrow`, `contactTitle`, `contactLabels`, `contactAddr`, `formPh`, `formSubmit`, `formSent` |
-| 18 | Footer | Logo and name, the description; the quick-links title and 5 links; the contact title and 3 lines; 4 social links; the copyright line with the year; the system links (§6); back to top | `footerDesc`, `footerQuickTitle`, `footerQuick`, `footerContactTitle`, `footerContactLines`, `footerSocial`, `footerCopy` |
+| 18 | Footer | Logo and name, the description; the quick-links title and 5 links; the contact title and 4 lines (address; the email on a line of its own, never broken between label and address; the Hifz numbers; the Kitab number: the old third line split at its " · ", owner, 2026-12-12); 4 social links; the copyright line with the year; the system links (§6); back to top | `footerDesc`, `footerQuickTitle`, `footerQuick`, `footerContactTitle`, `footerContactLines`, `footerSocial`, `footerCopy` |
 
 `title` and `dir` are the two remaining keys. That is all 129.
 
@@ -78,9 +78,11 @@ Counts are from the rendered old page and are the same in the three languages. A
 - **Emoji become line icons or are dropped.** The old strings carry emoji (🏆 ▶ 🌍 🎓 📍 📞 🥇 🥈 🥉 ⭐ 📢 📸 📚 and others) and arrows (→). Remove them from the visible text; where a symbol carried meaning, put a Lucide line icon before the label (play → video, phone → phone, map-pin → address, trophy/medal → rank chips use the chip, not an icon). Keep the words exactly.
 - **Rank medals** (🥇 ১ম স্থান …) become the rank chip of `DESIGN.md` §7 with the same words.
 - **"যোগাযোগ"** in the menu is an ordinary link; the button in the header is "ভর্তি আবেদন".
-- **The two floating hero badges** become the two static figures under the hero buttons.
+- **The two floating hero badges** stay as the old site has them, in the new look (owner, 2026-12-12; this replaces "two static figures under the hero buttons"): two small cards on the logo, the first at the upper start with a trophy icon, the second at the lower end with a graduation cap, mirrored on `/ar`; they come in once and float gently, CSS only, still with reduced motion; on phones they sit side by side below the logo. The figures are not repeated under the buttons. `DESIGN.md` §7 (hero) and §9.
 - **The news ticker** keeps its five items; it follows `DESIGN.md` §7 (pause button, plain list with reduced motion).
 - **Scroll effects are dropped:** the reveal-on-scroll animation and any counter animation. The sticky header and the current-section highlight in the menu stay.
+- **The current-section highlight is CSS only** (owner, 2026-12-12): `scroll-target-group` on the menu and `:target-current` on its links, as a progressive enhancement with no JavaScript. Browsers without it (at the time of writing, Safari and Firefox) show no highlight; the menu works the same.
+- **The language switch changes its look** (owner, 2026-12-12): it follows the approved sample, "বাংলা · العربية · English" as three pills, without the old site's flag pictures and with "English" for the old "EN".
 - **Language and theme are not read from `localStorage` or `?lang=` / `?theme=`** for the language; the language is the route. The theme switch is the existing `next-themes` one.
 - **Videos open YouTube in a new tab**, as on the old site (`target="_blank"`, `rel="noopener"`). No embedded player. Thumbnails are the local files in `public/images/home/`; never hot-link `i.ytimg.com`.
 - **The contact form** sends nothing to our server. It opens `https://wa.me/8801777754011?text=…` with the old site's message (see `script.js`, the `contactForm` handler: "আসসালামু আলাইকুম।", নাম, মোবাইল, then the message), then shows `formSent`. It is not an admission form: no Turnstile, no database.
@@ -108,10 +110,11 @@ These few are needed by the new parts. They are proposals; the madrasa approves 
 | Skip link | মূল অংশে যান | Skip to main content | انتقل إلى المحتوى |
 | Back to top (the old site has it in Bengali only) | উপরে যান | Back to top | العودة إلى الأعلى |
 | Footer system links | আবেদনের অবস্থা · অঙ্গীকারনামা · শর্তাবলী · গোপনীয়তা নীতি · অ্যাডমিন লগইন | Application status · Pledges · Terms · Privacy policy · Admin login | حالة الطلب · التعهدات · الشروط · سياسة الخصوصية · دخول الإدارة |
+| The 404 page (Bengali only, like every page but the home pages; `content/ui.json` → `not_found`) | এই পৃষ্ঠাটি পাওয়া যায়নি। · the link to the home page uses the menu's own word, হোম | — | — |
 
 The footer system links go to `/status`, `/pledges`, `/terms`, `/privacy` and `/admin/login`. Those pages are Bengali.
 
-**Moved, not deleted:** the five admission steps and the "what to keep ready" list of the old `content/pages/home.json` are not on the home page any more (the owner allows nothing extra there). They open the `/apply` page, above the form, in Phase 3. The hero's "registration open / closed" badge is gone; `/apply` shows that state.
+**Moved, not deleted:** the five admission steps and the "what to keep ready" list of the old `content/pages/home.json` are not on the home page any more (the owner allows nothing extra there). They open the `/apply` page, above the form, in Phase 3. The hero's "registration open / closed" badge is gone; `/apply` shows that state. Since Phase 2A they wait in `content/pages/apply.json`, unchanged.
 
 ## 7. Content model
 

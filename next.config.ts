@@ -13,10 +13,23 @@ const securityHeaders = [
 // of every route that builds a PDF (docs/04-ARCHITECTURE.md, "PDFs").
 const pdfFonts = ["./assets/fonts/**/*"];
 
+// The year of the build in Dhaka, for the footer's copyright line: a static page shows the year
+// it was built, and every deploy renews it (owner, 2026-12-12).
+const buildYear = new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Asia/Dhaka" }).format(
+  new Date(),
+);
+
 const nextConfig: NextConfig = {
+  env: { BUILD_YEAR: buildYear },
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // The app has one root layout per language (docs/11-HOMEPAGE.md §2), so there is no single
+    // layout for an unmatched URL. src/app/global-not-found.tsx is the 404 for every one of them;
+    // the bundled docs give no non-experimental way for multiple root layouts.
+    globalNotFound: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

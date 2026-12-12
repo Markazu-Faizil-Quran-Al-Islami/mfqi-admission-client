@@ -10,7 +10,6 @@ What is still missing. Nothing here may be guessed. When an item is answered, pu
 | I-3 | The session label as the madrasa writes it (শিক্ষাবর্ষ: Hijri, Gregorian, or both) | `/admin/settings` | Launch |
 | I-5 | The WhatsApp number the office sends from, and who operates it | `content/site.json` | Phase 6 |
 | I-6 | The hosting's SMTP details and **hourly sending limit**; the sending address (for example `admission@…`) and the reply-to address | `.env`, `MAIL_MAX_PER_MINUTE` | Phase 4 |
-| I-7 | The domain or subdomain for the admission site (for example `admission.…`) | Vercel, Cloudflare, Turnstile, Supabase URLs | Deploy |
 | I-8 | Entrance exam: default place, usual time, total marks; is there a pass mark or does the examiner decide each case | `/admin/settings`; D-7 | Phase 7 |
 | I-9 | How many days a passed student has to enrol | `/admin/settings` (default now 7) | Phase 7 |
 | I-11 | How long applications that did not end in enrolment are kept | `content/pages/legal.json` → privacy | Launch |
@@ -39,6 +38,7 @@ What is still missing. Nothing here may be guessed. When an item is answered, pu
 
 | # | Item | Answer | Date |
 |---|---|---|---|
+| I-7 | The domain of the site | `https://registration.mfqi.org` (live). `NEXT_PUBLIC_SITE_URL` in Vercel's Production environment; a preview deployment without it falls back to its own Vercel address (owner) | 2026-12-12 |
 | — | WhatsApp method | One-click `wa.me` link (owner) | 2026-12-10 |
 | — | Email service | Hosting SMTP (owner) | 2026-12-10 |
 | — | Photo storage | Supabase Storage (owner) | 2026-12-10 |

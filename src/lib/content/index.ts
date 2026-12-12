@@ -12,7 +12,11 @@ import departmentsJson from "../../../content/departments.sample.json";
 import formJson from "../../../content/form.json";
 import locationsJson from "../../../content/locations.json";
 import messagesJson from "../../../content/messages.json";
-import homeJson from "../../../content/pages/home.json";
+import homeArJson from "../../../content/home/ar.json";
+import homeBnJson from "../../../content/home/bn.json";
+import homeDataJson from "../../../content/home/data.json";
+import homeEnJson from "../../../content/home/en.json";
+import applyJson from "../../../content/pages/apply.json";
 import legalJson from "../../../content/pages/legal.json";
 import pledgesJson from "../../../content/pledges.json";
 import siteJson from "../../../content/site.json";
@@ -25,7 +29,15 @@ export const form = parseContent("form.json", formJson);
 export const pledges = parseContent("pledges.json", pledgesJson);
 export const locations = parseContent("locations.json", locationsJson);
 export const messages = parseContent("messages.json", messagesJson);
-export const homePage = parseContent("pages/home.json", homeJson);
+export const applyPage = parseContent("pages/apply.json", applyJson);
+/** The home page in its three languages (docs/11-HOMEPAGE.md §2), and what they share. */
+export const home = {
+  bn: parseContent("home/bn.json", homeBnJson),
+  en: parseContent("home/en.json", homeEnJson),
+  ar: parseContent("home/ar.json", homeArJson),
+} as const;
+export const homeData = parseContent("home/data.json", homeDataJson);
+export type HomeLang = keyof typeof home;
 export const legalPages = parseContent("pages/legal.json", legalJson);
 export const ui = parseContent("ui.json", uiJson);
 /** Sample departments for local work and tests only; never shown as the madrasa's real list. */
@@ -34,7 +46,11 @@ export const sampleDepartments = parseContent("departments.sample.json", departm
 export type {
   FormContent,
   FormField,
-  HomePageContent,
+  ApplyPageContent,
+  HomeContent,
+  HomeData,
+  HomeIcon,
+  HomeRun,
   LegalPagesContent,
   LocationsContent,
   MessagesContent,

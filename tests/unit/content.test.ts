@@ -32,7 +32,9 @@ describe("the content loader", () => {
       "pledges",
     ]);
     expect(Object.keys(content.messages.emails)).toHaveLength(7);
-    expect(content.homePage.steps.items).toHaveLength(5);
+    expect(content.applyPage.steps.items).toHaveLength(5);
+    expect(Object.keys(content.home)).toEqual(["bn", "en", "ar"]);
+    expect(content.homeData.nav).toHaveLength(8);
     expect(content.legalPages.terms_page.sections.length).toBeGreaterThan(0);
     expect(content.sampleDepartments.departments.length).toBeGreaterThan(0);
   });
@@ -121,7 +123,10 @@ describe("the launch gate (content:check)", () => {
       ["a missing email", "messages.json", (d: Json) => delete d.emails.cancelled],
       ["a status without a default WhatsApp template", "messages.json", (d: Json) => (d.whatsapp.templates.absent.default_for = ["passed"])],
       ["an unknown form column", "form.json", (d: Json) => (d.sections[1].fields[0].column = "nid_no")],
-      ["a link outside the site", "pages/home.json", (d: Json) => (d.hero.primary_button.href = "https://example.com")],
+      ["a link outside the site", "home/data.json", (d: Json) => (d.footer.system[0] = "https://example.com")],
+      ["a dropped news item", "home/en.json", (d: Json) => d.news.items.pop()],
+      ["a board year with a row too few", "home/ar.json", (d: Json) => d.board.years[0].rows.pop()],
+      ["an HTML string where text runs belong", "home/bn.json", (d: Json) => (d.about.lead = "<strong>x</strong>")],
       ["day periods out of order", "site.json", (d: Json) => d.datetime.day_periods.reverse()],
     ])("fails on %s, in every mode", (_name, file, edit) => {
       const copy = brokenCopy((d) => editJson(d, file, edit));
@@ -178,7 +183,7 @@ describe("the audit functions", () => {
     a: "Phone {{TODO: the phone}} and {{TODO: the email}}",
     page: { reviewed: false, title: "x", items: [{ reviewed: false }, { reviewed: true }] },
     reviewed: false,
-    hero: { session_line: "শিক্ষাবর্ষ: {session_label}, {other}" },
+    intro: { session_line: "শিক্ষাবর্ষ: {session_label}, {other}" },
   };
 
   it("finds every TODO marker, with its path, and skips the files' comments", () => {
@@ -201,7 +206,7 @@ describe("the audit functions", () => {
   });
 
   it("checks placeholders against what is supplied at that place", () => {
-    expect(findUnsuppliedPlaceholders("pages/home.json", data).map((f) => f.text)).toEqual([
+    expect(findUnsuppliedPlaceholders("pages/apply.json", data).map((f) => f.text)).toEqual([
       "{other}",
     ]);
     expect(suppliedAt("messages.json", "emails.exam_schedule.subject")).toEqual(

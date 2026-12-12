@@ -1,0 +1,413 @@
+{
+  "_source": "The madrasa's old website (docs/handoff/old-site/i18n.json, \"en\"; read 2026-12-11), copied character for character with the emoji and arrows removed (docs/11-HOMEPAGE.md §4). \"ui\" holds the new words of docs/11-HOMEPAGE.md §6. Not yet approved by the madrasa.",
+  "reviewed": false,
+  "meta": {
+    "title": "Markazu Faizil Quran Al-Islami Dhaka | Premier Institution for World-Class Huffaz & Scholars",
+    "description": "A trusted institution dedicated to nurturing world-class Huffaz and Islamic scholars."
+  },
+  "topbar": {
+    "phones": [
+      "01777-754011",
+      "01612-222026"
+    ],
+    "address": "67/1 Harirampur, Mirpur-1, Dhaka-1216"
+  },
+  "brand": {
+    "main": "Markazu Faizil Quran",
+    "sub": "Al-Islami Dhaka"
+  },
+  "nav": [
+    "Home",
+    "About",
+    "Departments",
+    "Achievements",
+    "Media",
+    "Gallery",
+    "Admission",
+    "Contact"
+  ],
+  "hero": {
+    "title": {
+      "first": "Markazu Faizil Quran",
+      "second": "Al-Islami Dhaka"
+    },
+    "text": "A trusted institution dedicated to nurturing world-class Huffaz and Islamic scholars.",
+    "buttons": [
+      "View Global Wins",
+      "Watch Recitations",
+      "Admission Syllabus"
+    ],
+    "figures": [
+      {
+        "figure": "6+ Countries",
+        "line": "International 1st Place"
+      },
+      {
+        "figure": "98 Merit Ranks",
+        "line": "Befaq & Haiya 2026"
+      }
+    ]
+  },
+  "world": {
+    "title": "Bangladesh's Pride on the World Stage",
+    "text": "Our achievements in International Hifzul Quran Competitions",
+    "countries": [
+      {
+        "name": "Saudi Arabia",
+        "rank": "1st"
+      },
+      {
+        "name": "Dubai",
+        "rank": "1st"
+      },
+      {
+        "name": "Iran",
+        "rank": "1st"
+      },
+      {
+        "name": "Turkey",
+        "rank": "1st"
+      },
+      {
+        "name": "Kuwait",
+        "rank": "1st"
+      },
+      {
+        "name": "Malaysia",
+        "rank": "1st"
+      },
+      {
+        "name": "UK",
+        "rank": "3rd"
+      }
+    ]
+  },
+  "board": {
+    "label": "Central Board Examinations",
+    "title": "Our Excellence in Befaq & Al-Haiatul Ulya",
+    "years": [
+      {
+        "tab": "2026 (49th Befaq)",
+        "figures": [
+          {
+            "figure": "219",
+            "line": "Total Examinees (Befaq & Haiya)"
+          },
+          {
+            "figure": "190",
+            "line": "Mumtaz (Star Distinction)"
+          },
+          {
+            "figure": "98",
+            "line": "National Merit List"
+          }
+        ],
+        "rows": [
+          {
+            "head": "Dawra-e-Hadith (9th Haiya)",
+            "detail": "Adnan Ahmad (6th), Arifur Rahman (19th) · 14 Mumtaz, 9 Jayyid Jiddan, 2 Jayyid out of 25"
+          },
+          {
+            "head": "Sharhe Bekaya (49th Befaq)",
+            "detail": "Labib Masrur (1st Place), Omar Faruq (3rd Place) — 17 in Merit List"
+          },
+          {
+            "head": "Kafiya (49th Befaq)",
+            "detail": "Nabil Noman (1st Place) — 4 in Merit List"
+          },
+          {
+            "head": "Ibtedayi (49th Befaq)",
+            "detail": "Noman (4th Place), Siam Ahmad (5th Place) — 25 in Merit List"
+          },
+          {
+            "head": "Nahbemir (49th Befaq)",
+            "detail": "15 Students in Merit List"
+          },
+          {
+            "head": "Mishkat (49th Befaq)",
+            "detail": "1 Student in Merit List"
+          },
+          {
+            "head": "Hifz Department (49th Befaq)",
+            "detail": "1st Place (1), 2nd Place (11), 3rd Place (22) — 34 Total"
+          }
+        ]
+      },
+      {
+        "tab": "2025 (48th Befaq)",
+        "figures": [
+          {
+            "figure": "Sharhe Bekaya 1st",
+            "line": "Niyamatullah Ridwan"
+          },
+          {
+            "figure": "Kafiya 1st",
+            "line": "Labib Masrur"
+          },
+          {
+            "figure": "Haiya (Dawra-e-Hadith)",
+            "line": "6 Mumtaz / 22 · 29th Merit"
+          }
+        ],
+        "rows": [
+          {
+            "head": "48th Befaq (2025)",
+            "detail": "1st Place in both Sharhe Bekaya and Kafiya with outstanding board results"
+          },
+          {
+            "head": "8th Al-Haiatul Ulya",
+            "detail": "22 Examinees · 6 Mumtaz · 14 Jayyid Jiddan · 2 Jayyid · 1 Merit Rank (29th)"
+          }
+        ]
+      },
+      {
+        "tab": "2024 (47th Befaq)",
+        "figures": [
+          {
+            "figure": "133",
+            "line": "Total Examinees"
+          },
+          {
+            "figure": "22",
+            "line": "Kitab Dept Merit List"
+          },
+          {
+            "figure": "39",
+            "line": "Hifz Dept Merit List"
+          }
+        ],
+        "rows": [
+          {
+            "head": "Kitab Department (22)",
+            "detail": "Mishkat: 6 · Sharhe Bekaya: 4 · Nahbemir: 12"
+          },
+          {
+            "head": "Hifz Department (39)",
+            "detail": "1st Place: 12 · 2nd Place: 14 · 3rd Place: 13"
+          }
+        ]
+      }
+    ]
+  },
+  "news": {
+    "label": "Latest",
+    "items": [
+      "1st Place at 66th Malaysia International Quran Competition 2026 — Hafez Ihtishamul Haque Hira",
+      "3rd Place at UK International Hifzul Quran Competition 2026 — Hafez Sheikh Saad Muhammad Nur",
+      "49th Befaq & Haiya 2026: 190 Mumtaz & 98 Merit Ranks out of 219 (1st in Sharhe Bekaya & Kafiya)",
+      "Honoring Dedication: Ustads completing 5 years of service are sponsored for Umrah by the madrasa",
+      "For admission inquiries call: +880 1720-107288 (Hifz) · +880 1612-222026 (Kitab)"
+    ]
+  },
+  "about": {
+    "label": "About Us",
+    "title": "A Decade of Serving the Holy Quran",
+    "lead": [
+      {
+        "text": "Markazu Faizil Quran Al-Islami Dhaka",
+        "style": "strong"
+      },
+      {
+        "text": " is a renowned Qawmi madrasa located at Harirampur, Mirpur-1, Dhaka (adjacent to Martyred Intellectuals Memorial & Darussalam Police Station). Founded in 2014 by Mufti Murtaza Hasan Faizee Masum, within just 12 years it has earned nationwide acclaim as a "
+      },
+      {
+        "text": "“cradle of world-champion Huffaz”",
+        "style": "em"
+      },
+      {
+        "text": "."
+      }
+    ],
+    "text": "From Nazera and Hifzul Quran to Ibtedayi, Kitab up to Dawra-e-Hadith (Takmil), Arabic Literature (Adab), and Islamic Jurisprudence (Ifta), the institution delivers comprehensive Islamic scholarship alongside consistent top national merit positions in Befaq and Al-Haiatul Ulya central exams.",
+    "features": [
+      {
+        "title": "CCTV Security",
+        "text": "Entire campus monitored 24/7 by CCTV"
+      },
+      {
+        "title": "Befaq & Haiya",
+        "text": "Affiliated with Bangladesh Qawmi Madrasa Boards"
+      },
+      {
+        "title": "Student Forum",
+        "text": "Al Fayez Chhatra Sangsad & annual contests"
+      },
+      {
+        "title": "Teacher Honor",
+        "text": "Sponsored Umrah after 5 years of service"
+      }
+    ],
+    "mission": [
+      {
+        "title": "Our Mission",
+        "text": "Nurturing world-class Huffaz and scholars through pure Tajweed, solid Hifz, and deep Islamic knowledge."
+      },
+      {
+        "title": "Our Vision",
+        "text": "Building an ideal generation rich in knowledge, practice, and noble character to serve the Ummah."
+      }
+    ],
+    "leaders": {
+      "title": "Senior Leadership & Departmental Heads",
+      "people": [
+        {
+          "name": "Mufti Murtaza Hasan Faizee Masum",
+          "role": "Founder Director, Shaykhul Hadith & Academic Secretary"
+        },
+        {
+          "name": "Hafez Mawlana Qari Abdullah Al Mamun",
+          "role": "Deputy Director & Head of Hifz Department"
+        },
+        {
+          "name": "Mufti Hossain Ahmad Rahmani",
+          "role": "Dean of Residential Affairs (Nazem-e-Darul Iqama)"
+        }
+      ]
+    }
+  },
+  "philosophy": {
+    "label": "Educational Philosophy",
+    "title": "How World-Champion Huffaz Are Made",
+    "text": "Five core principles shared by the Founder Director in national media interviews",
+    "principles": [
+      {
+        "number": "01",
+        "title": "Three-Way Dedication",
+        "text": "Unified discipline and tireless effort of student, teacher, and institution."
+      },
+      {
+        "number": "02",
+        "title": "Teachers' Sacrifice",
+        "text": "Year-round personal mentorship prioritizing student excellence above rest."
+      },
+      {
+        "number": "03",
+        "title": "Hifz & Character",
+        "text": "Not memorization alone—forming noble character and authentic scholarship."
+      },
+      {
+        "number": "04",
+        "title": "Multi-Skill Mastery",
+        "text": "Husne Sawt, Mutashabihat, and oratory in Arabic, Bangla, Urdu & English."
+      },
+      {
+        "number": "05",
+        "title": "Sincerity & Tawakkul",
+        "text": "Deep love for the Quran, sincere supplication, and complete trust in Allah."
+      }
+    ]
+  },
+  "founder": {
+    "label": "Founder & Director",
+    "name": "Mufti Murtaza Hasan Faizee Masum",
+    "roles": [
+      "Founder Director & Shaykhul Hadith — Markazu Faizil Quran Al-Islami Dhaka",
+      "Khatib — Gulshan Society Jame Masjid, Gulshan-2, Dhaka",
+      "Principal & Shaykhul Hadith — Jamia Islamia Imdadul Ulum Bagnibari, Savar"
+    ],
+    "contact": [
+      {
+        "text": "Personal Contact: "
+      },
+      {
+        "text": "+880 1671-516025",
+        "link": "founder_phone"
+      },
+      {
+        "text": " · "
+      },
+      {
+        "text": "masummfqi@gmail.com",
+        "link": "founder_email"
+      }
+    ],
+    "book": {
+      "tag": "Published Book",
+      "title": "Khutubate Foyezi (Jumu'ah Sermons, Vol. 1–4)",
+      "publisher": "Publishers: Maktabatul Azhar & Darut Takbir"
+    },
+    "bio": "Under his tireless supervision and visionary leadership, Markazu Faizil Quran has become one of Bangladesh's premier Quranic institutions whose students repeatedly win top honors worldwide.",
+    "quote": "“O Allah! Accept me as a humble servant of Your Deen.”",
+    "buttons": [
+      "Jumu'ah Bayans (@gsjmasjid)",
+      "Facebook Page (90K+)",
+      "Facebook Profile (70K+)"
+    ],
+    "sermons": {
+      "label": "Gulshan Society Jame Masjid",
+      "title": "Principal's Jumu'ah Sermons & Lectures",
+      "videos": [
+        {
+          "chip": "04 Dec 2026",
+          "title": "Jumu'ah Bangla Discussion — Gulshan Society Jame Masjid"
+        },
+        {
+          "chip": "5.1K Views",
+          "title": "Importance & Virtues of Salah — Special Jumu'ah Lecture"
+        },
+        {
+          "chip": "3K Views",
+          "title": "Voluntary Fasts: Six of Shawwal & Nine of Dhul-Hijjah"
+        },
+        {
+          "chip": "2.6K Views",
+          "title": "Ramadan: The Month of Taqwa Training (Part 1)"
+        }
+      ],
+      "all": "Browse All Bayans (799+ Videos)"
+    }
+  },
+  "footer": {
+    "description": [
+      "A trusted institution for nurturing world-class Huffaz & scholars.",
+      "Established 2014."
+    ],
+    "quick": {
+      "title": "Quick Links",
+      "links": [
+        "About Us",
+        "Global Wins",
+        "Departments",
+        "YouTube Media",
+        "Admission & Syllabus"
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "lines": [
+        "67/1 Harirampur, Mirpur-1, Dhaka-1216",
+        "Email: mfqi.dhaka@gmail.com",
+        "Hifz: 01720-107288 · 01777-754011",
+        "Kitab: 01612-222026"
+      ]
+    },
+    "social": [
+      "Madrasa Page",
+      "Al Fayez Media",
+      "YouTube",
+      "Principal Page"
+    ],
+    "copyright": "Markazu Faizil Quran Al-Islami Dhaka · All Rights Reserved"
+  },
+  "ui": {
+    "apply": "Apply for Admission",
+    "menu": "Menu",
+    "close": "Close",
+    "previous_photo": "Previous photo",
+    "next_photo": "Next photo",
+    "to_dark": "Turn on dark mode",
+    "to_light": "Turn on light mode",
+    "language": "Language",
+    "pause": "Pause",
+    "play": "Play",
+    "skip": "Skip to main content",
+    "to_top": "Back to top",
+    "system_links": [
+      "Application status",
+      "Pledges",
+      "Terms",
+      "Privacy policy",
+      "Admin login"
+    ]
+  }
+}

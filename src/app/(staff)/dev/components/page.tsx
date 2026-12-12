@@ -48,8 +48,9 @@ import { amiri } from "@/fonts/amiri";
 import { arefRuqaa, notoNaskhArabic } from "@/fonts/arabic-home";
 import { formatDate, toBn } from "@/lib/bn";
 import {
+  applyPage,
   form,
-  homePage,
+  home,
   messages,
   pledges,
   sampleDepartments,
@@ -60,6 +61,18 @@ import { cn } from "@/lib/utils";
 
 import { InteractiveDemos, YearTabs } from "./demos";
 import { oldSiteAr } from "./old-site-ar";
+
+// Sample words for the demos: the top of /apply (content/pages/apply.json) and the Bengali home
+// page (content/home/bn.json).
+const homePage = {
+  hero: {
+    heading: applyPage.intro.heading,
+    text: applyPage.intro.text,
+    primary_button: { label: home.bn.ui.apply },
+    secondary_button: { label: home.bn.hero.buttons[0] },
+  },
+  steps: applyPage.steps,
+};
 
 export const metadata: Metadata = {
   title: "Design system",

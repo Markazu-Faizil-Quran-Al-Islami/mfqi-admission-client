@@ -7,6 +7,10 @@
   "choose": "বেছে নিন",
   "close": "বন্ধ করুন",
   "error_prefix": "ত্রুটি",
+  "not_found": {
+    "_note": "The 404 page of every unmatched URL (Bengali; docs/11-HOMEPAGE.md §6). The link to the home page uses the menu's own word for Home (content/home/bn.json).",
+    "text": "এই পৃষ্ঠাটি পাওয়া যায়নি।"
+  },
   "theme": {
     "_note": "The theme switch is one button: in light mode it offers dark mode, in dark mode it offers light mode.",
     "to_dark": "ডার্ক মোড চালু করুন",
