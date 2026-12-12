@@ -114,13 +114,15 @@ export function SectionHeader({
   );
 }
 
-/** The rank chip of DESIGN.md §7: lime for first place, outlined for any other. */
-export function RankChip({ rank, first }: { rank: string; first: boolean }) {
+/** The rank chip of DESIGN.md §7: lime for first place, outlined for any other; on a picture
+ * the outlined chip is filled with --bg-surface, so it stays readable on any photo. */
+export function RankChip({ rank, first, onPicture = false }: { rank: string; first: boolean; onPicture?: boolean }) {
   return (
     <span
       className={cn(
         "rounded-full px-3.5 py-1.75 text-md leading-none font-bold",
         first ? "bg-lime text-on-lime" : "text-body shadow-[inset_0_0_0_1.5px_var(--border)]",
+        !first && onPicture && "bg-surface",
       )}
     >
       {rank}

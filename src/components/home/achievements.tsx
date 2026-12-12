@@ -88,7 +88,7 @@ function AchievementCard({
           </div>
         )}
         <span className="absolute start-3 top-3">
-          <RankChip rank={t.rank_text} first={w.rank === 1} />
+          <RankChip rank={t.rank_text} first={w.rank === 1} onPicture />
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-6">

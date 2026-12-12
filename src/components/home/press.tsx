@@ -26,7 +26,7 @@ export function Press({ lang }: { lang: HomeLang }) {
             </li>
           ))}
         </ul>
-        <ul className="grid gap-6 lg:grid-cols-3">
+        <ul className="grid gap-6 lg:grid-cols-3 lg:items-start">
           {c.videos.map((video, i) => (
             <li key={homeData.press.videos[i]}>
               <VideoCard

@@ -27,6 +27,8 @@ export function ContactForm({
 }) {
   const [done, setDone] = useState(false);
   const label = "font-semibold text-heading";
+  // The required mark of DESIGN.md §7 (Form fields); the field's own `required` tells screen readers.
+  const mark = <span aria-hidden className="ms-1 text-error">*</span>;
   return (
     <form
       className="flex flex-col gap-4"
@@ -45,12 +47,14 @@ export function ContactForm({
         <div className="flex flex-col gap-2">
           <label htmlFor="contact-name" className={label}>
             {labels[0]}
+            {mark}
           </label>
           <input id="contact-name" name="name" type="text" autoComplete="name" required maxLength={80} className={`${fieldControl} h-12`} />
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="contact-phone" className={label}>
             {labels[1]}
+            {mark}
           </label>
           <input
             id="contact-phone"
@@ -68,6 +72,7 @@ export function ContactForm({
       <div className="flex flex-col gap-2">
         <label htmlFor="contact-message" className={label}>
           {labels[2]}
+          {mark}
         </label>
         <textarea id="contact-message" name="message" rows={4} required maxLength={1000} className={`${fieldControl} min-h-28 py-3`} />
       </div>
