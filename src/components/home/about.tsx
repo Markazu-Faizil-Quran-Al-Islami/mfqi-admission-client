@@ -96,7 +96,7 @@ export function About({ lang }: { lang: HomeLang }) {
             and the 12px gap; --lt-k is its width per 1px of font size (measured). */}
         <h3
           style={{ "--lt-k": LEADERS_TITLE_K[lang] } as React.CSSProperties}
-          className="flex items-center justify-center gap-3 text-center min-[23.4375rem]:whitespace-nowrap max-md:[font-size:clamp(0.875rem,calc((100vw_-_70px)/var(--lt-k)),1.5rem)]"
+          className="flex items-center justify-center gap-3 text-center min-[23.4375rem]:whitespace-nowrap max-md:[font-size:clamp(0.875rem,calc((100vw_-_70px)/var(--lt-k)),1.5rem)] md:text-8xl md:leading-[1.35]"
         >
           <Icon name={d.leaders_icon} />
           {c.leaders.title}

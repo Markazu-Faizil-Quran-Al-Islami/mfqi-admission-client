@@ -37,7 +37,6 @@
   --on-lime: #1f3a06;
   --color-cyan: #20b5dd;
   --color-video: #e62117; /* the play button on video pictures (owner, 2026-12-12): white on it 4.5:1 */
-  --border-map: #1b8daf; /* the map's 2px border, one value in both modes (owner, 2026-12-12): 3.8:1 on --bg-surface */
   --brand-youtube: #d52019; /* the YouTube social card (owner, 2026-12-13): white on it 5.19:1 */
   --brand-facebook: #1565d8; /* the Facebook social card: white on it 5.41:1 */
 
@@ -111,7 +110,6 @@
   --color-selected: #20b5dd;
   --on-selected: #052029;
   --color-video: #ff4e45; /* white on it 3.3:1 */
-  --border-map: #1b8daf; /* the same value: 3.8:1 on the dark --bg-surface */
   --brand-youtube: #d52019;
   --brand-facebook: #1565d8;
 
@@ -175,7 +173,6 @@
   --color-on-lime: var(--on-lime);
   --color-cyan: var(--color-cyan);
   --color-video: var(--color-video);
-  --color-map: var(--border-map);
   --color-youtube: var(--brand-youtube);
   --color-facebook: var(--brand-facebook);
 
@@ -782,13 +779,17 @@
    * known without anchoring. In the menu sheet it opens under the sheet's top row, at its start. */
   /* The gallery caption's scrim (owner, 2026-12-12): the one gradient DESIGN.md allows, from
    * clear to the dark band, so the lime title and the white line read on any picture. */
-  /* The gallery caption (owner, 2026-12-13): a light, see-through panel at the bottom of the
-   * picture, --bg-surface at 72% with a soft blur (CSS only), the title --text-heading, the line
-   * --text-body. Every caption text keeps at least 4.5:1 over a white and a black picture in both
-   * modes: light 15.1 and 7.6, dark 5.3 and 14.9. */
+  /* The gallery caption (owner, 2026-12-13, fourth round): over the very bottom of the picture,
+   * a dark scrim no taller than the caption plus a 24px fade (the caption's top padding):
+   * transparent at its top, --bg-dark at 75% from where the text begins, 80% at the bottom. No
+   * blur, no tint on the rest of the picture. White text over the brightest (white) picture: 5.47:1
+   * at the top of the title, more below. */
   .gallery-caption {
-    background-color: color-mix(in srgb, var(--bg-surface) 72%, transparent);
-    backdrop-filter: blur(8px);
+    background-image: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--bg-dark) 75%, transparent) 1.5rem,
+      color-mix(in srgb, var(--bg-dark) 80%, transparent)
+    );
   }
   .lang-menu {
     position: fixed;

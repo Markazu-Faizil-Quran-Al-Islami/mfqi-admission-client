@@ -82,8 +82,9 @@ export function Contact({ lang }: { lang: HomeLang }) {
             src={d.map}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            // A 2px border in --border-map, one value in both modes (owner, 2026-12-12, second round).
-            className="min-h-100 w-full rounded-lg border-2 border-map bg-surface-muted lg:h-full"
+            // A 4px border: the brand green in light mode, lime in dark mode (--color-action;
+            // owner, 2026-12-13).
+            className="min-h-100 w-full rounded-lg border-4 border-action bg-surface-muted lg:h-full"
           />
         </div>
       </div>

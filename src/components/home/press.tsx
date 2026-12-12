@@ -28,7 +28,8 @@ export function Press({ lang }: { lang: HomeLang }) {
             </li>
           ))}
         </ul>
-        <ul className="grid gap-6 lg:grid-cols-3 lg:items-start">
+        {/* From 1101px the three cards are one height (owner, 2026-12-13). */}
+        <ul className="grid gap-6 lg:grid-cols-3">
           {c.videos.map((video, i) => (
             <li key={homeData.press.videos[i]}>
               <VideoCard
@@ -48,7 +49,10 @@ export function Press({ lang }: { lang: HomeLang }) {
               <LandmarkIcon aria-hidden className="size-6 shrink-0 text-primary" />
               {c.receptions.title}
             </h3>
-            <ul className="flex list-disc flex-col gap-3 ps-5 text-muted marker:text-primary [&_strong]:text-heading">
+            {/* 14px from 1101px, so the card is no taller than the two video cards beside it
+                (owner, 2026-12-13): equal from 1235px in Bengali and English, 1182px in Arabic;
+                below that the three cards stretch to its height. */}
+            <ul className="flex list-disc flex-col gap-3 ps-5 text-muted marker:text-primary lg:text-sm [&_strong]:text-heading">
               {c.receptions.points.map((runs, i) => (
                 <li key={i}>
                   <Rich runs={runs} />

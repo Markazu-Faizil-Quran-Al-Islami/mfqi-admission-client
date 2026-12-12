@@ -148,7 +148,8 @@ function Sermons({ lang }: { lang: HomeLang }) {
       <div className="flex flex-col items-center gap-4 text-center">
         <div className="flex flex-col items-center gap-2">
           <SectionLabel>{c.label}</SectionLabel>
-          <h3>{c.title}</h3>
+          {/* A block title: the H2 size from 761px, like every section heading (owner, 2026-12-13). */}
+          <h3 className="md:text-8xl md:leading-[1.35]">{c.title}</h3>
         </div>
         <a
           href={d.all}

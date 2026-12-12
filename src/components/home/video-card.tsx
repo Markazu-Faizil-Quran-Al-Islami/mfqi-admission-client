@@ -61,9 +61,11 @@ export function VideoCard({
           {chip}
         </span>
       </span>
-      {/* Start-aligned at every width; the title 15px on phones, wrapped naturally (owner, 2026-12-13). */}
+      {/* Start-aligned, wrapped naturally; the title 15px, 14px from 1101px where the cards are
+          narrow (owner, 2026-12-13): one or two lines from 1225px in Bengali, 1270px in English,
+          everywhere in Arabic; below that, at 1101px+, a few take three. */}
       <span className="flex flex-col items-start gap-1.5 p-5 text-start">
-        <Heading className="text-2xl font-semibold text-heading group-hover:text-primary max-md:text-md">
+        <Heading className="text-md leading-snug font-semibold text-heading group-hover:text-primary lg:text-sm">
           {title}
         </Heading>
         {text && <span className="text-muted">{text}</span>}
