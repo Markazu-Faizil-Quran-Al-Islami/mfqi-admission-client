@@ -61,6 +61,10 @@ The owner's rule: everything loads fast, built the way a modern SaaS product is 
 
 **After Phase 1 (2026-12-11):** a page with no client components of its own but the root layout (fonts and `next-themes`) sends **137.8 KiB** (141,095 bytes): 12.2 KiB are left for the home page's own code on `/`, `/en` and `/ar`. Fonts add no JavaScript. If a home page cannot fit, stop and report the measured size of each client component; the owner decides (`docs/11-HOMEPAGE.md` §8).
 
+**After Phase 2A (2026-12-12):** `/`, `/en` and `/ar` each send **145.6 KiB** (149,060 bytes, brotli): 7.8 KiB above Phase 1, 4.4 KiB left under the budget. Of the 7.8 KiB, the three client components of the home page are under 1 KiB together (the menu sheet about 0.46 KiB, the news strip's pause about 0.32 KiB, the theme switch's button about 0.18 KiB; each measured alone, so a little high). The rest is code that Next.js and lucide-react send for Server Components: the client part of `next/image` (about 4.4 KiB, sent once any picture uses it) and the icon base of lucide-react 1.x (about 1.1 KiB, sent once any icon is drawn). Two rules came out of it:
+- A Server Component never imports from a client module it does not render: Next.js sends every client module a page imports. `buttonVariants` lives in `src/components/ui/button-variants.ts` (no Base UI), and the theme switch is a Server Component around a 0.2 KiB client button (`theme-toggle.tsx`). Before that split, the three pages sent 161.6 KiB.
+- `next/link` is not used on the home pages or the 404: a link between two root layouts is a full page load anyway, and `Link` adds its code to the shared chunks.
+
 Admin screens: first paint of the shell under 1 s on a laptop; a filtered list of 25 rows under 400 ms server time with 5,000 applications in the table.
 
 A page over budget is not done. Fix the cause; never raise the budget.

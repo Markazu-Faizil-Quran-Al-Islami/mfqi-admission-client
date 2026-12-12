@@ -81,6 +81,8 @@ Counts are from the rendered old page and are the same in the three languages. A
 - **The two floating hero badges** become the two static figures under the hero buttons.
 - **The news ticker** keeps its five items; it follows `DESIGN.md` §7 (pause button, plain list with reduced motion).
 - **Scroll effects are dropped:** the reveal-on-scroll animation and any counter animation. The sticky header and the current-section highlight in the menu stay.
+- **The current-section highlight is CSS only** (owner, 2026-12-12): `scroll-target-group` on the menu and `:target-current` on its links, as a progressive enhancement with no JavaScript. Browsers without it (at the time of writing, Safari and Firefox) show no highlight; the menu works the same.
+- **The language switch changes its look** (owner, 2026-12-12): it follows the approved sample, "বাংলা · العربية · English" as three pills, without the old site's flag pictures and with "English" for the old "EN".
 - **Language and theme are not read from `localStorage` or `?lang=` / `?theme=`** for the language; the language is the route. The theme switch is the existing `next-themes` one.
 - **Videos open YouTube in a new tab**, as on the old site (`target="_blank"`, `rel="noopener"`). No embedded player. Thumbnails are the local files in `public/images/home/`; never hot-link `i.ytimg.com`.
 - **The contact form** sends nothing to our server. It opens `https://wa.me/8801777754011?text=…` with the old site's message (see `script.js`, the `contactForm` handler: "আসসালামু আলাইকুম।", নাম, মোবাইল, then the message), then shows `formSent`. It is not an admission form: no Turnstile, no database.
@@ -108,10 +110,11 @@ These few are needed by the new parts. They are proposals; the madrasa approves 
 | Skip link | মূল অংশে যান | Skip to main content | انتقل إلى المحتوى |
 | Back to top (the old site has it in Bengali only) | উপরে যান | Back to top | العودة إلى الأعلى |
 | Footer system links | আবেদনের অবস্থা · অঙ্গীকারনামা · শর্তাবলী · গোপনীয়তা নীতি · অ্যাডমিন লগইন | Application status · Pledges · Terms · Privacy policy · Admin login | حالة الطلب · التعهدات · الشروط · سياسة الخصوصية · دخول الإدارة |
+| The 404 page (Bengali only, like every page but the home pages; `content/ui.json` → `not_found`) | এই পৃষ্ঠাটি পাওয়া যায়নি। · the link to the home page uses the menu's own word, হোম | — | — |
 
 The footer system links go to `/status`, `/pledges`, `/terms`, `/privacy` and `/admin/login`. Those pages are Bengali.
 
-**Moved, not deleted:** the five admission steps and the "what to keep ready" list of the old `content/pages/home.json` are not on the home page any more (the owner allows nothing extra there). They open the `/apply` page, above the form, in Phase 3. The hero's "registration open / closed" badge is gone; `/apply` shows that state.
+**Moved, not deleted:** the five admission steps and the "what to keep ready" list of the old `content/pages/home.json` are not on the home page any more (the owner allows nothing extra there). They open the `/apply` page, above the form, in Phase 3. The hero's "registration open / closed" badge is gone; `/apply` shows that state. Since Phase 2A they wait in `content/pages/apply.json`, unchanged.
 
 ## 7. Content model
 

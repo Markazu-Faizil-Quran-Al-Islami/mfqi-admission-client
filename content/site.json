@@ -9,11 +9,30 @@
     "phones": ["01777754011", "01612222026"],
     "email": "mfqi.dhaka@gmail.com",
     "whatsapp_sender": "{{TODO: the WhatsApp number the office sends messages from}}",
-    "existing_website": "https://mfqi.netlify.app"
+    "existing_website": "https://mfqi.netlify.app",
+    "phones_by_department": {
+      "_note": "From the old site's footer (docs/handoff/old-site/i18n.json → footerContactLines), read 2026-12-11.",
+      "hifz": ["01720107288", "01777754011"],
+      "kitab": ["01612222026"]
+    }
   },
   "brand": {
     "logo": "/images/brand/logo.jpg",
     "logo_white": "NONE"
+  },
+  "founder": {
+    "_note": "The founder's own contact, shown on the home page (old site, founderRoles), read 2026-12-11.",
+    "phone": "01671516025",
+    "email": "masummfqi@gmail.com"
+  },
+  "social": {
+    "_note": "The old site's links (docs/handoff/old-site/dom-bn.json), read 2026-12-11.",
+    "madrasa_facebook": "https://www.facebook.com/markazufaizilquran",
+    "media_facebook": "https://www.facebook.com/AlFayezMedia",
+    "media_youtube": "https://www.youtube.com/@AlFayezMedia",
+    "founder_facebook_page": "https://www.facebook.com/MurtajaMasum",
+    "founder_facebook_profile": "https://www.facebook.com/murtajahasan.masumfayzi",
+    "founder_youtube": "https://www.youtube.com/@gsjmasjid"
   },
   "registration_number": {
     "prefix": "MFQ",

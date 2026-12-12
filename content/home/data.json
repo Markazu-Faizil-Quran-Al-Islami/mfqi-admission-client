@@ -1,0 +1,59 @@
+{
+  "_source": "The madrasa's old website (docs/handoff/old-site/dom-bn.json; read 2026-12-11): what does not change with the language. Links, picture files and sizes, YouTube ids, flags and the order of items. The words are in bn.json, en.json and ar.json; the social links, phones and emails in content/site.json.",
+  "reviewed": false,
+  "languages": {
+    "_note": "The language switch (DESIGN.md §7; owner, 2026-12-12: the approved sample, no flags). Each label in its own language; the old site's buttons said বাংলা, العربية and EN.",
+    "items": [
+      { "lang": "bn", "label": "বাংলা", "href": "/" },
+      { "lang": "ar", "label": "العربية", "href": "/ar" },
+      { "lang": "en", "label": "English", "href": "/en" }
+    ]
+  },
+  "topbar": {
+    "_note": "Facebook and YouTube in the top bar; their names for screen readers are footer.social[1] and footer.social[2], the same two links.",
+    "social": ["media_facebook", "media_youtube"]
+  },
+  "nav": ["#home", "#about", "#departments", "#achievements", "#media", "#gallery", "#admission", "#contact"],
+  "hero": {
+    "buttons": ["#achievements", "#media", "#admission"]
+  },
+  "world": {
+    "href": "#achievements",
+    "flags": ["sa", "ae", "ir", "tr", "kw", "my", "gb"],
+    "_first": "First place (the old site's class cf gold): a lime rank chip; any other place: an outlined chip.",
+    "first": [true, true, true, true, true, true, false]
+  },
+  "board": {
+    "years": ["2026", "2025", "2024"]
+  },
+  "about": {
+    "banner": {
+      "src": "/images/home/yt-banner.jpg",
+      "width": 2120,
+      "height": 351,
+      "alt_bn": "আল ফায়েজ মিডিয়া ব্যানার"
+    },
+    "feature_icons": ["shield", "graduation-cap", "users", "award"],
+    "mission_icons": ["target", "star"],
+    "leaders_icon": "building"
+  },
+  "founder": {
+    "photo": { "src": "/images/home/founder-cover.jpg", "width": 960, "height": 794 },
+    "role_icons": ["graduation-cap", "mic", "landmark"],
+    "book_cover": { "src": "/images/home/khutubate-foyezi.jpg", "width": 260, "height": 372 },
+    "shops": [
+      { "name": "Wafilife", "href": "https://www.wafilife.com" },
+      { "name": "Rokomari", "href": "https://www.rokomari.com" }
+    ],
+    "buttons": ["founder_youtube", "founder_facebook_page", "founder_facebook_profile"],
+    "sermons": {
+      "all": "https://www.youtube.com/@gsjmasjid/videos",
+      "videos": ["TdqQuWzdsJo", "psf3hiUdPK4", "Buu5l1mCUWI", "28_trW_Vonc"]
+    }
+  },
+  "footer": {
+    "quick": ["#about", "#achievements", "#departments", "#media", "#admission"],
+    "social": ["madrasa_facebook", "media_facebook", "media_youtube", "founder_facebook_page"],
+    "system": ["/status", "/pledges", "/terms", "/privacy", "/admin/login"]
+  }
+}

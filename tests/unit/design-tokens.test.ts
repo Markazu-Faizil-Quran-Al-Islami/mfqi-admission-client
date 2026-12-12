@@ -246,6 +246,9 @@ const sourceFiles = readdirSync(path.join(root, "src"), { recursive: true, encod
 
 const read = (f: string) => readFileSync(path.join(root, f), "utf8");
 
+/** The <html> and <body> of every root layout, one per language (docs/11-HOMEPAGE.md §2). */
+const ROOT_DOCUMENT = "src/components/layout/root-document.tsx";
+
 describe("values stay in globals.css", () => {
   it("finds the source files", () => {
     expect(sourceFiles).toContain("src/app/globals.css");
@@ -256,12 +259,12 @@ describe("values stay in globals.css", () => {
     // Recharts draws its default grid lines with stroke="#ccc"/"#fff"; chart.tsx selects those
     // elements by that attribute to recolor them, which is not a color of ours.
     const recharts = /\[stroke='#(?:ccc|fff)'\]/g;
-    // The theme-color <meta> in the root layout cannot read a CSS variable; its two values are
-    // checked against --bg-page in the next test.
+    // The theme-color <meta> of the root layouts (root-document.tsx) cannot read a CSS variable;
+    // its two values are checked against --bg-page in the next test.
     const themeColor = /color: "#[0-9a-f]{6}" \}/g;
     const strip = (f: string) => {
       const text = read(f).replace(recharts, "");
-      return f === "src/app/layout.tsx" ? text.replace(themeColor, "") : text;
+      return f === ROOT_DOCUMENT ? text.replace(themeColor, "") : text;
     };
     const found = sourceFiles
       .filter((f) => f !== "src/app/globals.css")
@@ -270,7 +273,7 @@ describe("values stay in globals.css", () => {
   });
 
   it("gives the browser bar the page background, light and dark", () => {
-    const layout = read("src/app/layout.tsx");
+    const layout = read(ROOT_DOCUMENT);
     const page = [...read("src/app/globals.css").matchAll(/--bg-page: (#[0-9a-f]{6});/g)].map((m) => m[1]);
     const meta = (scheme: string) =>
       layout.match(new RegExp(`prefers-color-scheme: ${scheme}\\)", color: "(#[0-9a-f]{6})"`))?.[1];
@@ -346,14 +349,21 @@ describe("fonts load by route (docs/00-PERFORMANCE.md §3)", () => {
       m[1].split(",").map((n) => n.trim()).filter(Boolean),
     );
 
-  it("loads next/font only in the root layout and src/fonts/", () => {
+  it("loads next/font only in src/fonts/", () => {
     const users = sourceFiles.filter((f) => fontImports(f).length > 0).sort();
-    expect(users).toEqual(["src/app/layout.tsx", "src/fonts/amiri.ts", "src/fonts/arabic-home.ts"]);
+    expect(users).toEqual(["src/fonts/amiri.ts", "src/fonts/anek-bangla.ts", "src/fonts/arabic-home.ts"]);
   });
 
-  it("gives every page Anek Bangla only, preloaded", () => {
-    expect(fontImports("src/app/layout.tsx")).toEqual(["Anek_Bangla"]);
-    expect(read("src/app/layout.tsx")).not.toMatch(/preload: false/);
+  it("gives Anek Bangla to every page: preloaded on Bengali and English, not preloaded on /ar", () => {
+    expect(fontImports("src/fonts/anek-bangla.ts")).toEqual(["Anek_Bangla"]);
+    const anek = read("src/fonts/anek-bangla.ts");
+    expect(anek.match(/preload: false/g)).toHaveLength(1);
+    expect(anek.indexOf("preload: false")).toBeGreaterThan(anek.indexOf("export const anekBanglaQuiet"));
+    for (const layout of ["src/app/(site)/layout.tsx", "src/app/(en)/layout.tsx", "src/app/(staff)/layout.tsx", "src/app/global-not-found.tsx"]) {
+      expect(read(layout), layout).toContain("fonts={[anekBangla.variable]}");
+    }
+    expect(read("src/app/(ar)/layout.tsx")).toContain("anekBanglaQuiet.variable");
+    expect(read("src/app/(ar)/layout.tsx")).not.toContain("anekBangla.variable");
   });
 
   it("does not preload Amiri or Aref Ruqaa; preloads Noto Naskh Arabic", () => {
@@ -373,9 +383,24 @@ describe("fonts load by route (docs/00-PERFORMANCE.md §3)", () => {
   });
 
   it("brings the Arabic home faces only to /ar and /dev/components", () => {
-    // /ar arrives in Phase 2A; its layout joins this list then.
-    const users = sourceFiles.filter((f) => /from "@\/fonts\/arabic-home"/.test(read(f)));
-    expect(users).toEqual(["src/app/dev/components/page.tsx"]);
+    const users = sourceFiles.filter((f) => /from "@\/fonts\/arabic-home"/.test(read(f))).sort();
+    expect(users).toEqual(["src/app/(ar)/layout.tsx", "src/app/(staff)/dev/components/page.tsx"]);
+  });
+});
+
+describe("the radio tabs (DESIGN.md §7)", () => {
+  it("never give a panel a display utility, which would outrank the hiding rule", () => {
+    const panels = sourceFiles
+      .map((f) => [f, read(f)] as const)
+      .flatMap(([f, text]) =>
+        [...text.matchAll(/data-panel=\{[^}]*\}[^>]*?className="([^"]*)"/g)].map((m) => [f, m[1]] as const),
+      );
+    expect(panels.length).toBeGreaterThan(0);
+    for (const [f, classes] of panels) {
+      expect(classes.split(/\s+/), f).not.toEqual(
+        expect.arrayContaining([expect.stringMatching(/^(?:\w+:)*(?:flex|grid|block|inline-\w+|contents|table)$/)]),
+      );
+    }
   });
 });
 
@@ -386,5 +411,20 @@ describe("the rings (DESIGN.md §8.2)", () => {
     const rings = read("src/components/decor/rings.tsx");
     expect(rings.match(/rtl:[\w-]+/g)).toEqual(["rtl:-scale-x-100"]);
     expect(rings).not.toMatch(/scaleX|transform=/);
+  });
+});
+
+describe("one root layout per language (docs/11-HOMEPAGE.md §2)", () => {
+  it("sets lang and dir on <html> for each public layout", () => {
+    expect(read("src/app/(site)/layout.tsx")).toContain('<RootDocument lang="bn"');
+    expect(read("src/app/(en)/layout.tsx")).toContain('<RootDocument lang="en"');
+    expect(read("src/app/(ar)/layout.tsx")).toMatch(/<RootDocument\s+lang="ar"/);
+    expect(read(ROOT_DOCUMENT)).toContain('dir={lang === "ar" ? "rtl" : "ltr"}');
+  });
+
+  it("keeps every public layout static (CLAUDE.md §0)", () => {
+    for (const layout of ["src/app/(site)/layout.tsx", "src/app/(en)/layout.tsx", "src/app/(ar)/layout.tsx"]) {
+      expect(read(layout), layout).toMatch(/^export const ensureStatic = "navigation";$/m);
+    }
   });
 });

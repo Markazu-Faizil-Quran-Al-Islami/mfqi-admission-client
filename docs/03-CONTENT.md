@@ -13,7 +13,7 @@ All visible text lives in `content/`. Components never hold copy.
 | `content/messages.json` | Wording of the seven emails and six WhatsApp templates; Bengali labels of statuses and roles |
 | `content/home/bn.json`, `content/home/en.json`, `content/home/ar.json` | The home page's words in Bengali, English and Arabic: one shape, one Zod schema, copied character for character from the old site (`docs/handoff/old-site/`). Each carries `"reviewed": false` and a `_source` line naming the old site and the date it was read (2026-12-11). Created in Phase 2A (`11-HOMEPAGE.md` §7) |
 | `content/home/data.json` | What does not change with language: links, picture paths and sizes, YouTube ids, filter categories, the order of cards |
-| `content/pages/home.json` | The old admission landing page. Replaced by the four files above in Phase 2A; its steps and "keep ready" list move to `/apply` in Phase 3 |
+| `content/pages/apply.json` | The words for the top of `/apply` (Phase 3), moved unchanged from the old admission landing page (`content/pages/home.json`, removed in Phase 2A): the intro, the registration open and closed words, the five steps and the "keep ready" list |
 | `content/pages/legal.json` | Pledges page intro, terms, privacy |
 | `content/departments.sample.json` | Sample departments and classes for local work and tests only |
 

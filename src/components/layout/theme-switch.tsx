@@ -1,14 +1,13 @@
-"use client";
-
 import { MoonIcon, SunIcon } from "lucide-react";
-import { useTheme } from "next-themes";
 
 import { cn } from "@/lib/utils";
 
+import { ThemeToggle } from "./theme-toggle";
+
 type Props = {
-  /** content/ui.json → theme.to_dark, shown in light mode */
+  /** content/ui.json → theme.to_dark (or the home page's ui.to_dark), shown in light mode */
   toDark: string;
-  /** content/ui.json → theme.to_light, shown in dark mode */
+  /** content/ui.json → theme.to_light (or the home page's ui.to_light), shown in dark mode */
   toLight: string;
   /** "band" on the dark band or the top bar (DESIGN.md §7): white icon and white focus ring */
   tone?: "surface" | "band";
@@ -18,14 +17,12 @@ type Props = {
 /**
  * One 44×44 button that switches between light and dark mode. What it shows is decided by
  * the `.dark` class in CSS, not by React state, so the first paint is right before the
- * script runs and there is no hydration mismatch.
+ * script runs and there is no hydration mismatch. A Server Component: only the click handler
+ * (theme-toggle.tsx) goes to the browser.
  */
 export function ThemeSwitch({ toDark, toLight, tone = "surface", className }: Props) {
-  const { resolvedTheme, setTheme } = useTheme();
   return (
-    <button
-      type="button"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+    <ThemeToggle
       className={cn(
         "inline-flex size-12 shrink-0 md:size-11 items-center justify-center rounded-full transition-colors [&_svg]:size-5",
         tone === "band"
@@ -38,6 +35,6 @@ export function ThemeSwitch({ toDark, toLight, tone = "surface", className }: Pr
       <SunIcon aria-hidden className="hidden dark:block" />
       <span className="sr-only dark:hidden">{toDark}</span>
       <span className="sr-only hidden dark:inline">{toLight}</span>
-    </button>
+    </ThemeToggle>
   );
 }

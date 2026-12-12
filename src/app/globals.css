@@ -334,6 +334,30 @@
     scroll-margin-top: 1rem;
   }
 
+  /* The sticky header of the home page never covers what is scrolled to or focused (a link
+   * reached with Shift+Tab, a section reached from the menu): the space it takes at each width.
+   * Phones: the name above the menu button and the apply button (8.5rem). Tablets: one row
+   * (5rem). From 1101px the eight links join the row and wrap under the name until about
+   * 1240px (DESIGN.md §7); from there one row again. */
+  html {
+    scroll-padding-top: 8.5rem;
+  }
+  @media (width >= 47.5625rem) {
+    html {
+      scroll-padding-top: 5rem;
+    }
+  }
+  @media (width >= 68.8125rem) {
+    html {
+      scroll-padding-top: 8.5rem;
+    }
+  }
+  @media (width >= 77.5rem) {
+    html {
+      scroll-padding-top: 5rem;
+    }
+  }
+
   /* No single word alone on the last line of a paragraph (common with Bengali). */
   p {
     text-wrap: pretty;
@@ -374,8 +398,10 @@
    * (.arabic-block, with lang="ar" dir="rtl"): Noto Naskh Arabic 17px (19px above phones) / 1.7,
    * headings in Amiri. Short Arabic lines inside a Bengali page (a form label, the language
    * switch) are not matched: they set their own face, or keep the system's Arabic font.
+   * On /ar the size goes on <body>, never on <html>: on <html> it would change the rem, and every
+   * spacing and width of the page with it (Phase 2A).
    */
-  html:lang(ar),
+  html:lang(ar) body,
   .arabic-block {
     /* The stacks are written out, not the --font-arabic tokens: a token is resolved on :root, where
      * the next/font variables (set on the block or the /ar layout) do not exist yet. */
@@ -384,7 +410,7 @@
     line-height: 1.7;
   }
   @media (width >= 47.5625rem) {
-    html:lang(ar),
+    html:lang(ar) body,
     .arabic-block {
       font-size: var(--text-2xl);
     }
@@ -398,16 +424,23 @@
   :where(html:lang(ar), .arabic-block) h2 {
     line-height: 1.5;
   }
+  /* On /ar, Latin and Bengali runs (the language switch, phone numbers, emails, shop names) take
+   * Anek Bangla: Noto Naskh Arabic has no Latin letters, and its fallback would set them in a
+   * serif. They carry their own lang, or dir="ltr". */
+  :where(html:lang(ar)) :is([lang="bn"], [lang="en"], [dir="ltr"]) {
+    font-family: var(--font-anek-bangla, sans-serif), system-ui, sans-serif;
+  }
 
-  /* §4: links inside paragraphs are primary and underlined */
-  p a,
-  li a {
+  /* §4: links inside paragraphs are primary and underlined. A link that carries its own classes
+   * (a menu link, a button, a card) is a component and styles itself. */
+  p a:not([class]),
+  li a:not([class]) {
     color: var(--color-primary);
     text-decoration-line: underline;
     text-underline-offset: 0.2em;
   }
-  p a:hover,
-  li a:hover {
+  p a:not([class]):hover,
+  li a:not([class]):hover {
     text-decoration-thickness: 2px;
   }
 
@@ -436,5 +469,133 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* ---------------------------------------------------------------------------------------
+ * The interactive parts of the home page, built on the platform (docs/11-HOMEPAGE.md §8)
+ * ------------------------------------------------------------------------------------- */
+@layer components {
+  /* Tabs as a radio group (DESIGN.md §7): the checked radio's panel shows, the others hide.
+   * Inside @supports, so a browser without :has() shows every panel instead of none. */
+  @supports selector(:has(*)) {
+    .radio-tabs:has([data-tab="0"]:checked) [data-panel]:not([data-panel="0"]),
+    .radio-tabs:has([data-tab="1"]:checked) [data-panel]:not([data-panel="1"]),
+    .radio-tabs:has([data-tab="2"]:checked) [data-panel]:not([data-panel="2"]) {
+      display: none;
+    }
+  }
+
+  /* The current section in the menu (docs/11-HOMEPAGE.md §4), a progressive enhancement: the
+   * browser marks the link whose section is on screen (:target-current). Browsers without
+   * scroll-target-group show no highlight. The :target-current rule itself is in
+   * src/components/home/site-header.tsx: the CSS parser of this build does not know it yet. */
+  .section-nav {
+    scroll-target-group: auto;
+  }
+
+  /* The news strip (DESIGN.md §7, §9): two copies of the list move by half their width, so
+   * the loop has no seam. Pauses on hover, on focus and with the pause button (data-paused).
+   * With reduced motion it does not move and is a plain list. */
+  .news-viewport {
+    overflow: hidden;
+  }
+  .news-track {
+    display: flex;
+    width: max-content;
+    animation: news-scroll 80s linear infinite;
+  }
+  [dir="rtl"] .news-track {
+    animation-name: news-scroll-rtl;
+  }
+  .news-list {
+    display: flex;
+    gap: 3rem;
+    padding-inline-end: 3rem;
+    white-space: nowrap;
+  }
+  /* Hover pauses only where there is a pointer that hovers: on a phone a tap leaves :hover
+   * (and focus on the pause button) behind, and the strip could not be started again. The
+   * pause button (data-paused) is the control everywhere. */
+  .news[data-paused] .news-track {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .news:hover .news-track {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .news-track {
+      width: auto;
+      animation: none;
+    }
+    .news-list {
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      padding-inline-end: 0;
+      white-space: normal;
+    }
+  }
+
+  /* The menu sheet (DESIGN.md §7, §9): a modal <dialog> at the inline end, so it opens from the
+   * right on / and /en and from the left on /ar; it slides in over 200ms. */
+  .menu-sheet {
+    inset-block: 0;
+    inset-inline: auto 0;
+    width: min(22rem, 100vw - 3rem);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-start-start-radius: var(--radius-card);
+    border-end-start-radius: var(--radius-card);
+    background-color: var(--bg-surface);
+    color: var(--text-body);
+    box-shadow: var(--shadow-raised);
+    translate: 0;
+    transition:
+      translate 200ms ease-out,
+      overlay 200ms ease-out allow-discrete,
+      display 200ms ease-out allow-discrete;
+  }
+  .menu-sheet:not([open]) {
+    translate: 100%;
+  }
+  [dir="rtl"] .menu-sheet:not([open]) {
+    translate: -100%;
+  }
+  @starting-style {
+    .menu-sheet[open] {
+      translate: 100%;
+    }
+    [dir="rtl"] .menu-sheet[open] {
+      translate: -100%;
+    }
+  }
+  .menu-sheet::backdrop {
+    background-color: color-mix(in srgb, var(--bg-dark) 60%, transparent);
+  }
+  /* The page behind an open sheet does not scroll. menu-sheet.tsx sets the attribute: an
+   * html:has(.menu-sheet[open]) rule did the same in CSS alone, but made the browser re-check
+   * the whole page's styles while loading it (about 1.3s of main-thread time at 4x CPU
+   * slowdown, measured in Phase 2A). */
+  html[data-sheet-open] {
+    overflow: hidden;
+  }
+}
+
+@keyframes news-scroll {
+  to {
+    translate: -50% 0;
+  }
+}
+@keyframes news-scroll-rtl {
+  to {
+    translate: 50% 0;
   }
 }

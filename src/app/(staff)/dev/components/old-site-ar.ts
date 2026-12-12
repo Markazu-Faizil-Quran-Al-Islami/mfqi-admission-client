@@ -6,7 +6,7 @@
 // tags and keeps every word.
 import "server-only";
 
-import i18n from "../../../../docs/handoff/old-site/i18n.json";
+import i18n from "../../../../../docs/handoff/old-site/i18n.json";
 
 const ar = i18n.ar;
 

@@ -27,7 +27,7 @@ export function parseMode(value: string | undefined): ContentMode {
   return mode;
 }
 
-/** JSON files in content/ and content/pages/, as "site.json" or "pages/home.json". */
+/** JSON files in content/ and its folders, as "site.json" or "home/bn.json". */
 function listJsonFiles(contentDir: string): string[] {
   return readdirSync(contentDir, { recursive: true, encoding: "utf8" })
     .map((f) => f.split(path.sep).join("/"))
