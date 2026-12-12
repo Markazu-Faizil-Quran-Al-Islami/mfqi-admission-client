@@ -27,6 +27,26 @@ jobs:
         env:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
           NEXT_PUBLIC_TURNSTILE_ADMIN_SITE_KEY: 1x00000000000000000000AA
+      # The production server, started here rather than by Lighthouse, so that each page can be
+      # requested once before Lighthouse measures it: the first request to a freshly started
+      # server loads its code, and that cold first run had given "/" a TBT of 308 and 664 ms
+      # while the other runs stayed under 50 ms. The budget and the median rule are unchanged.
+      - name: Start the server and request each page once
+        run: |
+          npm run start > next-start.log 2>&1 &
+          for path in / /en /ar /pledges /terms /privacy; do
+            curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 2 --retry-connrefused "http://localhost:3000$path"
+          done
+      # One Lighthouse pass, thrown away, before the measured ones (owner, 2026-12-12). The job's
+      # first Lighthouse run was slow whatever page it measured: with "/" first it gave "/" a TBT
+      # of 308, 664 and 846 ms on three CI runs; with /en first the slow run moved to /en (1,296
+      # ms) and "/" measured 24 ms. Style, layout and parsing were 2-4 times slower in that run,
+      # not only scripts: a cold browser on the runner, not the page. One pass in total, not one
+      # per page; its report is deleted so neither the budget nor perf:js reads it.
+      - name: Warm up Lighthouse (one pass, discarded)
+        run: |
+          npx lhci collect --no-lighthouserc --url=http://localhost:3000/ --numberOfRuns=1
+          rm -rf .lighthouseci
       # Lighthouse, mobile, 3 runs per page: performance, LCP, CLS and TBT against the budget
       # of docs/00-PERFORMANCE.md §4 (lighthouserc.json). Reports stay in this run as an
       # artifact; nothing is uploaded to Lighthouse's public report storage.

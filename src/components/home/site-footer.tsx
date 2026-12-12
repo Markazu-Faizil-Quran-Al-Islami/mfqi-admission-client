@@ -6,7 +6,7 @@ import { home, homeData, site, type HomeLang } from "@/lib/content";
 import { contactRuns } from "@/lib/content/contact-runs";
 import { cn } from "@/lib/utils";
 
-import { arabicFace, container, external } from "./parts";
+import { arabicFace, container, external, formatNumber } from "./parts";
 
 /** The year the site was built, in the Asia/Dhaka calendar (next.config.ts → BUILD_YEAR): a
  * static page can only show the year it was made, and every deploy renews it (owner,
@@ -14,18 +14,17 @@ import { arabicFace, container, external } from "./parts";
 const BUILD_YEAR = Number(process.env.BUILD_YEAR);
 
 /** The year in the page's own digits, as the old site wrote it (docs/11-HOMEPAGE.md §2). */
-const NUMBERING: Record<HomeLang, string> = { bn: "bn-BD", en: "en", ar: "ar-u-nu-arab" };
-const year = (lang: HomeLang) =>
-  new Intl.NumberFormat(NUMBERING[lang], { useGrouping: false }).format(BUILD_YEAR);
+const year = (lang: HomeLang) => formatNumber(lang, BUILD_YEAR);
 
 const link = "rounded-sm text-inverse-muted underline-offset-4 transition-colors hover:text-inverse hover:underline";
 
 /**
  * The footer (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 18): the name and description, quick
  * links, contact lines, four social links, the copyright with the year; below a line, the
- * admission system's own links (Bengali pages) and back to top.
+ * admission system's own links (Bengali pages) and back to top. On a sub-page the quick links
+ * lead to the home page's sections and "back to top" to the page's own top.
  */
-export function SiteFooter({ lang }: { lang: HomeLang }) {
+export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?: boolean }) {
   const c = home[lang];
   const f = c.footer;
   return (
@@ -59,7 +58,7 @@ export function SiteFooter({ lang }: { lang: HomeLang }) {
           <ul className="flex flex-col">
             {f.quick.links.map((label, i) => (
               <li key={homeData.footer.quick[i]}>
-                <a href={homeData.footer.quick[i]} className={cn(link, "inline-flex min-h-11 items-center")}>
+                <a href={(subpage ? "/" : "") + homeData.footer.quick[i]} className={cn(link, "inline-flex min-h-11 items-center")}>
                   {label}
                 </a>
               </li>
@@ -80,7 +79,7 @@ export function SiteFooter({ lang }: { lang: HomeLang }) {
                     href={run.href}
                     dir="ltr"
                     translate={run.kind === "email" ? "no" : undefined}
-                    className="text-inverse underline decoration-line-on-dark underline-offset-4 transition-colors hover:decoration-lime"
+                    className="relative text-inverse underline decoration-line-on-dark underline-offset-4 transition-colors before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-[''] hover:decoration-lime"
                   >
                     {run.text}
                   </a>
@@ -120,7 +119,7 @@ export function SiteFooter({ lang }: { lang: HomeLang }) {
               </li>
             ))}
           </ul>
-          <a href="#home" className={cn(link, "inline-flex min-h-11 items-center gap-2 font-semibold")}>
+          <a href={subpage ? "#main" : "#home"} className={cn(link, "inline-flex min-h-11 items-center gap-2 font-semibold")}>
             <ArrowUpIcon aria-hidden className="size-4" />
             {c.ui.to_top}
           </a>

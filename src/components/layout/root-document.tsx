@@ -1,19 +1,12 @@
 import type { Metadata, Viewport } from "next";
 
 import { ThemeProvider } from "@/components/theme-provider";
+import { siteUrl } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
 
 import "@/app/globals.css";
 
-/**
- * The address the site is served from (NEXT_PUBLIC_SITE_URL; production
- * https://registration.mfqi.org). A preview deployment without it falls back to its own Vercel
- * address, local work to localhost. Used for hreflang alternates and absolute URLs.
- */
-export const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
-);
+export { siteUrl };
 
 export const baseMetadata: Metadata = { metadataBase: siteUrl };
 

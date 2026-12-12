@@ -474,6 +474,52 @@
     .radio-tabs:has([data-tab="2"]:checked) [data-panel]:not([data-panel="2"]) {
       display: none;
     }
+
+    /* Filters (DESIGN.md §7, docs/11-HOMEPAGE.md §4): the checked pill n (1 and up; 0 is "all")
+     * hides every group or card of another index: the achievements by rank or by country, the
+     * national ranks, the video categories. Ten is the most a filter has (the countries). */
+    .filter:has([data-filter="1"]:checked) [data-group]:not([data-group="1"]),
+    .filter:has([data-filter="2"]:checked) [data-group]:not([data-group="2"]),
+    .filter:has([data-filter="3"]:checked) [data-group]:not([data-group="3"]),
+    .filter:has([data-filter="4"]:checked) [data-group]:not([data-group="4"]),
+    .filter:has([data-filter="5"]:checked) [data-group]:not([data-group="5"]),
+    .filter:has([data-filter="6"]:checked) [data-group]:not([data-group="6"]),
+    .filter:has([data-filter="7"]:checked) [data-group]:not([data-group="7"]),
+    .filter:has([data-filter="8"]:checked) [data-group]:not([data-group="8"]),
+    .filter:has([data-filter="9"]:checked) [data-group]:not([data-group="9"]),
+    .filter:has([data-filter="10"]:checked) [data-group]:not([data-group="10"]) {
+      display: none;
+    }
+
+    /* The two arrangements of the international achievements: by rank, or the hidden copy by
+     * country (owner, 2026-12-12). */
+    .modes:has([data-mode="0"]:checked) [data-mode-panel="1"],
+    .modes:has([data-mode="1"]:checked) [data-mode-panel="0"] {
+      display: none;
+    }
+  }
+
+  /* The gallery's lightbox (DESIGN.md §7): a modal <dialog> on --bg-surface; only the current
+   * picture shows (lightbox.tsx marks it). */
+  .lightbox {
+    width: min(72rem, 100vw - 2rem);
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: var(--radius-card);
+    background-color: var(--bg-surface);
+    color: var(--text-body);
+    box-shadow: var(--shadow-raised);
+  }
+  .lightbox::backdrop {
+    background-color: color-mix(in srgb, var(--bg-dark) 80%, transparent);
+  }
+  .lightbox [data-slide]:not([data-current]) {
+    display: none;
   }
 
   /* The current section in the menu (docs/11-HOMEPAGE.md §4), a progressive enhancement: the
@@ -485,16 +531,30 @@
   }
 
   /* The two cards on the hero logo (DESIGN.md §7, §9; owner, 2026-12-12): each fades and rises
-   * in once, the second 150ms after the first, then floats about 5px up and down over 6s, the
-   * two out of step. The entrance moves `translate` and the float `transform`, so they never
-   * fight. On phones only the entrance; with reduced motion neither. */
+   * in once, the second 150ms after the first, then floats about 5px over 5s, once, and rests
+   * (WCAG 2.2.2: nothing moves by itself for more than 5 seconds). The second goes down while
+   * the first goes up. They float again while the pointer is over the logo column: the card's
+   * face inside it carries a second, paused copy of the float, which runs on hover and pauses
+   * where it is when the pointer leaves, so the cards never jump. The two floats are on two
+   * elements, so they never override each other; the entrance moves `translate` and the float
+   * `transform`. On phones only the entrance; with reduced motion neither. */
   .hero-card {
+    --hero-float: -5px;
     animation:
       hero-card-in 500ms ease-out both,
-      hero-card-float 6s ease-in-out infinite;
+      hero-card-float 5s ease-in-out;
   }
   .hero-card + .hero-card {
-    animation-delay: 150ms, -3s;
+    --hero-float: 5px;
+    animation-delay: 150ms, 0s;
+  }
+  .hero-card-face {
+    animation: hero-card-float 5s ease-in-out infinite paused;
+  }
+  @media (hover: hover) {
+    .hero-logo-area:hover .hero-card-face {
+      animation-play-state: running;
+    }
   }
   @media (width < 47.5625rem) {
     .hero-card {
@@ -503,10 +563,14 @@
     .hero-card + .hero-card {
       animation-delay: 150ms;
     }
+    .hero-card-face {
+      animation: none;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-card,
-    .hero-card + .hero-card {
+    .hero-card + .hero-card,
+    .hero-card-face {
       animation: none;
     }
   }
@@ -541,6 +605,9 @@
   .flip-back h3 {
     font-size: var(--text-2xl);
   }
+  .flip-hint {
+    display: none;
+  }
   .flip-back p {
     color: var(--text-muted);
   }
@@ -574,6 +641,20 @@
     .flip-number {
       font-size: 4.5rem;
       line-height: 1;
+    }
+    .flip-front {
+      position: relative;
+    }
+    /* The hint that the card turns over (owner, 2026-12-12): a line icon in the front's top end
+     * corner, only where the cards turn. Hidden from screen readers; no words. */
+    .flip-hint {
+      display: block;
+      position: absolute;
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--text-muted);
     }
     .flip-back {
       justify-content: center;
@@ -713,6 +794,6 @@
 
 @keyframes hero-card-float {
   50% {
-    transform: translateY(-5px);
+    transform: translateY(var(--hero-float));
   }
 }

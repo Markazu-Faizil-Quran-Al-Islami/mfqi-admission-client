@@ -75,7 +75,7 @@ Counts are from the rendered old page and are the same in the three languages. A
 
 ## 4. What changes from the old site (look and behaviour only)
 
-- **Emoji become line icons or are dropped.** The old strings carry emoji (🏆 ▶ 🌍 🎓 📍 📞 🥇 🥈 🥉 ⭐ 📢 📸 📚 and others) and arrows (→). Remove them from the visible text; where a symbol carried meaning, put a Lucide line icon before the label (play → video, phone → phone, map-pin → address, trophy/medal → rank chips use the chip, not an icon). Keep the words exactly.
+- **Emoji become line icons or are dropped.** The old strings carry emoji (🏆 ▶ 🌍 🎓 📍 📞 🥇 🥈 🥉 ⭐ 📢 📸 📚 and others) and arrows (→, and the syllabus toggle's ▾ ▴). Remove them from the visible text; where a symbol carried meaning, put a Lucide line icon before the label (play → video, phone → phone, map-pin → address, trophy/medal → rank chips use the chip, not an icon). Keep the words exactly.
 - **Rank medals** (🥇 ১ম স্থান …) become the rank chip of `DESIGN.md` §7 with the same words.
 - **"যোগাযোগ"** in the menu is an ordinary link; the button in the header is "ভর্তি আবেদন".
 - **The two floating hero badges** stay as the old site has them, in the new look (owner, 2026-12-12; this replaces "two static figures under the hero buttons"): two small cards on the logo, the first at the upper start with a trophy icon, the second at the lower end with a graduation cap, mirrored on `/ar`; they come in once and float gently, CSS only, still with reduced motion; on phones they sit side by side below the logo. The figures are not repeated under the buttons. `DESIGN.md` §7 (hero) and §9.
@@ -127,7 +127,7 @@ The footer system links go to `/status`, `/pledges`, `/terms`, `/privacy` and `/
 
 `docs/00-PERFORMANCE.md` stays the rule. For this page:
 
-- The page shows 67 picture files 116 times (flags and the logo repeat). Every one through `next/image` with real width, height and `sizes`; only the hero logo is `priority`; everything below the fold is lazy. No picture is sent wider than it is shown.
+- The page shows 67 picture files 116 times (flags and the logo repeat). Measured after Phase 2B (2026-12-12), on each of `/`, `/en` and `/ar`: all 67 files appear, and the default state shows 103 pictures. The difference to 116 is the three flags of the old language switch, dropped by the owner on 2026-12-12 (§4), and the ten flags of the country filter, which the old page also kept hidden until "by country" was chosen. Hidden until asked for: the arrangement by country (47 pictures: its 13 cards, their chips, the group and filter flags) and the 10 large pictures of the lightbox. The site's own logo file (`public/images/brand/logo.jpg`) is the 68th. Every one through `next/image` with real width, height and `sizes`; only the hero logo is `priority`; everything below the fold is lazy. No picture is sent wider than it is shown.
 - Server Components by default. Prefer the platform over React state: `<details>` for the FAQ and the syllabus, `<dialog>` for the lightbox and the menu sheet, plain links for the language switch. A client component is allowed for: the theme switch (exists), the menu sheet, the tab and filter groups, the lightbox, the news strip pause, the contact form.
 - The JavaScript budget on `/` stays 150 KiB brotli (measured baseline after Phase 1: 137.8 KiB, 12.2 KiB left). Measure with `npm run perf:js` after each client component. **If the page cannot fit, stop and report the measured size of each client component; the owner decides.** Do not drop a section, an interaction's accessibility, or change the budget on your own.
 - Add `/en` and `/ar` to `lighthouserc.json` and to the JavaScript budget list (same budget as `/`).
@@ -142,7 +142,7 @@ The footer system links go to `/status`, `/pledges`, `/terms`, `/privacy` and `/
 - **`docs/02-SITE-STRUCTURE.md`:** routes table gains `/en` and `/ar`; "All text is Bengali" becomes the rule of decision 6; the public layout and the Home section are replaced by a pointer to this file; `/apply` gains the steps and the "keep ready" list above the form; `sitemap.ts` lists the eight public pages.
 - **`docs/03-CONTENT.md`:** the files table gains the home files of §7; "Bengali everywhere" becomes decision 6; the Arabic rule now also allows the Arabic home page text, which comes only from the old site; add the verbatim rule of §1 for all three languages.
 - **`docs/07-BUILD-PLAN.md`:** insert Phase 1R, replace Phase 2 with 2A and 2B (§10 below); Phase 3 opens `/apply` with the steps.
-- **`docs/10-OPEN-ITEMS.md`:** close the logo item (supplied through the old site: `public/images/brand/logo.jpg`), the public email item (`mfqi.dhaka@gmail.com`, from the old site) and the items about version 1 colors and fonts (decided 2026-12-11). Add: (a) the madrasa approves the words of §6; (b) should `mfqi.org` itself show this site instead of only `registration.mfqi.org`? (c) the old site's facts should be re-read by the madrasa before launch.
+- **`docs/10-OPEN-ITEMS.md`:** close the logo item (supplied through the old site: `public/images/brand/logo.jpg`), the public email item (`mfqi.dhaka@gmail.com`, from the old site) and the items about version 1 colors and fonts (decided 2026-12-11). Add: (a) the madrasa approves the words of §6; (b) should `mfqi.org` itself show this site instead of only `registration.mfqi.org`? (answered 2026-12-12: the site is `https://mfqi.org`, with the admission pages and the admin as paths on it; `10-OPEN-ITEMS.md` I-7, I-16) (c) the old site's facts should be re-read by the madrasa before launch.
 
 ## 10. Build phases
 
@@ -152,7 +152,7 @@ Done: checks green, `/dev/components` screenshots at 375 and 1440 in light and d
 **Phase 2A — layout and the first half.** The content model and its tests (§7); the three language routes; top bar, header, menu sheet, footer; sections 2 to 8 of §3 (hero to founder) in three languages.
 Done: the counts of §3 for sections 0 to 8 and 18 on `/`, `/en`, `/ar`; budget met on all three.
 
-**Phase 2B — the second half and the legal pages.** Sections 9 to 17 (achievements to contact) in three languages; `/pledges`, `/terms`, `/privacy`; `sitemap.ts`, `robots.ts`; `getPublicConfig()` (needed from Phase 3).
+**Phase 2B — the second half and the legal pages.** Sections 9 to 17 (achievements to contact) in three languages; `/pledges`, `/terms`, `/privacy`; `sitemap.ts`, `robots.ts`; `getPublicConfig()` (needed from Phase 3). Built 2026-12-12 with the owner's answers of that day: the second copy for "by country", one link per achievement card and per phone number, visible labels on the contact form, the view counts and the WhatsApp message in Bengali on all three pages (I-18), the sitemap with the six live pages.
 Done: every count of §3 on the three routes; the source test of §7 passes; budget met; the owner has seen the three pages on the preview link.
 
 Phases 3 to 9 keep their order.

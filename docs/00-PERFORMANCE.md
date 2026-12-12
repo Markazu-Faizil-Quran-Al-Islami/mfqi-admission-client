@@ -53,6 +53,7 @@ The owner's rule: everything loads fast, built the way a modern SaaS product is 
 | Cumulative Layout Shift | ≤ 0.05 |
 | Total Blocking Time | ≤ 150 ms |
 | JavaScript on `/`, `/en`, `/ar` (first load, brotli) | ≤ 150 KiB each |
+| JavaScript on `/pledges`, `/terms`, `/privacy` (first load, brotli) | ≤ 150 KiB each (owner, 2026-12-12) |
 | JavaScript on `/apply` (first load, brotli) | ≤ 190 KiB |
 
 **JavaScript sizes are brotli, as Vercel serves them:** the scripts a page loads on first visit (not `noModule` polyfills, which modern browsers skip), each compressed with brotli quality 3. On 2026-12-11 that matched the bytes Vercel sent for the home page on registration.mfqi.org to within 3 bytes (145,910 computed, 145,913 served). Vercel's brotli is about the size of gzip, not maximum-quality brotli.
@@ -65,6 +66,8 @@ The owner's rule: everything loads fast, built the way a modern SaaS product is 
 - A Server Component never imports from a client module it does not render: Next.js sends every client module a page imports. `buttonVariants` lives in `src/components/ui/button-variants.ts` (no Base UI), and the theme switch is a Server Component around a 0.2 KiB client button (`theme-toggle.tsx`). Before that split, the three pages sent 161.6 KiB.
 - `next/link` is not used on the home pages or the 404: a link between two root layouts is a full page load anyway, and `Link` adds its code to the shared chunks.
 
+**After Phase 2B (2026-12-12):** `/`, `/en` and `/ar` each send **146.9 KiB** (150,409 bytes, brotli, measured in CI after the polish and harden pass): 1.3 KiB above Phase 2A for the two new client components, the lightbox and the contact form, 3.1 KiB left under the budget. The filters, the two arrangements of the achievements, the FAQ and the syllabus add no JavaScript (radios with `:has()`, `<details>`). The contact form takes the field style from `src/components/ui/field-control.ts`, which imports nothing, so Base UI's input is not sent. `/pledges`, `/terms` and `/privacy` send **145.5 KiB** (148,970 bytes) each: the header's menu sheet and the theme switch, no code of their own.
+
 Admin screens: first paint of the shell under 1 s on a laptop; a filtered list of 25 rows under 400 ms server time with 5,000 applications in the table.
 
 A page over budget is not done. Fix the cause; never raise the budget.
@@ -72,7 +75,7 @@ A page over budget is not done. Fix the cause; never raise the budget.
 ## 5. How it is enforced
 
 - `ensureStatic` fails the build if a public page turns dynamic.
-- Lighthouse CI (`@lhci/cli`, `lighthouserc.json`) runs in GitHub Actions with the performance, LCP, CLS and TBT budgets above (added in Phase 0, auditing `/`). Each public page joins its `url` list in the phase that builds it: `/en` and `/ar` in Phase 2A, `/pledges`, `/terms`, `/privacy` in Phase 2B, `/apply` in Phase 3, `/status` in Phase 7 (`07-BUILD-PLAN.md`).
+- Lighthouse CI (`@lhci/cli`, `lighthouserc.json`) runs in GitHub Actions with the performance, LCP, CLS and TBT budgets above (added in Phase 0, auditing `/`). The workflow starts `next start` itself and requests each page once before Lighthouse collects (Phase 2B): a freshly started server's first request loads its code, and that cold first run had given `/` a TBT of 308 and 664 ms while every other run stayed under 50 ms. The median of three runs still decides. **The slow first run belongs to the job, not to `/` (2026-12-12).** After the server warm-up the first run of `/` was still slow (846 ms, with 40 and 56 ms after it). For one CI run `/en` went first: the slow run moved to `/en` (1,296 ms, then 54 and 54) and `/` measured 24, 58 and 72 ms. In that run style and layout, HTML parsing and script time were all 2–4 times higher, so it is a cold browser on the runner, not the page's code. The job therefore runs one Lighthouse pass on `/` before the measured ones and deletes its report (one pass in total, not one per page); `/` is first again. The median of three still judges. In the first run with the warm-up pass, the three runs of `/` gave 49, 68 and 63 ms. On the short sub-pages the hydration task (about 120–170 ms, the same on every page) lands inside the TBT window, so their TBT is about 100–120 ms on every run, against about 40 ms on the home pages. Each public page joins its `url` list in the phase that builds it: `/en` and `/ar` in Phase 2A, `/pledges`, `/terms`, `/privacy` in Phase 2B, `/apply` in Phase 3, `/status` in Phase 7 (`07-BUILD-PLAN.md`).
 - The JavaScript budget is checked after Lighthouse by `npm run perf:js` (`scripts/check-js-budget.ts`; the budgets are in `scripts/js-budget.ts`). Lighthouse runs against `next start`, which sends gzip, so it measures the scripts each run loaded again as Vercel serves them (brotli).
 - `npm run build` output is read in every pull request: every public route must be listed as static.
 - Bulk email runs in batches of 10 per request with progress shown in the browser, so no request runs long (`04-ARCHITECTURE.md` → "Bulk email").

@@ -388,12 +388,12 @@ describe("fonts load by route (docs/00-PERFORMANCE.md §3)", () => {
   });
 });
 
-describe("the radio tabs (DESIGN.md §7)", () => {
-  it("never give a panel a display utility, which would outrank the hiding rule", () => {
+describe("the radio tabs, filters and the lightbox (DESIGN.md §7)", () => {
+  it("never give a panel, group or slide a display utility, which would outrank the hiding rule", () => {
     const panels = sourceFiles
       .map((f) => [f, read(f)] as const)
       .flatMap(([f, text]) =>
-        [...text.matchAll(/data-panel=\{[^}]*\}[^>]*?className="([^"]*)"/g)].map((m) => [f, m[1]] as const),
+        [...text.matchAll(/data-(?:panel|group|mode-panel|slide)=\{[^}]*\}[^>]*?className="([^"]*)"/g)].map((m) => [f, m[1]] as const),
       );
     expect(panels.length).toBeGreaterThan(0);
     for (const [f, classes] of panels) {

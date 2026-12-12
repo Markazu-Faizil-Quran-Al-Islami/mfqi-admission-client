@@ -6,13 +6,15 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { home, homeData, site, type HomeLang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-import { container, external, Icon, Rich, sectionY } from "./parts";
+import { container, external, Icon, Rich, sectionY, withHandles } from "./parts";
+import { VideoCard } from "./video-card";
 
 /**
- * The founder (docs/11-HOMEPAGE.md §3 row 8; order by the owner, 2026-12-12): the photo with the
- * quote under it; beside them the label, the name, four role lines (the fourth with his phone
- * and email), the three links, the book card and the biography. On phones: photo, quote, then
- * the rest. Then his sermons, four video cards that open YouTube in a new tab (§4).
+ * The founder (docs/11-HOMEPAGE.md §3 row 8; order by the owner, 2026-12-12; DESIGN.md §7): the
+ * photo, the quote under it and the biography under the quote, at the photo's width; beside them
+ * the label, the name, four role lines (the fourth with his phone and email), the three links and
+ * the book card. On phones: photo, quote, biography, then the rest. Then his sermons, four video
+ * cards that open YouTube in a new tab (§4).
  */
 export function Founder({ lang }: { lang: HomeLang }) {
   const c = home[lang].founder;
@@ -37,6 +39,7 @@ export function Founder({ lang }: { lang: HomeLang }) {
           <blockquote className="border-s-4 border-lime ps-4 text-xl font-medium text-heading">
             <p>{c.quote}</p>
           </blockquote>
+          <p>{c.bio}</p>
         </div>
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
@@ -62,7 +65,7 @@ export function Founder({ lang }: { lang: HomeLang }) {
               <li key={key}>
                 <a href={site.social[key]} {...external} className={buttonVariants({ variant: "outline" })}>
                   {i === 0 && <PlayIcon aria-hidden />}
-                  {c.buttons[i]}
+                  {withHandles(c.buttons[i])}
                 </a>
               </li>
             ))}
@@ -99,7 +102,6 @@ export function Founder({ lang }: { lang: HomeLang }) {
               </ul>
             </div>
           </div>
-          <p>{c.bio}</p>
         </div>
       </div>
       <Sermons lang={lang} />
@@ -130,34 +132,13 @@ function Sermons({ lang }: { lang: HomeLang }) {
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-6">
         {c.videos.map((video, i) => (
           <li key={d.videos[i]} className="flex">
-            <a
-              href={`https://www.youtube.com/watch?v=${d.videos[i]}`}
-              {...external}
-              className="group flex flex-1 flex-col overflow-hidden rounded-lg bg-surface ring-1 ring-line"
-            >
-              <span className="relative block">
-                <Image
-                  src={`/images/home/yt-${d.videos[i]}.jpg`}
-                  alt=""
-                  width={480}
-                  height={360}
-                  sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 290px"
-                  className="aspect-video h-auto w-full object-cover"
-                />
-                <span
-                  aria-hidden
-                  className="absolute start-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-band/72 text-inverse transition-colors group-hover:bg-band rtl:translate-x-1/2"
-                >
-                  <PlayIcon className="size-6" />
-                </span>
-                <span className="absolute start-3 bottom-3 rounded-full bg-surface px-3 py-1 text-sm font-semibold text-body">
-                  {video.chip}
-                </span>
-              </span>
-              <h4 className="p-5 text-2xl font-semibold text-balance text-heading group-hover:text-primary">
-                {video.title}
-              </h4>
-            </a>
+            <VideoCard
+              youtube={d.videos[i]}
+              title={video.title}
+              chip={video.chip}
+              sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 290px"
+              className="flex-1"
+            />
           </li>
         ))}
       </ul>

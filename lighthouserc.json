@@ -1,13 +1,13 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "npm run start",
-      "startServerReadyPattern": "Ready in",
-      "startServerReadyTimeout": 60000,
       "url": [
         "http://localhost:3000/",
         "http://localhost:3000/en",
-        "http://localhost:3000/ar"
+        "http://localhost:3000/ar",
+        "http://localhost:3000/pledges",
+        "http://localhost:3000/terms",
+        "http://localhost:3000/privacy"
       ],
       "numberOfRuns": 3
     },

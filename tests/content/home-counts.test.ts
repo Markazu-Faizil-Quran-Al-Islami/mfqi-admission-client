@@ -1,6 +1,6 @@
 // docs/11-HOMEPAGE.md §3: the counts of each section, in the content of the three languages.
-// Phase 2A: sections 0–8 and 18. The same counts are checked on the rendered pages in the
-// browser and reported in the pull request.
+// Every section, 0 to 18. The same counts are checked on the rendered pages in the browser and
+// reported in the pull request.
 import { describe, expect, it } from "vitest";
 
 import ar from "../../content/home/ar.json";
@@ -69,6 +69,73 @@ describe.each([
     expect(data.founder.buttons).toHaveLength(3);
     expect(c.founder.sermons.videos).toHaveLength(4);
     expect(data.founder.sermons.videos).toHaveLength(4);
+  });
+
+  it("9 international: 2 modes, 4 rank pills, 11 country pills, 13 cards (9 videos, 4 posters)", () => {
+    const intl = data.winners.filter((w) => w.country !== "bangladesh");
+    expect(c.achievements.modes).toHaveLength(2);
+    expect(c.achievements.rank_pills).toHaveLength(4);
+    expect(1 + data.achievements.countries.length).toBe(11);
+    expect(intl).toHaveLength(13);
+    expect(intl.filter((w) => "youtube" in w)).toHaveLength(9);
+    expect(intl.filter((w) => !("youtube" in w))).toHaveLength(4);
+    expect(c.achievements.playlist).not.toBe("");
+  });
+
+  it("10 national: 4 pills, 8 cards in 3 rank groups, the highlight", () => {
+    const nat = data.winners.filter((w) => w.country === "bangladesh");
+    expect(c.national.pills).toHaveLength(4);
+    expect(nat).toHaveLength(8);
+    expect(new Set(nat.map((w) => w.rank)).size).toBe(3);
+    expect([c.national.highlight.title, c.national.highlight.line].every(Boolean)).toBe(true);
+  });
+
+  it("11 press: 9 media names, 2 video reports, 4 reception points", () => {
+    expect(c.press.names).toHaveLength(9);
+    expect(c.press.videos).toHaveLength(2);
+    expect(data.press.videos).toHaveLength(2);
+    expect(c.press.receptions.points).toHaveLength(4);
+  });
+
+  it("12 departments: 4, each with a number, title, text and phone link(s)", () => {
+    expect(c.departments.items).toHaveLength(4);
+    c.departments.items.forEach((d, i) => expect(d.phones).toHaveLength(data.departments.phones[i].length));
+  });
+
+  it("13 media: 13 playlists, 4 tabs, 24 videos, 3 social cards", () => {
+    expect(c.media.playlists.names).toHaveLength(13);
+    expect(data.media.playlists).toHaveLength(13);
+    expect(c.media.tabs).toHaveLength(4);
+    expect(c.media.videos).toHaveLength(24);
+    expect(data.media.videos).toHaveLength(24);
+    expect(c.media.social).toHaveLength(3);
+    expect(data.media.social).toHaveLength(3);
+  });
+
+  it("14 gallery: 10 pictures with a caption each", () => {
+    expect(c.gallery.items).toHaveLength(10);
+    expect(data.gallery).toHaveLength(10);
+  });
+
+  it("15 admission: 3 documents, 2 phone rows with 3 numbers, 12 syllabus classes", () => {
+    expect(c.admission.documents.items).toHaveLength(3);
+    expect(c.admission.phones.rows).toHaveLength(2);
+    expect(c.admission.phones.rows.flatMap((r) => r.numbers)).toHaveLength(3);
+    expect(data.admission.phones.flat()).toHaveLength(3);
+    expect(c.admission.syllabus.classes).toHaveLength(12);
+  });
+
+  it("16 support and FAQ: the phone and WhatsApp buttons, 6 questions", () => {
+    expect([c.support.phone, c.support.whatsapp].every(Boolean)).toBe(true);
+    expect(c.faq.items).toHaveLength(6);
+  });
+
+  it("17 contact: 3 info items with 3 phones, the form's 3 fields, the map", () => {
+    expect(c.contact.labels).toHaveLength(3);
+    expect(c.contact.phones).toHaveLength(3);
+    expect(data.contact.phones).toHaveLength(3);
+    expect(c.contact.form.fields).toHaveLength(3);
+    expect(data.contact.map).toMatch(/^https:\/\/maps\.google\.com\//);
   });
 
   it("18 footer: 5 quick links, 4 contact lines, 4 social links, 5 system links", () => {

@@ -356,6 +356,31 @@ const runs = z.array(run).min(1);
 const figure = z.strictObject({ figure: text, line: text });
 const titled = z.strictObject({ title: text, text });
 
+/** The countries of the achievement cards (winners.json → flags); the first ten are
+ * international, in the old order of the country filter. */
+export const HOME_COUNTRIES = [
+  "saudi",
+  "dubai",
+  "iran",
+  "turkey",
+  "kuwait",
+  "malaysia",
+  "uk",
+  "algeria",
+  "libya",
+  "egypt",
+  "bangladesh",
+] as const;
+const country = z.enum(HOME_COUNTRIES);
+const intlCountry = z.enum(HOME_COUNTRIES.slice(0, 10) as [string, ...string[]]);
+/** A record with exactly the given keys, each a text */
+const textsBy = <K extends string>(keys: readonly K[]) =>
+  z.strictObject(Object.fromEntries(keys.map((k) => [k, text])) as Record<K, typeof text>);
+/** A label, a title (H2) and the sub-line under it */
+const head = { label: text, title: text, text };
+/** A phone number as the old page shows it, in the page's digits */
+const shownPhone = text;
+
 export const homeLanguageSchema = z.strictObject({
   ...comment,
   reviewed,
@@ -428,6 +453,110 @@ export const homeLanguageSchema = z.strictObject({
       videos: z.array(z.strictObject({ chip: text, title: text })).length(4),
       all: text,
     }),
+  }),
+  // Phase 2B: sections 9–17 of §3 ------------------------------------------------------------
+  achievements: z.strictObject({
+    ...head,
+    /** By rank, by country */
+    modes: z.array(text).length(2),
+    /** All, 1st, 3rd, special */
+    rank_pills: z.array(text).length(4),
+    country_all: text,
+    /** The short names (filter pills, card chips), Bangladesh included */
+    countries: textsBy(HOME_COUNTRIES),
+    /** The group titles of the country view */
+    countries_long: textsBy(HOME_COUNTRIES.slice(0, 10)),
+    rank_titles: textsBy(["1", "3", "0"] as const),
+    /** "টি অর্জন": joined to the count without a space in Bengali, with one in English and Arabic */
+    count_unit: text,
+    watch_video: text,
+    view_poster: text,
+    playlist: text,
+  }),
+  national: z.strictObject({
+    ...head,
+    pills: z.array(text).length(4),
+    rank_titles: textsBy(["1", "2", "3"] as const),
+    highlight: z.strictObject({ title: text, line: text }),
+  }),
+  /** The 21 cards of winners.json in its order: 13 international, then 8 national */
+  winners: z
+    .array(
+      z.strictObject({
+        name: text,
+        rank_text: text,
+        competition: text,
+        note: text,
+        /** The card that has no picture (Egypt) shows this under the flag and the logo */
+        crest_label: text.optional(),
+      }),
+    )
+    .length(21),
+  press: z.strictObject({
+    ...head,
+    names: z.array(text).length(9),
+    videos: z.array(z.strictObject({ source: text, title: text, text })).length(2),
+    receptions: z.strictObject({ title: text, points: z.array(runs).length(4) }),
+  }),
+  departments: z.strictObject({
+    ...head,
+    items: z
+      .array(z.strictObject({ number: text, title: text, text, phones: z.array(shownPhone).min(1) }))
+      .length(4),
+  }),
+  media: z.strictObject({
+    ...head,
+    playlists: z.strictObject({ label: text, names: z.array(text).length(13) }),
+    /** All, recitations, international, events */
+    tabs: z.array(text).length(4),
+    /** The view-count chip is Bengali on all three pages, as on the old site (owner, 2026-12-12) */
+    videos: z.array(z.strictObject({ title: text, views: text })).length(24),
+    social: z.array(z.strictObject({ title: text, line: text })).length(3),
+  }),
+  gallery: z.strictObject({
+    ...head,
+    items: z.array(z.strictObject({ title: text, line: text })).length(10),
+  }),
+  admission: z.strictObject({
+    ...head,
+    documents: z.strictObject({ title: text, items: z.array(text).length(3) }),
+    directions: z.strictObject({ title: text, text: runs }),
+    phones: z.strictObject({
+      title: text,
+      rows: z.array(z.strictObject({ label: text, numbers: z.array(shownPhone).min(1) })).length(2),
+    }),
+    whatsapp: text,
+    syllabus: z.strictObject({
+      title: text,
+      show: text,
+      hide: text,
+      classes: z.array(z.strictObject({ name: text, subjects: text })).length(12),
+    }),
+  }),
+  support: z.strictObject({
+    label: text,
+    title: text,
+    text: runs,
+    note: text,
+    phone: shownPhone,
+    whatsapp: text,
+  }),
+  faq: z.strictObject({
+    label: text,
+    title: text,
+    items: z.array(z.strictObject({ question: text, answer: text })).length(6),
+  }),
+  contact: z.strictObject({
+    label: text,
+    title: text,
+    /** Address, phone, email */
+    labels: z.array(text).length(3),
+    address: text,
+    phones: z.array(shownPhone).length(3),
+    /** Name, mobile, message: the old placeholders, shown as labels (owner, 2026-12-12) */
+    form: z.strictObject({ fields: z.array(text).length(3), submit: text, sent: text }),
+    /** The map's title: Bengali on all three pages, as on the old site */
+    map_title: text,
   }),
   footer: z.strictObject({
     description: z.array(text).length(2),
@@ -522,6 +651,77 @@ export const homeDataSchema = z.strictObject({
     shops: z.array(z.strictObject({ name: text, href: z.url() })).length(2),
     buttons: z.array(socialKey).length(3),
     sermons: z.strictObject({ all: z.url(), videos: z.array(youtubeId).length(4) }),
+  }),
+  // Phase 2B ------------------------------------------------------------------------------
+  achievements: z.strictObject({
+    ...comment,
+    countries: z.array(intlCountry).length(10),
+    ranks: z.tuple([z.literal(1), z.literal(3), z.literal(0)]),
+    national_ranks: z.tuple([z.literal(1), z.literal(2), z.literal(3)]),
+    flags: z.strictObject(
+      Object.fromEntries(HOME_COUNTRIES.map((k) => [k, z.string().regex(/^[a-z]{2}$/)])) as Record<
+        (typeof HOME_COUNTRIES)[number],
+        z.ZodString
+      >,
+    ),
+    playlist: z.url(),
+  }),
+  winners: z
+    .array(
+      z
+        .strictObject({
+          country,
+          rank: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+          youtube: youtubeId.optional(),
+          /** Where a card without a video leads (the poster on Facebook) */
+          link: z.url().optional(),
+          picture: picture.optional(),
+          /** A poster: shown whole (object-fit: contain) on --bg-muted */
+          contain: z.literal(true).optional(),
+          /** No picture: the flag and the logo */
+          crest: z.literal(true).optional(),
+        })
+        .refine((w) => Boolean(w.youtube) !== Boolean(w.link), "a video or a link")
+        .refine((w) => Boolean(w.picture) !== Boolean(w.crest), "a picture or the crest"),
+    )
+    .length(21)
+    .refine(
+      (list) => list.filter((w) => w.country !== "bangladesh").length === 13,
+      "13 international and 8 national cards (docs/11-HOMEPAGE.md §3)",
+    ),
+  press: z.strictObject({ videos: z.array(youtubeId).length(2) }),
+  departments: z.strictObject({ ...comment, phones: z.array(z.array(mobile).min(1)).length(4) }),
+  media: z.strictObject({
+    playlists: z.array(z.url()).length(13),
+    categories: z.tuple([z.literal("all"), z.literal("tilawat"), z.literal("intl"), z.literal("event")]),
+    videos: z
+      .array(
+        z.strictObject({
+          youtube: youtubeId,
+          category: z.enum(["tilawat", "intl", "event"]),
+          flag: z.string().regex(/^[a-z]{2}$/).optional(),
+        }),
+      )
+      .length(24),
+    social: z.array(z.strictObject({ href: z.url(), icon: z.enum(["youtube", "facebook"]) })).length(3),
+  }),
+  /** wide: two columns, as the old g-item.wide; top: cropped from the top, as the old img.top */
+  gallery: z
+    .array(picture.extend({ alt_bn: text, wide: z.literal(true).optional(), top: z.literal(true).optional() }))
+    .length(10),
+  admission: z.strictObject({ phones: z.array(z.array(mobile).min(1)).length(2), whatsapp: z.url() }),
+  support: z.strictObject({ phone: mobile, whatsapp: z.url() }),
+  contact: z.strictObject({
+    phones: z.array(mobile).length(3),
+    map: z.url().startsWith("https://maps.google.com/maps?"),
+    /** The contact form opens WhatsApp with the old script's message, in Bengali on all three
+     * pages (owner, 2026-12-12): the greeting, then "নাম: …", "মোবাইল: …", a blank line, the message. */
+    whatsapp: z.strictObject({
+      to: z.url().startsWith("https://wa.me/"),
+      greeting: text,
+      name: text,
+      phone: text,
+    }),
   }),
   footer: z.strictObject({
     quick: z.array(anchor).length(5),

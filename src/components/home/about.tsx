@@ -1,3 +1,4 @@
+import { Rotate3dIcon } from "lucide-react";
 import Image from "next/image";
 
 import { home, homeData, type HomeLang } from "@/lib/content";
@@ -135,6 +136,7 @@ export function Philosophy({ lang }: { lang: HomeLang }) {
             >
               <div className="flip-inner">
                 <div className="flip-front">
+                  <Rotate3dIcon aria-hidden className="flip-hint" strokeWidth={1.75} />
                   <span className={cn("flip-number", face.numeral)}>{p.number}</span>
                 </div>
                 <div className="flip-back">
