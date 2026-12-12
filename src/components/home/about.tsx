@@ -41,7 +41,7 @@ export function About({ lang }: { lang: HomeLang }) {
     <section
       id="about"
       aria-labelledby="about-title"
-      className={cn(container, sectionY, "flex flex-col gap-12")}
+      className={cn(container, sectionY, "render-later flex flex-col gap-12")}
     >
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col gap-6">
@@ -108,7 +108,7 @@ export function About({ lang }: { lang: HomeLang }) {
 export function Philosophy({ lang }: { lang: HomeLang }) {
   const c = home[lang].philosophy;
   return (
-    <section aria-labelledby="philosophy-title" className="border-y bg-surface">
+    <section aria-labelledby="philosophy-title" className="render-later border-y bg-surface">
       <div className={cn(container, sectionY, "flex flex-col gap-10")}>
         <SectionHeader id="philosophy-title" label={c.label} title={c.title} text={c.text} />
         <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-4">

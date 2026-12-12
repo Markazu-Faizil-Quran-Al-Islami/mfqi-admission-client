@@ -29,7 +29,7 @@ export function SiteFooter({ lang }: { lang: HomeLang }) {
   const c = home[lang];
   const f = c.footer;
   return (
-    <Band as="footer" className="mt-auto">
+    <Band as="footer" className="render-later mt-auto">
       <div
         className={cn(
           container,

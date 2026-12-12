@@ -17,7 +17,7 @@ export function BoardResults({ lang }: { lang: HomeLang }) {
     <section
       id="board-results"
       aria-labelledby="board-title"
-      className={cn(container, sectionY, "radio-tabs flex flex-col gap-10")}
+      className={cn(container, sectionY, "render-later radio-tabs flex flex-col gap-10")}
     >
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-2">

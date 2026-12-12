@@ -20,7 +20,7 @@ export function Founder({ lang }: { lang: HomeLang }) {
     <section
       id="founder"
       aria-labelledby="founder-title"
-      className={cn(container, sectionY, "flex flex-col gap-16")}
+      className={cn(container, sectionY, "render-later flex flex-col gap-16")}
     >
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <Image

@@ -494,6 +494,15 @@
     scroll-target-group: auto;
   }
 
+  /* A home section below the first screen is laid out only when it comes near the screen
+   * (docs/00-PERFORMANCE.md): laying out the long Bengali page at once was most of the
+   * blocking time on /. The browser keeps the real height once it has seen the section; until
+   * then it reserves the estimate. Nothing in such a section may draw outside it. */
+  .render-later {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 60rem;
+  }
+
   /* The news strip (DESIGN.md §7, §9): two copies of the list move by half their width, so
    * the loop has no seam. Pauses on hover, on focus and with the pause button (data-paused).
    * With reduced motion it does not move and is a plain list. */
