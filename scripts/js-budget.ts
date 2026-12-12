@@ -16,6 +16,10 @@ export const JS_BUDGETS: Record<string, number> = {
   "/": 150 * KIB,
   "/en": 150 * KIB,
   "/ar": 150 * KIB,
+  // The Bengali sub-pages share the home page's header and footer (owner, 2026-12-12)
+  "/pledges": 150 * KIB,
+  "/terms": 150 * KIB,
+  "/privacy": 150 * KIB,
   "/apply": 190 * KIB,
 };
 

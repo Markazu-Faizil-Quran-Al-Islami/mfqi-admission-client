@@ -14,8 +14,10 @@ import { arabicFace, container, external, FacebookIcon, tel, YoutubeIcon } from 
  * Facebook and YouTube. On phones (≤ 760px) it keeps the first phone number, the language
  * switch, the theme switch and the two social links; the second number, the email and the
  * address are in the footer (owner, 2026-12-12).
+ * On the Bengali sub-pages (/pledges, /terms, /privacy, later /apply and /status) it has no
+ * language switch (docs/02-SITE-STRUCTURE.md): those pages exist in Bengali only.
  */
-export function TopBar({ lang }: { lang: HomeLang }) {
+export function TopBar({ lang, subpage = false }: { lang: HomeLang; subpage?: boolean }) {
   const c = home[lang];
   const [facebook, youtube] = homeData.topbar.social;
   const link = "flex min-h-11 items-center gap-2 transition-colors hover:text-inverse";
@@ -41,7 +43,7 @@ export function TopBar({ lang }: { lang: HomeLang }) {
         {/* On a 360px phone the switch, the theme button and the two icons fill the row: the gaps
             and the pills' side padding shrink there; every target stays 44px or more. */}
         <div className="flex items-center md:gap-1">
-          <nav aria-label={c.ui.language}>
+          {!subpage && <nav aria-label={c.ui.language}>
             {/* Pills 30px tall in a 36px outline, clear of the bar's edges; each link's tap
                 area is 44px through an invisible ::before (DESIGN.md §7, owner 2026-12-12). */}
             <ul className="flex items-center rounded-full p-[3px] shadow-[inset_0_0_0_1px_var(--switch-on-dark)] md:gap-1">
@@ -63,7 +65,7 @@ export function TopBar({ lang }: { lang: HomeLang }) {
                 </li>
               ))}
             </ul>
-          </nav>
+          </nav>}
           <ThemeSwitch toDark={c.ui.to_dark} toLight={c.ui.to_light} tone="band" />
           <a
             href={site.social[facebook]}
@@ -89,7 +91,7 @@ export function TopBar({ lang }: { lang: HomeLang }) {
 
 /** The eight in-page links, highlighted while their section is on screen (globals.css,
  * .section-nav: CSS scroll-target-group; browsers without it show no highlight). */
-function SectionLinks({ lang, variant }: { lang: HomeLang; variant: "bar" | "sheet" }) {
+function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" | "sheet"; base: "" | "/" }) {
   return (
     <ul
       className={cn(
@@ -100,7 +102,7 @@ function SectionLinks({ lang, variant }: { lang: HomeLang; variant: "bar" | "she
       {home[lang].nav.map((label, i) => (
         <li key={homeData.nav[i]}>
           <a
-            href={homeData.nav[i]}
+            href={base + homeData.nav[i]}
             className={cn(
               "flex items-center rounded-sm font-medium text-heading transition-colors hover:bg-surface-muted",
               // The bar: 16px and 10px sides, as measured to keep the name, the eight English links
@@ -121,10 +123,12 @@ function SectionLinks({ lang, variant }: { lang: HomeLang; variant: "bar" | "she
  * the "ভর্তি আবেদন" button to /apply (docs/11-HOMEPAGE.md §5). At ≤ 1240px the links move into
  * the menu sheet and the button stays (owner, 2026-12-12). On phones only the row with the menu
  * button and the apply button stays on screen: the header sticks 68px above the top, the height
- * of its first row and the padding above it.
+ * of its first row and the padding above it. On a sub-page the logo and the eight links lead to
+ * the home page's sections.
  */
-export function SiteHeader({ lang }: { lang: HomeLang }) {
+export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?: boolean }) {
   const c = home[lang];
+  const base = subpage ? "/" : "";
   return (
     <header className="sticky -top-17 z-30 border-b bg-header md:top-0">
       {/* The current-section highlight (globals.css, .section-nav). Written here, not in
@@ -139,7 +143,7 @@ export function SiteHeader({ lang }: { lang: HomeLang }) {
           "flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3",
         )}
       >
-        <a href="#home" className="flex h-14 min-w-0 items-center gap-3.5 text-heading">
+        <a href={subpage ? "/" : "#home"} className="flex h-14 min-w-0 items-center gap-3.5 text-heading">
           <Logo alt="" sizes="56px" className="size-12 md:size-14" />
           {/* The madrasa's name is never machine-translated (translate="no"). */}
           <span translate="no" className="flex flex-col leading-tight">
@@ -148,14 +152,14 @@ export function SiteHeader({ lang }: { lang: HomeLang }) {
           </span>
         </a>
         <nav aria-label={c.ui.menu} className="flex items-center gap-3 xl:gap-0.5">
-          <SectionLinks lang={lang} variant="bar" />
+          <SectionLinks lang={lang} variant="bar" base={base} />
           <MenuSheet
             label={c.ui.menu}
             closeLabel={c.ui.close}
             menuIcon={<MenuIcon aria-hidden />}
             closeIcon={<XIcon aria-hidden />}
           >
-            <SectionLinks lang={lang} variant="sheet" />
+            <SectionLinks lang={lang} variant="sheet" base={base} />
           </MenuSheet>
           <a
             href="/apply"

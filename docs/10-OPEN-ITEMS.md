@@ -17,6 +17,7 @@ What is still missing. Nothing here may be guessed. When an item is answered, pu
 | I-13 | Who the first users are: names, emails and roles (at least two super admins) | `/admin/users` | Phase 5 live test |
 | I-15 | Approval of the words that are not on the old site (`11-HOMEPAGE.md` §6: the admission button, menu, close, lightbox, theme switch, language label, news strip pause, skip link, back to top, footer system links) in Bengali, English and Arabic | `content/home/*.json` → `reviewed` | Launch |
 | I-17 | The old site's facts (results, ranks, names, numbers, dates, phone numbers) re-read by the madrasa before launch: they are copied unchanged, and where the old site gives one fact two values both are kept and listed in the pull request | `content/home/*.json` → `reviewed` | Launch |
+| I-18 | English and Arabic text for the 24 video view counts (`৬.২ কোটি ভিউ` and the rest) and the WhatsApp message of the contact form, if the madrasa wants them: the old site shows them in Bengali on all three pages, and so does this one, the view counts marked `lang="bn"` (owner, 2026-12-12) | `content/home/{en,ar}.json` → `media.videos[].views`; `content/home/data.json` → `contact.whatsapp` | Nothing (optional) |
 
 ## Decisions to confirm (proposed in this pack, not yet confirmed by the owner)
 

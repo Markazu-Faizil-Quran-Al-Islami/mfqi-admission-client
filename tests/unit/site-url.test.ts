@@ -21,6 +21,6 @@ describe("the site's address", () => {
   });
 
   it("comes from NEXT_PUBLIC_SITE_URL", () => {
-    expect(readFileSync("src/components/layout/root-document.tsx", "utf8")).toMatch(/process\.env\.NEXT_PUBLIC_SITE_URL/);
+    expect(readFileSync("src/lib/site-url.ts", "utf8")).toMatch(/process\.env\.NEXT_PUBLIC_SITE_URL/);
   });
 });

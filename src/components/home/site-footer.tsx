@@ -21,9 +21,10 @@ const link = "rounded-sm text-inverse-muted underline-offset-4 transition-colors
 /**
  * The footer (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 18): the name and description, quick
  * links, contact lines, four social links, the copyright with the year; below a line, the
- * admission system's own links (Bengali pages) and back to top.
+ * admission system's own links (Bengali pages) and back to top. On a sub-page the quick links
+ * lead to the home page's sections and "back to top" to the page's own top.
  */
-export function SiteFooter({ lang }: { lang: HomeLang }) {
+export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?: boolean }) {
   const c = home[lang];
   const f = c.footer;
   return (
@@ -57,7 +58,7 @@ export function SiteFooter({ lang }: { lang: HomeLang }) {
           <ul className="flex flex-col">
             {f.quick.links.map((label, i) => (
               <li key={homeData.footer.quick[i]}>
-                <a href={homeData.footer.quick[i]} className={cn(link, "inline-flex min-h-11 items-center")}>
+                <a href={(subpage ? "/" : "") + homeData.footer.quick[i]} className={cn(link, "inline-flex min-h-11 items-center")}>
                   {label}
                 </a>
               </li>
@@ -118,7 +119,7 @@ export function SiteFooter({ lang }: { lang: HomeLang }) {
               </li>
             ))}
           </ul>
-          <a href="#home" className={cn(link, "inline-flex min-h-11 items-center gap-2 font-semibold")}>
+          <a href={subpage ? "#main" : "#home"} className={cn(link, "inline-flex min-h-11 items-center gap-2 font-semibold")}>
             <ArrowUpIcon aria-hidden className="size-4" />
             {c.ui.to_top}
           </a>

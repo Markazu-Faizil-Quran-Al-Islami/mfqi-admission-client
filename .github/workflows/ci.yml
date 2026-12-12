@@ -27,6 +27,16 @@ jobs:
         env:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
           NEXT_PUBLIC_TURNSTILE_ADMIN_SITE_KEY: 1x00000000000000000000AA
+      # The production server, started here rather than by Lighthouse, so that each page can be
+      # requested once before Lighthouse measures it: the first request to a freshly started
+      # server loads its code, and that cold first run had given "/" a TBT of 308 and 664 ms
+      # while the other runs stayed under 50 ms. The budget and the median rule are unchanged.
+      - name: Start the server and request each page once
+        run: |
+          npm run start > next-start.log 2>&1 &
+          for path in / /en /ar /pledges /terms /privacy; do
+            curl --silent --show-error --fail --output /dev/null --retry 30 --retry-delay 2 --retry-connrefused "http://localhost:3000$path"
+          done
       # Lighthouse, mobile, 3 runs per page: performance, LCP, CLS and TBT against the budget
       # of docs/00-PERFORMANCE.md §4 (lighthouserc.json). Reports stay in this run as an
       # artifact; nothing is uploaded to Lighthouse's public report storage.

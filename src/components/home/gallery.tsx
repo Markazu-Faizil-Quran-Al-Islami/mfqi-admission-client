@@ -26,7 +26,7 @@ export function Gallery({ lang }: { lang: HomeLang }) {
             <button
               type="button"
               data-photo={i}
-              className="block overflow-hidden rounded-lg ring-1 ring-line"
+              className="block overflow-hidden rounded-lg ring-1 ring-line transition-colors hover:ring-2 hover:ring-primary"
             >
               <Image
                 src={photo.src}

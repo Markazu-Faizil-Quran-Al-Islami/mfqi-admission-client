@@ -48,7 +48,7 @@ export function Lightbox({
     }
   }
 
-  const nav = "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-heading shadow-md transition-colors hover:bg-surface-muted";
+  const nav = "absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-heading ring-1 ring-line transition-colors hover:bg-surface-muted";
 
   return (
     <div
@@ -84,7 +84,8 @@ export function Lightbox({
           <button type="button" aria-label={previous} onClick={() => show(current.current - 1)} className={`${nav} start-2`}>
             {previousIcon}
           </button>
-          {slides}
+          {/* The new picture's caption is read when the slide changes */}
+          <div aria-live="polite">{slides}</div>
           <button type="button" aria-label={next} onClick={() => show(current.current + 1)} className={`${nav} end-2`}>
             {nextIcon}
           </button>

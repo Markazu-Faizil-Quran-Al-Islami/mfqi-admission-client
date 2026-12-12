@@ -50,6 +50,7 @@ export function Media({ lang }: { lang: HomeLang }) {
                   chip={video.views}
                   chipLang={lang === "bn" ? undefined : "bn"}
                   chipFlag={v.flag}
+                  heading="h3"
                   sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) calc(50vw - 44px), 276px"
                   className="bg-page"
                 />

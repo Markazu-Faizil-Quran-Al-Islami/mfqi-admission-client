@@ -26,8 +26,16 @@ const read = (p: string) => {
 };
 
 describe("the JavaScript budget", () => {
-  it("is 150 KiB for each home page (/, /en, /ar) and 190 KiB for /apply, brotli", () => {
-    expect(JS_BUDGETS).toEqual({ "/": 150 * KIB, "/en": 150 * KIB, "/ar": 150 * KIB, "/apply": 190 * KIB });
+  it("is 150 KiB for each home page and the Bengali sub-pages, and 190 KiB for /apply, brotli", () => {
+    expect(JS_BUDGETS).toEqual({
+      "/": 150 * KIB,
+      "/en": 150 * KIB,
+      "/ar": 150 * KIB,
+      "/pledges": 150 * KIB,
+      "/terms": 150 * KIB,
+      "/privacy": 150 * KIB,
+      "/apply": 190 * KIB,
+    });
   });
 
   it("counts each loaded script's brotli size from the build, not the gzip transfer size", () => {
@@ -76,13 +84,13 @@ describe("the JavaScript budget", () => {
           { url: "http://localhost:3000/_next/static/chunks/a.js" },
           { url: "http://localhost:3000/_next/static/chunks/b.js" },
         ]),
-        lhr("http://localhost:3000/pledges", []),
+        lhr("http://localhost:3000/status", []),
       ],
       read,
     );
     expect(results.map((r) => [r.route, r.runs, r.scripts.length])).toEqual([
       ["/", 2, 2],
-      ["/pledges", 1, 0],
+      ["/status", 1, 0],
     ]);
     expect(results[1].budget).toBeUndefined();
   });
