@@ -9,10 +9,11 @@ import { cn } from "@/lib/utils";
 import { container, external, Icon, Rich, sectionY } from "./parts";
 
 /**
- * The founder (docs/11-HOMEPAGE.md §3 row 8; order by the owner, 2026-12-12): the photo with the
- * quote under it; beside them the label, the name, four role lines (the fourth with his phone
- * and email), the three links, the book card and the biography. On phones: photo, quote, then
- * the rest. Then his sermons, four video cards that open YouTube in a new tab (§4).
+ * The founder (docs/11-HOMEPAGE.md §3 row 8; order by the owner, 2026-12-12; DESIGN.md §7): the
+ * photo, the quote under it and the biography under the quote, at the photo's width; beside them
+ * the label, the name, four role lines (the fourth with his phone and email), the three links and
+ * the book card. On phones: photo, quote, biography, then the rest. Then his sermons, four video
+ * cards that open YouTube in a new tab (§4).
  */
 export function Founder({ lang }: { lang: HomeLang }) {
   const c = home[lang].founder;
@@ -37,6 +38,7 @@ export function Founder({ lang }: { lang: HomeLang }) {
           <blockquote className="border-s-4 border-lime ps-4 text-xl font-medium text-heading">
             <p>{c.quote}</p>
           </blockquote>
+          <p>{c.bio}</p>
         </div>
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
@@ -99,7 +101,6 @@ export function Founder({ lang }: { lang: HomeLang }) {
               </ul>
             </div>
           </div>
-          <p>{c.bio}</p>
         </div>
       </div>
       <Sermons lang={lang} />
