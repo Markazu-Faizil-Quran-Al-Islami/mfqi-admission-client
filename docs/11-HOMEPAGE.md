@@ -51,8 +51,8 @@ Counts are from the rendered old page and are the same in the three languages. A
 
 | # | Section (old id) | What it holds | `i18n.json` keys |
 |---|---|---|---|
-| 0 | Top bar | 2 phone links, the email link, the address, 3 language links, the theme switch, 2 social links (Facebook, YouTube) | `topbarAddr` |
-| 1 | Header | Logo, the name in two lines, 8 menu links, the "ভর্তি আবেদন" button (§5) | `brandMain`, `brandSub`, `nav` |
+| 0 | Top bar | **Removed on every page and width (owner, 2026-12-12).** Its 2 phone links and the address are in the contact section (the address in its full form) and the footer; the email in the footer and the contact section; its 2 social links (Facebook, YouTube) among the footer's 4; the 3 language links are the language button of row 1; the theme switch is in the header. The top bar's own short address line (`topbarAddr`) is kept in `content/` but no longer shown | `topbarAddr` |
+| 1 | Header | Logo, the name in two lines, 8 menu links, the "ভর্তি আবেদন" button (§5), the theme switch and the language button (the 3 languages, the current one marked) (owner, 2026-12-12; `DESIGN.md` §7) | `brandMain`, `brandSub`, `nav` |
 | 2 | Hero (`#home`) | H1 (the name), the one-line description, 3 buttons (to `#achievements`, `#media`, `#admission`) plus the "ভর্তি আবেদন" button, 2 figures, the logo | `heroH1`, `heroSub`, `heroBtns`, `floatB1`, `floatB2` |
 | 3 | World stage | Title, sub-line, 7 countries with flag and rank; each links to `#achievements` | `champTitle`, `champSub`, `champFlags` |
 | 4 | Board results (`#board-results`) | Label, title, 3 year tabs; per year 3 figures and a list: 2026 → 7 rows, 2025 → 2 rows, 2024 → 2 rows | `boardEyebrow`, `boardTitle`, `yearTabs`, `board2026Kpis`, `board2026List`, `board2025Kpis`, `board2025List`, `board2024Kpis`, `board2024List` |
@@ -66,9 +66,9 @@ Counts are from the rendered old page and are the same in the three languages. A
 | 12 | Departments (`#departments`) | Label, title, sub-line; 4 departments, each with number, title, text and phone link(s) | `deptEyebrow`, `deptTitle`, `deptSub`, `depts` |
 | 13 | Media (`#media`) | Label, title, sub-line; the playlist label and 13 playlist links; 4 filter tabs; **24 video cards**; 3 social cards | `mediaEyebrow`, `mediaTitle`, `mediaSub`, `plLabel`, `playlists`, `vtabs`, `videos`, `socialCtas` |
 | 14 | Gallery (`#gallery`) | Label, title, sub-line; **10 pictures** with a caption (title and one line) each; the lightbox | `galEyebrow`, `galTitle`, `galSub`, `gallery` |
-| 15 | Admission (`#admission`) | Label, title, text, the "ভর্তি আবেদন" button (§5); the documents title and 3 documents; the directions title and text; the phone box title, 2 rows, 3 phone links and the WhatsApp button; the syllabus title, its show/hide control and **12 classes** | `admEyebrow`, `admTitle`, `admDesc`, `admDocsTitle`, `admDocs`, `admDirTitle`, `admDir`, `phoneBoxTitle`, `phoneLabels`, `waBtn`, `sylTitle`, `sylShow`, `sylHide`, `syllabus` |
+| 15 | Admission (`#admission`) | All inside the dark band, in the old site's arrangement (owner, 2026-12-12): label, title, text, the "ভর্তি আবেদন" button (§5) and the syllabus button; the documents title and 3 documents; the directions title and text; the phone box title, 2 rows, 3 phone links and the WhatsApp button; the syllabus title, its show/hide control and **12 classes** | `admEyebrow`, `admTitle`, `admDesc`, `admDocsTitle`, `admDocs`, `admDirTitle`, `admDir`, `phoneBoxTitle`, `phoneLabels`, `waBtn`, `sylTitle`, `sylShow`, `sylHide`, `syllabus` |
 | 16 | Support and FAQ (`#support-faq`) | Support: label, title, text, the note, the phone button and the WhatsApp button. FAQ: label, title, **6 questions** | `lillahEyebrow`, `lillahTitle`, `lillahDesc`, `lillahNote`, `lillahWa`, `faqEyebrow`, `faqTitle`, `faqs` |
-| 17 | Contact (`#contact`) | Label, title; 3 info items (address, phones, email); the form (name, mobile, message, the button, the "sent" note); the map | `contactEyebrow`, `contactTitle`, `contactLabels`, `contactAddr`, `formPh`, `formSubmit`, `formSent` |
+| 17 | Contact (`#contact`) | Label, title; 3 info items (address, phones, email); the form (name, mobile, message, each with its old label above and a new placeholder (§6), the button, the "sent" note); the map | `contactEyebrow`, `contactTitle`, `contactLabels`, `contactAddr`, `formPh`, `formSubmit`, `formSent` |
 | 18 | Footer | Logo and name, the description; the quick-links title and 5 links; the contact title and 4 lines (address; the email on a line of its own, never broken between label and address; the Hifz numbers; the Kitab number: the old third line split at its " · ", owner, 2026-12-12); 4 social links; the copyright line with the year; the system links (§6); back to top | `footerDesc`, `footerQuickTitle`, `footerQuick`, `footerContactTitle`, `footerContactLines`, `footerSocial`, `footerCopy` |
 
 `title` and `dir` are the two remaining keys. That is all 129.
@@ -82,7 +82,8 @@ Counts are from the rendered old page and are the same in the three languages. A
 - **The news ticker** keeps its five items; it follows `DESIGN.md` §7 (pause button, plain list with reduced motion).
 - **Scroll effects are dropped:** the reveal-on-scroll animation and any counter animation. The sticky header and the current-section highlight in the menu stay.
 - **The current-section highlight is CSS only** (owner, 2026-12-12): `scroll-target-group` on the menu and `:target-current` on its links, as a progressive enhancement with no JavaScript. Browsers without it (at the time of writing, Safari and Firefox) show no highlight; the menu works the same.
-- **The language switch changes its look** (owner, 2026-12-12): it follows the approved sample, "বাংলা · العربية · English" as three pills, without the old site's flag pictures and with "English" for the old "EN".
+- **The language switch changes its look** (owner, 2026-12-12, replacing the three pills of 2026-12-12's first round): it is one button in the header, the current language's own name with a globe and a chevron, that opens a small list of the three languages ("বাংলা", "العربية", "English"; "English" for the old "EN"), without the old site's flag pictures. It is a native `popover`: no JavaScript. On phones it sits in the menu sheet's top row with the theme switch.
+- **Layouts copied from the old site** (owner, 2026-12-12; `docs/handoff/old-site/index.html` and `style.css`, in the new tokens): the board results' three figure cards; the four department cards (lime top line, the old line icon in a dark tile, the faint number); the gallery (two large pictures, then rows of four, the caption over the picture on a dark scrim); the admission section inside the dark band (the documents and directions as panels, the phone card beside them, the syllabus below); the round red play button on every video picture. The top bar is gone (§3 row 0). Every section's label, heading and lead line are centered (`DESIGN.md` §5, Alignment).
 - **Language and theme are not read from `localStorage` or `?lang=` / `?theme=`** for the language; the language is the route. The theme switch is the existing `next-themes` one.
 - **Videos open YouTube in a new tab**, as on the old site (`target="_blank"`, `rel="noopener"`). No embedded player. Thumbnails are the local files in `public/images/home/`; never hot-link `i.ytimg.com`.
 - **The contact form** sends nothing to our server. It opens `https://wa.me/8801777754011?text=…` with the old site's message (see `script.js`, the `contactForm` handler: "আসসালামু আলাইকুম।", নাম, মোবাইল, then the message), then shows `formSent`. It is not an admission form: no Turnstile, no database.
@@ -105,11 +106,12 @@ These few are needed by the new parts. They are proposals; the madrasa approves 
 | Close the menu / lightbox | বন্ধ করুন | Close | إغلاق |
 | Lightbox previous / next | আগের ছবি / পরের ছবি | Previous photo / Next photo | الصورة السابقة / الصورة التالية |
 | Theme switch | ডার্ক মোড চালু করুন / লাইট মোড চালু করুন | Turn on dark mode / Turn on light mode | تفعيل الوضع الداكن / تفعيل الوضع الفاتح |
-| Language switch (group label) | ভাষা | Language | اللغة |
+| Language button and its list (label for screen readers) | ভাষা | Language | اللغة |
 | News strip pause / play | থামান / চালু করুন | Pause / Play | إيقاف / تشغيل |
 | Skip link | মূল অংশে যান | Skip to main content | انتقل إلى المحتوى |
 | Back to top (the old site has it in Bengali only) | উপরে যান | Back to top | العودة إلى الأعلى |
 | Footer system links | আবেদনের অবস্থা · অঙ্গীকারনামা · শর্তাবলী · গোপনীয়তা নীতি · অ্যাডমিন লগইন | Application status · Pledges · Terms · Privacy policy · Admin login | حالة الطلب · التعهدات · الشروط · سياسة الخصوصية · دخول الإدارة |
+| Contact form placeholders (owner, 2026-12-12; the labels above the fields stay) | আপনার পুরো নাম লিখুন · ০১XXXXXXXXX · আপনার বার্তা এখানে লিখুন | Enter your full name · 01XXXXXXXXX · Write your message here | اكتب اسمك الكامل · 01XXXXXXXXX (shown left to right) · اكتب رسالتك هنا |
 | The 404 page (Bengali only, like every page but the home pages; `content/ui.json` → `not_found`) | এই পৃষ্ঠাটি পাওয়া যায়নি। · the link to the home page uses the menu's own word, হোম | — | — |
 
 The footer system links go to `/status`, `/pledges`, `/terms`, `/privacy` and `/admin/login`. Those pages are Bengali.

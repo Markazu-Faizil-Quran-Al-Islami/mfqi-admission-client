@@ -116,7 +116,7 @@ function hovers(p: Palette, mode: Mode): Palette {
 describe("design tokens: globals.css matches DESIGN.md", () => {
   it("reads every token of DESIGN.md §3 and the eight chart series of §10", () => {
     // §3: 15 brand and surface tokens, 8 text and line tokens, 8 state tokens; §10: 8 series.
-    expect(Object.keys(fromDesign.light)).toHaveLength(39);
+    expect(Object.keys(fromDesign.light)).toHaveLength(40);
     expect(Object.values(fromDesign.light).every(Boolean)).toBe(true);
     expect(Object.values(fromDesign.dark).every(Boolean)).toBe(true);
   });
@@ -210,6 +210,7 @@ describe("contrast (WCAG 2.1 AA) in both modes", () => {
     ["--text-inverse-muted", "--bg-topbar", TEXT],
     ["--color-lime", "--bg-dark", TEXT], // section label and hero figures on the band
     ["--color-cyan", "--bg-dark", UI], // the thin arc
+    ["--text-inverse", "--color-video", UI], // the play button's triangle
     ["--color-selected", "--bg-surface", UI], // checked box and radio against the card
     ["--field-border", "--bg-surface", UI], // field boundary
     ["--focus", "--bg-page", UI],

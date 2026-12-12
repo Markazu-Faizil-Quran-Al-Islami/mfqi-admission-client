@@ -5,7 +5,7 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { home, homeData, type HomeLang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-import { external, FilterPills, Flag, formatNumber, RankChip, container, sectionY, SectionHeader } from "./parts";
+import { external, FilterPills, Flag, formatNumber, PlayBadge, RankChip, container, sectionY, SectionHeader } from "./parts";
 
 type Winner = (typeof homeData.winners)[number];
 
@@ -87,11 +87,12 @@ function AchievementCard({
             <span className="text-md font-semibold text-heading">{t.crest_label}</span>
           </div>
         )}
+        {picture && "youtube" in w && w.youtube && <PlayBadge />}
         <span className="absolute start-3 top-3">
           <RankChip rank={t.rank_text} first={w.rank === 1} onPicture />
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-6">
+      <div className="flex flex-1 flex-col gap-2 p-6 max-md:items-center max-md:text-center">
         <p className="flex items-center gap-2 font-semibold text-muted">
           <Flag code={homeData.achievements.flags[w.country]} />
           {c.achievements.countries[w.country]}
@@ -106,7 +107,7 @@ function AchievementCard({
           {...external}
           aria-describedby={nameId}
           // The link also covers the picture: its ::after spans the card's top 16:9.
-          className="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-bold text-primary underline-offset-4 after:absolute after:inset-x-0 after:top-0 after:aspect-video hover:underline"
+          className="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-bold max-md:self-center text-primary underline-offset-4 after:absolute after:inset-x-0 after:top-0 after:aspect-video hover:underline"
         >
           {"youtube" in w && w.youtube ? (
             <PlayIcon aria-hidden className="size-4.5" />

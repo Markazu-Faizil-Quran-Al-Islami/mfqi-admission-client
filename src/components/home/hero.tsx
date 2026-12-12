@@ -28,13 +28,14 @@ export function Hero({ lang }: { lang: HomeLang }) {
           "flex flex-wrap items-center gap-x-14 gap-y-10 pt-16 pb-44 md:pt-21",
         )}
       >
-        <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
+        {/* Phones: centered (owner, 2026-12-12); from 761px with its column. */}
+        <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6 max-md:items-center max-md:text-center">
           <h1 id="home-title" translate="no" className={cn("text-9xl text-inverse", face.name)}>
             {c.hero.title.first}
             <span className={cn("block", lang !== "ar" && "font-normal")}>{c.hero.title.second}</span>
           </h1>
           <p className="max-w-[34em] text-3xl text-inverse-muted">{c.hero.text}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-3 max-md:justify-center">
             <a
               href="/apply"
               hrefLang="bn"
@@ -48,7 +49,7 @@ export function Hero({ lang }: { lang: HomeLang }) {
             >
               {c.hero.buttons[0]}
             </a>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3 max-md:justify-center">
               <a href={media} className={buttonVariants({ variant: "text-on-dark", size: "lg" })}>
                 <PlayIcon aria-hidden />
                 {c.hero.buttons[1]}

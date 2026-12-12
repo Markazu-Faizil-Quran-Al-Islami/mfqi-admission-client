@@ -12,6 +12,7 @@ import { fieldControl } from "@/components/ui/field-control";
  */
 export function ContactForm({
   labels,
+  placeholders,
   submit,
   sent,
   whatsapp,
@@ -19,6 +20,8 @@ export function ContactForm({
   buttonClass,
 }: {
   labels: string[];
+  /** Shown in the empty fields; the labels above stay (owner, 2026-12-12) */
+  placeholders: string[];
   submit: string;
   sent: string;
   whatsapp: { to: string; greeting: string; name: string; phone: string };
@@ -70,7 +73,16 @@ export function ContactForm({
             {labels[0]}
             {mark}
           </label>
-          <input id="contact-name" name="name" type="text" autoComplete="name" required maxLength={80} className={`${fieldControl} h-12`} />
+          <input
+            id="contact-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            maxLength={80}
+            placeholder={placeholders[0]}
+            className={`${fieldControl} h-12`}
+          />
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="contact-phone" className={label}>
@@ -87,6 +99,7 @@ export function ContactForm({
             maxLength={20}
             // Digits (Latin or Bengali), +, - and spaces; otherwise the browser's own message.
             pattern="[0-9০-৯+\-\s]{6,20}"
+            placeholder={placeholders[1]}
             dir="ltr"
             className={`${fieldControl} h-12 rtl:text-right`}
           />
@@ -97,7 +110,13 @@ export function ContactForm({
           {labels[2]}
           {mark}
         </label>
-        <textarea id="contact-message" name="text" rows={4} required maxLength={1000} className={`${fieldControl} min-h-28 py-3`} />
+        <textarea
+          id="contact-message"
+          name="text"
+          rows={4}
+          required
+          maxLength={1000}
+          placeholder={placeholders[2]} className={`${fieldControl} min-h-28 py-3`} />
       </div>
       <button type="submit" className={buttonClass}>
         {icon}

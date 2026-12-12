@@ -554,7 +554,13 @@ export const homeLanguageSchema = z.strictObject({
     address: text,
     phones: z.array(shownPhone).length(3),
     /** Name, mobile, message: the old placeholders, shown as labels (owner, 2026-12-12) */
-    form: z.strictObject({ fields: z.array(text).length(3), submit: text, sent: text }),
+    form: z.strictObject({
+      fields: z.array(text).length(3),
+      /** New words (docs/11-HOMEPAGE.md §6; owner, 2026-12-12): name, mobile, message */
+      placeholders: z.array(text).length(3),
+      submit: text,
+      sent: text,
+    }),
     /** The map's title: Bengali on all three pages, as on the old site */
     map_title: text,
   }),

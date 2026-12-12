@@ -36,6 +36,7 @@
   --color-lime: #b7d748;
   --on-lime: #1f3a06;
   --color-cyan: #20b5dd;
+  --color-video: #e62117; /* the play button on video pictures (owner, 2026-12-12): white on it 4.5:1 */
 
   /* Text and lines */
   --text-heading: #0b2a33;
@@ -106,6 +107,7 @@
   --on-action: #1f3a06;
   --color-selected: #20b5dd;
   --on-selected: #052029;
+  --color-video: #ff4e45; /* white on it 3.3:1 */
 
   --text-heading: #e8f3f6;
   --text-body: #e8f3f6;
@@ -166,6 +168,7 @@
   --color-lime-hover: var(--lime-hover);
   --color-on-lime: var(--on-lime);
   --color-cyan: var(--color-cyan);
+  --color-video: var(--color-video);
 
   --color-heading: var(--text-heading);
   --color-body: var(--text-body);
@@ -283,6 +286,7 @@
   --breakpoint-md: 47.5625rem;
   --breakpoint-lg: 68.8125rem;
   --breakpoint-xl: 77.5625rem;
+  --breakpoint-2xl: 87.5rem; /* 1400px: the header's eight links fit beside its controls */
 
   /* §5 widths (padding included) */
   --container-reading: 47.5rem; /* 760px: form and reading column */
@@ -747,6 +751,41 @@
       translate 200ms ease-out,
       overlay 200ms ease-out allow-discrete,
       display 200ms ease-out allow-discrete;
+  }
+  /* The language list (DESIGN.md §7; owner, 2026-12-12), a native popover in the top layer.
+   * In the header it opens under the language button, the row's last item: the header is sticky
+   * at the top and its row is --container-admin wide with 32px sides, so the list's place is
+   * known without anchoring. In the menu sheet it opens under the sheet's top row, at its start. */
+  /* The gallery caption's scrim (owner, 2026-12-12): the one gradient DESIGN.md allows, from
+   * clear to the dark band, so the lime title and the white line read on any picture. */
+  .gallery-caption {
+    /* Dark enough (88%) where the text begins, 2.25rem down: the caption's top padding. */
+  background-image: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--bg-dark) 88%, transparent) 2.25rem,
+    color-mix(in srgb, var(--bg-dark) 94%, transparent)
+  );
+  }
+  .lang-menu {
+    position: fixed;
+    inset: auto;
+    top: 5.25rem;
+    inset-inline-end: max(2rem, calc((100% - var(--container-admin)) / 2 + 2rem));
+    margin: 0;
+    min-width: 11rem;
+    padding: 0.5rem;
+    border: 0;
+    border-radius: var(--radius-card);
+    background-color: var(--bg-surface);
+    color: var(--text-body);
+    box-shadow:
+      var(--shadow-raised),
+      inset 0 0 0 1px var(--border);
+  }
+  .lang-menu-sheet {
+    top: 4.25rem;
+    inset-inline-end: auto;
+    inset-inline-start: calc(100% - min(22rem, 100% - 3rem) + 1rem);
   }
   .menu-sheet:not([open]) {
     translate: 100%;

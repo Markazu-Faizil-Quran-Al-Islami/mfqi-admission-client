@@ -38,7 +38,12 @@ export function Media({ lang }: { lang: HomeLang }) {
             ))}
           </ul>
         </nav>
-        <FilterPills name="media-category" legend={c.title} options={c.tabs.map((label) => ({ label }))} />
+        <FilterPills
+          name="media-category"
+          legend={c.title}
+          options={c.tabs.map((label) => ({ label }))}
+          twoRowsOnPhones
+        />
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-6">
           {c.videos.map((video, i) => {
             const v = d.videos[i] as (typeof d.videos)[number] & { flag?: string };
