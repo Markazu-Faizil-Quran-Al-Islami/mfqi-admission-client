@@ -15,7 +15,8 @@
   },
   "nav": ["#home", "#about", "#departments", "#achievements", "#media", "#gallery", "#admission", "#contact"],
   "hero": {
-    "buttons": ["#achievements", "#media", "#admission"]
+    "buttons": ["#achievements", "#media", "#admission"],
+    "figure_icons": ["trophy", "graduation-cap"]
   },
   "world": {
     "href": "#achievements",

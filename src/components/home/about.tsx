@@ -3,7 +3,7 @@ import Image from "next/image";
 import { home, homeData, type HomeLang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-import { container, Icon, Rich, SectionHeader, sectionY } from "./parts";
+import { arabicFace, container, Icon, Rich, SectionHeader, sectionY } from "./parts";
 
 /** A feature card (DESIGN.md §7): a 24px line icon, the title 19px/700, the text muted. */
 function Feature({
@@ -92,10 +92,15 @@ export function About({ lang }: { lang: HomeLang }) {
           <Icon name={d.leaders_icon} />
           {c.leaders.title}
         </h3>
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-4">
+        {/* Cards above 760px; on phones a plain list, a line between names (owner, 2026-12-12). */}
+        <ul className="grid gap-4 max-md:gap-0 md:grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))]">
           {c.leaders.people.map((p) => (
-            <li key={p.name} className="flex">
-              <Feature title={p.name} text={p.role} className="flex-1 bg-surface" />
+            <li
+              key={p.name}
+              className="flex flex-col gap-1 border-b py-3 last:border-b-0 md:gap-2 md:rounded-lg md:border-b-0 md:bg-surface md:p-6 md:ring-1 md:ring-line"
+            >
+              <p className="text-2xl font-bold text-heading">{p.name}</p>
+              <p className="text-muted">{p.role}</p>
             </li>
           ))}
         </ul>
@@ -104,19 +109,39 @@ export function About({ lang }: { lang: HomeLang }) {
   );
 }
 
-/** Educational philosophy (docs/11-HOMEPAGE.md §3 row 7): a --bg-surface band, five principles. */
+/**
+ * Educational philosophy (docs/11-HOMEPAGE.md §3 row 7): a --bg-surface band, five principles as
+ * flip cards (DESIGN.md §7; owner, 2026-12-12). Where the device hovers, above 760px and without
+ * reduced motion, the front shows only the number and the card turns over on hover and on
+ * keyboard focus to show the title and the text; everywhere else each card shows all three.
+ * CSS only (globals.css, .flip); both faces are always in the page for screen readers.
+ */
 export function Philosophy({ lang }: { lang: HomeLang }) {
   const c = home[lang].philosophy;
+  const face = arabicFace(lang);
   return (
     <section aria-labelledby="philosophy-title" className="render-later border-y bg-surface">
       <div className={cn(container, sectionY, "flex flex-col gap-10")}>
         <SectionHeader id="philosophy-title" label={c.label} title={c.title} text={c.text} />
-        <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-4">
-          {c.principles.map((p) => (
-            <li key={p.number} className="flex flex-col gap-2 rounded-lg bg-page p-6 ring-1 ring-line">
-              <span className="text-3xl font-bold text-primary">{p.number}</span>
-              <h3 className="text-2xl">{p.title}</h3>
-              <p className="text-muted">{p.text}</p>
+        {/* Five in a row from 1101px; 3 + 2 from 761px; one column on phones. */}
+        <ul className="grid gap-4 md:grid-cols-6 lg:grid-cols-5">
+          {c.principles.map((p, i) => (
+            <li
+              key={p.number}
+              // Focusable so that the keyboard turns the card as the pointer does.
+              tabIndex={0}
+              aria-labelledby={`principle-${i}`}
+              className={cn("flip rounded-lg md:col-span-2 lg:col-span-1", i > 2 && "md:col-span-3")}
+            >
+              <div className="flip-inner">
+                <div className="flip-front">
+                  <span className={cn("flip-number", face.numeral)}>{p.number}</span>
+                </div>
+                <div className="flip-back">
+                  <h3 id={`principle-${i}`}>{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
+              </div>
             </li>
           ))}
         </ul>

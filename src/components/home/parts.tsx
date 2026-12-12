@@ -7,6 +7,7 @@ import {
   ShieldIcon,
   StarIcon,
   TargetIcon,
+  TrophyIcon,
   UsersIcon,
   type LucideProps,
 } from "lucide-react";
@@ -46,6 +47,7 @@ const ICONS: Record<HomeIcon, React.ComponentType<LucideProps>> = {
   building: Building2Icon,
   mic: MicIcon,
   landmark: LandmarkIcon,
+  trophy: TrophyIcon,
 };
 
 /** A line icon where the old site had a symbol (docs/11-HOMEPAGE.md §4): never in a tile. */

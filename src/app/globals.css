@@ -276,11 +276,13 @@
   /* §4: never letter-spacing on Bengali or Arabic */
   --tracking-*: initial;
 
-  /* §5 breakpoints, mobile first: md = above phone (> 760px), lg = above tablet (> 1100px).
-   * The public menu and the admin sidebar both collapse at 1100px. */
+  /* §5 breakpoints, mobile first: md = above phone (> 760px), lg = above tablet (> 1100px),
+   * xl = above 1240px. The admin sidebar collapses at 1100px; the home page's menu at 1240px
+   * (owner, 2026-12-12). */
   --breakpoint-*: initial;
   --breakpoint-md: 47.5625rem;
   --breakpoint-lg: 68.8125rem;
+  --breakpoint-xl: 77.5625rem;
 
   /* §5 widths (padding included) */
   --container-reading: 47.5rem; /* 760px: form and reading column */
@@ -328,6 +330,11 @@
   [role="button"] {
     -webkit-tap-highlight-color: transparent;
   }
+  /* §7: every enabled button shows the pointer, as links do (owner, 2026-12-12). */
+  button:not(:disabled, [aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
 
   /* An anchored section does not land against the top edge. */
   [id] {
@@ -335,27 +342,10 @@
   }
 
   /* The sticky header of the home page never covers what is scrolled to or focused (a link
-   * reached with Shift+Tab, a section reached from the menu): the space it takes at each width.
-   * Phones: the name above the menu button and the apply button (8.5rem). Tablets: one row
-   * (5rem). From 1101px the eight links join the row and wrap under the name until about
-   * 1240px (DESIGN.md §7); from there one row again. */
+   * reached with Shift+Tab, a section reached from the menu). Its part that stays on screen is
+   * one row at every width: about 81px above phones; on phones the button row, about 73px. */
   html {
-    scroll-padding-top: 8.5rem;
-  }
-  @media (width >= 47.5625rem) {
-    html {
-      scroll-padding-top: 5rem;
-    }
-  }
-  @media (width >= 68.8125rem) {
-    html {
-      scroll-padding-top: 8.5rem;
-    }
-  }
-  @media (width >= 77.5rem) {
-    html {
-      scroll-padding-top: 5rem;
-    }
+    scroll-padding-top: 5rem;
   }
 
   /* No single word alone on the last line of a paragraph (common with Bengali). */
@@ -494,6 +484,111 @@
     scroll-target-group: auto;
   }
 
+  /* The two cards on the hero logo (DESIGN.md §7, §9; owner, 2026-12-12): each fades and rises
+   * in once, the second 150ms after the first, then floats about 5px up and down over 6s, the
+   * two out of step. The entrance moves `translate` and the float `transform`, so they never
+   * fight. On phones only the entrance; with reduced motion neither. */
+  .hero-card {
+    animation:
+      hero-card-in 500ms ease-out both,
+      hero-card-float 6s ease-in-out infinite;
+  }
+  .hero-card + .hero-card {
+    animation-delay: 150ms, -3s;
+  }
+  @media (width < 47.5625rem) {
+    .hero-card {
+      animation: hero-card-in 500ms ease-out both;
+    }
+    .hero-card + .hero-card {
+      animation-delay: 150ms;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-card,
+    .hero-card + .hero-card {
+      animation: none;
+    }
+  }
+
+  /* The five principles (DESIGN.md §7, §9; owner, 2026-12-12). By default, a feature card with
+   * the number, the title and the text together: on phones, on touch screens and with reduced
+   * motion. Where the device hovers, above 760px and without reduced motion, a flip card: the
+   * front has only the number, very large; the back, on the dark band colour, the title and
+   * the text in white; hover or keyboard focus turns it over (rotateY, 500ms). Both faces stay
+   * in the page, so screen readers read all of it. The cards of a row are one height. */
+  .flip-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: var(--radius-card);
+    background-color: var(--bg-surface);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .flip-back {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .flip-number {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-primary);
+  }
+  .flip-back h3 {
+    font-size: var(--text-2xl);
+  }
+  .flip-back p {
+    color: var(--text-muted);
+  }
+  @media (hover: hover) and (width >= 47.5625rem) and (prefers-reduced-motion: no-preference) {
+    .flip {
+      perspective: 75rem;
+    }
+    .flip-inner {
+      display: grid;
+      padding: 0;
+      background: none;
+      box-shadow: none;
+      transform-style: preserve-3d;
+      transition: transform 500ms ease-in-out;
+    }
+    .flip-front,
+    .flip-back {
+      grid-area: 1 / 1;
+      min-height: 13.5rem;
+      padding: 1.5rem;
+      border-radius: var(--radius-card);
+      backface-visibility: hidden;
+    }
+    .flip-front {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-surface);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .flip-number {
+      font-size: 4.5rem;
+      line-height: 1;
+    }
+    .flip-back {
+      justify-content: center;
+      background-color: var(--bg-dark);
+      transform: rotateY(180deg);
+    }
+    .flip-back h3,
+    .flip-back p {
+      color: var(--text-inverse);
+    }
+    .flip:is(:hover, :focus-visible) .flip-inner {
+      transform: rotateY(180deg);
+    }
+  }
+
   /* A home section below the first screen is laid out only when it comes near the screen
    * (docs/00-PERFORMANCE.md): laying out the long Bengali page at once was most of the
    * blocking time on /. The browser keeps the real height once it has seen the section; until
@@ -606,5 +701,18 @@
 @keyframes news-scroll-rtl {
   to {
     translate: 50% 0;
+  }
+}
+
+@keyframes hero-card-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@keyframes hero-card-float {
+  50% {
+    transform: translateY(-5px);
   }
 }

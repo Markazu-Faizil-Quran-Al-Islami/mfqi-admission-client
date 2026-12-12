@@ -71,11 +71,11 @@ describe.each([
     expect(data.founder.sermons.videos).toHaveLength(4);
   });
 
-  it("18 footer: 5 quick links, 3 contact lines, 4 social links, 5 system links", () => {
+  it("18 footer: 5 quick links, 4 contact lines, 4 social links, 5 system links", () => {
     expect(c.footer.description).toHaveLength(2);
     expect(c.footer.quick.links).toHaveLength(5);
     expect(data.footer.quick).toHaveLength(5);
-    expect(c.footer.contact.lines).toHaveLength(3);
+    expect(c.footer.contact.lines).toHaveLength(4);
     expect(c.footer.social).toHaveLength(4);
     expect(data.footer.social).toHaveLength(4);
     expect(c.ui.system_links).toHaveLength(5);

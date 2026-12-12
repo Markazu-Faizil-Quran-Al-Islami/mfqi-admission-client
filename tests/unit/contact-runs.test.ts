@@ -17,11 +17,12 @@ describe("contactRuns (the footer's contact lines)", () => {
   it("makes the three phone numbers and the email links in every language", () => {
     for (const lang of ["bn", "en", "ar"] as const) {
       const all = home[lang].footer.contact.lines.flatMap(links);
+      // Address, email, Hifz, Kitab (owner, 2026-12-12)
       expect(all, lang).toEqual([
+        "mailto:mfqi.dhaka@gmail.com",
         "tel:+8801720107288",
         "tel:+8801777754011",
         "tel:+8801612222026",
-        "mailto:mfqi.dhaka@gmail.com",
       ]);
     }
   });

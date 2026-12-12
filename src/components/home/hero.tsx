@@ -8,12 +8,13 @@ import { buttonVariants } from "@/components/ui/button-variants";
 import { home, homeData, type HomeLang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-import { arabicFace, container, RankChip } from "./parts";
+import { arabicFace, container, Icon, RankChip } from "./parts";
 
 /**
  * The hero (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 2): the name as the H1, the one-line
- * description, "ভর্তি আবেদন" first, the old site's three buttons, then the two figures that were
- * floating badges (§4); the logo in the rings. Only this logo is preloaded (CLAUDE.md §0).
+ * description, "ভর্তি আবেদন" first, the old site's three buttons; the logo in the rings with the
+ * old site's two small cards on it (§4; owner, 2026-12-12), which come in once and float
+ * (globals.css, .hero-card). Only this logo is preloaded (CLAUDE.md §0).
  */
 export function Hero({ lang }: { lang: HomeLang }) {
   const c = home[lang];
@@ -57,16 +58,8 @@ export function Hero({ lang }: { lang: HomeLang }) {
               </a>
             </div>
           </div>
-          <ul className="mt-4 flex flex-wrap gap-x-14 gap-y-5 border-t border-line-on-dark pt-6">
-            {c.hero.figures.map((f) => (
-              <li key={f.figure} className="flex flex-col gap-0.5">
-                <span className={cn("text-6xl text-lime", face.numeral)}>{f.figure}</span>
-                <span className="text-inverse-muted">{f.line}</span>
-              </li>
-            ))}
-          </ul>
         </div>
-        <div className="mx-auto w-full max-w-[430px] min-w-0 flex-[0_1_430px]">
+        <div className="relative mx-auto w-full max-w-[430px] min-w-0 flex-[0_1_430px]">
           <div className="relative flex aspect-square items-center justify-center">
             <Rings variant="hero" />
             <Logo
@@ -77,6 +70,28 @@ export function Hero({ lang }: { lang: HomeLang }) {
               className="relative w-[62%]"
             />
           </div>
+          {/* The two cards: on the rings above 760px (the first at the upper start, the second
+              at the lower end, clear of the logo's calligraphy; mirrored on /ar), side by side
+              below the logo on phones. */}
+          <ul className="mt-2 grid grid-cols-2 gap-3 md:contents">
+            {c.hero.figures.map((f, i) => (
+              <li
+                key={f.figure}
+                className={cn(
+                  "hero-card flex items-center gap-3 rounded-lg bg-surface px-4 py-3 shadow-lg md:absolute md:max-w-[62%]",
+                  i === 0 ? "md:-start-[6%] md:top-[2%]" : "md:-end-[6%] md:bottom-[4%]",
+                )}
+              >
+                <Icon name={homeData.hero.figure_icons[i]} className="size-6" />
+                <span className="flex min-w-0 flex-col">
+                  <span className={cn("text-xl leading-snug font-bold text-heading", face.numeral)}>
+                    {f.figure}
+                  </span>
+                  <span className="text-sm leading-snug text-muted">{f.line}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </Band>

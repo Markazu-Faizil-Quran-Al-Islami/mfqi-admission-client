@@ -107,7 +107,12 @@ const MAP: Record<string, (c: HomeContent) => Mapped> = {
   footerQuickTitle: (c) => c.footer.quick.title,
   footerQuick: (c) => c.footer.quick.links,
   footerContactTitle: (c) => c.footer.contact.title,
-  footerContactLines: (c) => c.footer.contact.lines,
+  // Four lines now (owner, 2026-12-12): the old third line "Kitab · Email" is split at its " · "
+  // and the email moved up; joined back, they must be the old three lines exactly.
+  footerContactLines: (c) => {
+    const [address, email, hifz, kitab] = c.footer.contact.lines;
+    return [address, hifz, `${kitab} · ${email}`];
+  },
   footerSocial: (c) => c.footer.social,
   footerCopy: (c) => c.footer.copyright,
 };

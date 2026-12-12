@@ -432,7 +432,9 @@ export const homeLanguageSchema = z.strictObject({
   footer: z.strictObject({
     description: z.array(text).length(2),
     quick: z.strictObject({ title: text, links: z.array(text).length(5) }),
-    contact: z.strictObject({ title: text, lines: z.array(text).length(3) }),
+    /** Address, email, the Hifz numbers, the Kitab number: the old site's three lines with the
+     * third split at its " · " (owner, 2026-12-12) */
+    contact: z.strictObject({ title: text, lines: z.array(text).length(4) }),
     social: z.array(text).length(4),
     copyright: text,
   }),
@@ -479,6 +481,7 @@ export const HOME_ICONS = [
   "building",
   "mic",
   "landmark",
+  "trophy",
 ] as const;
 const icon = z.enum(HOME_ICONS);
 const youtubeId = z.string().regex(/^[\w-]{11}$/);
@@ -494,7 +497,11 @@ export const homeDataSchema = z.strictObject({
   }),
   topbar: z.strictObject({ ...comment, social: z.array(socialKey).length(2) }),
   nav: z.array(anchor).length(8),
-  hero: z.strictObject({ buttons: z.array(anchor).length(3) }),
+  hero: z.strictObject({
+    buttons: z.array(anchor).length(3),
+    /** The icons of the two cards on the logo: trophy, graduation cap (owner, 2026-12-12) */
+    figure_icons: z.array(icon).length(2),
+  }),
   world: z.strictObject({
     href: anchor,
     flags: z.array(z.string().regex(/^[a-z]{2}$/)).length(7),

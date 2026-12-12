@@ -42,7 +42,9 @@ export function TopBar({ lang }: { lang: HomeLang }) {
             and the pills' side padding shrink there; every target stays 44px or more. */}
         <div className="flex items-center md:gap-1">
           <nav aria-label={c.ui.language}>
-            <ul className="flex items-center md:gap-1 rounded-full p-0.5 shadow-[inset_0_0_0_1px_var(--switch-on-dark)]">
+            {/* Pills 30px tall in a 36px outline, clear of the bar's edges; each link's tap
+                area is 44px through an invisible ::before (DESIGN.md §7, owner 2026-12-12). */}
+            <ul className="flex items-center rounded-full p-[3px] shadow-[inset_0_0_0_1px_var(--switch-on-dark)] md:gap-1">
               {homeData.languages.items.map((item) => (
                 <li key={item.lang}>
                   <a
@@ -51,7 +53,7 @@ export function TopBar({ lang }: { lang: HomeLang }) {
                     hrefLang={item.lang}
                     aria-current={item.lang === lang ? "page" : undefined}
                     className={cn(
-                      "flex min-h-11 items-center rounded-full px-2.5 transition-colors md:px-3.5 hover:text-inverse",
+                      "relative flex h-7.5 items-center rounded-full px-2.5 transition-colors before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-[''] max-[22.5rem]:px-2 md:px-3.5 hover:text-inverse",
                       item.lang !== "ar" && "font-sans",
                       "aria-[current=page]:bg-lime aria-[current=page]:font-semibold aria-[current=page]:text-on-lime",
                     )}
@@ -92,7 +94,7 @@ function SectionLinks({ lang, variant }: { lang: HomeLang; variant: "bar" | "she
     <ul
       className={cn(
         "section-nav",
-        variant === "bar" ? "flex items-center gap-0.5 max-lg:hidden" : "flex flex-col gap-1",
+        variant === "bar" ? "flex items-center gap-0.5 max-xl:hidden" : "flex flex-col gap-1",
       )}
     >
       {home[lang].nav.map((label, i) => (
@@ -116,13 +118,15 @@ function SectionLinks({ lang, variant }: { lang: HomeLang; variant: "bar" | "she
 
 /**
  * The header (DESIGN.md §7): sticky; the logo and the name in two lines, the eight links, and
- * the "ভর্তি আবেদন" button to /apply (docs/11-HOMEPAGE.md §5). At ≤ 1100px the links move into
- * the menu sheet and the button stays.
+ * the "ভর্তি আবেদন" button to /apply (docs/11-HOMEPAGE.md §5). At ≤ 1240px the links move into
+ * the menu sheet and the button stays (owner, 2026-12-12). On phones only the row with the menu
+ * button and the apply button stays on screen: the header sticks 68px above the top, the height
+ * of its first row and the padding above it.
  */
 export function SiteHeader({ lang }: { lang: HomeLang }) {
   const c = home[lang];
   return (
-    <header className="sticky top-0 z-30 border-b bg-header">
+    <header className="sticky -top-17 z-30 border-b bg-header md:top-0">
       {/* The current-section highlight (globals.css, .section-nav). Written here, not in
        * globals.css, because the CSS parser of this build does not know :target-current yet and
        * warns; React moves this into <head>. */}
@@ -132,10 +136,10 @@ export function SiteHeader({ lang }: { lang: HomeLang }) {
       <div
         className={cn(
           container,
-          "flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3",
+          "flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3",
         )}
       >
-        <a href="#home" className="flex min-w-0 items-center gap-3.5 text-heading">
+        <a href="#home" className="flex h-14 min-w-0 items-center gap-3.5 text-heading">
           <Logo alt="" sizes="56px" className="size-12 md:size-14" />
           {/* The madrasa's name is never machine-translated (translate="no"). */}
           <span translate="no" className="flex flex-col leading-tight">
@@ -143,7 +147,7 @@ export function SiteHeader({ lang }: { lang: HomeLang }) {
             <span className="text-md text-muted">{c.brand.sub}</span>
           </span>
         </a>
-        <nav aria-label={c.ui.menu} className="flex items-center gap-3 lg:gap-0.5">
+        <nav aria-label={c.ui.menu} className="flex items-center gap-3 xl:gap-0.5">
           <SectionLinks lang={lang} variant="bar" />
           <MenuSheet
             label={c.ui.menu}
@@ -156,7 +160,7 @@ export function SiteHeader({ lang }: { lang: HomeLang }) {
           <a
             href="/apply"
             hrefLang="bn"
-            className={cn(buttonVariants({ variant: "primary", size: "header" }), "lg:ms-3")}
+            className={cn(buttonVariants({ variant: "primary", size: "header" }), "xl:ms-3")}
           >
             {c.ui.apply}
           </a>

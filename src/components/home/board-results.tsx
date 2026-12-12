@@ -72,13 +72,14 @@ export function BoardResults({ lang }: { lang: HomeLang }) {
               <tbody>
                 {year.rows.map((row) => (
                   <tr key={row.head} className="group">
+                    {/* On phones the class sits above its detail (owner, 2026-12-12). */}
                     <th
                       scope="row"
-                      className="w-[34%] border-b px-4 py-3 text-start align-top font-bold group-last:border-b-0 md:px-7 md:py-4"
+                      className="block px-4 pt-3 text-start align-top font-bold md:table-cell md:w-[34%] md:border-b md:px-7 md:py-4 md:group-last:border-b-0"
                     >
                       {row.head}
                     </th>
-                    <td className="border-b px-4 py-3 text-start align-top group-last:border-b-0 md:px-7 md:py-4">
+                    <td className="block border-b px-4 pt-1 pb-3 text-start align-top group-last:border-b-0 md:table-cell md:px-7 md:py-4">
                       {row.detail}
                     </td>
                   </tr>

@@ -9,9 +9,10 @@ import { cn } from "@/lib/utils";
 import { container, external, Icon, Rich, sectionY } from "./parts";
 
 /**
- * The founder (docs/11-HOMEPAGE.md §3 row 8): the photo, the name, four role lines (the fourth
- * with his phone and email), the book card, the biography and quote, three links; then his
- * sermons, four video cards that open YouTube in a new tab (§4) from local pictures.
+ * The founder (docs/11-HOMEPAGE.md §3 row 8; order by the owner, 2026-12-12): the photo with the
+ * quote under it; beside them the label, the name, four role lines (the fourth with his phone
+ * and email), the three links, the book card and the biography. On phones: photo, quote, then
+ * the rest. Then his sermons, four video cards that open YouTube in a new tab (§4).
  */
 export function Founder({ lang }: { lang: HomeLang }) {
   const c = home[lang].founder;
@@ -23,14 +24,20 @@ export function Founder({ lang }: { lang: HomeLang }) {
       className={cn(container, sectionY, "render-later flex flex-col gap-16")}
     >
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <Image
-          src={d.photo.src}
-          alt={c.name}
-          width={d.photo.width}
-          height={d.photo.height}
-          sizes="(max-width: 1100px) 100vw, 470px"
-          className="h-auto w-full rounded-lg"
-        />
+        <div className="flex flex-col gap-6">
+          <Image
+            src={d.photo.src}
+            alt={c.name}
+            width={d.photo.width}
+            height={d.photo.height}
+            sizes="(max-width: 1100px) 100vw, 470px"
+            // In dark mode the white of the photo gets the 1px outline; it is never dimmed.
+            className="h-auto w-full rounded-lg dark:ring-1 dark:ring-line"
+          />
+          <blockquote className="border-s-4 border-lime ps-4 text-xl font-medium text-heading">
+            <p>{c.quote}</p>
+          </blockquote>
+        </div>
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <SectionLabel>{c.label}</SectionLabel>
@@ -49,6 +56,16 @@ export function Founder({ lang }: { lang: HomeLang }) {
                 <Rich runs={c.contact} />
               </span>
             </li>
+          </ul>
+          <ul className="flex flex-wrap gap-3">
+            {d.buttons.map((key, i) => (
+              <li key={key}>
+                <a href={site.social[key]} {...external} className={buttonVariants({ variant: "outline" })}>
+                  {i === 0 && <PlayIcon aria-hidden />}
+                  {c.buttons[i]}
+                </a>
+              </li>
+            ))}
           </ul>
           <div className="flex flex-wrap items-start gap-6 rounded-lg bg-surface p-6 ring-1 ring-line">
             <Image
@@ -83,19 +100,6 @@ export function Founder({ lang }: { lang: HomeLang }) {
             </div>
           </div>
           <p>{c.bio}</p>
-          <blockquote className="border-s-4 border-lime ps-4 text-xl font-medium text-heading">
-            <p>{c.quote}</p>
-          </blockquote>
-          <ul className="flex flex-wrap gap-3">
-            {d.buttons.map((key, i) => (
-              <li key={key}>
-                <a href={site.social[key]} {...external} className={buttonVariants({ variant: "outline" })}>
-                  {i === 0 && <PlayIcon aria-hidden />}
-                  {c.buttons[i]}
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
       <Sermons lang={lang} />

@@ -14,7 +14,7 @@ type Props = {
 };
 
 /**
- * The menu sheet of the home page at ≤ 1100px (DESIGN.md §7): a native modal <dialog>, so the
+ * The menu sheet of the home page at ≤ 1240px (DESIGN.md §7): a native modal <dialog>, so the
  * browser traps focus, makes the page inert, closes on Escape and returns focus to the button.
  * It slides in from the inline end, so on /ar it opens from the left (globals.css, .menu-sheet).
  * It also closes when a link is followed or the backdrop is clicked. While it is open the page
@@ -33,7 +33,7 @@ export function MenuSheet({ label, closeLabel, menuIcon, closeIcon, children }: 
           document.documentElement.toggleAttribute("data-sheet-open", true);
           sheet.current?.showModal();
         }}
-        className="inline-flex size-12 shrink-0 items-center justify-center rounded-md text-heading shadow-[inset_0_0_0_1.5px_var(--border)] transition-colors hover:bg-surface-muted md:size-11.5 lg:hidden [&_svg]:size-5.5"
+        className="inline-flex size-12 shrink-0 items-center justify-center rounded-md text-heading shadow-[inset_0_0_0_1.5px_var(--border)] transition-colors hover:bg-surface-muted md:size-11.5 xl:hidden [&_svg]:size-5.5"
       >
         {menuIcon}
         <span className="sr-only">{label}</span>

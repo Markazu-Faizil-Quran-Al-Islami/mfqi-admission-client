@@ -69,7 +69,10 @@ export function SiteFooter({ lang }: { lang: HomeLang }) {
         <div className="flex flex-col gap-3">
           <h2 className="text-2xl text-inverse">{f.contact.title}</h2>
           {f.contact.lines.map((line) => (
-            <p key={line} className="text-inverse-muted">
+            <p
+              key={line}
+              className={cn("text-inverse-muted", line.includes("@") && "whitespace-nowrap")}
+            >
               {contactRuns(line).map((run, i) =>
                 "href" in run ? (
                   <a
