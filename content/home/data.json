@@ -52,6 +52,514 @@
       "videos": ["TdqQuWzdsJo", "psf3hiUdPK4", "Buu5l1mCUWI", "28_trW_Vonc"]
     }
   },
+  "achievements": {
+    "_note": "winners.json: the international countries and the rank groups in the old order; flags by country. Card i of winners is card i of each language's winners.",
+    "countries": [
+      "saudi",
+      "dubai",
+      "iran",
+      "turkey",
+      "kuwait",
+      "malaysia",
+      "uk",
+      "algeria",
+      "libya",
+      "egypt"
+    ],
+    "ranks": [
+      1,
+      3,
+      0
+    ],
+    "national_ranks": [
+      1,
+      2,
+      3
+    ],
+    "flags": {
+      "saudi": "sa",
+      "dubai": "ae",
+      "iran": "ir",
+      "turkey": "tr",
+      "kuwait": "kw",
+      "malaysia": "my",
+      "uk": "gb",
+      "algeria": "dz",
+      "libya": "ly",
+      "egypt": "eg",
+      "bangladesh": "bd"
+    },
+    "playlist": "https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI"
+  },
+  "winners": [
+    {
+      "country": "malaysia",
+      "rank": 1,
+      "youtube": "fID5jz8klvo",
+      "picture": {
+        "src": "/images/home/yt-fID5jz8klvo.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "kuwait",
+      "rank": 1,
+      "youtube": "BIui81AMG8I",
+      "picture": {
+        "src": "/images/home/yt-BIui81AMG8I.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "turkey",
+      "rank": 1,
+      "youtube": "wQaxUpE_8dk",
+      "picture": {
+        "src": "/images/home/yt-wQaxUpE_8dk.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "saudi",
+      "rank": 1,
+      "youtube": "hRxgcDPtPig",
+      "picture": {
+        "src": "/images/home/yt-hRxgcDPtPig.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "dubai",
+      "rank": 1,
+      "youtube": "NMwLpfLOP3c",
+      "picture": {
+        "src": "/images/home/yt-NMwLpfLOP3c.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "iran",
+      "rank": 1,
+      "youtube": "MSipbwuexuU",
+      "picture": {
+        "src": "/images/home/yt-MSipbwuexuU.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "algeria",
+      "rank": 1,
+      "link": "https://www.facebook.com/photo/?fbid=1232912449021393",
+      "picture": {
+        "src": "/images/home/poster-fazle-algeria.jpg",
+        "width": 1600,
+        "height": 1600
+      },
+      "contain": true
+    },
+    {
+      "country": "malaysia",
+      "rank": 1,
+      "link": "https://www.facebook.com/photo/?fbid=1029191339393506",
+      "picture": {
+        "src": "/images/home/poster-fazle-malaysia.jpg",
+        "width": 1441,
+        "height": 1441
+      },
+      "contain": true
+    },
+    {
+      "country": "saudi",
+      "rank": 3,
+      "youtube": "ielDLvWBkcU",
+      "picture": {
+        "src": "/images/home/yt-ielDLvWBkcU.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "uk",
+      "rank": 3,
+      "youtube": "sN5dtxSjJ3g",
+      "picture": {
+        "src": "/images/home/yt-sN5dtxSjJ3g.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "libya",
+      "rank": 0,
+      "youtube": "Op66x4JJSWM",
+      "picture": {
+        "src": "/images/home/yt-Op66x4JJSWM.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "egypt",
+      "rank": 0,
+      "link": "https://www.facebook.com/AlFayezMedia",
+      "crest": true
+    },
+    {
+      "country": "saudi",
+      "rank": 0,
+      "link": "https://www.facebook.com/photo/?fbid=1419592207020082",
+      "picture": {
+        "src": "/images/home/poster-makkah-46th.jpg",
+        "width": 1254,
+        "height": 1254
+      },
+      "contain": true
+    },
+    {
+      "country": "bangladesh",
+      "rank": 1,
+      "youtube": "DIf1Jl5WZ8c",
+      "picture": {
+        "src": "/images/home/yt-DIf1Jl5WZ8c.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "bangladesh",
+      "rank": 1,
+      "link": "https://www.facebook.com/photo/?fbid=986490333663607",
+      "picture": {
+        "src": "/images/home/poster-asadullah-abir.jpg",
+        "width": 1501,
+        "height": 1501
+      },
+      "contain": true
+    },
+    {
+      "country": "bangladesh",
+      "rank": 1,
+      "link": "https://www.facebook.com/photo/?fbid=1289581510021153",
+      "picture": {
+        "src": "/images/home/poster-ramadan-2026.jpg",
+        "width": 1371,
+        "height": 1600
+      },
+      "contain": true
+    },
+    {
+      "country": "bangladesh",
+      "rank": 1,
+      "link": "https://www.facebook.com/photo/?fbid=1289581510021153",
+      "picture": {
+        "src": "/images/home/poster-ramadan-2026.jpg",
+        "width": 1371,
+        "height": 1600
+      },
+      "contain": true
+    },
+    {
+      "country": "bangladesh",
+      "rank": 2,
+      "youtube": "pavVd20txZo",
+      "picture": {
+        "src": "/images/home/yt-pavVd20txZo.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "bangladesh",
+      "rank": 2,
+      "link": "https://www.facebook.com/photo/?fbid=1289581510021153",
+      "picture": {
+        "src": "/images/home/poster-ramadan-2026.jpg",
+        "width": 1371,
+        "height": 1600
+      },
+      "contain": true
+    },
+    {
+      "country": "bangladesh",
+      "rank": 3,
+      "youtube": "1cGWIsq3Pfg",
+      "picture": {
+        "src": "/images/home/yt-1cGWIsq3Pfg.jpg",
+        "width": 480,
+        "height": 360
+      }
+    },
+    {
+      "country": "bangladesh",
+      "rank": 3,
+      "link": "https://www.facebook.com/photo/?fbid=1289581510021153",
+      "picture": {
+        "src": "/images/home/poster-ramadan-2026.jpg",
+        "width": 1371,
+        "height": 1600
+      },
+      "contain": true
+    }
+  ],
+  "press": {
+    "videos": [
+      "QCo1MWQ1MJ4",
+      "7z9VfqYWhIo"
+    ]
+  },
+  "departments": {
+    "_note": "The old site had one link per department showing both Hifz numbers; each number is now its own link (owner, 2026-12-12).",
+    "phones": [
+      [
+        "01720107288",
+        "01777754011"
+      ],
+      [
+        "01612222026"
+      ],
+      [
+        "01612222026"
+      ],
+      [
+        "01612222026"
+      ]
+    ]
+  },
+  "media": {
+    "playlists": [
+      "https://www.youtube.com/playlist?list=PLnMLRsArwOPRplOxDpUaQudShEsKLhDmI",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists",
+      "https://www.youtube.com/@AlFayezMedia/playlists"
+    ],
+    "categories": [
+      "all",
+      "tilawat",
+      "intl",
+      "event"
+    ],
+    "videos": [
+      {
+        "youtube": "pnHquhM3Dlg",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "07V2PwddiOE",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "HGi2NU33h_4",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "nGCnSqvzWmw",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "COXR-lihPMM",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "meXbtXtchsc",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "Yylgg_nzxHM",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "nX7df0XmKzs",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "fID5jz8klvo",
+        "category": "intl",
+        "flag": "my"
+      },
+      {
+        "youtube": "wQaxUpE_8dk",
+        "category": "intl",
+        "flag": "tr"
+      },
+      {
+        "youtube": "BIui81AMG8I",
+        "category": "intl",
+        "flag": "kw"
+      },
+      {
+        "youtube": "NMwLpfLOP3c",
+        "category": "intl",
+        "flag": "ae"
+      },
+      {
+        "youtube": "sN5dtxSjJ3g",
+        "category": "intl",
+        "flag": "gb"
+      },
+      {
+        "youtube": "c1FRw1NwLY0",
+        "category": "event"
+      },
+      {
+        "youtube": "c1WaC2ap21c",
+        "category": "event"
+      },
+      {
+        "youtube": "PEjr5pSKH5s",
+        "category": "event"
+      },
+      {
+        "youtube": "EarpS6F2zmQ",
+        "category": "intl",
+        "flag": "my"
+      },
+      {
+        "youtube": "MjqxbOivBeA",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "pGB99lmJERs",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "53M6PJwu1es",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "v2szge44SfY",
+        "category": "tilawat"
+      },
+      {
+        "youtube": "I6hbn2VgSnk",
+        "category": "event"
+      },
+      {
+        "youtube": "WnI1NcD8FkA",
+        "category": "event"
+      },
+      {
+        "youtube": "4zsEm2kUPrM",
+        "category": "event"
+      }
+    ],
+    "social": [
+      {
+        "href": "https://www.youtube.com/@AlFayezMedia",
+        "icon": "youtube"
+      },
+      {
+        "href": "https://www.facebook.com/AlFayezMedia",
+        "icon": "facebook"
+      },
+      {
+        "href": "https://www.youtube.com/@papreeholyquran/featured",
+        "icon": "youtube"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "src": "/images/home/gallery/office-umrah.jpg",
+      "width": 1448,
+      "height": 1086,
+      "alt_bn": "মাদরাসার অফিস রুম",
+      "wide": true
+    },
+    {
+      "src": "/images/home/gallery/airport-muaz.jpg",
+      "width": 2048,
+      "height": 1290,
+      "alt_bn": "ছাদখোলা বাসে সংবর্ধনা",
+      "wide": true
+    },
+    {
+      "src": "/images/home/gallery/airport-hira-1.jpg",
+      "width": 1600,
+      "height": 900,
+      "alt_bn": "মালয়েশিয়া বিশ্বজয়ী হিরা"
+    },
+    {
+      "src": "/images/home/gallery/conference-crowd.jpg",
+      "width": 1599,
+      "height": 1066,
+      "alt_bn": "আন্তর্জাতিক ইসলামী মহাসম্মেলন"
+    },
+    {
+      "src": "/images/home/gallery/stage-award-1.jpg",
+      "width": 1600,
+      "height": 901,
+      "alt_bn": "পুরস্কার বিতরণী"
+    },
+    {
+      "src": "/images/home/gallery/stage-award-2.jpg",
+      "width": 1600,
+      "height": 901,
+      "alt_bn": "সম্মাননা ও চেক প্রদান"
+    },
+    {
+      "src": "/images/home/gallery/airport-hira-2.jpg",
+      "width": 1600,
+      "height": 738,
+      "alt_bn": "বিমানবন্দরে অভ্যর্থনা"
+    },
+    {
+      "src": "/images/home/gallery/conference-stage.jpg",
+      "width": 1600,
+      "height": 720,
+      "alt_bn": "মহাসম্মেলনের মঞ্চ"
+    },
+    {
+      "src": "/images/home/gallery/conference-scholar.jpg",
+      "width": 1599,
+      "height": 1066,
+      "alt_bn": "আমন্ত্রিত আলেম"
+    },
+    {
+      "src": "/images/home/gallery/finale-2026.jpg",
+      "width": 762,
+      "height": 1096,
+      "alt_bn": "গ্র্যান্ড ফিনালে ২০২৬"
+    }
+  ],
+  "admission": {
+    "phones": [
+      [
+        "01720107288",
+        "01777754011"
+      ],
+      [
+        "01612222026"
+      ]
+    ],
+    "whatsapp": "https://wa.me/8801777754011"
+  },
+  "support": {
+    "phone": "01777754011",
+    "whatsapp": "https://wa.me/8801777754011?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%E0%A5%A4%20%E0%A6%B2%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9%20%E0%A6%AC%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BF%E0%A6%82%20%E0%A6%93%20%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A4%20%E0%A6%AB%E0%A6%BE%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A7%8D%E0%A6%9F%20%E0%A6%A8%E0%A6%AE%E0%A7%8D%E0%A6%AC%E0%A6%B0%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4"
+  },
+  "contact": {
+    "phones": [
+      "01777754011",
+      "01720107288",
+      "01612222026"
+    ],
+    "map": "https://maps.google.com/maps?q=Harirampur%2C%20Mirpur-1%2C%20Dhaka%201216&z=15&output=embed"
+  },
   "footer": {
     "quick": ["#about", "#achievements", "#departments", "#media", "#admission"],
     "social": ["madrasa_facebook", "media_facebook", "media_youtube", "founder_facebook_page"],

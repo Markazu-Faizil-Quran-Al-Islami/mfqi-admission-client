@@ -357,6 +357,678 @@
       "all": "Browse All Bayans (799+ Videos)"
     }
   },
+  "achievements": {
+    "label": "Global Excellence",
+    "title": "International Achievements",
+    "text": "World-champion victories of our students across international Hifzul Quran competitions",
+    "modes": [
+      "By Position (1st · 3rd · Honors)",
+      "By Country (10 Countries)"
+    ],
+    "rank_pills": [
+      "All International Wins",
+      "1st Place — World Champions",
+      "3rd Place",
+      "Special Honors & Representation"
+    ],
+    "country_all": "All Countries (10)",
+    "countries": {
+      "saudi": "Saudi Arabia",
+      "dubai": "Dubai",
+      "iran": "Iran",
+      "turkey": "Turkey",
+      "kuwait": "Kuwait",
+      "malaysia": "Malaysia",
+      "uk": "United Kingdom",
+      "algeria": "Algeria",
+      "libya": "Libya",
+      "egypt": "Egypt",
+      "bangladesh": "Bangladesh National"
+    },
+    "countries_long": {
+      "saudi": "Saudi Arabia (Makkah)",
+      "dubai": "Dubai (UAE)",
+      "iran": "Iran (Tehran)",
+      "turkey": "Turkey",
+      "kuwait": "Kuwait",
+      "malaysia": "Malaysia (Kuala Lumpur)",
+      "uk": "United Kingdom (Bolton, Manchester)",
+      "algeria": "Algeria",
+      "libya": "Libya (Benghazi)",
+      "egypt": "Egypt"
+    },
+    "rank_titles": {
+      "0": "Special International Honors & Representation",
+      "1": "1st Place — International World Champions",
+      "3": "3rd Place — International Competitions"
+    },
+    "count_unit": "Honors",
+    "watch_video": "Watch Recitation Video",
+    "view_poster": "View Official Poster",
+    "playlist": "Watch Full International Competition Playlist (15 Videos)"
+  },
+  "national": {
+    "label": "National Excellence",
+    "title": "National Achievements",
+    "text": "1st, 2nd & 3rd place victories in Bangladesh's premier TV & national Hifzul Quran competitions",
+    "pills": [
+      "All National Wins",
+      "1st Place (Champions)",
+      "2nd Place (Runners-Up)",
+      "3rd Place"
+    ],
+    "rank_titles": {
+      "1": "1st Place — National Champions",
+      "2": "2nd Place — National Runners-Up",
+      "3": "3rd Place — National Competitions"
+    },
+    "highlight": {
+      "title": "21 Grand Finalists in Ramadan 2025 TV Competitions!",
+      "line": "BTV (8) · Channel 24 (4) · RTV (3) · NTV (2) · GTV (2) · Banglavision (1) · DBC (1)"
+    }
+  },
+  "winners": [
+    {
+      "name": "Hafez Ihtishamul Haque Hira",
+      "rank_text": "1st Place",
+      "competition": "66th Malaysia International Quran Competition (Hifz Group) — Oct 2026",
+      "note": "Kanaighat, Sylhet · Joint 1st among 38 countries scoring 97 · Prize: 40,000 MYR, trophy, Umrah & gold bar."
+    },
+    {
+      "name": "Hafez Anas Mahfuz",
+      "rank_text": "1st Place",
+      "competition": "13th Kuwait International Hifzul Quran Competition (Junior Group) — Nov 2024",
+      "note": "Ulpur, Gopalganj (Age 12) · 1st among 74 countries — historic victory for Bangladesh after 13 years."
+    },
+    {
+      "name": "Hafez Muaz Mahmud",
+      "rank_text": "1st Place",
+      "competition": "9th Turkey International Hifzul Quran Competition — Oct 2024",
+      "note": "Chandpur (Age 18) · 1st among 123 countries · Received award from President Erdoğan & open-top bus welcome."
+    },
+    {
+      "name": "Hafez Muaz Mahmud",
+      "rank_text": "1st Place",
+      "competition": "44th King Abdulaziz International Hifzul Quran Competition, Makkah — Aug 2024",
+      "note": "1st in 15-Juz group at Masjid al-Haram · 1st in Baitul Mukarram trials & 46th Befaq merit list."
+    },
+    {
+      "name": "Hafez Saleh Ahmad Takrim",
+      "rank_text": "1st Place",
+      "competition": "26th Dubai International Holy Quran Award — Apr 2023",
+      "note": "Nagarpur, Tangail · World Champion winning 250,000 AED (~7.1–8M BDT)."
+    },
+    {
+      "name": "Hafez Saleh Ahmad Takrim",
+      "rank_text": "1st Place",
+      "competition": "38th Iran International Hifzul Quran Competition, Tehran — Mar 2022",
+      "note": "Won 1st place globally at age 13, launching a historic run of international victories."
+    },
+    {
+      "name": "Hafez Fazle Rabbi",
+      "rank_text": "1st (Trials)",
+      "competition": "Algeria International Hifzul Quran Competition 2026 — 1st in BD Trials & 5th Globally",
+      "note": "Placed 1st from Bangladesh and secured 5th place in the international finals in Algeria."
+    },
+    {
+      "name": "Hafez Fazle Rabbi",
+      "rank_text": "1st (Trials)",
+      "competition": "Malaysia International Hifzul Quran Competition 2025 (Bangladesh National Trials)",
+      "note": "Ranked 1st from Bangladesh to represent the country internationally."
+    },
+    {
+      "name": "Hafez Saleh Ahmad Takrim",
+      "rank_text": "3rd Place",
+      "competition": "42nd King Abdulaziz International Hifzul Quran Competition, Makkah — Sep 2022",
+      "note": "3rd among 153 contestants from 111 countries · Prize: 100,000 SAR (~2.7–3M BDT) & state reception."
+    },
+    {
+      "name": "Hafez Sheikh Saad Muhammad Nur",
+      "rank_text": "3rd Place",
+      "competition": "Habibul Quran UK International Hifzul Quran Competition, Bolton — Aug 2026",
+      "note": "3rd in Group A2 among 110 international contestants at Zakariya Jaame Masjid, Bolton · Kitab Dept."
+    },
+    {
+      "name": "Hafez Saleh Ahmad Takrim",
+      "rank_text": "7th & Youngest",
+      "competition": "10th Libya International Hifzul Quran Competition, Benghazi — May 2022",
+      "note": "7th globally and special honor as the youngest contestant in the competition."
+    },
+    {
+      "name": "Hafez Fazle Rabbi",
+      "rank_text": "BD Representative",
+      "competition": "Egypt International Hifzul Quran Competition — 2019",
+      "note": "Officially represented Bangladesh on the international stage in Egypt.",
+      "crest_label": "Egypt International Quran Competition 2019"
+    },
+    {
+      "name": "Hafez Nuruddin Zakaria & Mahmudul Hasan Ashrafi",
+      "rank_text": "Alumni Winners",
+      "competition": "46th King Abdulaziz International Quran Competition, Makkah — 2026",
+      "note": "Former students winning 1st in 15-Juz among 133 countries (Nuruddin) and 3rd in 30-Juz (Mahmudul Hasan)."
+    },
+    {
+      "name": "Hafez Saleh Ahmad Takrim",
+      "rank_text": "1st Place",
+      "competition": "Banglavision 'Pobitro Quraner Alo' Hifzul Quran Competition — 2020",
+      "note": "Crowned National Champion (Grand Final 2020) before rising to world fame."
+    },
+    {
+      "name": "Hafez Asadullah Abir",
+      "rank_text": "1st Place",
+      "competition": "Royal Saudi Embassy Dhaka Hifzul Quran Competition — 2024",
+      "note": "Awarded Umrah sponsored by the Saudi Ministry of Islamic Affairs."
+    },
+    {
+      "name": "Hafez Ihtishamul Haque Hira",
+      "rank_text": "1st Place",
+      "competition": "RTV Ramadan Hifzul Quran Competition — 2026",
+      "note": "Won 1st Place in the national television competition."
+    },
+    {
+      "name": "Hafez Jamil Bin Nuh",
+      "rank_text": "1st Place",
+      "competition": "Channel 24 Ramadan Hifzul Quran Competition — 2026",
+      "note": "Crowned Champion (1st Place) in Ramadan 2026 TV competition."
+    },
+    {
+      "name": "Hafez Fazle Rabbi",
+      "rank_text": "2nd Place",
+      "competition": "Banglavision 'Pusti Pobitro Quraner Alo' Hifzul Quran Competition — 2019",
+      "note": "Secured National Runner-Up (2nd Place) honor."
+    },
+    {
+      "name": "Hafez Tahmid Chowdhury",
+      "rank_text": "2nd Place",
+      "competition": "Bangladesh Television (BTV) Ramadan Hifzul Quran Competition — 2026",
+      "note": "Won 2nd Place in the national BTV competition."
+    },
+    {
+      "name": "Hafez Anas Mahfuz",
+      "rank_text": "3rd Place",
+      "competition": "NTV 'PHP Quraner Alo' Hifzul Quran Competition",
+      "note": "Earned 3rd Place nationally prior to winning 1st Place in Kuwait."
+    },
+    {
+      "name": "Hafez Tanvir Hasan",
+      "rank_text": "3rd Place",
+      "competition": "Banglavision Ramadan Hifzul Quran Competition — 2026",
+      "note": "Won 3rd Place in the national television competition."
+    }
+  ],
+  "press": {
+    "label": "Media & State Recognition",
+    "title": "Markazu Faizil Quran in National Media",
+    "text": "Featured across Bangladesh's leading newspapers, television networks, and state receptions",
+    "names": [
+      "Prothom Alo",
+      "Kaler Kantho",
+      "Jugantor",
+      "Dhaka Post",
+      "Daily Inqilab",
+      "Desh Rupantor",
+      "The Daily Star",
+      "Our Islam 24",
+      "Sonali News"
+    ],
+    "videos": [
+      {
+        "source": "Kaler Kantho",
+        "title": "The Dhaka Madrasa Famous as the 'Cradle' of World-Champion Huffaz",
+        "text": "Special feature report on the madrasa's methodology and global success"
+      },
+      {
+        "source": "Sonali News",
+        "title": "How World-Champion Huffaz Are Trained — Founder Director Explains",
+        "text": "Exclusive interview with Mufti Murtaza Hasan Faizee Masum"
+      }
+    ],
+    "receptions": {
+      "title": "State & Civic Receptions",
+      "points": [
+        [
+          {
+            "text": "Bangabhaban Presidential Reception:",
+            "style": "strong"
+          },
+          {
+            "text": " Official honor and welcome for world-champion Huffaz"
+          }
+        ],
+        [
+          {
+            "text": "Ministry of Religious Affairs & Islamic Foundation:",
+            "style": "strong"
+          },
+          {
+            "text": " 1st in Baitul Mukarram national trials & official send-offs"
+          }
+        ],
+        [
+          {
+            "text": "Grand Airport Receptions:",
+            "style": "strong"
+          },
+          {
+            "text": " Historic open-top bus welcomes at Hazrat Shahjalal International Airport"
+          }
+        ],
+        [
+          {
+            "text": "National TV Stages:",
+            "style": "strong"
+          },
+          {
+            "text": " Banglavision, NTV (PHP Quraner Alo), RTV, Channel 24, BTV, Maasranga, GTV & DBC"
+          }
+        ]
+      ]
+    }
+  },
+  "departments": {
+    "label": "Academic Programs",
+    "title": "Our Departments",
+    "text": "Complete Islamic education from Nazera & Hifzul Quran to Dawra-e-Hadith, Adab & Ifta",
+    "items": [
+      {
+        "number": "01",
+        "title": "Hifz & Nazera Department",
+        "text": "Pure Tajweed, strong memorization, Husne Sawt, Mutashabihat, and Q&A-style international competition preparation under expert Huffaz.",
+        "phones": [
+          "01720-107288",
+          "01777-754011"
+        ]
+      },
+      {
+        "number": "02",
+        "title": "Kitab Department",
+        "text": "Ibtedayi & Taysir through Dawra-e-Hadith (Takmil) following Befaq & Haiya curricula in Arabic grammar, Fiqh, Tafsir & Hadith, plus 4-language oratory.",
+        "phones": [
+          "01612-222026"
+        ]
+      },
+      {
+        "number": "03",
+        "title": "Adab (Arabic Literature)",
+        "text": "Advanced mastery in Arabic language, literature, essay writing, eloquence, and translation.",
+        "phones": [
+          "01612-222026"
+        ]
+      },
+      {
+        "number": "04",
+        "title": "Ifta Department",
+        "text": "Post-graduate specialization in Islamic Jurisprudence (Fiqh) and Fatwa research for Dawra-e-Hadith graduates.",
+        "phones": [
+          "01612-222026"
+        ]
+      }
+    ]
+  },
+  "media": {
+    "label": "Al Fayez Media (@AlFayezMedia)",
+    "title": "YouTube Videos & Recitation Gallery",
+    "text": "441+ videos and 174M+ views on our official YouTube channel — click any video to watch",
+    "playlists": {
+      "label": "13 Official Playlists:",
+      "names": [
+        "International Hifz Competitions",
+        "Hafez Saleh Ahmad Takrim",
+        "Dastare Fazilat & Khatme Bukhari",
+        "Annual Competition",
+        "Husne Sawt Recitations",
+        "Ayat-e-Mutashabihat",
+        "Q&A Recitations",
+        "Qira'at",
+        "Arabic Speeches",
+        "English Speeches",
+        "Bangla-Urdu Speeches",
+        "Nasheed & Ghazal",
+        "Hafez Belayet Ahmad"
+      ]
+    },
+    "tabs": [
+      "All Videos (24)",
+      "Popular Recitations",
+      "International Contests",
+      "Events, Dars & Nasheed"
+    ],
+    "videos": [
+      {
+        "title": "Surah Al-Mulk in Soulful Voice — Hafez Saleh Ahmad Takrim",
+        "views": "৬.২ কোটি ভিউ"
+      },
+      {
+        "title": "Surah Yasin — Hafez Saleh Ahmad Takrim",
+        "views": "২ কোটি ভিউ"
+      },
+      {
+        "title": "Surah Ar-Rahman Full — World Champion Takrim",
+        "views": "১.৯ কোটি ভিউ"
+      },
+      {
+        "title": "Surah Al-Waqiah in New Melody — Takrim",
+        "views": "১.৫ কোটি ভিউ"
+      },
+      {
+        "title": "Heart-Touching Recitation — Surah Al-Fatiha",
+        "views": "১.২ কোটি ভিউ"
+      },
+      {
+        "title": "Last Ten Surahs for Salah — Saleh Ahmad Takrim",
+        "views": "৮০ লক্ষ ভিউ"
+      },
+      {
+        "title": "Last Three Verses of Surah Al-Baqarah — Champion Takrim",
+        "views": "৭২ লক্ষ ভিউ"
+      },
+      {
+        "title": "Last Three Verses of Surah Al-Hashr — Soothing Recitation",
+        "views": "৬৮ লক্ষ ভিউ"
+      },
+      {
+        "title": "Malaysia World Champion Hafez Ihtishamul Haque Hira Recitation",
+        "views": "মালয়েশিয়া ২০২৬ · ১ম"
+      },
+      {
+        "title": "Turkey 1st Place Winner Hafez Muaz Mahmud Recitation",
+        "views": "তুরস্ক ২০২৪ · ১ম"
+      },
+      {
+        "title": "Kuwait 1st Place Winner Hafez Anas Mahfuz Recitation",
+        "views": "কুয়েত ২০২৪ · ১ম"
+      },
+      {
+        "title": "Dubai International Competition 2023 — Takrim Recitation",
+        "views": "দুবাই ২০২৩ · ১ম"
+      },
+      {
+        "title": "UK World Quran Competition — Hafez Saad Nur Recitation",
+        "views": "যুক্তরাজ্য ২০২৬ · ৩য়"
+      },
+      {
+        "title": "Dastare Fazilat for Dawra-e-Hadith, Adab, Ifta & Hifz Graduates",
+        "views": "অনুষ্ঠান ২০২৬"
+      },
+      {
+        "title": "Arabic Speech — Hafez Saleh Ahmad Takrim",
+        "views": "আরবি বক্তৃতা"
+      },
+      {
+        "title": "Best Nasheed — Markazu Faizil Quran",
+        "views": "নাশিদ"
+      },
+      {
+        "title": "Grand Airport Reception for Hafez Ihtishamul Haque Hira",
+        "views": "সংবর্ধনা ২০২৬"
+      },
+      {
+        "title": "Husne Sawt Recitation by Champion Hafez Ihtishamul Haque Hira",
+        "views": "হুসনে সওত"
+      },
+      {
+        "title": "Heart-Touching Recitation by World Champion Hafez Muaz Mahmud",
+        "views": "বিশ্বজয়ী মুয়াজ"
+      },
+      {
+        "title": "Q&A Round Soulful Quran Recitation",
+        "views": "প্রশ্নোত্তর পর্ব"
+      },
+      {
+        "title": "Mesmerizing Husne Sawt Recitation — Markazu Faizil Quran",
+        "views": "হুসনে সওত"
+      },
+      {
+        "title": "Sahih Bukhari Dars by Mawlana Mamunul Haque — Markazu Faizil Quran",
+        "views": "খতমে বুখারী ২০২৬"
+      },
+      {
+        "title": "Mawlana Khalid Saifullah Ayubi on Markazu Faizil Quran",
+        "views": "বিশেষ বক্তব্য"
+      },
+      {
+        "title": "Heartfelt Urdu Naat & Ghazal in Love of the Prophet ﷺ",
+        "views": "নতুন নাত"
+      }
+    ],
+    "social": [
+      {
+        "title": "Subscribe on YouTube",
+        "line": "@AlFayezMedia · 691K Subscribers · 441 Videos"
+      },
+      {
+        "title": "Like on Facebook",
+        "line": "181K Followers · 100% Recommended"
+      },
+      {
+        "title": "Partner Channel: Papree Holy Quran",
+        "line": "@papreeholyquran · Collaborative Recitations"
+      }
+    ]
+  },
+  "gallery": {
+    "label": "Memorable Moments",
+    "title": "Campus & Events Photo Gallery",
+    "text": "Madrasa office, annual Khatme Bukhari & Dastare Fazilat conferences, prize ceremonies, and grand airport receptions (click any photo to enlarge)",
+    "items": [
+      {
+        "title": "Madrasa Office & Senior Ustads",
+        "line": "Trophy archive, Befaq-Haiya results board & teachers' Umrah send-off"
+      },
+      {
+        "title": "Historic Open-Top Bus Reception",
+        "line": "Welcoming Turkey & Makkah champion Hafez Muaz Mahmud at the airport"
+      },
+      {
+        "title": "Malaysia Champion Hafez Hira Reception",
+        "line": "Media briefing at Dhaka Airport with the Founder Director"
+      },
+      {
+        "title": "Dastare Fazilat & Khatme Bukhari Conference",
+        "line": "Grand International Islamic Conference at Golartek Eidgah Field"
+      },
+      {
+        "title": "Hifzul Quran Competition 2026",
+        "line": "Presenting award crest & prize to meritorious student"
+      },
+      {
+        "title": "Student Award & Cheque Ceremony",
+        "line": "With teachers and distinguished guests on stage"
+      },
+      {
+        "title": "Warm Airport Welcome",
+        "line": "Teachers, students, and journalists greeting the champion"
+      },
+      {
+        "title": "Annual Conference Main Stage",
+        "line": "Distinguished scholars at Khatme Bukhari & Dastare Fazilat"
+      },
+      {
+        "title": "Renowned Guest Scholar on Stage",
+        "line": "International Islamic Conference at Markazu Faizil Quran"
+      },
+      {
+        "title": "Grand Finale 2026",
+        "line": "Receiving honors at the Quran Recitation Competition"
+      }
+    ]
+  },
+  "admission": {
+    "label": "Admission Guide",
+    "title": "Admission Exam & Guidelines",
+    "text": "Limited seats are filled via entrance exams at the start of each academic year (Shawwal). Special financial concessions are offered for diligent meritorious students (Sharhe Bekaya through Adab & Ifta) and Hifz competition-group qualifiers.",
+    "documents": {
+      "title": "Required Documents for Admission",
+      "items": [
+        "2 passport-size color photographs",
+        "Student's Birth Certificate / NID photocopy",
+        "Guardian's National ID (NID) photocopy"
+      ]
+    },
+    "directions": {
+      "title": "Directions to Campus",
+      "text": [
+        {
+          "text": "Get off at Mirpur-1 or Gabtoli, then take a rickshaw southwest from Martyred Intellectuals Memorial & Darussalam Police Station to "
+        },
+        {
+          "text": "67/1 Harirampur",
+          "style": "strong"
+        },
+        {
+          "text": "."
+        }
+      ]
+    },
+    "phones": {
+      "title": "Department Contacts",
+      "rows": [
+        {
+          "label": "Hifz & Nazera Department",
+          "numbers": [
+            "01720-107288",
+            "01777-754011"
+          ]
+        },
+        {
+          "label": "Kitab, Adab & Ifta Departments",
+          "numbers": [
+            "01612-222026"
+          ]
+        }
+      ]
+    },
+    "whatsapp": "Contact via WhatsApp",
+    "syllabus": {
+      "title": "Department & Class-Wise Entrance Exam Syllabus",
+      "show": "View Full Syllabus ▾",
+      "hide": "Hide Syllabus ▴",
+      "classes": [
+        {
+          "name": "Ifta Department",
+          "subjects": "Written: Hidayah Vol. 3, Nurul Anwar (Kitabullah). Oral: Open."
+        },
+        {
+          "name": "Adab Department",
+          "subjects": "Shamail-e-Tirmidhi, Durus-e-Ilajiyyah, Qira'atur Rashidah Vol. 3, Arabic & Bangla Essays."
+        },
+        {
+          "name": "Takmil (Dawra-e-Hadith)",
+          "subjects": "Mishkat Vol. 1, Hidayah Vol. 3."
+        },
+        {
+          "name": "Fazilat 2nd Year (Mishkat)",
+          "subjects": "Jalalayn Vol. 1, Hidayah Vol. 1."
+        },
+        {
+          "name": "Fazilat 1st Year (Jalalayn)",
+          "subjects": "Sharhe Bekaya Vol. 1, Nurul Anwar (Kitabullah)."
+        },
+        {
+          "name": "Sanawiyyah Ulya (Sharhe Bekaya)",
+          "subjects": "Kafiya, Quduri, Usulush Shashi."
+        },
+        {
+          "name": "Sanawiyyah Ula (Kafiya)",
+          "subjects": "Hidayatunnahu, Nurul Idah, Ilmus Sighah."
+        },
+        {
+          "name": "Mutawassita-3 (Hidayatunnahu)",
+          "subjects": "Nahbemir or equivalent, Ilmus Sarf, Rawdatul Adab."
+        },
+        {
+          "name": "Mutawassita-2 (Nahbemir)",
+          "subjects": "Mizan/Ilmus Sarf, Esho Arbi Shikhi Vol. 2 & 3, Persian."
+        },
+        {
+          "name": "Mutawassita-1 (Mizan)",
+          "subjects": "Esho Arbi Shikhi Vol. 1 & half of Vol. 2, Grade 5 Bangla, Math, English, Urdu Tisri."
+        },
+        {
+          "name": "Ibtedayi",
+          "subjects": "Hifzul Quran/Nazera, Bangla, English & Math (Grade 3–4 equivalent)."
+        },
+        {
+          "name": "Hifz & Nazera Department",
+          "subjects": "Must pass entrance test on previously memorized/read portions."
+        }
+      ]
+    }
+  },
+  "support": {
+    "label": "Sadaqah Jariyah",
+    "title": "Lillah Boarding, Zakat & Poor Fund",
+    "text": [
+      {
+        "text": "Our "
+      },
+      {
+        "text": "Lillah Boarding & Goraba Fund",
+        "style": "strong"
+      },
+      {
+        "text": " supports food, accommodation, and education for orphaned, underprivileged, and meritorious students. Zakat, Fitra, and Sadaqah are managed strictly in accordance with Shariah (Tamlik)."
+      }
+    ],
+    "note": "Please confirm the current official Bank / bKash / Nagad details before sending any donation or Zakat:",
+    "phone": "01777-754011",
+    "whatsapp": "Inquire on WhatsApp"
+  },
+  "faq": {
+    "label": "Frequently Asked Questions",
+    "title": "Parent FAQs",
+    "items": [
+      {
+        "question": "Are residential facilities and campus security available?",
+        "answer": "Yes, both residential and non-residential options are available. The entire campus is monitored by CCTV under dedicated residential supervision."
+      },
+      {
+        "question": "When are entrance exams held and what documents are required?",
+        "answer": "Entrance exams are held at the start of the academic year (Shawwal). Bring 2 passport photos, student's Birth Certificate/NID copy, and guardian's NID copy."
+      },
+      {
+        "question": "How can we learn about admission fees and monthly costs?",
+        "answer": "Fees vary by department and residential status. Call +880 1720-107288 / 01777-754011 (Hifz) or +880 1612-222026 (Kitab) for current details."
+      },
+      {
+        "question": "Are fee waivers or scholarships available for meritorious or needy students?",
+        "answer": "Yes, special concessions are offered for deserving Kitab, Adab, Ifta, and Hifz competition-group students, alongside our Lillah Boarding for orphans and needy learners."
+      },
+      {
+        "question": "How are students trained for international Quran competitions?",
+        "answer": "Expert Huffaz and Qaris provide specialized training in Tajweed, Husne Sawt, Ayat-e-Mutashabihat, and Q&A recitation to excel in Islamic Foundation trials and global stages."
+      },
+      {
+        "question": "What special activities take place during Ramadan?",
+        "answer": "Our Huffaz lead Taraweeh and Shabina Khatm across mosques nationwide and compete in major national television Hifzul Quran competitions."
+      }
+    ]
+  },
+  "contact": {
+    "label": "Contact Us",
+    "title": "Get in Touch",
+    "labels": [
+      "Address",
+      "Phone",
+      "Email"
+    ],
+    "address": "67/1 Harirampur, adjacent to Martyred Intellectuals Memorial & Darussalam Thana, Mirpur-1, Dhaka-1216",
+    "phones": [
+      "01777-754011",
+      "01720-107288",
+      "01612-222026"
+    ],
+    "form": {
+      "fields": [
+        "Your Name",
+        "Mobile Number",
+        "Write your message"
+      ],
+      "submit": "Send via WhatsApp",
+      "sent": "JazakAllah! Your message is ready to send on WhatsApp."
+    },
+    "map_title": "মাদরাসার অবস্থান"
+  },
   "footer": {
     "description": [
       "A trusted institution for nurturing world-class Huffaz & scholars.",
