@@ -5,6 +5,7 @@
         "http://localhost:3000/",
         "http://localhost:3000/en",
         "http://localhost:3000/ar",
+        "http://localhost:3000/apply",
         "http://localhost:3000/pledges",
         "http://localhost:3000/terms",
         "http://localhost:3000/privacy"

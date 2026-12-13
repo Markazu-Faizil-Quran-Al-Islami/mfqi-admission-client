@@ -1,0 +1,95 @@
+"use client";
+
+// Cloudflare Turnstile for the admission form (docs/06-SECURITY.md → "Bots and spam"). Loaded
+// late (CLAUDE.md §0): Cloudflare's script is added only when the widget's place comes near the
+// screen. The widget writes its token into the form as cf-turnstile-response, which the Server
+// Action verifies with the action "apply" (src/lib/forms/turnstile.ts).
+import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
+
+type TurnstileApi = {
+  render: (el: HTMLElement, options: Record<string, unknown>) => string;
+  reset: (id: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+let loading: Promise<void> | null = null;
+
+function loadScript(): Promise<void> {
+  if (window.turnstile) return Promise.resolve();
+  loading ??= new Promise<void>((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = SCRIPT;
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => {
+      loading = null;
+      reject(new Error("turnstile"));
+    };
+    document.head.append(s);
+  });
+  return loading;
+}
+
+export type TurnstileHandle = { reset: () => void };
+
+export function TurnstileBox({
+  siteKey,
+  onToken,
+  ref,
+}: {
+  siteKey: string;
+  onToken: (token: string | null) => void;
+  ref?: Ref<TurnstileHandle>;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const widget = useRef<string | null>(null);
+
+  useImperativeHandle(ref, () => ({
+    reset: () => {
+      if (widget.current && window.turnstile) window.turnstile.reset(widget.current);
+      onToken(null);
+    },
+  }));
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !siteKey) return;
+    let cancelled = false;
+    const start = () =>
+      loadScript()
+        .then(() => {
+          if (cancelled || widget.current || !window.turnstile) return;
+          widget.current = window.turnstile.render(el, {
+            sitekey: siteKey,
+            action: "apply",
+            language: "bn",
+            size: "flexible",
+            callback: (token: string) => onToken(token),
+            "expired-callback": () => onToken(null),
+            "error-callback": () => onToken(null),
+          });
+        })
+        .catch(() => onToken(null));
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          void start();
+        }
+      },
+      { rootMargin: "800px 0px" },
+    );
+    io.observe(el);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+    };
+  }, [siteKey, onToken]);
+
+  return <div ref={box} className="min-h-18.5" />;
+}

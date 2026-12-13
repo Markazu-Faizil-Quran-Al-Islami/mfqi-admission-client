@@ -49,7 +49,7 @@ export type Database = {
           assigned_class_id: string | null
           birth_reg_no: string | null
           cancel_reason: string | null
-          class_level_id: string
+          class_level_id: string | null
           created_at: string
           date_of_birth: string
           department_id: string
@@ -109,7 +109,7 @@ export type Database = {
           assigned_class_id?: string | null
           birth_reg_no?: string | null
           cancel_reason?: string | null
-          class_level_id: string
+          class_level_id?: string | null
           created_at?: string
           date_of_birth: string
           department_id: string
@@ -168,7 +168,7 @@ export type Database = {
           assigned_class_id?: string | null
           birth_reg_no?: string | null
           cancel_reason?: string | null
-          class_level_id?: string
+          class_level_id?: string | null
           created_at?: string
           date_of_birth?: string
           department_id?: string

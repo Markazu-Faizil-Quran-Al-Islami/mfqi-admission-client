@@ -83,13 +83,16 @@ describe("settings", () => {
     const [s] = await db().sys("select updated_by, updated_at from public.settings");
     expect(s.updated_by).toBe(USERS.admin);
     expect((s.updated_at as Date).getFullYear()).toBeGreaterThan(2000);
-    expect(await db().auditRows("settings_changed")).toHaveLength(1);
+    // The migration of 2026-12-13 also changed the closed message (logged as "system"); count this one.
+    const mine = (await db().auditRows("settings_changed")).filter((r) => r.user_id === USERS.admin);
+    expect(mine).toHaveLength(1);
   });
 
   it("only a super admin switches the MFA rule; the switch is logged", async () => {
     await db().refused(admin, "update public.settings set mfa_required = false", [], "42501");
     await db().as(superAdmin, "update public.settings set mfa_required = false");
-    expect((await db().auditRows("settings_changed"))[0]).toMatchObject({ user_id: USERS.superAdmin });
+    const rows = await db().auditRows("settings_changed");
+    expect(rows.find((r) => r.user_id === USERS.superAdmin)).toMatchObject({ user_id: USERS.superAdmin });
   });
 
   it("is a single row", async () => {

@@ -83,6 +83,7 @@ Then /impeccable critique and /impeccable polish over /apply and the home page (
 ```text
 Read CLAUDE.md, docs/03-CONTENT.md ("Emails", "PDFs"), docs/04-ARCHITECTURE.md, docs/reference/pdf-bengali.ts.txt and content/messages.json.
 Do Phase 4 of docs/07-BUILD-PLAN.md: the Nodemailer transport, one email template and the seven emails, email_log, the application PDF and the result sheet PDF with pdfkit and assets/fonts, the two PDF routes, and the registration email after submit (after()).
+On /apply/success, show again the "আবেদনপত্র ডাউনলোড করুন" button and the sentence about the copy sent by email, both hidden in Phase 3 (owner, 2026-12-13).
 Plan first and wait for my approval. Show me both PDFs as images and one email as HTML before you finish.
 ```
 
@@ -91,6 +92,8 @@ Plan first and wait for my approval. Show me both PDFs as images and one email a
 ```text
 Read CLAUDE.md, DESIGN.md, docs/01-PROJECT.md ("Roles"), docs/02-SITE-STRUCTURE.md (admin parts), docs/04-ARCHITECTURE.md ("Staff sign-in"), docs/05-DATABASE.md and docs/06-SECURITY.md.
 Do Phase 5 of docs/07-BUILD-PLAN.md: staff sign-in with the authenticator, invitation and set-password pages, proxy.ts for /admin only, requireStaff, the admin shell (sidebar, top bar), content/admin.json, and the users, settings and account screens.
+The sidebar lists, under "আবেদনসমূহ", one link per active department with its count, opening the list filtered to it. The admin's layout follows the owner's reference of 2026-12-13 as written in docs/02-SITE-STRUCTURE.md (layout only; nothing copied from his plugin; DESIGN.md's look and Bengali text; no payments, coupons, billing, IP addresses, birthdays or referral sources).
+The registration switch (and every settings change the public pages read: the closed message, phones, session label, departments and classes) must refresh the cached public config with updateTag("public-config"), so /apply follows it at once and no redeploy is needed from then on (until Phase 5, docs/08-SETUP.md Step 15 asks for a redeploy).
 Plan first and wait for my approval. Write the owner's Supabase dashboard steps into docs/08-SETUP.md; do not change any remote setting yourself.
 ```
 
@@ -99,6 +102,7 @@ Plan first and wait for my approval. Write the owner's Supabase dashboard steps 
 ```text
 Read CLAUDE.md, DESIGN.md, docs/00-PERFORMANCE.md §2, docs/02-SITE-STRUCTURE.md ("Applications list", "One application", "Other admin screens"), docs/04-ARCHITECTURE.md ("Bulk exam scheduling", "WhatsApp") and docs/05-DATABASE.md.
 Do Phase 6 of docs/07-BUILD-PLAN.md: the applications list, one application's page with history, bulk exam scheduling with email in batches of 10 and a progress bar, the WhatsApp button, notes, cancel, restore, delete, CSV export, and the email log.
+One application is a student profile: a "তালিকায় ফিরুন" link; a profile card on top (photo or initials, name, registration number, chips for department, class, new/old, residency, the status badge); titled groups of label and value pairs in a grid, in the form's sections; a side panel that stays in view with the next action by status and the office note; the PDF and message buttons; the history timeline. Status changes are "next action" buttons under the database's status rules, never a free status select. The admin's layout follows the owner's reference of 2026-12-13 as written in docs/02-SITE-STRUCTURE.md (layout only; nothing copied from his plugin; DESIGN.md's look and Bengali text; no payments, coupons, billing, IP addresses, birthdays or referral sources).
 Plan first and wait for my approval. Seed 200 realistic Bengali sample applications locally for testing (a script, never the remote database).
 ```
 
@@ -107,6 +111,8 @@ Plan first and wait for my approval. Seed 200 realistic Bengali sample applicati
 ```text
 Read CLAUDE.md, DESIGN.md §10, docs/01-PROJECT.md ("The admission workflow"), docs/02-SITE-STRUCTURE.md ("Dashboard", "Exam day", "Status") and docs/05-DATABASE.md ("Status rules").
 Do Phase 7 of docs/07-BUILD-PLAN.md: the exam-day screen, mark absent, save result, publish results with the result sheet PDF, confirm enrolment, the family's /status page, the dashboard (tiles + five charts with table views, loaded with next/dynamic), and the audit log screen.
+The dashboard opens with a row of cards (the total and one per department: line icon, count, name, "তালিকা দেখুন"), a per-department breakdown as bars with percentages, and a status overview (each status with a colored dot, its count and percentage); then the planned tiles, charts and lists, and a "সাম্প্রতিক আবেদন" table. The admin's layout follows the owner's reference of 2026-12-13 as written in docs/02-SITE-STRUCTURE.md (layout only; nothing copied from his plugin; DESIGN.md's look and Bengali text; no payments, coupons, billing, IP addresses, birthdays or referral sources).
+On the success page, show the "আবেদনের অবস্থা দেখুন" link once /status exists.
 Add /status to the "url" list of lighthouserc.json, so Lighthouse CI checks it against the budget.
 Plan first and wait for my approval. Then run the whole workflow end to end with Playwright for each role.
 ```
@@ -160,6 +166,7 @@ Then /impeccable critique and /impeccable polish over /apply and the home page (
 ```text
 Read CLAUDE.md, docs/03-CONTENT.md ("Emails", "PDFs"), docs/04-ARCHITECTURE.md, docs/reference/pdf-bengali.ts.txt and content/messages.json.
 Do Phase 4 of docs/07-BUILD-PLAN.md: the Nodemailer transport, one email template and the seven emails, email_log, the application PDF and the result sheet PDF with pdfkit and assets/fonts, the two PDF routes, and the registration email after submit (after()).
+On /apply/success, show again the "আবেদনপত্র ডাউনলোড করুন" button and the sentence about the copy sent by email, both hidden in Phase 3 (owner, 2026-12-13).
 Plan first and wait for my approval. Show me both PDFs as images and one email as HTML before you finish.
 ```
 
@@ -168,6 +175,8 @@ Plan first and wait for my approval. Show me both PDFs as images and one email a
 ```text
 Read CLAUDE.md, DESIGN.md, docs/01-PROJECT.md ("Roles"), docs/02-SITE-STRUCTURE.md (admin parts), docs/04-ARCHITECTURE.md ("Staff sign-in"), docs/05-DATABASE.md and docs/06-SECURITY.md.
 Do Phase 5 of docs/07-BUILD-PLAN.md: staff sign-in with the authenticator, invitation and set-password pages, proxy.ts for /admin only, requireStaff, the admin shell (sidebar, top bar), content/admin.json, and the users, settings and account screens.
+The sidebar lists, under "আবেদনসমূহ", one link per active department with its count, opening the list filtered to it. The admin's layout follows the owner's reference of 2026-12-13 as written in docs/02-SITE-STRUCTURE.md (layout only; nothing copied from his plugin; DESIGN.md's look and Bengali text; no payments, coupons, billing, IP addresses, birthdays or referral sources).
+The registration switch (and every settings change the public pages read: the closed message, phones, session label, departments and classes) must refresh the cached public config with updateTag("public-config"), so /apply follows it at once and no redeploy is needed from then on (until Phase 5, docs/08-SETUP.md Step 15 asks for a redeploy).
 Plan first and wait for my approval. Write the owner's Supabase dashboard steps into docs/08-SETUP.md; do not change any remote setting yourself.
 ```
 
@@ -176,6 +185,7 @@ Plan first and wait for my approval. Write the owner's Supabase dashboard steps 
 ```text
 Read CLAUDE.md, DESIGN.md, docs/00-PERFORMANCE.md §2, docs/02-SITE-STRUCTURE.md ("Applications list", "One application", "Other admin screens"), docs/04-ARCHITECTURE.md ("Bulk exam scheduling", "WhatsApp") and docs/05-DATABASE.md.
 Do Phase 6 of docs/07-BUILD-PLAN.md: the applications list, one application's page with history, bulk exam scheduling with email in batches of 10 and a progress bar, the WhatsApp button, notes, cancel, restore, delete, CSV export, and the email log.
+One application is a student profile: a "তালিকায় ফিরুন" link; a profile card on top (photo or initials, name, registration number, chips for department, class, new/old, residency, the status badge); titled groups of label and value pairs in a grid, in the form's sections; a side panel that stays in view with the next action by status and the office note; the PDF and message buttons; the history timeline. Status changes are "next action" buttons under the database's status rules, never a free status select. The admin's layout follows the owner's reference of 2026-12-13 as written in docs/02-SITE-STRUCTURE.md (layout only; nothing copied from his plugin; DESIGN.md's look and Bengali text; no payments, coupons, billing, IP addresses, birthdays or referral sources).
 Plan first and wait for my approval. Seed 200 realistic Bengali sample applications locally for testing (a script, never the remote database).
 ```
 
@@ -184,6 +194,8 @@ Plan first and wait for my approval. Seed 200 realistic Bengali sample applicati
 ```text
 Read CLAUDE.md, DESIGN.md §10, docs/01-PROJECT.md ("The admission workflow"), docs/02-SITE-STRUCTURE.md ("Dashboard", "Exam day", "Status") and docs/05-DATABASE.md ("Status rules").
 Do Phase 7 of docs/07-BUILD-PLAN.md: the exam-day screen, mark absent, save result, publish results with the result sheet PDF, confirm enrolment, the family's /status page, the dashboard (tiles + five charts with table views, loaded with next/dynamic), and the audit log screen.
+The dashboard opens with a row of cards (the total and one per department: line icon, count, name, "তালিকা দেখুন"), a per-department breakdown as bars with percentages, and a status overview (each status with a colored dot, its count and percentage); then the planned tiles, charts and lists, and a "সাম্প্রতিক আবেদন" table. The admin's layout follows the owner's reference of 2026-12-13 as written in docs/02-SITE-STRUCTURE.md (layout only; nothing copied from his plugin; DESIGN.md's look and Bengali text; no payments, coupons, billing, IP addresses, birthdays or referral sources).
+On the success page, show the "আবেদনের অবস্থা দেখুন" link once /status exists.
 Add /status to the "url" list of lighthouserc.json, so Lighthouse CI checks it against the budget.
 Plan first and wait for my approval. Then run the whole workflow end to end with Playwright for each role.
 ```

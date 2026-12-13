@@ -32,6 +32,8 @@ export const DEPARTMENTS = {
   hifz: testId(1, 2),
   /** Hidden department with an active class. */
   hidden: testId(1, 3),
+  /** Active, no classes (like নাজেরা বিভাগ): the class stays empty. Sorted after kitab. */
+  nazera: testId(1, 4),
 } as const;
 
 export const CLASSES = {
@@ -59,10 +61,15 @@ insert into public.staff (user_id, full_name, role, is_active) values
   ('${USERS.examiner}', '${STAFF_NAMES.examiner}', 'examiner', true),
   ('${USERS.disabled}', '${STAFF_NAMES.disabled}', 'admin', false);
 
+-- The migrations seed the madrasa's real list (tests/db/seed.test.ts checks it on a fresh
+-- database); these tests use their own fixed departments instead.
+delete from public.departments;
+
 insert into public.departments (id, name, sort_order, is_active) values
   ('${DEPARTMENTS.hifz}', 'হিফজ বিভাগ', 1, true),
   ('${DEPARTMENTS.kitab}', 'কিতাব বিভাগ', 2, true),
-  ('${DEPARTMENTS.hidden}', 'নূরানী বিভাগ', 3, false);
+  ('${DEPARTMENTS.hidden}', 'নূরানী বিভাগ', 3, false),
+  ('${DEPARTMENTS.nazera}', 'নাজেরা বিভাগ', 4, true);
 
 insert into public.class_levels (id, department_id, name, sort_order, is_active) values
   ('${CLASSES.kafiya}', '${DEPARTMENTS.kitab}', 'কাফিয়া', 2, true),

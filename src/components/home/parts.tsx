@@ -70,6 +70,10 @@ export function withHandles(text: string) {
   return text.split(/(@[\w.]+)/).map((part, i) => (i % 2 ? <bdi key={i}>{part}</bdi> : part));
 }
 
+/** An inline link's tap area made 44px tall by an invisible ::before, with no visible change (as
+ * the footer's contact links). */
+const TAP_44 = "relative before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-['']";
+
 /** A sentence that held HTML on the old site, as text runs (docs/11-HOMEPAGE.md §1). */
 export function Rich({ runs }: { runs: HomeRun[] }) {
   return runs.map((run, i) => {
@@ -77,13 +81,13 @@ export function Rich({ runs }: { runs: HomeRun[] }) {
     if (run.style === "em") return <em key={i}>{run.text}</em>;
     if (run.link === "founder_phone")
       return (
-        <a key={i} href={tel(site.founder.phone)} dir="ltr">
+        <a key={i} href={tel(site.founder.phone)} dir="ltr" className={TAP_44}>
           {run.text}
         </a>
       );
     if (run.link === "founder_email")
       return (
-        <a key={i} href={`mailto:${site.founder.email}`} dir="ltr" translate="no">
+        <a key={i} href={`mailto:${site.founder.email}`} dir="ltr" translate="no" className={TAP_44}>
           {run.text}
         </a>
       );

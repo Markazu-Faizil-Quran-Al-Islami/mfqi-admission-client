@@ -94,7 +94,8 @@ export function Founder({ lang }: { lang: HomeLang }) {
                   className={cn(buttonVariants({ variant: "outline" }), "max-md:w-full max-md:whitespace-normal")}
                 >
                   {i === 0 && <PlayIcon aria-hidden />}
-                  {withHandles(c.buttons[i])}
+                  {/* One flex item: the button's gap must not open around the handle. */}
+                  <span>{withHandles(c.buttons[i])}</span>
                 </a>
               </li>
             ))}

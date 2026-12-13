@@ -46,17 +46,21 @@ mfqi-admission/
 │  │  ├─ ui/                 ← shadcn components + Spinner, StatusBadge
 │  │  ├─ layout/             ← public Header, Footer, MobileMenu, ThemeSwitch; admin Sidebar, TopBar
 │  │  ├─ site/               ← Hero, Steps, StatusChecker, PledgeList
-│  │  ├─ forms/              ← AdmissionForm and its sections, PhotoPicker, DateOfBirth, TurnstileBox
+│  │  ├─ forms/              ← Field, FormSection (shared field parts)
+│  │  ├─ apply/              ← AdmissionForm, its controls (RadioCards, MobileInput, DateOfBirth,
+│  │  │                         PhotoPicker), TurnstileBox, the /apply intro, SuccessCard
 │  │  ├─ admin/              ← tables, bulk bar, dialogs, exam-day sheet
 │  │  └─ charts/             ← one component per dashboard chart
 │  ├─ lib/
 │  │  ├─ content/            ← JSON loader + Zod schemas
 │  │  ├─ bn.ts               ← Bengali digits, dates, mobile numbers, week start
+│  │  ├─ digits.ts           ← digit conversion with no imports (safe in the form's bundle)
 │  │  ├─ public-config.ts    ← getPublicConfig() ("use cache", tag public-config)
 │  │  ├─ supabase/           ← server.ts (staff session), secret.ts (secret key, server-only),
 │  │  │                         browser.ts (sign-in only), database.types.ts (generated)
 │  │  ├─ admin/              ← guard.ts (session, aal, role), permissions.ts, queries/, stats.ts, csv.ts
-│  │  ├─ forms/              ← schema.ts (the one application schema), bot.ts, turnstile.ts, limits.ts
+│  │  ├─ forms/              ← schema.ts (the one application schema, zod/mini), mobile.ts,
+│  │  │                         turnstile.ts, limits.ts (server-only)
 │  │  ├─ mail/               ← transport.ts (Nodemailer), templates.ts, send.ts (+ email_log)
 │  │  ├─ pdf/                ← application.ts, result.ts, shared.ts
 │  │  ├─ storage.ts          ← photo upload, signed URL, delete
@@ -66,7 +70,9 @@ mfqi-admission/
 │  │                            confirm-admission, cancel, restore, note, resend-email, delete,
 │  │                            users, settings, departments)
 │  └─ proxy.ts               ← /admin only: session check, CSP nonce
-├─ tests/                    ← Vitest (unit, db) + Playwright (e2e)
+├─ tests/                    ← Vitest (unit, components, db) + Playwright (e2e); e2e/supabase-stand-in.ts
+│                               answers the public calls from PGlite for the form's end-to-end test
+│                               (tests only: no app code imports it)
 ├─ CLAUDE.md
 ├─ DESIGN.md
 ├─ .env.example
@@ -90,16 +96,16 @@ The secret key never reads or changes an application directly; staff work always
 
 ### A family applies
 
-1. The browser validates with the Zod schema, resizes the photo, gets a Turnstile token.
+1. The browser validates with the Zod schema (`src/lib/forms/schema.ts`, written with `zod/mini` to keep `/apply` inside its JavaScript budget), resizes the photo, gets a Turnstile token (the widget loads when its place nears the screen). The submit button stays disabled until the page has hydrated, and the form waits out the 3 seconds below before sending.
 2. Server Action `submitApplication`:
    1. honeypot `website` filled, or sent under 3 seconds after the form appeared → pretend success, store nothing;
-   2. per-IP limit (6 per 10 minutes);
+   2. per-IP limit (6 per 10 minutes): the address is held only in the server instance's memory for at most 10 minutes; it is never stored with an application, sent anywhere or written to a log;
    3. Zod validation → on failure return field errors;
    4. verify the Turnstile token with Cloudflare;
    5. upload the photo (if any) to the private bucket as `<yy>/<random uuid>.jpg`;
-   6. `rpc("submit_application", { p })` with the secret key → the database checks that registration is open and the class is valid, gives the next registration number, inserts the row, logs it. On error delete the uploaded photo. `registration_closed`, `invalid_class` and the duplicate rule map to their Bengali messages;
-   7. `after()` (from `next/server`): build the application PDF, send the `registration` email, write `email_log`. The family does not wait for the email;
-   8. redirect to `/apply/success?token=<access_token>`.
+   6. `rpc("submit_application", { p })` with the secret key → the database checks that registration is open and the class is valid, gives the next registration number, inserts the row, logs it. On error delete the uploaded photo. `registration_closed`, `invalid_class`, `class_required` and the duplicate rule map to their Bengali messages;
+   7. (Phase 4) `after()` (from `next/server`): build the application PDF, send the `registration` email, write `email_log`. The family does not wait for the email;
+   8. return the registration number and the access token. The browser keeps the number in sessionStorage and opens `/apply/success?token=<access_token>`; the page is static, so it shows the number from the session, or asks the server for it by the token (`findApplication`, `application_by_token()`).
 3. If the email fails, the application is still saved; the failure is in the email log and staff can resend.
 
 ### Bulk exam scheduling
@@ -133,4 +139,4 @@ Supabase Auth: email + password (+ Turnstile through Supabase's captcha setting)
 
 `.env.example` lists them all. Server-only: `SUPABASE_SECRET_KEY`, `TURNSTILE_SECRET_KEY`, `SMTP_*`. Public: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `NEXT_PUBLIC_TURNSTILE_ADMIN_SITE_KEY`.
 
-Without the Supabase variables (CI, a first local run) the public pages still build: `getPublicConfig()` returns "registration closed" and the sample departments. Without `SMTP_HOST` an email is logged as `skipped` and printed to the terminal in development.
+Without the Supabase variables (CI, a first local run, Preview) the public pages still build: `getPublicConfig()` returns "registration closed" and the madrasa's departments from `content/departments.sample.json`. `SUPABASE_SECRET_KEY` is set in Production only, and Preview keeps the Turnstile testing pair, so the form shows as closed on Preview (`08-SETUP.md`, Step 15). Without `SMTP_HOST` an email is logged as `skipped` and printed to the terminal in development.

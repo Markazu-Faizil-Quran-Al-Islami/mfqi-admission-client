@@ -87,7 +87,7 @@ At least one active super admin always exists (the database refuses to remove th
 | Fact | Value | Source |
 |---|---|---|
 | Name (Bengali) | মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা | Paper form, 2026-12-10 |
-| Name (Arabic) | مركز فيض القرآن الإسلامي داكا | Paper form |
+| Name (Arabic) | مركز فيض القرآن الإسلامي دكا | Paper form |
 | Name (English) | Markazu Faizil Quran Al Islami Dhaka | Paper form |
 | Address | ৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬ | Paper form |
 | Phones | 01777754011, 01612222026 | Paper form |

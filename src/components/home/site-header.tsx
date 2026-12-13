@@ -84,7 +84,17 @@ function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" 
  * smaller. On a sub-page (Bengali only) there is no language button, and the logo and the eight
  * links lead to the home page's sections.
  */
-export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?: boolean }) {
+/** applyHref: on /apply itself the apply button points into the page (and is marked current), so a
+ * tap mid-form does not reload the page and lose the chosen photo. */
+export function SiteHeader({
+  lang,
+  subpage = false,
+  applyHref = "/apply",
+}: {
+  lang: HomeLang;
+  subpage?: boolean;
+  applyHref?: string;
+}) {
   const c = home[lang];
   const base = subpage ? "/" : "";
   const theme = (className?: string) => (
@@ -140,8 +150,9 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
           <SectionLinks lang={lang} variant="bar" base={base} />
         </nav>
         <a
-          href="/apply"
+          href={applyHref}
           hrefLang="bn"
+          aria-current={applyHref === "/apply" ? undefined : "page"}
           className={cn(
             buttonVariants({ variant: "primary", size: "header" }),
             // Phones: always one line (PHONE_FIT). The same 8px padding on all four sides (owner,

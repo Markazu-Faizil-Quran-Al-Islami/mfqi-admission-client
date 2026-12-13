@@ -54,7 +54,7 @@ export function Field({ label, labelAr, hint, error, required = false, words, id
 
   return (
     <div data-slot="field" data-invalid={error ? "" : undefined} className={cn("flex flex-col gap-2", className)}>
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <label htmlFor={controlId} className="text-md font-medium text-heading">
           {label}
           {" "}
@@ -70,7 +70,7 @@ export function Field({ label, labelAr, hint, error, required = false, words, id
           )}
         </label>
         {labelAr && (
-          <span aria-hidden className="shrink-0 text-sm text-muted">
+          <span aria-hidden className="ms-auto shrink-0 text-sm text-muted">
             <span lang="ar" dir="rtl" className={cn(amiri.variable, "font-arabic-heading text-lg")}>
               {labelAr}
             </span>

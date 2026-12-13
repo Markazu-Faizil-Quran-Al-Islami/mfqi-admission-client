@@ -1,15 +1,16 @@
 {
-  "_note": "SAMPLE ONLY, not confirmed by the madrasa. Used to seed the local database and for tests. The real list of departments and classes comes from the madrasa (docs/10-OPEN-ITEMS.md, item I-2) and is then managed in the admin (Settings → Departments and classes). Only the Hifz and Kitab departments and the three Kitab classes marked confirmed were seen in public news reports about the madrasa.",
-  "confirmed": false,
+  "_note": "The madrasa's real departments and classes, from its present online form (docs/handoff/registration-form-2027.md), names confirmed by the owner on 2026-12-13 (docs/10-OPEN-ITEMS.md, I-2, closed). The database holds the live list (seeded by the migration of 2026-12-13 and later managed in the admin, Settings → Departments and classes); this file is the same list for local work, tests and the fallback when no database is set. The file keeps its old name so nothing else has to move. Only কিতাব বিভাগ has classes.",
+  "confirmed": true,
   "departments": [
-    { "name": "নূরানী বিভাগ", "confirmed": false, "classes": ["নূরানী"] },
-    { "name": "নাজেরা বিভাগ", "confirmed": false, "classes": ["নাজেরা"] },
-    { "name": "হিফজ বিভাগ", "confirmed": true, "classes": ["হিফজ"] },
+    { "name": "নাজেরা বিভাগ", "confirmed": true, "classes": [] },
+    { "name": "হিফজ সবকী বিভাগ", "confirmed": true, "classes": [] },
+    { "name": "হিফজ শোনানী বিভাগ", "confirmed": true, "classes": [] },
+    { "name": "প্রতিযোগিতা বিভাগ", "confirmed": true, "classes": [] },
     {
       "name": "কিতাব বিভাগ",
       "confirmed": true,
-      "classes": ["ইবতেদায়ী", "কাফিয়া", "শরহে বেকায়া"],
-      "classes_confirmed": ["ইবতেদায়ী", "কাফিয়া", "শরহে বেকায়া"]
-    }
+      "classes": ["ইবতেদায়ী", "মিজান", "নাহবেমীর", "হেদায়াতুন্নাহু", "কাফিয়া", "শরহে বেকায়া", "জালালাইন", "মেশকাত", "তাকমীল", "আদব"]
+    },
+    { "name": "ইফতা বিভাগ", "confirmed": true, "classes": [] }
   ]
 }
