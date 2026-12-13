@@ -42,7 +42,8 @@ async function resolve(): Promise<State> {
   }
 }
 
-export function SuccessCard({ words }: { words: Words }) {
+/** help: shown with the "not found" line — the office phones and a link back to the form. */
+export function SuccessCard({ words, help }: { words: Words; help: React.ReactNode }) {
   const [state, setState] = useState<State>({ status: "loading" });
   const [copied, setCopied] = useState(false);
 
@@ -76,8 +77,9 @@ export function SuccessCard({ words }: { words: Words }) {
 
   if (state.status === "missing") {
     return (
-      <div className="rounded-lg bg-surface p-6 text-center ring-1 ring-line md:p-10">
+      <div className="flex flex-col items-center gap-5 rounded-lg bg-surface p-6 text-center ring-1 ring-line md:p-10">
         <h1 className="text-5xl">{words.not_found}</h1>
+        {help}
       </div>
     );
   }

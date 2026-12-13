@@ -35,7 +35,7 @@ export function SubPage({ title, children }: { title: string; children: React.Re
 }
 
 /** The frame alone: the skip link, the header and footer of the sub-pages, and <main> (also /apply). */
-export function SubPageFrame({ children }: { children: React.ReactNode }) {
+export function SubPageFrame({ children, applyHref }: { children: React.ReactNode; applyHref?: string }) {
   const c = home.bn;
   return (
     <>
@@ -45,7 +45,7 @@ export function SubPageFrame({ children }: { children: React.ReactNode }) {
       >
         {c.ui.skip}
       </a>
-      <SiteHeader lang="bn" subpage />
+      <SiteHeader lang="bn" subpage applyHref={applyHref} />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>

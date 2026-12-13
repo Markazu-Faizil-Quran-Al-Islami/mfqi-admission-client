@@ -46,7 +46,7 @@ export default async function ApplyPage() {
   };
 
   return (
-    <SubPageFrame>
+    <SubPageFrame applyHref={config.registration_open ? "#section-type" : "#main"}>
       <div className={cn(container, "flex flex-col gap-12 py-12 md:gap-16 md:py-16")}>
         <div className="mx-auto flex w-full max-w-reading flex-col gap-12">
           <ApplyHeader sessionLabel={config.session_label} open={config.registration_open} />

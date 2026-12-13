@@ -54,9 +54,9 @@ export function ApplySteps() {
       <h2 id="steps-title" className="text-4xl">
         {heading}
       </h2>
-      <ol className="grid gap-4 md:grid-cols-5 md:gap-3">
+      <ol className="grid gap-4 md:gap-5">
         {items.map((step, i) => (
-          <li key={step.title} className="flex gap-3 md:flex-col md:gap-2">
+          <li key={step.title} className="flex gap-3 md:gap-4">
             <span
               aria-hidden
               className="flex size-9 shrink-0 items-center justify-center rounded-full bg-selected text-md font-bold text-on-selected"
@@ -91,10 +91,28 @@ export function ApplyBeforeYouStart() {
           ))}
         </ul>
       </section>
-      <blockquote className="rounded-lg border-s-4 border-lime bg-surface p-5 text-md leading-relaxed text-body ring-1 ring-line md:p-6">
+      {/* The founder quote's manner on the home page (DESIGN.md → Founder): a 4px lime line at the
+          start of the text, no box. */}
+      <blockquote className="self-center border-s-4 border-lime ps-5 text-lg leading-relaxed font-medium text-heading">
         <p>{pledges.application_statement}</p>
       </blockquote>
     </div>
+  );
+}
+
+/** The madrasa's phones from settings, as tap-to-call links. */
+export function PhoneList({ phones }: { phones: string[] }) {
+  return (
+    <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+      {phones.map((phone) => (
+        <li key={phone}>
+          <a href={`tel:+88${phone}`} className="inline-flex min-h-11 items-center gap-2 font-bold text-primary">
+            <PhoneIcon aria-hidden className="size-4.5" />
+            <span dir="ltr">{toBn(`${phone.slice(0, 5)}-${phone.slice(5)}`)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -109,16 +127,7 @@ export function ClosedNotice({ message, phones }: { message: string; phones: str
         {form.closed.title}
       </h2>
       <p className="max-w-reading text-lg text-muted">{message}</p>
-      <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-        {phones.map((phone) => (
-          <li key={phone}>
-            <a href={`tel:+88${phone}`} className="inline-flex min-h-11 items-center gap-2 font-bold text-primary">
-              <PhoneIcon aria-hidden className="size-4.5" />
-              <span dir="ltr">{toBn(`${phone.slice(0, 5)}-${phone.slice(5)}`)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <PhoneList phones={phones} />
     </section>
   );
 }

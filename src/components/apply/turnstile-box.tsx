@@ -91,5 +91,5 @@ export function TurnstileBox({
     };
   }, [siteKey, onToken]);
 
-  return <div ref={box} className="min-h-16.5" />;
+  return <div ref={box} className="min-h-18.5" />;
 }

@@ -5,8 +5,8 @@
 // jumps to them, one Zod schema on blur and on submit (src/lib/forms/schema.ts), an error summary
 // that focuses the first wrong field, a draft kept in sessionStorage (not the photo), Turnstile,
 // and the Server Action. Every word arrives as a prop from content/.
-import { CheckIcon } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { CheckIcon, CircleAlertIcon } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 
 import { submitApplication, type SubmitResult } from "@/actions/submit-application";
 import { Field } from "@/components/forms/field";
@@ -88,6 +88,9 @@ const EMPTY: Controlled = {
 };
 
 const DRAFT_KEY = "mfqi-apply-draft";
+/** The server ignores a form sent within 3 seconds of appearing (docs/06-SECURITY.md). */
+const MIN_FILL_MS = 3000;
+const noSubscription = () => () => {};
 /** Not kept in the draft: the bot checks, the Turnstile token and the confirmation of the mobile. */
 const NOT_IN_DRAFT = new Set(["website", "started_at", "cf-turnstile-response"]);
 const SECTION_NUMBER = (i: number) => toBn(i + 1);
@@ -101,6 +104,10 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
   // When the form appeared, for the 3-second bot check. A ref, not a hidden input: React resets a
   // hidden input's value on re-render.
   const startedAt = useRef(0);
+  // false in the prerendered HTML and until React has hydrated: the submit button waits, so an
+  // early tap or Enter never sends the form the browser's own way (a GET with the answers in the
+  // address).
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
   const [pending, startTransition] = useTransition();
 
   const def = useCallback(
@@ -154,12 +161,47 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
 
   const touch = useCallback(
     (key: string) => {
-      setTouched((t) => (t.has(key) ? t : new Set(t).add(key)));
+      // Passing through an empty field you never typed in does not turn it red; the submit
+      // pass will. A choice (radio, select) or any typed text counts.
+      const values = formRef.current ? new FormData(formRef.current) : null;
+      const answered = key === "date_of_birth" ? ["dob_day", "dob_month", "dob_year"].some((k) => values?.get(k)) : Boolean(values?.get(key));
+      setTouched((t) => (t.has(key) || !answered ? t : new Set(t).add(key)));
       check();
     },
     [check],
   );
   const shown = (key: string) => (submitted || touched.has(key) ? errors[key] : undefined);
+
+  /** Brings a field into view below the sticky header and progress strip, then focuses it. */
+  const goTo = useCallback((key: string) => {
+    const form = formRef.current;
+    const wrapper = form?.querySelector<HTMLElement>(`[data-key="${key}"]`);
+    const target = document.getElementById(focusTarget(key)) ?? form?.querySelector<HTMLElement>(`[name="${key}"]`);
+    wrapper?.scrollIntoView({ block: "start" });
+    (target?.querySelector?.<HTMLElement>("input") ?? target)?.focus({ preventScroll: Boolean(wrapper) });
+  }, []);
+
+  // The section in view, marked in the progress strip (and scrolled into view inside it on phones).
+  const [active, setActive] = useState<string | null>(null);
+  const stripRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const sections = text.sections.map((s) => document.getElementById(`section-${s.id}`)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id.replace("section-", ""));
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, [text.sections]);
+  useEffect(() => {
+    const strip = stripRef.current;
+    const chip = active ? strip?.querySelector<HTMLElement>(`[data-chip="${active}"]`) : null;
+    if (!strip || !chip || strip.scrollWidth <= strip.clientWidth) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    strip.scrollTo({ left: chip.offsetLeft - 16, behavior: smooth ? "smooth" : "auto" });
+  }, [active]);
 
   // On load: the start time for the bot check, the saved draft, and a first check (for the strip).
   useEffect(() => {
@@ -238,16 +280,19 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
       : Object.keys(errs);
     const keys = [...order.filter((k) => errs[k]), ...Object.keys(errs).filter((k) => !order.includes(k))];
     setSummaryOrder(keys);
-    if (keys.length) {
-      requestAnimationFrame(() => {
-        const first = keys[0];
-        const target = document.getElementById(focusTarget(first)) ?? form?.querySelector<HTMLElement>(`[name="${first}"]`);
-        (target?.querySelector?.<HTMLElement>("input") ?? target)?.focus();
-      });
-    }
+    if (keys.length) requestAnimationFrame(() => goTo(keys[0]));
   }
 
   const summary = summaryOrder.filter((k) => errors[k]).map((k) => ({ key: k, label: label(k), message: errors[k] }));
+  /** The section a field belongs to (the date, the photo and the confirmation have keys of their own). */
+  const sectionOf = (key: string) => {
+    const column = key === "photo" ? "photo_path" : key === "guardian_mobile_confirm" ? "guardian_mobile" : key;
+    return text.sections.findIndex((s) => s.fields.some((f) => f.column === column));
+  };
+  const summaryGroups = text.sections
+    .map((s, i) => ({ section: s, number: SECTION_NUMBER(i), items: summary.filter((it) => sectionOf(it.key) === i) }))
+    .filter((g) => g.items.length > 0);
+  const sectionsWithErrors = new Set(submitted ? summaryGroups.map((g) => g.section.id) : []);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -268,6 +313,10 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
     data.set("started_at", String(startedAt.current));
     if (photo) data.set("photo", new File([photo], "photo.jpg", { type: "image/jpeg" }));
     startTransition(async () => {
+      // A person who reloads (the draft comes back) and sends at once would be taken for a bot
+      // and silently ignored: wait out the rest of the 3 seconds first.
+      const wait = MIN_FILL_MS + 200 - (Date.now() - startedAt.current);
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       let result: SubmitResult;
       try {
         result = await submitApplication(data);
@@ -455,7 +504,7 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
     ),
     guardian: (
       <div className="grid gap-5 md:grid-cols-2">
-        {text1("guardian_name")}
+        {text1("guardian_name", { autoComplete: "name" })}
         {select("guardian_relation", relations.map((r) => ({ value: r, label: r })))}
         {(["guardian_mobile", "guardian_mobile_confirm"] as const).map((key) => (
           <div key={key} data-key={key}>
@@ -538,23 +587,41 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
         aria-label={text.ui.progress_label}
         className="sticky top-15 z-10 -mx-4 border-y border-line bg-page/95 px-4 py-2 backdrop-blur-sm md:-mx-8 md:top-20 md:px-8 xl:col-start-1 xl:row-start-1 xl:top-28 xl:mx-0 xl:w-48 xl:self-start xl:justify-self-end xl:border-0 xl:bg-transparent xl:p-0 xl:backdrop-blur-none"
       >
-        <ol className="flex gap-2 overflow-x-auto xl:flex-col xl:gap-1 xl:overflow-visible">
+        <ol ref={stripRef} className="relative flex gap-2 overflow-x-auto xl:flex-col xl:gap-1 xl:overflow-visible">
           {text.sections.map((s, i) => {
-            const done = sectionDone(s);
+            const wrong = sectionsWithErrors.has(s.id);
+            const done = !wrong && sectionDone(s);
+            const current = active === s.id;
             return (
-              <li key={s.id} className="shrink-0">
+              <li key={s.id} data-chip={s.id} className="shrink-0">
                 <a
                   href={`#section-${s.id}`}
-                  className="flex min-h-11 items-center gap-2 rounded-full px-3 text-md font-medium whitespace-nowrap text-body transition-colors hover:bg-surface-muted xl:rounded-md xl:whitespace-normal"
+                  aria-current={current ? "step" : undefined}
+                  className={cn(
+                    "flex min-h-11 items-center gap-2 rounded-full px-3 text-md font-medium whitespace-nowrap text-body transition-colors hover:bg-surface-muted xl:rounded-md xl:whitespace-normal",
+                    current && "bg-surface font-semibold text-heading ring-1 ring-line",
+                  )}
                 >
                   <span
                     aria-hidden
                     className={cn(
                       "flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-bold",
-                      done ? "bg-success text-inverse" : "bg-surface-muted text-heading ring-1 ring-line",
+                      wrong
+                        ? "bg-error text-inverse"
+                        : done
+                          ? "bg-success text-inverse"
+                          : current
+                            ? "bg-selected text-on-selected"
+                            : "bg-surface-muted text-heading ring-1 ring-line",
                     )}
                   >
-                    {done ? <CheckIcon className="size-3.5" strokeWidth={3} /> : SECTION_NUMBER(i)}
+                    {wrong ? (
+                      <CircleAlertIcon className="size-3.5" strokeWidth={3} />
+                    ) : done ? (
+                      <CheckIcon className="size-3.5" strokeWidth={3} />
+                    ) : (
+                      SECTION_NUMBER(i)
+                    )}
                   </span>
                   {s.title}
                 </a>
@@ -566,6 +633,7 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
 
       <form
         ref={formRef}
+        method="post"
         noValidate
         onSubmit={onSubmit}
         onChange={saveDraft}
@@ -574,7 +642,10 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
         onInput={() => {
           if (submitted || touched.size > 0) check();
         }}
-        className="mx-auto flex w-full max-w-reading min-w-0 flex-col gap-6 xl:col-start-2 xl:row-start-1" aria-describedby={summary.length ? "form-summary" : undefined}>
+        // With the page's 80px scroll padding: a field's label lands just below the header and the
+        // strip (xl: below the header alone), when jumped to or tabbed to.
+        className="mx-auto flex w-full max-w-reading min-w-0 flex-col gap-6 xl:col-start-2 xl:row-start-1 [&_[data-key]]:scroll-mt-20 xl:[&_[data-key]]:scroll-mt-4 [&_:is(input,select)]:scroll-mt-28 xl:[&_:is(input,select)]:scroll-mt-8"
+        aria-describedby={summary.length ? "form-summary" : undefined}>
         <noscript>
           <p className="rounded-lg bg-warning-bg p-4 font-medium text-warning">{text.ui.noscript}</p>
         </noscript>
@@ -591,13 +662,29 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
             <p role="alert" className="font-bold text-error">
               {text.error_summary}
             </p>
-            <ul className="flex list-disc flex-col gap-1 ps-5 text-md text-error marker:text-error">
-              {summary.map((s) => (
-                <li key={s.key}>
-                  <a href={`#${focusTarget(s.key)}`} className="underline underline-offset-2">
-                    {s.label}
-                  </a>
-                  : {s.message}
+            <ul className="flex flex-col gap-3 text-md text-error">
+              {summaryGroups.map((g) => (
+                <li key={g.section.id} className="flex flex-col gap-1">
+                  <span className="font-semibold">
+                    {g.number}. {g.section.title}
+                  </span>
+                  <ul className="flex list-disc flex-col gap-1 ps-5 marker:text-error">
+                    {g.items.map((s) => (
+                      <li key={s.key}>
+                        <a
+                          href={`#${focusTarget(s.key)}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            goTo(s.key);
+                          }}
+                          className="underline underline-offset-2"
+                        >
+                          {s.label}
+                        </a>
+                        : {s.message}
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>
@@ -605,7 +692,7 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
         )}
 
         {text.sections.map((s, i) => (
-          <section key={s.id} id={`section-${s.id}`} aria-labelledby={`title-${s.id}`} className="scroll-mt-40 overflow-hidden rounded-lg bg-surface ring-1 ring-line xl:scroll-mt-28">
+          <section key={s.id} id={`section-${s.id}`} aria-labelledby={`title-${s.id}`} className="scroll-mt-20 overflow-hidden rounded-lg bg-surface ring-1 ring-line xl:scroll-mt-4">
             <div className="flex items-center justify-between gap-4 border-b border-line bg-surface-muted px-4 py-3 md:px-6">
               <h2 id={`title-${s.id}`} className="flex items-center gap-3 text-2xl">
                 <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-selected text-md font-bold text-on-selected">
@@ -633,7 +720,7 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
           <div className="flex items-center gap-3">
             <button
               type="submit"
-              disabled={pending}
+              disabled={pending || !hydrated}
               className={cn(buttonVariants({ variant: "primary", size: "lg" }), "w-full md:w-auto md:min-w-72")}
             >
               {pending && <Spinner />}
@@ -694,6 +781,7 @@ function PledgeCheck({
       </label>
       <a
         href={href}
+        aria-describedby={`pledge-${name.replace("_pledge", "")}-title`}
         onClick={(e) => {
           e.preventDefault();
           const d = dialog.current;

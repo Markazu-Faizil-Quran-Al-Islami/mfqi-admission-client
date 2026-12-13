@@ -31,8 +31,16 @@ export function RadioCards({
   onBlur: () => void;
 }) {
   return (
-    <fieldset id={name} tabIndex={-1} className="flex flex-col gap-2" aria-describedby={error ? `${name}-error` : undefined}>
-      <legend className="mb-2 text-md font-medium text-heading">
+    <fieldset
+      id={name}
+      tabIndex={-1}
+      role="radiogroup"
+      aria-labelledby={`${name}-legend`}
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? `${name}-error` : undefined}
+      className="flex flex-col gap-2"
+    >
+      <legend id={`${name}-legend`} className="mb-2 text-md font-medium text-heading">
         {legend}{" "}
         {required ? (
           <>
@@ -48,12 +56,17 @@ export function RadioCards({
           <label
             key={o.value}
             className={cn(
-              "flex min-h-12 cursor-pointer items-center gap-3 rounded-md bg-surface px-4 font-medium text-body ring-1 ring-field transition-shadow",
+              "flex min-h-12 cursor-pointer items-center gap-2.5 rounded-md bg-surface px-3.5 font-medium text-body ring-1 ring-field transition-shadow",
               "hover:ring-body has-checked:ring-2 has-checked:ring-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-2",
               error && "ring-error",
             )}
           >
-            <input type="radio" name={name} value={o.value} onBlur={onBlur} className="size-5 shrink-0 accent-(--color-primary) focus-visible:outline-none" />
+            <input
+              type="radio"
+              name={name}
+              value={o.value}
+              onBlur={onBlur}
+              className="size-5 shrink-0 accent-(--color-primary) focus-visible:outline-none" />
             {o.label}
           </label>
         ))}
@@ -159,6 +172,9 @@ export function DateOfBirth({
         value={parts[key]}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
+        // Narrower padding than other selects (the chevron takes 12–32px from the end), so
+        // "দিন" is not cut on a 360px phone.
+        className="ps-3 pe-9"
         onChange={(e) => onChange({ ...parts, [key]: e.target.value })}
         onBlur={onBlur}
       >
@@ -174,7 +190,7 @@ export function DateOfBirth({
   );
   return (
     <div className="flex flex-col gap-2">
-      <div className="grid grid-cols-[1fr_1.4fr_1.2fr] gap-2">
+      <div className="grid grid-cols-[1fr_1.25fr_1.1fr] gap-2">
         {select("day", Array.from({ length: 31 }, (_, i) => ({ value: String(i + 1), label: toBn(i + 1) })), true)}
         {select("month", months.map((m, i) => ({ value: String(i + 1), label: m })))}
         {select("year", years.map((y) => ({ value: String(y), label: toBn(y) })))}
