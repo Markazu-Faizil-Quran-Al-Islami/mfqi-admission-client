@@ -91,6 +91,9 @@ A change made with no staff session (a migration, the SQL editor) skips the stat
 | `application_status_lookup(reg_no, mobile)` | `service_role` | The status page's data; the result is hidden until published (`exam_done` instead of `passed`/`failed`); the class name is empty when the application has none |
 | `application_by_token(token)` | `service_role` | One application with its department and class names (the class empty when it has none), for the PDF links |
 | `log_event(action, application_id, detail)` | `authenticated`, staff only | Adds an audit row for things the tables cannot see |
+| `my_access()` | `authenticated` | The caller's own role, state, name and the MFA rule, before the second factor (Phase 5) |
+| `update_my_name(p_name)` | `authenticated`, staff only | A member changes their own name (2–100 characters); logged as `member_renamed` (Phase 5) |
+| `application_counts()` | `authenticated` (security invoker, so RLS decides) | Totals by department and by status, for the sidebar and the dashboard (Phase 5) |
 
 ## Access rules
 
@@ -106,7 +109,7 @@ RLS is on for every table. **`anon` has nothing**: no table right, no function.
 | `audit_log` | read: super admin · no insert, update or delete | nothing |
 | `reg_counters` | nothing | nothing |
 
-"Manager" = `super_admin` or `admin`. A signed-in Auth user without an active `staff` row sees zero rows everywhere.
+"Manager" = `super_admin` or `admin`. A signed-in Auth user without an active `staff` row sees zero rows everywhere. While `settings.mfa_required` is on, a member counts as staff only with an `aal2` token (past the authenticator): the policy helpers check it, so an `aal1` token also sees zero rows (Phase 5).
 
 New tables and sequences in `public` get no rights for the API roles by default (the migration sets default privileges). Functions are different: Postgres gives every new function `EXECUTE` to everyone, so **every migration must revoke it** for each new function and grant it on purpose.
 

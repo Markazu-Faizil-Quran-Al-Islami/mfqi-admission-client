@@ -44,3 +44,31 @@ Neither is done; both need the owner's word.
 **D2-11. I-21 (the doubled "ভর্তি পরীক্ষা" in the cancellation message) is not reworded.** The owner wrote "to fix when the emails are reviewed"; the wording is the owner's to choose. *Choice:* unchanged, still open in docs/10, flagged in the report. A possible wording, not applied: "ভর্তি পরীক্ষায় অংশগ্রহণ না করায় আপনার নিবন্ধনটি বাতিল করা হলো।"
 
 **D2-12. The success page always says the copy was emailed.** The approved sentence "আবেদনপত্রের কপি আপনার ইমেইলে পাঠানো হয়েছে" shows even if the email later fails (the page cannot wait for the email, which is sent after the answer). *Choice:* as the owner asked (show the sentence again); the download button beside it gives the same PDF at once. *Other option:* softer wording ("পাঠানো হচ্ছে"), new words for the owner.
+
+## Item 3 · Phase 5, staff admin
+
+**D3-1. The authenticator is enforced in the database too.** docs/05's policy helpers checked only that the person is an active staff member; a session that had passed the password but not the code could read applications through the API. *Choice:* a new migration makes `private.staff_role()` and `private.is_staff()` require `aal2` while `settings.mfa_required` is on (`private.aal_ok()`), and adds `public.my_access()` so the sign-in screens can still see who the person is before the code. docs/05 updated; database tests cover both levels. *Other option:* check `aal2` only in `requireStaff` (the app), as docs/04 says; weaker, because the API answers without the app.
+
+**D3-2. The session limits are kept by the app.** docs/06: 8 hours, and 1 hour without activity, "Supabase setting on a paid plan; until then enforced in `requireStaff`". *Choice:* `requireStaff` ends a session 8 hours after the sign-in time written in the token; `proxy.ts` renews an httpOnly cookie on each admin request and ends a session whose last request was more than an hour ago. docs/06 says how. *Other options:* a `last_seen` column in the database (a write on every click); or nothing until a paid plan.
+
+**D3-3. Disabling a member bans their Auth account.** docs/06 named `auth.admin.signOut`, which needs the member's own token. *Choice:* disable = `staff.is_active` off (checked on every request, so access ends at once) plus an Auth ban, lifted on enable; remove = the staff row deleted (the trigger logs it and keeps one super admin), then the Auth account deleted. docs/06 updated. *Other option:* only `is_active`, leaving sessions refreshable until they expire.
+
+**D3-4. The sidebar's department counts.** docs/07: "one link per active department with its count". *Choice:* the count of all applications in that department (every status, cancelled included, as the list it opens will show by default); the pending count is the badge on "আবেদনসমূহ" itself. *Other options:* count only the open ones; or the pending ones.
+
+**D3-5. The dashboard's first row is built now.** Phase 7 builds the dashboard; Phase 5 needs a home for the admin. *Choice:* `/admin` shows Phase 7's first row already (the total and one card per department with its line icon, count, name and "তালিকা দেখুন"), and "এখনও কোনো আবেদন আসেনি।" when there are none. *Other option:* an empty welcome page until Phase 7.
+
+**D3-6. Links to later screens.** The menu has আবেদনসমূহ (and the department links), পরীক্ষা ও ফলাফল, ইমেইল লগ and কার্যক্রমের ইতিহাস, whose screens come in Phases 6 and 7. *Choice:* the links are there now and show the 404 page until then; the branches are stacked, so they reach production only with or after those phases if merged in order. *Other option:* hide them until their phase.
+
+**D3-7. Who sees which menu items.** From docs/01 → "Roles": everyone sees ড্যাশবোর্ড, আবেদনসমূহ and পরীক্ষা ও ফলাফল (the examiner enters marks); managers also ইমেইল লগ and সেটিংস; the super admin also কার্যক্রমের ইতিহাস and ব্যবহারকারী. A page a role may not use shows "অনুমতি নেই" and the way back, even when opened by its address.
+
+**D3-8. A password set by an invitation or reset link is not in the audit log.** At that moment the session has passed only the emailed link (`aal1`), and the database's rules (D3-1) refuse it until the authenticator. *Choice:* not logged by the app; Supabase's own Auth log records it, and the next sign-in is in the audit log. A password changed from My account is logged. *Other option:* log it with the secret key under a system name, which docs/06's "who did it" does not fit.
+
+**D3-9. The registration switch asks first.** docs/02 does not say. *Choice:* turning registration on or off opens a short confirmation (new words), because closing it stops families mid-form at once. The MFA rule switch acts at once and shows a warning while off. *Other option:* no confirmation.
+
+**D3-10. Adding a class opens a dialog.** *Choice:* each department in Settings has one "জামাত যোগ করুন" button that opens a dialog with the name field; the new department field stays inline at the end of the list. On phones each name has its own line with its five buttons under it. *Other option:* an inline field under every department (tried; the page became very long).
+
+**D3-11. Re-inviting someone who has not yet accepted.** *Choice:* if Supabase sends the invitation again and the person is already on the team, the screen says the invitation was sent and changes nothing else. Not provable on the stand-in, which refuses a second invitation to the same address.
+
+**D3-12. A reset for a member who has an authenticator.** If Supabase refuses the new password until the authenticator's code (`insufficient_aal`), the page asks for the code and returns to the password page. Whether the real project asks this is not known here; the stand-in does not.
+
+**D3-13. The queue addition: hiding the parts above the form.** *Choice:* when the server answers "closed" to a form opened earlier, the form shows the closed notice (as before), sets an attribute on the page, and the parts marked `data-open-only` hide through one CSS rule (the "চলছে" pill, the intro sentence, the steps, "what to keep ready" with the statement); the page scrolls to the top, where the header and the notice now stand together, as on the closed page. *Other option:* reload the page (it would show the closed page, but the cached static page can lag a moment behind the database).

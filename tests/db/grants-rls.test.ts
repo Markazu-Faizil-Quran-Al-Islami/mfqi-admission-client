@@ -38,10 +38,14 @@ const EXPECTED_TABLE_RIGHTS: Record<string, string[]> = {
 
 /** docs/05-DATABASE.md → "Functions", plus the three policy helpers RLS needs. */
 const EXPECTED_EXECUTE = [
+  "authenticated:private.aal_ok",
   "authenticated:private.is_manager",
   "authenticated:private.is_staff",
   "authenticated:private.staff_role",
+  "authenticated:public.application_counts",
   "authenticated:public.log_event",
+  "authenticated:public.my_access",
+  "authenticated:public.update_my_name",
   "service_role:public.application_by_token",
   "service_role:public.application_status_lookup",
   "service_role:public.public_config",
@@ -150,6 +154,9 @@ describe("anon (the publishable key without a session)", () => {
     ["application_status_lookup", "select public.application_status_lookup('MFQ-26-0001', '01712345678')"],
     ["application_by_token", "select public.application_by_token(repeat('a', 64))"],
     ["log_event", "select public.log_event('login')"],
+    ["my_access", "select public.my_access()"],
+    ["update_my_name", "select public.update_my_name('x')"],
+    ["application_counts", "select public.application_counts()"],
   ])("cannot call %s", async (_name, sql) => {
     await db().refused(anon, sql, [], "42501");
   });

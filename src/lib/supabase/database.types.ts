@@ -472,6 +472,7 @@ export type Database = {
     }
     Functions: {
       application_by_token: { Args: { p_token: string }; Returns: Json }
+      application_counts: { Args: Record<PropertyKey, never>; Returns: Json }
       application_status_lookup: {
         Args: { p_mobile: string; p_reg_no: string }
         Returns: Json
@@ -480,6 +481,7 @@ export type Database = {
         Args: { p_action: string; p_application_id?: string; p_detail?: Json }
         Returns: undefined
       }
+      my_access: { Args: Record<PropertyKey, never>; Returns: Json }
       public_config: { Args: Record<PropertyKey, never>; Returns: Json }
       submit_application: {
         Args: { p: Json }
@@ -489,6 +491,7 @@ export type Database = {
           reg_no: string
         }[]
       }
+      update_my_name: { Args: { p_name: string }; Returns: undefined }
     }
     Enums: {
       admission_type: "new" | "old"

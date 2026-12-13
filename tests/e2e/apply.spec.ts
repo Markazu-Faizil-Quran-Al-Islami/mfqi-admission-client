@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import applyPage from "../../content/pages/apply.json";
 import form from "../../content/form.json";
+import pledges from "../../content/pledges.json";
 
 // The admission form end to end (Phase 3): fill the whole form at 375 and 1440 wide, in light and
 // dark mode, submit, and check the registration number against the database. It needs the
@@ -207,6 +209,15 @@ test("a form opened before registration closed gets the closed notice on submit"
     await expect(notice).toContainText(form.closed.message);
     await expect(notice.locator("dl > div")).toHaveCount(2);
     await expect(notice.locator("dd a[href^='tel:+8801']")).toHaveCount(3);
+    // The page now matches the closed page: the parts that belong to an open registration are
+    // hidden too (queue item 3), and the page is back at its top.
+    const main = page.locator("main");
+    for (const gone of [applyPage.registration.open, applyPage.intro.text, applyPage.steps.heading, applyPage.bring.heading, pledges.application_statement]) {
+      await expect(main.getByText(gone, { exact: false })).toBeHidden();
+    }
+    await expect(main.locator("form")).toHaveCount(0);
+    await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   } finally {
     await request.post(`${STAND_IN}/__test/registration`, { data: { open: true } });
     await context.close();

@@ -10,10 +10,16 @@
 //   GET    /__test/last-application                (for the test's checks)
 //   POST   /__test/registration                    ({ open: boolean }: closes or reopens it)
 //   GET    /__test/email-log                       (the email log, newest first)
+//   GET    /__test/auth-links?email=…              (the latest invitation or reset link's token)
+// plus, for the admin (Phase 5): Supabase Auth (./stand-in-auth.ts: sign-in, TOTP, emailed links,
+// the admin API) and PostgREST's table and RPC calls (./stand-in-rest.ts) as the caller's role,
+// so the real grants and RLS decide. One super admin is there from the start, without an
+// authenticator: super@stand-in.test, with a password made up at each start and given to the
+// tests at GET /__test/super (no fixed credential in the repository).
 // and on STAND_IN_SMTP_PORT (default 54398) an SMTP server that refuses every password, to run
 // the app against a wrong SMTP password (SMTP_HOST=127.0.0.1 SMTP_PORT=54398 SMTP_SECURE=false);
 // behind them a PGlite database built from the real migrations, with registration open in this
-// copy only. Every call runs as service_role, as the server's secret key does.
+// copy only. The public calls run as service_role, as the server's secret key does.
 //
 // Run from the project folder: npx tsx tests/e2e/supabase-stand-in.ts   (port: STAND_IN_PORT,
 // default 54399)
@@ -24,7 +30,12 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import net from "node:net";
 import path from "node:path";
 
+import { randomBytes } from "node:crypto";
+
 import { PGlite } from "@electric-sql/pglite";
+
+import { addUser, handleAuth, links } from "./stand-in-auth";
+import { handleRest } from "./stand-in-rest";
 
 // The package is CommonJS (no top-level await, no import.meta): paths from the project folder.
 const ROOT = process.cwd();
@@ -32,6 +43,9 @@ const PORT = Number(process.env.STAND_IN_PORT ?? 54399);
 const FUNCTIONS = new Set(["public_config", "submit_application", "application_by_token"]);
 
 let db: PGlite;
+
+/** The seeded super admin: test-only values for this local copy. */
+const SUPER = { email: "super@stand-in.test", secret: `Sa1!${randomBytes(12).toString("base64url")}`, name: "সুপার পরীক্ষা" };
 
 async function boot() {
   db = await PGlite.create();
@@ -41,7 +55,15 @@ async function boot() {
     await db.exec(readFileSync(path.join(dir, file), "utf8"));
   }
   await db.exec(`update public.settings set registration_open = true, session_label = '২০২৭';`);
+  const u = addUser(SUPER.email, SUPER.secret);
+  await db.query("insert into auth.users (id, email) values ($1, $2)", [u.id, u.email]);
+  await db.query("insert into public.staff (user_id, full_name, role) values ($1, $2, 'super_admin')", [u.id, SUPER.name]);
 }
+
+const authDb = {
+  createUser: (id: string, email: string) => serial(() => db.query("insert into auth.users (id, email) values ($1, $2)", [id, email])).then(() => undefined),
+  deleteUser: (id: string) => serial(() => db.query("delete from auth.users where id = $1", [id])).then(() => undefined),
+};
 
 const photos = new Map<string, Buffer>();
 // PGlite is one connection: one call at a time.
@@ -136,6 +158,20 @@ const server = createServer(async (req, res) => {
       for (const p of prefixes) photos.delete(`${object[1]}/${p}`);
       send(res, 200, prefixes.map((name) => ({ name })));
       return;
+    }
+    if (req.method === "GET" && url.pathname === "/__test/super") {
+      send(res, 200, { email: SUPER.email, secret: SUPER.secret });
+      return;
+    }
+    if (req.method === "GET" && url.pathname === "/__test/auth-links") {
+      const email = (url.searchParams.get("email") ?? "").toLowerCase();
+      send(res, 200, links.filter((l) => l.email === email).at(-1) ?? null);
+      return;
+    }
+    if (url.pathname.startsWith("/auth/v1/") || url.pathname.startsWith("/rest/v1/")) {
+      const raw = (await body(req)).toString("utf8");
+      if (await handleAuth(req, res, url, raw, authDb)) return;
+      if (await handleRest(req, res, url, raw, db, serial)) return;
     }
     if (req.method === "POST" && url.pathname === "/__test/registration") {
       const { open } = JSON.parse((await body(req)).toString("utf8") || "{}") as { open?: boolean };

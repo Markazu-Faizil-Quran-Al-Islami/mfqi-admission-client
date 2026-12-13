@@ -40,10 +40,13 @@ export type TurnstileHandle = { reset: () => void };
 export function TurnstileBox({
   siteKey,
   onToken,
+  action = "apply",
   ref,
 }: {
   siteKey: string;
   onToken: (token: string | null) => void;
+  /** Cloudflare's action label: "apply" for the form, "admin" for the staff sign-in. */
+  action?: string;
   ref?: Ref<TurnstileHandle>;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -66,7 +69,7 @@ export function TurnstileBox({
           if (cancelled || widget.current || !window.turnstile) return;
           widget.current = window.turnstile.render(el, {
             sitekey: siteKey,
-            action: "apply",
+            action,
             language: "bn",
             size: "flexible",
             callback: (token: string) => onToken(token),
@@ -89,7 +92,7 @@ export function TurnstileBox({
       cancelled = true;
       io.disconnect();
     };
-  }, [siteKey, onToken]);
+  }, [siteKey, onToken, action]);
 
   return <div ref={box} className="min-h-18.5" />;
 }
