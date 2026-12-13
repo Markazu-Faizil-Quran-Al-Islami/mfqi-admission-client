@@ -1,0 +1,40 @@
+{
+  "_note": "Words of the two PDFs (docs/03-CONTENT.md → PDFs). Field labels come from content/form.json; the madrasa's names, address and phones from content/site.json and settings; the documents to bring at enrolment from content/home/bn.json → admission.documents (the old site's list). New words proposed in Phase 4 (overnight queue, 2026-12-13) are listed in docs/review/STRINGS.md for the owner's approval.",
+  "reviewed": false,
+  "empty": "—",
+  "phones_label": "মোবাইল:",
+  "reg_no_label": "নিবন্ধন নং",
+  "session_line": "শিক্ষাবর্ষ: {session_label}",
+  "page": "পৃষ্ঠা {page}/{pages}",
+  "application": {
+    "title": "ভর্তি আবেদনপত্র",
+    "applied_on": "আবেদনের তারিখ",
+    "photo_box": "পাসপোর্ট সাইজ রঙিন ছবি",
+    "pledges_line": "ছাত্র ও অভিভাবক উভয়ে অঙ্গীকারনামা পড়ে অনলাইনে সম্মতি দিয়েছেন ({date})।",
+    "signatures": ["ছাত্রের স্বাক্ষর", "অভিভাবকের স্বাক্ষর"],
+    "office_title": "অফিস কর্তৃক পূরণীয়",
+    "footer": "এই আবেদনপত্রটি প্রিন্ট করে ভর্তি পরীক্ষার দিন সঙ্গে আনুন।"
+  },
+  "result": {
+    "title": "ভর্তি পরীক্ষার ফলাফল পত্র",
+    "published_on": "প্রকাশের তারিখ",
+    "details_title": "শিক্ষার্থীর তথ্য",
+    "result_title": "ফলাফল",
+    "labels": {
+      "student_name": "ছাত্রের নাম",
+      "father_name": "পিতার নাম",
+      "department": "বিভাগ ও জামাত",
+      "exam_at": "ভর্তি পরীক্ষার তারিখ",
+      "result": "ফলাফল",
+      "marks": "প্রাপ্ত নম্বর",
+      "assigned_class": "নির্ধারিত জামাত",
+      "remark": "পরীক্ষকের মন্তব্য",
+      "deadline": "ভর্তির শেষ তারিখ"
+    },
+    "marks_value": "{marks} / {total}",
+    "bring_title": "ভর্তির সময় সঙ্গে আনুন",
+    "bring_this": "এই ফলাফল পত্রের প্রিন্ট কপি",
+    "signatures": ["পরীক্ষকের স্বাক্ষর", "মুহতামিমের স্বাক্ষর"],
+    "footer_passed": "নির্ধারিত তারিখের মধ্যে এই ফলাফল পত্রটি সঙ্গে নিয়ে মাদরাসায় এসে ভর্তি সম্পন্ন করুন।"
+  }
+}

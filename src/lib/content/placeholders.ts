@@ -28,6 +28,10 @@ export const SUPPLIED_PLACEHOLDERS = {
   "form.json:messages.too_long": ["max"],
   "form.json:messages.server.duplicate": ["phones"],
   "form.json:ui.age": ["years"],
+  "pdf.json:session_line": ["session_label"],
+  "pdf.json:page": ["page", "pages"],
+  "pdf.json:application.pledges_line": ["date"],
+  "pdf.json:result.marks_value": ["marks", "total"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type PlaceholderScope = keyof typeof SUPPLIED_PLACEHOLDERS;

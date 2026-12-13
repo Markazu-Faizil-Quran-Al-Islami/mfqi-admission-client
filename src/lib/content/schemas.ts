@@ -857,6 +857,50 @@ export const uiSchema = z.strictObject({
   theme: z.strictObject({ ...comment, to_dark: text, to_light: text }),
 });
 
+/** content/pdf.json: the words of the application PDF and the result sheet (docs/03 → PDFs). */
+const withPlaceholders = (...names: string[]) =>
+  text.refine((s) => names.every((n) => s.includes(`{${n}}`)), `needs {${names.join("}, {")}}`);
+export const pdfSchema = z.strictObject({
+  ...comment,
+  reviewed,
+  empty: text,
+  phones_label: text,
+  reg_no_label: text,
+  session_line: withPlaceholders("session_label"),
+  page: withPlaceholders("page", "pages"),
+  application: z.strictObject({
+    title: text,
+    applied_on: text,
+    photo_box: text,
+    pledges_line: withPlaceholders("date"),
+    signatures: z.tuple([text, text]),
+    office_title: text,
+    footer: text,
+  }),
+  result: z.strictObject({
+    title: text,
+    published_on: text,
+    details_title: text,
+    result_title: text,
+    labels: z.strictObject({
+      student_name: text,
+      father_name: text,
+      department: text,
+      exam_at: text,
+      result: text,
+      marks: text,
+      assigned_class: text,
+      remark: text,
+      deadline: text,
+    }),
+    marks_value: withPlaceholders("marks", "total"),
+    bring_title: text,
+    bring_this: text,
+    signatures: z.tuple([text, text]),
+    footer_passed: text,
+  }),
+});
+
 export const CONTENT_SCHEMAS = {
   "site.json": siteSchema,
   "form.json": formSchema,
@@ -871,6 +915,7 @@ export const CONTENT_SCHEMAS = {
   "pages/apply.json": applyPageSchema,
   "pages/legal.json": legalPagesSchema,
   "ui.json": uiSchema,
+  "pdf.json": pdfSchema,
 } as const;
 
 export type ContentFile = keyof typeof CONTENT_SCHEMAS;

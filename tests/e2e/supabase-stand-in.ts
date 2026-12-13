@@ -4,9 +4,14 @@
 // It answers the few calls the public pages make, over HTTP, the way PostgREST and Storage do:
 //   POST   /rest/v1/rpc/public_config | submit_application | application_by_token
 //   POST   /storage/v1/object/<bucket>/<path>      (upload; kept in memory)
+//   GET    /storage/v1/object/<bucket>/<path>      (download, for the PDFs)
+//   POST   /rest/v1/email_log                      (insert, as the server logs each email)
 //   DELETE /storage/v1/object/<bucket>             ({ prefixes: [...] })
 //   GET    /__test/last-application                (for the test's checks)
 //   POST   /__test/registration                    ({ open: boolean }: closes or reopens it)
+//   GET    /__test/email-log                       (the email log, newest first)
+// and on STAND_IN_SMTP_PORT (default 54398) an SMTP server that refuses every password, to run
+// the app against a wrong SMTP password (SMTP_HOST=127.0.0.1 SMTP_PORT=54398 SMTP_SECURE=false);
 // behind them a PGlite database built from the real migrations, with registration open in this
 // copy only. Every call runs as service_role, as the server's secret key does.
 //
@@ -16,6 +21,7 @@
 // SUPABASE_SECRET_KEY and Cloudflare's Turnstile testing keys (tests/e2e/apply.spec.ts says how).
 import { readdirSync, readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import net from "node:net";
 import path from "node:path";
 
 import { PGlite } from "@electric-sql/pglite";
@@ -37,7 +43,7 @@ async function boot() {
   await db.exec(`update public.settings set registration_open = true, session_label = '২০২৭';`);
 }
 
-const photos = new Map<string, number>();
+const photos = new Map<string, Buffer>();
 // PGlite is one connection: one call at a time.
 let queue: Promise<unknown> = Promise.resolve();
 const serial = <T>(fn: () => Promise<T>): Promise<T> => {
@@ -94,8 +100,35 @@ const server = createServer(async (req, res) => {
     const object = url.pathname.match(/^\/storage\/v1\/object\/([^/]+)(?:\/(.+))?$/);
     if (object && req.method === "POST" && object[2]) {
       const bytes = await body(req);
-      photos.set(`${object[1]}/${object[2]}`, bytes.length);
+      photos.set(`${object[1]}/${object[2]}`, bytes);
       send(res, 200, { Id: crypto.randomUUID(), Key: `${object[1]}/${object[2]}` });
+      return;
+    }
+    if (object && req.method === "GET" && object[2]) {
+      const bytes = photos.get(`${object[1]}/${object[2]}`);
+      if (!bytes) return send(res, 404, { statusCode: "404", error: "not_found", message: "Object not found" });
+      res.writeHead(200, { "content-type": "image/jpeg" });
+      res.end(bytes);
+      return;
+    }
+    if (req.method === "POST" && url.pathname === "/rest/v1/email_log") {
+      // As service_role, so the insert-only grant of the real migrations is what is tested.
+      const raw = JSON.parse((await body(req)).toString("utf8") || "{}") as Record<string, unknown> | Record<string, unknown>[];
+      for (const row of Array.isArray(raw) ? raw : [raw]) {
+        await asService(
+          `insert into public.email_log (application_id, to_email, kind, status, error, sent_by)
+           select application_id, to_email, kind, status, error, sent_by
+             from json_populate_record(null::public.email_log, $1::json)`,
+          [JSON.stringify(row)],
+        );
+      }
+      res.writeHead(201);
+      res.end();
+      return;
+    }
+    if (req.method === "GET" && url.pathname === "/__test/email-log") {
+      const rows = (await serial(() => db.query("select kind, status, error, to_email, application_id from public.email_log order by id desc"))).rows;
+      send(res, 200, rows);
       return;
     }
     if (object && req.method === "DELETE" && !object[2]) {
@@ -114,7 +147,7 @@ const server = createServer(async (req, res) => {
       const row = (
         await serial(() =>
           db.query(
-            `select a.reg_no, a.student_name, a.guardian_mobile, a.whatsapp, a.email, a.date_of_birth::text as date_of_birth,
+            `select a.id, a.reg_no, a.student_name, a.guardian_mobile, a.whatsapp, a.email, a.date_of_birth::text as date_of_birth,
                     a.photo_path, a.pres_address, d.name as department, c.name as class_level
                from public.applications a
                join public.departments d on d.id = a.department_id
@@ -123,7 +156,7 @@ const server = createServer(async (req, res) => {
           ),
         )
       ).rows[0];
-      send(res, 200, { application: row ?? null, photos: [...photos.entries()] });
+      send(res, 200, { application: row ?? null, photos: [...photos.entries()].map(([k, v]) => [k, v.length]) });
       return;
     }
     send(res, 404, { message: "not part of the stand-in" });
@@ -132,8 +165,25 @@ const server = createServer(async (req, res) => {
   }
 });
 
+// The hosting's answer to a wrong password, and nothing else.
+const smtp = net.createServer((socket) => {
+  socket.write("220 stand-in ESMTP\r\n");
+  socket.on("data", (d) => {
+    const line = d.toString();
+    if (/^(EHLO|HELO)/i.test(line)) socket.write("250-stand-in\r\n250 AUTH PLAIN LOGIN\r\n");
+    else if (/^AUTH/i.test(line)) socket.write("535 5.7.8 Authentication failed\r\n");
+    else if (/^QUIT/i.test(line)) socket.end("221 bye\r\n");
+    else socket.write("250 ok\r\n");
+  });
+  socket.on("error", () => undefined);
+});
+
 boot().then(
-  () => server.listen(PORT, "127.0.0.1", () => console.log(`supabase stand-in on http://127.0.0.1:${PORT}`)),
+  () => {
+    server.listen(PORT, "127.0.0.1", () => console.log(`supabase stand-in on http://127.0.0.1:${PORT}`));
+    const smtpPort = Number(process.env.STAND_IN_SMTP_PORT ?? 54398);
+    smtp.listen(smtpPort, "127.0.0.1", () => console.log(`refusing SMTP on 127.0.0.1:${smtpPort}`));
+  },
   (e: Error) => {
     console.error(`stand-in failed to start: ${e.message}`);
     process.exit(1);

@@ -2,9 +2,9 @@
 
 // The success page's card (docs/02-SITE-STRUCTURE.md → "Success page"). The page is static, so
 // the token is read here from the address. The number comes from this browser's session (the
-// form put it there); otherwise the server finds it by the token (findApplication). Until
-// Phase 4 there is no PDF button and no email sentence; until Phase 7 no status link.
-import { CheckIcon, CircleCheckIcon, CopyIcon } from "lucide-react";
+// form put it there); otherwise the server finds it by the token (findApplication). The PDF
+// button opens /api/pdf/application/<token>. Until Phase 7 there is no status link.
+import { CheckIcon, CircleCheckIcon, CopyIcon, DownloadIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { findApplication } from "@/actions/submit-application";
@@ -17,12 +17,13 @@ type Words = {
   reg_no_label: string;
   copy: string;
   copied: string;
-  body: { save: string; exam_date: string };
+  body: { save: string; copy_sent: string; exam_date: string };
+  download_button: string;
   not_found: string;
   loading: string;
 };
 
-type State = { status: "loading" } | { status: "found"; regNo: string } | { status: "missing" };
+type State = { status: "loading" } | { status: "found"; regNo: string; token: string } | { status: "missing" };
 
 /** The number: from this browser's session, else from the server by the token. */
 async function resolve(): Promise<State> {
@@ -30,13 +31,13 @@ async function resolve(): Promise<State> {
   if (!token) return { status: "missing" };
   try {
     const saved = sessionStorage.getItem(`mfqi-reg-${token}`);
-    if (saved) return { status: "found", regNo: saved };
+    if (saved) return { status: "found", regNo: saved, token };
   } catch {
     // No sessionStorage: ask the server.
   }
   try {
     const found = await findApplication(token);
-    return found ? { status: "found", regNo: found.regNo } : { status: "missing" };
+    return found ? { status: "found", regNo: found.regNo, token } : { status: "missing" };
   } catch {
     return { status: "missing" };
   }
@@ -105,8 +106,13 @@ export function SuccessCard({ words, help }: { words: Words; help: React.ReactNo
           {copied ? words.copied : ""}
         </span>
       </div>
+      <a href={`/api/pdf/application/${state.token}`} className={cn(buttonVariants(), "min-w-60")}>
+        <DownloadIcon aria-hidden className="size-5" />
+        {words.download_button}
+      </a>
       <div className="flex flex-col gap-2 text-lg text-body">
         <p>{words.body.save}</p>
+        <p>{words.body.copy_sent}</p>
         <p>{words.body.exam_date}</p>
       </div>
     </div>

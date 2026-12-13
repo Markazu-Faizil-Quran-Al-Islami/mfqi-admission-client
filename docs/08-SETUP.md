@@ -258,7 +258,7 @@ Phase 3 adds the migration `supabase/migrations/20261213120000_departments_and_o
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | not set (the Vercel address is used) | `https://mfqi.org` | ✓ Production |
 | `SUPABASE_PHOTO_BUCKET` | `applicant-photos` | as today | `applicant-photos` (also the default) | |
 
-Without `SUPABASE_SECRET_KEY` the form shows as closed. That is why Preview shows the form closed: the testing Turnstile pair always passes, so a preview address joined to the real database would take applications with no bot check. The one real check happens on Production after the merge (below). The Turnstile widget's hostname list must contain `mfqi.org`. The email settings (`SMTP_*`) are not needed until Phase 4.
+Without `SUPABASE_SECRET_KEY` the form shows as closed. That is why Preview shows the form closed: the testing Turnstile pair always passes, so a preview address joined to the real database would take applications with no bot check. The one real check happens on Production after the merge (below). The Turnstile widget's hostname list must contain `mfqi.org`. The email settings (`SMTP_*`) are not needed until Phase 4 (step 16).
 
 ### Until Phase 5: a redeploy after every registration change
 
@@ -372,3 +372,38 @@ Where the website field shows the old address or none, set it to `https://mfqi.o
 ### 3. After the next deploy
 
 In Search Console: URL Inspection → `https://mfqi.org/` → "Request indexing" (and the same for `/en` and `/ar`), so the new titles are read sooner. Google's Rich Results Test (`search.google.com/test/rich-results`) with `https://mfqi.org/` should show "Organization" with no errors.
+
+## Step 16 — Phase 4: emails and PDFs (overnight queue, 2026-12-13)
+
+No database change in this phase: `email_log` and its insert right for the server already exist in the first migration. What the owner does, in this order, after Phase 3 is live:
+
+### 1. The mailbox (as step 12)
+
+In the hosting control panel create the sending mailbox (for example `admission@mfqi.org`) and note the SMTP host, port (465 with SSL, or 587 with STARTTLS), username, password, and the **hourly sending limit** (ask the host; `10-OPEN-ITEMS.md`, I-6). For 587 set `SMTP_SECURE=false`.
+
+Add SPF and DKIM for that domain as the hosting tells you (DNS at Cloudflare, "DNS only"); without them the emails land in spam.
+
+### 2. Vercel → Settings → Environment Variables, Production only
+
+| Name | Value |
+|---|---|
+| `SMTP_HOST` | the host from 1 |
+| `SMTP_PORT` | `465` (or `587`) |
+| `SMTP_SECURE` | `true` for 465, `false` for 587 |
+| `SMTP_USER` | the mailbox's full address |
+| `SMTP_PASSWORD` | its password (secret: Production only, never in a file or a chat) |
+| `MAIL_FROM` | `মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা <admission@mfqi.org>` (the mailbox from 1) |
+| `MAIL_REPLY_TO` | the office address that reads replies, e.g. `mfqi.dhaka@gmail.com`, or empty |
+| `MAIL_MAX_PER_MINUTE` | the hourly limit ÷ 60, rounded down, at most `20` |
+
+Never set `MAIL_CAPTURE_DIR` on Vercel (it is refused there anyway). Preview keeps no SMTP: its emails are logged as `skipped`.
+
+### 3. Redeploy, then send one test
+
+Open registration (step 15.3), submit one application with an email address you can read, and check:
+
+1. the email arrives (inbox, not spam) with the PDF attached, and the PDF shows Bengali and Arabic correctly;
+2. the button in the email opens the same PDF;
+3. in Supabase → Table Editor → `email_log`, the newest row has `status = sent`.
+
+If the row says `failed`, its `error` column says why (`EAUTH 535` is a wrong username or password; `ETIMEDOUT` a wrong host or port). The application is saved either way. Remove the test application as in step 15.5 (its `email_log` rows stay, with `application_id` emptied).

@@ -251,6 +251,8 @@ const read = (f: string) => readFileSync(path.join(root, f), "utf8");
 
 /** The <html> and <body> of every root layout, one per language (docs/11-HOMEPAGE.md §2). */
 const ROOT_DOCUMENT = "src/components/layout/root-document.tsx";
+/** Email HTML and PDFs cannot read CSS variables; their values are checked against globals.css below. */
+const PRINT_COLORS = "src/lib/print-colors.ts";
 
 describe("values stay in globals.css", () => {
   it("finds the source files", () => {
@@ -270,9 +272,22 @@ describe("values stay in globals.css", () => {
       return f === ROOT_DOCUMENT ? text.replace(themeColor, "") : text;
     };
     const found = sourceFiles
-      .filter((f) => f !== "src/app/globals.css")
+      .filter((f) => f !== "src/app/globals.css" && f !== PRINT_COLORS)
       .flatMap((f) => [...strip(f).matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => `${f}: ${m[0]}`));
     expect(found).toEqual([]);
+  });
+
+  it("gives emails and PDFs exactly the light values of their tokens", () => {
+    const css = read("src/app/globals.css");
+    const light = css.slice(css.indexOf("\n:root {"), css.indexOf("\n.dark {"));
+    const pairs = [...read(PRINT_COLORS).matchAll(/^\s+\w+: "(#[0-9a-f]{6})", \/\/ (--[a-z-]+)$/gm)];
+    expect(pairs.length).toBeGreaterThanOrEqual(15);
+    // Every line of the object is a checked pair: nothing else carries a color.
+    expect([...read(PRINT_COLORS).matchAll(/#[0-9a-fA-F]{3,8}\b/g)]).toHaveLength(pairs.length);
+    for (const [, hex, token] of pairs) {
+      const value = light.match(new RegExp(`${token}: (#[0-9a-f]{6});`))?.[1];
+      expect(value, token).toBe(hex);
+    }
   });
 
   it("gives the browser bar the page background, light and dark", () => {

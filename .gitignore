@@ -56,3 +56,6 @@ CLAUDE.old.md
 # Playwright
 /test-results/
 /playwright-report/
+
+# Local previews of the PDFs and emails (scripts/preview-documents.ts); they hold sample data only
+/preview/
