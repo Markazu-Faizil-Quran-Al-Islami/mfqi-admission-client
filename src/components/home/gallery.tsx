@@ -39,18 +39,26 @@ function tileSizes(photo: { width: number; height: number }, wide: boolean) {
  * alt texts are the old site's on / and each caption's title on /en and /ar (owner, 2026-12-12).
  * The large pictures are in the closed dialog, so they load only when it opens.
  */
+/**
+ * Two Bengali titles that took two lines in the four-column grid (owner, 2026-12-13, fifth
+ * round): from 1101px their text is as large as fits one line in the tile, 13px at least, 15px at
+ * most. The value is the title's width per 1px of font size (measured); 100cqi is the tile's
+ * width (each figure is a size container), less the caption's 32px of padding and 2px to spare.
+ */
+const BN_ONE_LINE: Record<number, number> = { 2: 17.784, 8: 19.611 };
+
 export function Gallery({ lang }: { lang: HomeLang }) {
   const c = home[lang];
   const g = c.gallery;
   const alt = (i: number) => (lang === "bn" ? homeData.gallery[i].alt_bn : g.items[i].title);
 
   const tiles = (
-    <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <ul data-reveal-group className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
       {homeData.gallery.map((photo, i) => {
         const wide = "wide" in photo && photo.wide;
         return (
-          <li key={photo.src} className={cn(wide && "md:col-span-2")}>
-            <figure className="relative">
+          <li data-reveal key={photo.src} className={cn(wide && "md:col-span-2")}>
+            <figure className="relative @container">
               <button
                 type="button"
                 data-photo={i}
@@ -72,7 +80,15 @@ export function Gallery({ lang }: { lang: HomeLang }) {
               </button>
               {/* Over the picture; a click on it goes through to the button under it. */}
               <figcaption className="gallery-caption pointer-events-none absolute inset-x-0 bottom-0 flex flex-col gap-0.5 rounded-b-lg px-4 pt-6 pb-3 text-start">
-                <span className="text-md leading-snug font-bold text-inverse">{g.items[i].title}</span>
+                <span
+                  style={lang === "bn" && BN_ONE_LINE[i] ? ({ "--gk": BN_ONE_LINE[i] } as React.CSSProperties) : undefined}
+                  className={cn(
+                    "text-md leading-snug font-bold text-inverse",
+                    lang === "bn" && BN_ONE_LINE[i] && "lg:[font-size:clamp(13px,calc((100cqi_-_34px)/var(--gk)),15px)]",
+                  )}
+                >
+                  {g.items[i].title}
+                </span>
                 <span className="text-sm leading-snug text-inverse">{g.items[i].line}</span>
               </figcaption>
             </figure>

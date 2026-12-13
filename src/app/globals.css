@@ -830,6 +830,22 @@
     }
   }
 
+  /* The scroll entrance (owner, 2026-12-13; DESIGN.md §9; src/components/home/reveal.tsx): an
+   * element marked data-reveal is hidden only once the script has run (.reveal-ready on <html>)
+   * and fades in, rising 24px, when it enters the screen, once. Opacity and transform only, so
+   * nothing shifts the layout. Never with reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-ready [data-reveal] {
+      transition:
+        opacity 600ms ease-out,
+        transform 600ms ease-out;
+    }
+    .reveal-ready [data-reveal]:not(.revealed) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+
   /* The header's eight links (owner, 2026-12-12, second round): a 2px gap, and side padding that
    * grows with the header row's width from 3px to Phase 2B's 10px (site-header.tsx, LINKS_K). */
   .header-links {

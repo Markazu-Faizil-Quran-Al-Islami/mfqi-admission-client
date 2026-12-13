@@ -23,10 +23,14 @@ jobs:
       # The build needs no secrets: without the Supabase variables the public pages use the
       # content defaults (docs/04-ARCHITECTURE.md). ensureStatic fails the build if a public
       # page turns dynamic. The forms get Cloudflare's documented Turnstile testing sitekey.
+      # The Production address, so that the share tags' image addresses are the real ones.
       - run: npm run build
         env:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
           NEXT_PUBLIC_TURNSTILE_ADMIN_SITE_KEY: 1x00000000000000000000AA
+          NEXT_PUBLIC_SITE_URL: https://mfqi.org
+      # Every public page's HTML has one og:image with an absolute https address; staff pages none.
+      - run: npm run check:share
       # The production server, started here rather than by Lighthouse, so that each page can be
       # requested once before Lighthouse measures it: the first request to a freshly started
       # server loads its code, and that cold first run had given "/" a TBT of 308 and 664 ms

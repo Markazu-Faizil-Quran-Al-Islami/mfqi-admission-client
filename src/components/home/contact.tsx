@@ -24,7 +24,7 @@ export function Contact({ lang }: { lang: HomeLang }) {
       <div className={cn(container, sectionY, "flex flex-col gap-10")}>
         <SectionHeader id="contact-title" label={c.label} title={c.title} inColumn />
         <div className="grid gap-10 lg:grid-cols-2">
-          <div className="flex flex-col gap-8">
+          <div data-reveal className="flex flex-col gap-8">
             <ul className="flex flex-col gap-6">
               <li className={item}>
                 <MapPinIcon aria-hidden className={icon} />
@@ -77,6 +77,7 @@ export function Contact({ lang }: { lang: HomeLang }) {
             />
           </div>
           <iframe
+            data-reveal
             title={c.map_title}
             lang={lang === "bn" ? undefined : "bn"}
             src={d.map}

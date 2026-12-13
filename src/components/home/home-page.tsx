@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { home, type HomeLang } from "@/lib/content";
+import { shareMetadata } from "@/lib/share-metadata";
 
 import { About, Philosophy } from "./about";
 import { International, National } from "./achievements";
@@ -12,6 +13,7 @@ import { Gallery } from "./gallery";
 import { Hero, WorldStage } from "./hero";
 import { Media } from "./media";
 import { NewsStrip } from "./news-strip";
+import { Reveal } from "./reveal";
 import { Departments, Press } from "./press";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -19,7 +21,8 @@ import { SupportFaq } from "./support-faq";
 
 const PATHS: Record<HomeLang, "/" | "/en" | "/ar"> = { bn: "/", en: "/en", ar: "/ar" };
 
-/** Title and description of each language (docs/11-HOMEPAGE.md §2), with hreflang alternates. */
+/** Title and description of each language (docs/11-HOMEPAGE.md §2), with hreflang alternates
+ * and the share tags (the other two languages as alternate locales). */
 export function homeMetadata(lang: HomeLang): Metadata {
   const c = home[lang];
   return {
@@ -29,6 +32,7 @@ export function homeMetadata(lang: HomeLang): Metadata {
       canonical: PATHS[lang],
       languages: { bn: PATHS.bn, en: PATHS.en, ar: PATHS.ar, "x-default": PATHS.bn },
     },
+    ...shareMetadata({ lang, title: c.meta.title, description: c.meta.description, path: PATHS[lang], alternates: true }),
   };
 }
 
@@ -67,6 +71,7 @@ export function HomePage({ lang }: { lang: HomeLang }) {
         <Contact lang={lang} />
       </main>
       <SiteFooter lang={lang} />
+      <Reveal />
     </>
   );
 }

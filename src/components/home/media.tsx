@@ -19,7 +19,7 @@ export function Media({ lang }: { lang: HomeLang }) {
     <section id="media" aria-labelledby="media-title" className="render-later border-y bg-surface">
       <div className={cn(container, sectionY, "filter flex flex-col gap-10")}>
         <SectionHeader id="media-title" label={c.label} title={c.title} text={c.text} />
-        <nav aria-labelledby="playlists-label" className="flex flex-col items-center gap-4 rounded-lg bg-page p-6 text-center ring-1 ring-line">
+        <nav data-reveal aria-labelledby="playlists-label" className="flex flex-col items-center gap-4 rounded-lg bg-page p-6 text-center ring-1 ring-line">
           <p id="playlists-label" className="flex items-center justify-center gap-2.5 font-bold text-heading">
             <ListVideoIcon aria-hidden className="size-5.5 text-primary" />
             {c.playlists.label}
@@ -39,6 +39,7 @@ export function Media({ lang }: { lang: HomeLang }) {
           </ul>
         </nav>
         <FilterPills
+          reveal
           name="media-category"
           legend={c.title}
           options={c.tabs.map((label) => ({ label }))}
@@ -63,7 +64,7 @@ export function Media({ lang }: { lang: HomeLang }) {
             );
           })}
         </ul>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul data-reveal className="grid gap-4 md:grid-cols-3">
           {c.social.map((card, i) => {
             const s = d.social[i];
             const BrandIcon = s.icon === "facebook" ? FacebookIcon : YoutubeIcon;

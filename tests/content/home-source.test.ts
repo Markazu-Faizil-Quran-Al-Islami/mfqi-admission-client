@@ -336,6 +336,17 @@ describe("words that are not from i18n.json", () => {
     expect(all("contact").find((n) => n.tag === "iframe")?.title).toBe(c.contact.map_title);
   });
 
+  it("the map is the old site's frame, corrected to the madrasa's own listing (owner, 2026-12-13)", () => {
+    // The old site searched only the address, so Google put the pin on the road. The owner
+    // corrected it: the madrasa's Google Maps listing (docs/10-OPEN-ITEMS.md I-20).
+    const html = readFileSync("docs/handoff/old-site/index.html", "utf8");
+    const oldSrc = html.match(/<iframe[^>]*src="([^"]+)"/)![1];
+    expect(oldSrc).toContain("q=Harirampur");
+    expect(data.contact.map).not.toBe(oldSrc);
+    expect(data.contact.map).toContain("23.7900004,90.3424628");
+    expect(data.contact.map).toMatch(/&output=embed$/);
+  });
+
   it("the contact form's WhatsApp message is the old script's", () => {
     const script = readFileSync("docs/handoff/old-site/script.js", "utf8");
     const w = data.contact.whatsapp;

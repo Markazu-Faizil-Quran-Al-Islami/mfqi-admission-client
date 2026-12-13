@@ -29,7 +29,7 @@ export function Founder({ lang }: { lang: HomeLang }) {
       className={cn(container, sectionY, "render-later flex flex-col gap-16")}
     >
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="flex flex-col gap-6 text-center">
+        <div data-reveal className="flex flex-col gap-6 text-center">
           <Image
             src={d.photo.src}
             alt={c.name}
@@ -44,7 +44,7 @@ export function Founder({ lang }: { lang: HomeLang }) {
           </blockquote>
           <p>{c.bio}</p>
         </div>
-        <div className="flex flex-col gap-6">
+        <div data-reveal className="flex flex-col gap-6">
           <div className="flex flex-col items-center gap-2 text-center">
             <SectionLabel>{c.label}</SectionLabel>
             <h2 id="founder-title">{c.name}</h2>
@@ -145,7 +145,7 @@ function Sermons({ lang }: { lang: HomeLang }) {
   const d = homeData.founder.sermons;
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col items-center gap-4 text-center">
+      <div data-reveal className="flex flex-col items-center gap-4 text-center">
         <div className="flex flex-col items-center gap-2">
           <SectionLabel>{c.label}</SectionLabel>
           {/* A block title: the H2 size from 761px, like every section heading (owner, 2026-12-13). */}
@@ -159,9 +159,9 @@ function Sermons({ lang }: { lang: HomeLang }) {
           {c.all}
         </a>
       </div>
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-6">
+      <ul data-reveal-group className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-6">
         {c.videos.map((video, i) => (
-          <li key={d.videos[i]} className="flex">
+          <li data-reveal key={d.videos[i]} className="flex">
             <VideoCard
               youtube={d.videos[i]}
               title={video.title}

@@ -201,6 +201,7 @@ export function International({ lang }: { lang: HomeLang }) {
       <div className={cn(container, sectionY, "modes flex flex-col gap-10")}>
         <SectionHeader id="achievements-title" label={c.label} title={c.title} text={c.text} />
         <FilterPills
+          reveal
           name="intl-mode"
           kind="mode"
           legend={c.title}
@@ -208,6 +209,7 @@ export function International({ lang }: { lang: HomeLang }) {
         />
         <div data-mode-panel={0} className="filter space-y-10">
           <FilterPills
+            reveal
             name="intl-rank"
             legend={c.modes[0]}
             options={c.rank_pills.map((label) => ({ label }))}
@@ -226,6 +228,7 @@ export function International({ lang }: { lang: HomeLang }) {
         </div>
         <div data-mode-panel={1} className="filter space-y-10">
           <FilterPills
+            reveal
             name="intl-country"
             legend={c.modes[1]}
             options={[
@@ -247,6 +250,7 @@ export function International({ lang }: { lang: HomeLang }) {
           ))}
         </div>
         <a
+          data-reveal
           href={d.playlist}
           {...external}
           // Centered; on phones one line, its text as small as 12px for that (PLAYLIST_PHONE).
@@ -279,7 +283,7 @@ export function National({ lang }: { lang: HomeLang }) {
           text={c.text}
           flag={homeData.achievements.flags.bangladesh}
         />
-        <FilterPills name="national-rank" legend={c.title} options={c.pills.map((label) => ({ label }))} />
+        <FilterPills reveal name="national-rank" legend={c.title} options={c.pills.map((label) => ({ label }))} />
         {homeData.achievements.national_ranks.map((rank, g) => (
           <Group
             key={rank}
@@ -290,7 +294,7 @@ export function National({ lang }: { lang: HomeLang }) {
             idPrefix="national"
           />
         ))}
-        <div className="flex items-center gap-4 rounded-lg bg-surface p-6 text-center ring-1 ring-line max-md:flex-col md:justify-center">
+        <div data-reveal className="flex items-center gap-4 rounded-lg bg-surface p-6 text-center ring-1 ring-line max-md:flex-col md:justify-center">
           <TvIcon aria-hidden className="size-6 shrink-0 text-primary" />
           <div className="flex flex-col gap-1">
             <p className="text-2xl font-bold text-heading">{c.highlight.title}</p>

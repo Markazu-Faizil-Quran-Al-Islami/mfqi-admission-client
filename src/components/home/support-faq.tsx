@@ -1,4 +1,4 @@
-import { ChevronDownIcon, MessageCircleIcon, PhoneIcon } from "lucide-react";
+import { ChevronDownIcon, MessageCircleIcon, MinusIcon, PhoneIcon, PlusIcon } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button-variants";
 import { SectionLabel } from "@/components/ui/section-label";
@@ -23,6 +23,7 @@ export function SupportFaq({ lang }: { lang: HomeLang }) {
       className={cn(container, sectionY, "render-later flex flex-col gap-16 border-t")}
     >
       <div
+        data-reveal
         role="region"
         aria-labelledby="support-title"
         className="grid gap-8 rounded-lg bg-surface p-6 ring-1 ring-line md:p-10 lg:grid-cols-[3fr_2fr] lg:gap-12"
@@ -53,16 +54,27 @@ export function SupportFaq({ lang }: { lang: HomeLang }) {
 
       <div className="flex flex-col gap-10">
         <SectionHeader id="faq-title" label={c.faq.label} title={c.faq.title} inColumn />
-        {/* Questions and answers start-aligned; each item as tall as its content; on desktop the
-            column keeps its earlier width, 1176px (owner, 2026-12-13). */}
-        <div className="mx-auto w-full max-w-[73.5rem] divide-y rounded-lg bg-surface px-6 ring-1 ring-line">
+        {/* Start-aligned, each item as tall as its content (owner, 2026-12-13). Below 768px one
+            box with dividing lines, the question 16px and the answer 15px. From 768px the old
+            site's style: each question its own card, 12px apart, the list centered and at most
+            860px wide; the question 17px bold with a plus that turns into a minus, a dashed line
+            above the 16px answer. The first question starts open. */}
+        <div data-reveal className="mx-auto w-full divide-y rounded-lg bg-surface px-6 ring-1 ring-line min-[48rem]:flex min-[48rem]:max-w-[53.75rem] min-[48rem]:flex-col min-[48rem]:gap-3 min-[48rem]:divide-y-0 min-[48rem]:bg-transparent min-[48rem]:px-0 min-[48rem]:ring-0">
           {c.faq.items.map((item, i) => (
-            <details key={item.question} open={i === 0} className="group">
-              <summary className={cn(summary, "min-h-0 py-3 text-start")}>
-                <h3 className="text-2xl font-semibold">{item.question}</h3>
-                <ChevronDownIcon aria-hidden className={chevron} />
+            <details
+              key={item.question}
+              open={i === 0}
+              className="group min-[48rem]:rounded-md min-[48rem]:bg-surface min-[48rem]:px-5.5 min-[48rem]:py-4 min-[48rem]:ring-1 min-[48rem]:ring-line"
+            >
+              <summary className={cn(summary, "min-h-0 py-3 text-start min-[48rem]:min-h-11 min-[48rem]:py-0")}>
+                <h3 className="text-base font-semibold min-[48rem]:text-lg min-[48rem]:font-bold">{item.question}</h3>
+                <ChevronDownIcon aria-hidden className={cn(chevron, "min-[48rem]:hidden")} />
+                <PlusIcon aria-hidden className="size-5.5 shrink-0 text-primary group-open:hidden max-[48rem]:hidden" />
+                <MinusIcon aria-hidden className="hidden size-5.5 shrink-0 text-primary min-[48rem]:group-open:block" />
               </summary>
-              <p className="max-w-[75ch] pb-5 text-muted">{item.answer}</p>
+              <p className="max-w-[75ch] pb-5 text-md text-muted min-[48rem]:mt-2.5 min-[48rem]:max-w-none min-[48rem]:border-t min-[48rem]:border-dashed min-[48rem]:pt-2.5 min-[48rem]:pb-0 min-[48rem]:text-base">
+                {item.answer}
+              </p>
             </details>
           ))}
         </div>

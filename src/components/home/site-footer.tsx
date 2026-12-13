@@ -45,10 +45,12 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
       <div
         className={cn(
           container,
-          "grid gap-10 py-16 text-center md:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)] lg:gap-16",
+          // Centered on phones; from 761px start-aligned, two columns, three from 1024px (owner,
+          // 2026-12-13, fifth round). The bottom bar below is not affected.
+          "grid gap-10 py-16 text-center md:grid-cols-2 md:text-start min-[64rem]:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)] min-[64rem]:gap-16",
         )}
       >
-        <div className="flex flex-col items-center gap-4">
+        <div className="flex flex-col items-center gap-4 md:items-start">
           <p className="flex items-center gap-3.5 text-start">
             <Logo alt="" sizes="56px" className="size-14" />
             <span translate="no" className="flex flex-col leading-tight">
@@ -64,11 +66,11 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             {f.description[1]}
           </p>
         </div>
-        <nav aria-labelledby="footer-quick" className="flex flex-col items-center gap-3">
+        <nav aria-labelledby="footer-quick" className="flex flex-col items-center gap-3 md:items-start">
           <h2 id="footer-quick" className="text-2xl text-inverse">
             {f.quick.title}
           </h2>
-          <ul className="flex flex-col items-center">
+          <ul className="flex flex-col items-center md:items-start">
             {f.quick.links.map((label, i) => (
               <li key={homeData.footer.quick[i]}>
                 <a href={(subpage ? "/" : "") + homeData.footer.quick[i]} className={cn(link, "inline-flex min-h-11 items-center")}>
@@ -78,7 +80,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             ))}
           </ul>
         </nav>
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-3 md:items-start">
           <h2 className="text-2xl text-inverse">{f.contact.title}</h2>
           {f.contact.lines.map((line) => (
             <p
@@ -104,7 +106,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
           ))}
           {/* Phones: outlined pills, two rows of two equal pills: the four in one row would need
               text under 13px (owner, 2026-12-12). From 761px they are text links. */}
-          <ul className="mt-2 flex flex-wrap justify-center gap-x-5 max-md:grid max-md:w-full max-md:grid-cols-2 max-md:gap-2">
+          <ul className="mt-2 flex flex-wrap justify-center gap-x-5 md:justify-start max-md:grid max-md:w-full max-md:grid-cols-2 max-md:gap-2">
             {homeData.footer.social.map((key, i) => (
               <li key={key}>
                 <a

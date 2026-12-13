@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { baseMetadata, RootDocument } from "@/components/layout/root-document";
+import { shareDefaults } from "@/lib/share-metadata";
 import { amiri } from "@/fonts/amiri";
 import { anekBanglaQuiet } from "@/fonts/anek-bangla";
 import { arefRuqaa, notoNaskhArabic } from "@/fonts/arabic-home";
@@ -10,7 +11,8 @@ export const ensureStatic = "navigation";
 
 export { viewport } from "@/components/layout/root-document";
 
-export const metadata: Metadata = baseMetadata;
+// The share tags by default, so every public page has them (src/lib/share-metadata.ts).
+export const metadata: Metadata = { ...baseMetadata, ...shareDefaults("ar") };
 
 // The Arabic home page (/ar). <html lang="ar" dir="rtl">. Noto Naskh Arabic is the text face
 // (preloaded); Aref Ruqaa for the name and Amiri for headings are not preloaded; Anek Bangla

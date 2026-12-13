@@ -104,6 +104,7 @@ export function SectionHeader({
   text,
   flag,
   inColumn = false,
+  reveal = true,
   className,
 }: {
   /** The H2's id, for the section's aria-labelledby */
@@ -114,10 +115,13 @@ export function SectionHeader({
   /** A flag before the title, as the old site had on "National Achievements" */
   flag?: string;
   inColumn?: boolean;
+  /** The scroll entrance (reveal.tsx); off where the header sits inside a block that has it */
+  reveal?: boolean;
   className?: string;
 }) {
   return (
     <div
+      data-reveal={reveal || undefined}
       className={cn(
         "flex flex-col items-center gap-2 text-center text-balance",
         inColumn && "mx-auto max-w-header",
@@ -206,6 +210,7 @@ export function FilterPills({
   options,
   kind = "filter",
   twoRowsOnPhones = false,
+  reveal = false,
   className,
 }: {
   name: string;
@@ -213,10 +218,13 @@ export function FilterPills({
   options: { label: string; flag?: string }[];
   kind?: "filter" | "mode";
   twoRowsOnPhones?: boolean;
+  /** The scroll entrance (reveal.tsx), as the old site's toolbars and filters had */
+  reveal?: boolean;
   className?: string;
 }) {
   return (
     <fieldset
+      data-reveal={reveal || undefined}
       className={cn(
         "filter-controls flex flex-wrap justify-center gap-2.5",
         twoRowsOnPhones && "max-md:grid max-md:grid-cols-[repeat(2,auto)] max-md:justify-center max-md:gap-2",

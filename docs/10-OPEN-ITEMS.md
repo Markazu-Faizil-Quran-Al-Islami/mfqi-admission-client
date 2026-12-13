@@ -39,6 +39,7 @@ What is still missing. Nothing here may be guessed. When an item is answered, pu
 
 | # | Item | Answer | Date |
 |---|---|---|---|
+| I-20 | The map's pin | The old site's map searched only the address ("Harirampur, Mirpur-1, Dhaka 1216"), so Google dropped the pin on the road. Corrected by the owner: `content/home/data.json` `contact.map` points at the madrasa's own Google Maps listing (Markazu Faizil Quran Al Islami Dhaka, 23.7900004, 90.3424628); a value taken from the old site, changed on purpose (`tests/content/home-source.test.ts`) | 2026-12-13 |
 | I-7 | The domain of the site | `https://mfqi.org`, the main domain (owner, 2026-12-12). The admission pages and the admin are paths on it (`/apply`, `/status`, `/admin`), not subdomains; `registration.mfqi.org` is no longer the address. The address comes only from `NEXT_PUBLIC_SITE_URL` in Vercel's Production environment, which the owner sets; a preview deployment without it falls back to its own Vercel address. No code names a domain | 2026-12-12 |
 | I-16 | Should `mfqi.org` itself show this site? | Yes: `https://mfqi.org` is the site's address (I-7) (owner) | 2026-12-12 |
 | — | WhatsApp method | One-click `wa.me` link (owner) | 2026-12-10 |

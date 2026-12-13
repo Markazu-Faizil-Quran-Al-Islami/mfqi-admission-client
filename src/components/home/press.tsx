@@ -21,7 +21,7 @@ export function Press({ lang }: { lang: HomeLang }) {
         <SectionHeader id="press-title" label={c.label} title={c.title} text={c.text} />
         {/* All nine on one row from 1101px where they fit, centered; on phones smaller chips in
             three or four centered rows (owner, 2026-12-12). They are text, not links. */}
-        <ul className="flex flex-wrap justify-center gap-1.5 md:gap-2">
+        <ul data-reveal className="flex flex-wrap justify-center gap-1.5 md:gap-2">
           {c.names.map((name) => (
             <li key={name} className="inline-flex min-h-8 items-center rounded-full bg-surface-muted px-2.5 text-sm font-medium text-body md:min-h-10 md:px-3.5 md:text-base">
               {name}
@@ -29,9 +29,9 @@ export function Press({ lang }: { lang: HomeLang }) {
           ))}
         </ul>
         {/* From 1101px the three cards are one height (owner, 2026-12-13). */}
-        <ul className="grid gap-6 lg:grid-cols-3">
+        <ul data-reveal-group className="grid gap-6 lg:grid-cols-3">
           {c.videos.map((video, i) => (
-            <li key={homeData.press.videos[i]}>
+            <li data-reveal key={homeData.press.videos[i]}>
               <VideoCard
                 youtube={homeData.press.videos[i]}
                 title={video.title}
@@ -44,7 +44,7 @@ export function Press({ lang }: { lang: HomeLang }) {
             </li>
           ))}
           {/* Start-aligned, with its bullet markers as on the old site (owner, 2026-12-13). */}
-          <li className="flex flex-col gap-4 rounded-lg bg-page p-6 ring-1 ring-line">
+          <li data-reveal className="flex flex-col gap-4 rounded-lg bg-page p-6 ring-1 ring-line">
             <h3 className="flex items-center gap-3 text-2xl">
               <LandmarkIcon aria-hidden className="size-6 shrink-0 text-primary" />
               {c.receptions.title}
@@ -102,9 +102,10 @@ export function Departments({ lang }: { lang: HomeLang }) {
       className={cn(container, sectionY, "render-later flex flex-col gap-12")}
     >
       <SectionHeader id="departments-title" label={c.label} title={c.title} text={c.text} />
-      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <ul data-reveal-group className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {c.items.map((item, i) => (
           <li
+            data-reveal
             key={item.number}
             className="relative flex flex-col gap-3 overflow-hidden rounded-lg bg-surface px-6 pt-8 pb-5 ring-1 ring-line before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-lime before:content-['']"
           >

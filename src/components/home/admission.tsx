@@ -39,7 +39,7 @@ export function Admission({ lang }: { lang: HomeLang }) {
               same height: the documents and directions on the start side, the department contact
               card on the far side. Below 1101px one column: the contact card first, then the
               documents and the directions (owner, 2026-12-13). */}
-              <div className="flex flex-col items-center gap-4 text-center">
+              <div data-reveal className="flex flex-col items-center gap-4 text-center">
                 <SectionLabel tone="dark">{a.label}</SectionLabel>
                 <h2 id="admission-title" className="text-balance text-inverse">
                   {a.title}
@@ -57,7 +57,7 @@ export function Admission({ lang }: { lang: HomeLang }) {
           <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
             {/* The contact card comes first in the page, as on phones, so reading and Tab order
                 follow the screen there; from 1101px the grid puts it in the far column. */}
-            <div className="flex flex-col gap-4 rounded-lg bg-surface p-6 shadow-lg md:p-8 lg:col-start-2 lg:row-start-1">
+            <div data-reveal className="flex flex-col gap-4 rounded-lg bg-surface p-6 shadow-lg md:p-8 lg:col-start-2 lg:row-start-1">
               <h3 className="flex items-center justify-center gap-3 text-2xl">
                 <PhoneIcon aria-hidden className="size-6 shrink-0 text-primary" />
                 {a.phones.title}
@@ -89,7 +89,7 @@ export function Admission({ lang }: { lang: HomeLang }) {
                 {a.whatsapp}
               </a>
             </div>
-            <div className="flex flex-col gap-6 lg:col-start-1 lg:row-start-1">
+            <div data-reveal className="flex flex-col gap-6 lg:col-start-1 lg:row-start-1">
               <div className={panel}>
                 <h3 className={panelTitle}>
                   <FileTextIcon aria-hidden className="size-6 shrink-0 text-lime" />
@@ -114,7 +114,7 @@ export function Admission({ lang }: { lang: HomeLang }) {
             </div>
           </div>
 
-          <details id="syllabus" open className="group rounded-lg px-5 ring-1 ring-line-on-dark md:px-6">
+          <details data-reveal id="syllabus" open className="group rounded-lg px-5 ring-1 ring-line-on-dark md:px-6">
             <summary className={cn(summary, "flex-wrap justify-center py-3 text-center text-inverse")}>
               <h3 className="text-3xl text-inverse">{a.syllabus.title}</h3>
               <span className="inline-flex items-center gap-2 text-lime">
