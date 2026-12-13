@@ -4,11 +4,18 @@ import { SiteFooter } from "@/components/home/site-footer";
 import { SiteHeader } from "@/components/home/site-header";
 import { container } from "@/components/home/parts";
 import { home, site } from "@/lib/content";
+import { shareMetadata } from "@/lib/share-metadata";
 import { cn } from "@/lib/utils";
 
-/** A Bengali sub-page's title: its own heading, then the madrasa's name. */
+/** A Bengali sub-page's title: its own heading, then the madrasa's name. Its share tags use that
+ * title and, as a sub-page has no description of its own, the site's Bengali description. */
 export function subPageMetadata(title: string, path: `/${string}`): Metadata {
-  return { title: { absolute: `${title} | ${site.institution.name_bn}` }, alternates: { canonical: path } };
+  const full = `${title} | ${site.institution.name_bn}`;
+  return {
+    title: { absolute: full },
+    alternates: { canonical: path },
+    ...shareMetadata({ lang: "bn", title: full, description: home.bn.meta.description, path }),
+  };
 }
 
 /**

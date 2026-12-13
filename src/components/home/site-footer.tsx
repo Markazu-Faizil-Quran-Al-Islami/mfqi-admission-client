@@ -15,12 +15,20 @@ const BUILD_YEAR = Number(process.env.BUILD_YEAR);
 
 /** The year in the page's own digits, as the old site wrote it (docs/11-HOMEPAGE.md §2). */
 const year = (lang: HomeLang) => formatNumber(lang, BUILD_YEAR);
+/** The bottom row's widths per 1px of font size (measured 2026-12-13): the whole copyright line,
+ * and the four page links together. "box" adds the spacing between the links, which grows with
+ * the text (three gaps of 1.2em: 0.6em each side of a divider; owner, 2026-12-13, sixth round). */
+const BOTTOM_K = {
+  bn: { copy: 28.362, links: 22.212, box: 25.812 },
+  en: { copy: 26.664, links: 19.04, box: 22.64 },
+  ar: { copy: 22.566, links: 16.32, box: 19.92 },
+} as const;
 
 const link = "rounded-sm text-inverse-muted underline-offset-4 transition-colors hover:text-inverse hover:underline";
 /** The footer's outlined pill (owner, 2026-12-12): a 1.5px --edge-on-dark outline (4.5:1 on the
  * band), 44px tall. */
 const pill =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 text-inverse-muted shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] transition-colors hover:bg-hover-on-dark hover:text-inverse";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 max-md:px-[13px] text-inverse-muted shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] transition-colors hover:bg-hover-on-dark hover:text-inverse";
 
 /**
  * The footer (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 18): the name and description, quick
@@ -38,10 +46,12 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
       <div
         className={cn(
           container,
-          "grid gap-10 py-16 max-md:text-center md:grid-cols-2 lg:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)] lg:gap-16",
+          // Centered on phones; from 761px start-aligned, two columns, three from 1024px (owner,
+          // 2026-12-13, fifth round). The bottom bar below is not affected.
+          "grid gap-10 py-16 text-center md:grid-cols-2 md:text-start min-[64rem]:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,4fr)] min-[64rem]:gap-16",
         )}
       >
-        <div className="flex flex-col gap-4 max-md:items-center">
+        <div className="flex flex-col items-center gap-4 md:items-start">
           <p className="flex items-center gap-3.5 text-start">
             <Logo alt="" sizes="56px" className="size-14" />
             <span translate="no" className="flex flex-col leading-tight">
@@ -57,11 +67,11 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             {f.description[1]}
           </p>
         </div>
-        <nav aria-labelledby="footer-quick" className="flex flex-col gap-3 max-md:items-center">
+        <nav aria-labelledby="footer-quick" className="flex flex-col items-center gap-3 md:items-start">
           <h2 id="footer-quick" className="text-2xl text-inverse">
             {f.quick.title}
           </h2>
-          <ul className="flex flex-col max-md:items-center">
+          <ul className="flex flex-col items-center md:items-start">
             {f.quick.links.map((label, i) => (
               <li key={homeData.footer.quick[i]}>
                 <a href={(subpage ? "/" : "") + homeData.footer.quick[i]} className={cn(link, "inline-flex min-h-11 items-center")}>
@@ -71,7 +81,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             ))}
           </ul>
         </nav>
-        <div className="flex flex-col gap-3 max-md:items-center">
+        <div className="flex flex-col items-center gap-3 md:items-start">
           <h2 className="text-2xl text-inverse">{f.contact.title}</h2>
           {f.contact.lines.map((line) => (
             <p
@@ -85,7 +95,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
                     href={run.href}
                     dir="ltr"
                     translate={run.kind === "email" ? "no" : undefined}
-                    className="relative text-inverse underline decoration-line-on-dark underline-offset-4 transition-colors before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-[''] hover:decoration-lime"
+                    className="relative text-inverse transition-colors hover:text-lime before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-['']"
                   >
                     {run.text}
                   </a>
@@ -97,7 +107,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
           ))}
           {/* Phones: outlined pills, two rows of two equal pills: the four in one row would need
               text under 13px (owner, 2026-12-12). From 761px they are text links. */}
-          <ul className="mt-2 flex flex-wrap gap-x-5 max-md:grid max-md:w-full max-md:grid-cols-2 max-md:gap-2">
+          <ul className="mt-2 flex flex-wrap justify-center gap-x-5 md:justify-start max-md:grid max-md:w-full max-md:grid-cols-2 max-md:gap-2">
             {homeData.footer.social.map((key, i) => (
               <li key={key}>
                 <a
@@ -121,34 +131,44 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             outline with thin dividers, the admin login and back to top as outlined pills. On phones
             the copyright on one line at 13px where it fits, else broken before its last phrase
             (the "·" goes down with it); under it the four links in their outline (wrapping inside
-            it where the screen is too narrow), then admin login at the start and back to top at
-            the far end. */}
+            it where the screen is too narrow), then admin login and back to top, their outer
+            edges on the outline's edges (owner, 2026-12-12, second round). Centered at every width. */}
+        {/* Phones (owner, 2026-12-13): the copyright on one line from 375px and the four links on
+            one line, their text as large as fits (11px at least; --copy-k and --fl-k are their
+            widths per 1px of font size, measured). The box and the two pills are 44px tall with
+            13px between the outline and the text on all four sides. */}
         <div
+          style={{ "--copy-k": BOTTOM_K[lang].copy, "--fl-k": BOTTOM_K[lang].links, "--box-k": BOTTOM_K[lang].box } as React.CSSProperties}
           className={cn(
             container,
-            "flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-4 text-sm text-inverse-muted max-md:flex-col max-md:text-xs",
+            "@container flex flex-wrap items-center justify-center gap-x-6 gap-y-4 py-4 text-center text-sm text-inverse-muted max-md:flex-col max-md:text-xs",
           )}
         >
-          <p className="max-md:text-center">
+          <p className="max-md:[font-size:clamp(11px,calc((100vw_-_34px)/var(--copy-k)),13px)]">
             <span className="inline-block">
               © {year(lang)} {copyright[0]}
             </span>{" "}
             {copyright[1] && <span className="inline-block whitespace-nowrap">· {copyright[1]}</span>}
           </p>
-          <div className="flex flex-wrap items-center gap-3 max-md:w-full max-md:flex-col">
+          {/* Phones: as wide as the outline (at most the row), so the pills below end on its edges. */}
+          <div className="flex flex-wrap items-center justify-center gap-3 max-md:max-w-full max-md:flex-col max-md:items-stretch max-md:[font-size:clamp(11px,calc((100vw_-_108px)/var(--fl-k)),13px)]">
             {/* The outline shrinks to its links. A divider sits 1px before each link and the list
                 clips it, so a line that wraps never starts with a divider. */}
-            <div className="max-w-full rounded-lg px-1 shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)]">
-            <ul className="flex flex-wrap items-center overflow-hidden">
+            {/* Phones (owner, 2026-12-13, sixth round): the four links on one line at every width, never wrapped; their text as
+                large as fits the row's own width (100cqi, not counting a scrollbar), at most 14px,
+                and the spacing between them shrinks with it: (100cqi − 26px padding − 2px spare)
+                / (the links' width per px + 3 × 1.2). */}
+            <div className="max-w-full rounded-lg px-1 shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] max-md:px-[13px] max-md:[font-size:clamp(8px,calc((100cqi_-_28px)/var(--box-k)),14px)]">
+            <ul className="flex flex-wrap items-center overflow-hidden max-md:flex-nowrap">
               {homeData.footer.system.slice(0, 4).map((href, i) => (
                 <li
                   key={href}
-                  className="relative before:absolute before:start-[-1px] before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-line-on-dark before:content-['']"
+                  className="relative max-md:first:[&>a]:ps-0 max-md:last:[&>a]:pe-0 before:absolute before:start-[-1px] before:top-1/2 before:h-4 before:w-px before:-translate-y-1/2 before:bg-line-on-dark before:content-['']"
                 >
                   <a
                     href={href}
                     hrefLang="bn"
-                    className={cn(link, "inline-flex min-h-11 items-center px-1 focus-visible:-outline-offset-2 min-[25rem]:px-2 md:px-3")}
+                    className={cn(link, "inline-flex min-h-11 items-center px-2 whitespace-nowrap focus-visible:-outline-offset-2 max-md:px-[0.6em] md:px-3")}
                   >
                     {c.ui.system_links[i]}
                   </a>

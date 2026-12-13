@@ -19,6 +19,9 @@ import { VideoCard } from "./video-card";
 export function Founder({ lang }: { lang: HomeLang }) {
   const c = home[lang].founder;
   const d = homeData.founder;
+  // The fourth line's runs: the label, the phone and " · ", then the email (its own line on phones).
+  const contact = c.contact;
+  const emailAt = contact.findIndex((run) => run.link === "founder_email");
   return (
     <section
       id="founder"
@@ -26,13 +29,13 @@ export function Founder({ lang }: { lang: HomeLang }) {
       className={cn(container, sectionY, "render-later flex flex-col gap-16")}
     >
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div className="flex flex-col gap-6">
+        <div data-reveal className="flex flex-col gap-6 text-center">
           <Image
             src={d.photo.src}
             alt={c.name}
             width={d.photo.width}
             height={d.photo.height}
-            sizes="(max-width: 1100px) 100vw, 470px"
+            sizes="(max-width: 1100px) 100vw, 490px"
             // In dark mode the white of the photo gets the 1px outline; it is never dimmed.
             className="h-auto w-full rounded-lg dark:ring-1 dark:ring-line"
           />
@@ -41,27 +44,48 @@ export function Founder({ lang }: { lang: HomeLang }) {
           </blockquote>
           <p>{c.bio}</p>
         </div>
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-2 max-md:items-center max-md:text-center">
+        <div data-reveal className="flex flex-col gap-6">
+          <div className="flex flex-col items-center gap-2 text-center">
             <SectionLabel>{c.label}</SectionLabel>
             <h2 id="founder-title">{c.name}</h2>
           </div>
-          <ul className="flex flex-col gap-3">
-            {c.roles.map((role, i) => (
-              <li key={role} className="flex gap-3">
-                <Icon name={d.role_icons[i]} className="mt-0.5 size-5" />
-                <span>{role}</span>
-              </li>
-            ))}
-            <li className="flex gap-3">
+          {/* Desktop: each line as it was (icon, role — institution), centered. Phones (owner,
+              2026-12-12, second round): a centered block per line: the icon on top, the role, then
+              the institution; the line is split at its dash, and the dash is not shown. The fourth:
+              the icon, the label, the phone number with " ·", then the email on its own line. */}
+          <ul className="flex flex-col gap-3 max-md:gap-5">
+            {c.roles.map((role, i) => {
+              const [title, place] = role.split(" — ");
+              return (
+                <li key={role} className="flex justify-center gap-3 text-center max-md:flex-col max-md:items-center max-md:gap-1">
+                  <Icon name={d.role_icons[i]} className="mt-0.5 size-5" />
+                  <span>
+                    <span className="max-md:block">{title}</span>
+                    {place && (
+                      <>
+                        <span className="max-md:hidden"> — </span>
+                        <span className="max-md:block">{place}</span>
+                      </>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+            <li className="flex justify-center gap-3 text-center max-md:flex-col max-md:items-center max-md:gap-1">
               <PhoneIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
               <span>
-                <Rich runs={c.contact} />
+                <span className="max-md:block">
+                  <Rich runs={contact.slice(0, 1)} />
+                </span>
+                <Rich runs={contact.slice(1, emailAt)} />
+                <span className="max-md:block">
+                  <Rich runs={contact.slice(emailAt)} />
+                </span>
               </span>
             </li>
           </ul>
           {/* On phones one button per row, full width (owner, 2026-12-12). */}
-          <ul className="flex flex-wrap gap-3 max-md:flex-col">
+          <ul className="flex flex-wrap justify-center gap-3 max-md:flex-col">
             {d.buttons.map((key, i) => (
               <li key={key}>
                 <a
@@ -75,7 +99,7 @@ export function Founder({ lang }: { lang: HomeLang }) {
               </li>
             ))}
           </ul>
-          <div className="flex flex-wrap items-start gap-6 rounded-lg bg-surface p-6 ring-1 ring-line">
+          <div className="flex flex-wrap items-start justify-center gap-6 rounded-lg bg-surface p-6 text-center ring-1 ring-line">
             <Image
               src={d.book_cover.src}
               alt="" // the title is the heading beside it
@@ -84,13 +108,13 @@ export function Founder({ lang }: { lang: HomeLang }) {
               sizes="96px"
               className="h-auto w-24 shrink-0 rounded-sm ring-1 ring-line"
             />
-            <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-2">
-              <p className="self-start rounded-full bg-surface-muted px-3 py-1 text-sm font-semibold">
+            <div className="flex min-w-0 flex-[1_1_220px] flex-col items-center gap-2">
+              <p className="rounded-full bg-surface-muted px-3 py-1 text-sm font-semibold">
                 {c.book.tag}
               </p>
               <h3 className="text-2xl">{c.book.title}</h3>
               <p className="text-muted">{c.book.publisher}</p>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap justify-center gap-2">
                 {d.shops.map((shop) => (
                   <li key={shop.href}>
                     <a
@@ -121,10 +145,11 @@ function Sermons({ lang }: { lang: HomeLang }) {
   const d = homeData.founder.sermons;
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 max-md:flex-col max-md:items-center max-md:text-center">
-        <div className="flex flex-col gap-2 max-md:items-center">
+      <div data-reveal className="flex flex-col items-center gap-4 text-center">
+        <div className="flex flex-col items-center gap-2">
           <SectionLabel>{c.label}</SectionLabel>
-          <h3>{c.title}</h3>
+          {/* A block title: the H2 size from 761px, like every section heading (owner, 2026-12-13). */}
+          <h3 className="md:text-8xl md:leading-[1.35]">{c.title}</h3>
         </div>
         <a
           href={d.all}
@@ -134,14 +159,14 @@ function Sermons({ lang }: { lang: HomeLang }) {
           {c.all}
         </a>
       </div>
-      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-6">
+      <ul data-reveal-group className="grid grid-cols-[repeat(auto-fit,minmax(min(250px,100%),1fr))] gap-6">
         {c.videos.map((video, i) => (
-          <li key={d.videos[i]} className="flex">
+          <li data-reveal key={d.videos[i]} className="flex">
             <VideoCard
               youtube={d.videos[i]}
               title={video.title}
               chip={video.chip}
-              sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 290px"
+              sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 292px"
               className="flex-1"
             />
           </li>

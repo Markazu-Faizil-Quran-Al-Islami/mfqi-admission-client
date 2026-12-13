@@ -79,11 +79,11 @@ export function BoardResults({ lang }: { lang: HomeLang }) {
                     <th
                       scope="row"
                       role="rowheader"
-                      className="block text-start align-top font-bold md:table-cell md:w-[34%] md:border-b md:px-7 md:py-4 md:group-last:border-b-0"
+                      className="block text-center align-top font-bold md:table-cell md:w-[34%] md:border-b md:px-7 md:py-4 md:group-last:border-b-0"
                     >
                       {row.head}
                     </th>
-                    <td role="cell" className="block pt-1 text-start align-top md:table-cell md:border-b md:px-7 md:py-4 md:group-last:border-b-0">
+                    <td role="cell" className="block pt-1 text-center align-top md:table-cell md:border-b md:px-7 md:py-4 md:group-last:border-b-0">
                       {row.detail}
                     </td>
                   </tr>

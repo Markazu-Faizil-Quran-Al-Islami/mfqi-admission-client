@@ -6,6 +6,15 @@ import { cn } from "@/lib/utils";
 import { container, Rich, sectionY, SectionHeader, tel } from "./parts";
 import { VideoCard } from "./video-card";
 
+/** The receptions list's size from 1101px (owner, 2026-12-13, sixth round): the largest of 14 to
+ * 17px that fits beside the video cards, measured per window width; 16 and 17px never fit.
+ * Bengali 14px; English 15px from 1295px; Arabic 15px from 1247px to 1279px. */
+const RECEPTIONS_SIZE = {
+  bn: "",
+  en: "min-[80.9375rem]:text-md",
+  ar: "min-[77.9375rem]:max-[80rem]:text-md",
+} as const;
+
 /** Chip (DESIGN.md §7): a pill on --bg-muted; a press name without a link is plain text in it. */
 export const chip = "inline-flex min-h-11 items-center rounded-full bg-surface-muted px-4 font-medium text-body";
 
@@ -21,33 +30,44 @@ export function Press({ lang }: { lang: HomeLang }) {
         <SectionHeader id="press-title" label={c.label} title={c.title} text={c.text} />
         {/* All nine on one row from 1101px where they fit, centered; on phones smaller chips in
             three or four centered rows (owner, 2026-12-12). They are text, not links. */}
-        <ul className="flex flex-wrap justify-center gap-1.5 md:gap-2">
+        <ul data-reveal className="flex flex-wrap justify-center gap-1.5 md:gap-2">
           {c.names.map((name) => (
             <li key={name} className="inline-flex min-h-8 items-center rounded-full bg-surface-muted px-2.5 text-sm font-medium text-body md:min-h-10 md:px-3.5 md:text-base">
               {name}
             </li>
           ))}
         </ul>
-        <ul className="grid gap-6 lg:grid-cols-3 lg:items-start">
+        {/* From 1101px the three cards are one height (owner, 2026-12-13). */}
+        <ul data-reveal-group className="grid gap-6 lg:grid-cols-3">
           {c.videos.map((video, i) => (
-            <li key={homeData.press.videos[i]}>
+            <li data-reveal key={homeData.press.videos[i]}>
               <VideoCard
                 youtube={homeData.press.videos[i]}
                 title={video.title}
                 text={video.text}
                 chip={video.source}
                 heading="h3"
-                sizes="(max-width: 1100px) calc(100vw - 64px), 376px"
+                sizes="(max-width: 1100px) calc(100vw - 64px), 398px"
                 className="bg-page"
               />
             </li>
           ))}
-          <li className="flex flex-col gap-4 rounded-lg bg-page p-6 ring-1 ring-line">
+          {/* Start-aligned, with its bullet markers as on the old site (owner, 2026-12-13). */}
+          <li data-reveal className="flex flex-col gap-4 rounded-lg bg-page p-6 ring-1 ring-line">
             <h3 className="flex items-center gap-3 text-2xl">
               <LandmarkIcon aria-hidden className="size-6 shrink-0 text-primary" />
               {c.receptions.title}
             </h3>
-            <ul className="flex list-disc flex-col gap-3 ps-5 text-muted marker:text-primary [&_strong]:text-heading">
+            {/* From 1101px (owner, 2026-12-13, sixth round): the largest of 14 to 17px that keeps the card no taller than
+                the two video cards (RECEPTIONS_SIZE, measured), and space left is shared evenly
+                between the four points. Below the first width even 14px is taller, and the three
+                cards stretch to its height. */}
+            <ul
+              className={cn(
+                "flex list-disc flex-col gap-3 ps-5 text-muted marker:text-primary lg:flex-1 lg:justify-between lg:text-sm [&_strong]:text-heading",
+                RECEPTIONS_SIZE[lang],
+              )}
+            >
               {c.receptions.points.map((runs, i) => (
                 <li key={i}>
                   <Rich runs={runs} />
@@ -85,7 +105,8 @@ const departmentIcons = [
  * site has them: --bg-surface, the 1px outline, a 4px lime line on top; the old line icon in
  * lime on a 56px --bg-dark tile; the number large and faint in the top far corner; the title,
  * the text, and the phone links at the bottom of the card, each number its own link. Four
- * columns from 1101px, two from 761px, stacked and centered on phones.
+ * columns from 1101px, two from 761px, stacked on phones; their contents start-aligned at every
+ * width (owner, 2026-12-13).
  */
 export function Departments({ lang }: { lang: HomeLang }) {
   const c = home[lang].departments;
@@ -96,11 +117,12 @@ export function Departments({ lang }: { lang: HomeLang }) {
       className={cn(container, sectionY, "render-later flex flex-col gap-12")}
     >
       <SectionHeader id="departments-title" label={c.label} title={c.title} text={c.text} />
-      <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <ul data-reveal-group className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {c.items.map((item, i) => (
           <li
+            data-reveal
             key={item.number}
-            className="relative flex flex-col gap-3 overflow-hidden rounded-lg bg-surface px-6 pt-8 pb-5 ring-1 ring-line before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-lime before:content-[''] max-md:items-center max-md:text-center"
+            className="relative flex flex-col gap-3 overflow-hidden rounded-lg bg-surface px-6 pt-8 pb-5 ring-1 ring-line before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-lime before:content-['']"
           >
             <span aria-hidden className="absolute end-4 top-2 text-9xl leading-none font-extrabold text-heading/8">
               {item.number}
@@ -120,14 +142,13 @@ export function Departments({ lang }: { lang: HomeLang }) {
               </svg>
             </span>
             <h3 className="text-3xl">{item.title}</h3>
-            {/* Longer than three lines on phones: start-aligned (owner, 2026-12-12). */}
-            <p className="text-muted max-md:self-stretch max-md:text-start">{item.text}</p>
-            <ul className="mt-auto flex flex-wrap gap-x-4 max-md:justify-center">
+            <p className="text-muted">{item.text}</p>
+            <ul className="mt-auto flex flex-wrap gap-x-4">
               {homeData.departments.phones[i].map((phone, j) => (
                 <li key={phone}>
                   <a
                     href={tel(phone)}
-                    className="inline-flex min-h-11 items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+                    className="inline-flex min-h-11 items-center gap-2 font-bold text-primary"
                   >
                     <PhoneIcon aria-hidden className="size-4.5" />
                     <span dir="ltr">{item.phones[j]}</span>

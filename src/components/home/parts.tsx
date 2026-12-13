@@ -19,7 +19,8 @@ import { SectionLabel } from "@/components/ui/section-label";
 import { site, type HomeIcon, type HomeLang, type HomeRun } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-/** The public content column (DESIGN.md §5): 1240px, 32px sides (16px on phones). */
+/** The public content column (DESIGN.md §5): 1304px, 32px sides (16px on phones), shared by the
+ * header row and every section. */
 export const container = "mx-auto w-full max-w-content px-4 md:px-8";
 
 /** Section padding (DESIGN.md §5): 96px top and bottom, 64px on phones. Anchors clear the
@@ -93,8 +94,8 @@ export function Rich({ runs }: { runs: HomeRun[] }) {
 /**
  * The section header of DESIGN.md §7: the label, the H2, then the lead paragraph. Centered at
  * every width, the lead on one line where it fits the content width, otherwise two balanced
- * lines (owner, 2026-12-12). `inColumn`: a header inside one column of a two-column section
- * stays with its column from 761px, and is centered on phones.
+ * lines (owner, 2026-12-12). `inColumn`: a header inside one column of a two-column section,
+ * centered inside its own column (owner, 2026-12-12, second round).
  */
 export function SectionHeader({
   id,
@@ -103,6 +104,7 @@ export function SectionHeader({
   text,
   flag,
   inColumn = false,
+  reveal = true,
   className,
 }: {
   /** The H2's id, for the section's aria-labelledby */
@@ -113,13 +115,16 @@ export function SectionHeader({
   /** A flag before the title, as the old site had on "National Achievements" */
   flag?: string;
   inColumn?: boolean;
+  /** The scroll entrance (reveal.tsx); off where the header sits inside a block that has it */
+  reveal?: boolean;
   className?: string;
 }) {
   return (
     <div
+      data-reveal={reveal || undefined}
       className={cn(
-        "flex flex-col gap-2 text-balance max-md:items-center max-md:text-center",
-        inColumn ? "max-w-header" : "items-center text-center",
+        "flex flex-col items-center gap-2 text-center text-balance",
+        inColumn && "mx-auto max-w-header",
         className,
       )}
     >
@@ -205,6 +210,7 @@ export function FilterPills({
   options,
   kind = "filter",
   twoRowsOnPhones = false,
+  reveal = false,
   className,
 }: {
   name: string;
@@ -212,10 +218,13 @@ export function FilterPills({
   options: { label: string; flag?: string }[];
   kind?: "filter" | "mode";
   twoRowsOnPhones?: boolean;
+  /** The scroll entrance (reveal.tsx), as the old site's toolbars and filters had */
+  reveal?: boolean;
   className?: string;
 }) {
   return (
     <fieldset
+      data-reveal={reveal || undefined}
       className={cn(
         "filter-controls flex flex-wrap justify-center gap-2.5",
         twoRowsOnPhones && "max-md:grid max-md:grid-cols-[repeat(2,auto)] max-md:justify-center max-md:gap-2",
