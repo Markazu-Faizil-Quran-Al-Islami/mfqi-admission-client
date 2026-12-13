@@ -31,6 +31,9 @@ jobs:
           NEXT_PUBLIC_SITE_URL: https://mfqi.org
       # Every public page's HTML has one og:image with an absolute https address; staff pages none.
       - run: npm run check:share
+      # The home pages: one JSON-LD block that parses, with absolute https addresses; one H1;
+      # canonical and hreflang. No public page says noindex (owner, 2026-12-13, search visibility).
+      - run: npm run check:seo
       # The production server, started here rather than by Lighthouse, so that each page can be
       # requested once before Lighthouse measures it: the first request to a freshly started
       # server loads its code, and that cold first run had given "/" a TBT of 308 and 664 ms

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { home, type HomeLang } from "@/lib/content";
 import { shareMetadata } from "@/lib/share-metadata";
+import { structuredDataJson } from "@/lib/structured-data";
 
 import { About, Philosophy } from "./about";
 import { International, National } from "./achievements";
@@ -45,6 +46,8 @@ export function HomePage({ lang }: { lang: HomeLang }) {
   const c = home[lang];
   return (
     <>
+      {/* One JSON-LD block (src/lib/structured-data.ts): data for search engines, never run. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredDataJson(lang) }} />
       <a
         href="#main"
         className="sr-only z-50 rounded-full bg-surface px-5 py-3 font-bold text-primary shadow-lg focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:px-5 focus:py-3"
