@@ -35,8 +35,8 @@ The per-IP limit: Vercel Firewall rule on POST requests (set in the dashboard, `
 - **MFA (authenticator app):** required while `settings.mfa_required` is on (the default). Only the super admin can switch it, and the switch is logged.
 - Every admin page and every Server Action calls `requireStaff(permission)`: valid session, active `staff` row, role allowed, `aal2` when required. `proxy.ts` is the first check, never the only one.
 - The database enforces the same roles through RLS and triggers (`05-DATABASE.md`), so a bug in the app cannot let an examiner cancel an application or an admin read the audit log.
-- A removed or disabled user loses access at once: their sessions are ended (`auth.admin.signOut`) and `requireStaff` checks `is_active` on every request.
-- Sessions end after 8 hours, and after 1 hour without activity (Supabase setting on a paid plan; until then enforced in `requireStaff`).
+- A removed or disabled user loses access at once: `requireStaff` checks `is_active` on every request, and their Auth account is banned (disabled) or deleted (removed) with the secret key, so their sessions can no longer be refreshed. (`auth.admin.signOut` needs the user's own token, which the server does not hold.)
+- Sessions end after 8 hours, and after 1 hour without activity (Supabase setting on a paid plan; until then enforced by the app: `requireStaff` counts 8 hours from the sign-in time in the token, and `proxy.ts` ends a session whose last admin request was more than an hour ago, from an httpOnly cookie it renews on each request).
 
 ## Accountability (owner decision D-8)
 

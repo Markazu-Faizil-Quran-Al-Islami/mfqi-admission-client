@@ -37,11 +37,11 @@ export function ApplyHeader({ sessionLabel, open }: { sessionLabel: string | nul
       </div>
       {open && (
         <>
-          <p className="inline-flex items-center gap-2 rounded-full bg-success-bg px-4 py-1.5 text-md font-semibold text-success">
+          <p data-open-only className="inline-flex items-center gap-2 rounded-full bg-success-bg px-4 py-1.5 text-md font-semibold text-success">
             <span aria-hidden className="size-2 rounded-full bg-current" />
             {applyPage.registration.open}
           </p>
-          <p className="max-w-reading text-lg text-muted">{applyPage.intro.text}</p>
+          <p data-open-only className="max-w-reading text-lg text-muted">{applyPage.intro.text}</p>
         </>
       )}
     </header>
@@ -52,7 +52,7 @@ export function ApplyHeader({ sessionLabel, open }: { sessionLabel: string | nul
 export function ApplySteps() {
   const { heading, items } = applyPage.steps;
   return (
-    <section aria-labelledby="steps-title" className="flex flex-col gap-5">
+    <section data-open-only aria-labelledby="steps-title" className="flex flex-col gap-5">
       <h2 id="steps-title" className="text-4xl">
         {heading}
       </h2>
@@ -79,7 +79,7 @@ export function ApplySteps() {
 /** "আবেদনের আগে যা হাতের কাছে রাখবেন" and the application statement of the paper form. */
 export function ApplyBeforeYouStart() {
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div data-open-only className="grid gap-6 md:grid-cols-2">
       <section aria-labelledby="bring-title" className="flex flex-col gap-3 rounded-lg bg-surface p-5 ring-1 ring-line md:p-6">
         <h2 id="bring-title" className="text-2xl">
           {applyPage.bring.heading}

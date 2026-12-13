@@ -191,7 +191,7 @@ Then in the dashboard:
 - **Authentication → Sign In / Providers:** "Allow new users to sign up" **off**; anonymous sign-ins **off**; Email provider **on**, "Confirm email" **on**; magic links and email OTP **off**; minimum password length **12** with lowercase, uppercase, digits and symbols.
 - **Authentication → Multi-Factor:** TOTP **enabled**; phone **off**.
 - **Authentication → URL Configuration:** Site URL = the site's address; Redirect URLs = `https://YOUR-DOMAIN/admin/**` (and the Vercel preview domain while testing).
-- **Authentication → Emails → SMTP Settings:** custom SMTP **on**, with the same hosting SMTP as step 12 (sender name `মারকাযু ফয়জিল কুরআন`), so invitation and password-reset emails come from the madrasa's address. The invitation and reset templates are written in Phase 5.
+- **Authentication → Emails → SMTP Settings:** custom SMTP **on**, with the same hosting SMTP as step 12 (sender name `মারকাযু ফয়জিল কুরআন`), so invitation and password-reset emails come from the madrasa's address. The invitation and reset templates are in step 17.
 - **Project Settings → API keys:** copy the project URL, the publishable key and the secret key into `.env.local`.
 
 The first super admin (once): **Authentication → Users → Invite user** → your email. Then in the **SQL Editor**:
@@ -262,7 +262,7 @@ Without `SUPABASE_SECRET_KEY` the form shows as closed. That is why Preview show
 
 ### Until Phase 5: a redeploy after every registration change
 
-`/apply` is a static page: it reads the registration state, the session label and the departments when the site is built. Until the admin's registration switch exists (Phase 5), a change made in the SQL Editor shows on the page only after a redeploy. The submit itself always asks the database, so a closed registration never accepts an application, whatever the page shows.
+`/apply` is a static page: it reads the registration state, the session label and the departments when the site is built. Until the admin's registration switch exists (Phase 5), a change made in the SQL Editor shows on the page only after a redeploy. Once Phase 5 is live, change these in `/admin/settings` instead: the page follows at once, without a redeploy (step 17). A change made in the SQL Editor still needs a redeploy. The submit itself always asks the database, so a closed registration never accepts an application, whatever the page shows.
 
 **Redeploy:** Vercel → the project → **Deployments** → the top deployment marked **Production** → the **⋯** menu → **Redeploy** → untick **Use existing Build Cache** → **Redeploy**. Wait until it shows **Ready**, then reload `https://mfqi.org/apply`.
 
@@ -407,3 +407,77 @@ Open registration (step 15.3), submit one application with an email address you 
 3. in Supabase → Table Editor → `email_log`, the newest row has `status = sent`.
 
 If the row says `failed`, its `error` column says why (`EAUTH 535` is a wrong username or password; `ETIMEDOUT` a wrong host or port). The application is saved either way. Remove the test application as in step 15.5 (its `email_log` rows stay, with `application_id` emptied).
+
+## Step 17 — Phase 5: staff sign-in and the admin (overnight queue, 2026-12-14)
+
+What the owner does, in this order, once the pull request "Phase 5" is reviewed. Nothing here was run against the real project: the sign-in was tested only against the local stand-in (`docs/review/REPORT.md`, item 3).
+
+### 1. Run the migration (before the merge)
+
+On the branch `phase-5/staff-admin`, in the project folder (the Phase 3 and earlier migrations first, as in step 15.1):
+
+```bash
+git fetch origin
+git switch phase-5/staff-admin
+git pull
+npx supabase db push --dry-run   # must list 20261214090000_staff_admin.sql (and any earlier one not yet run)
+npx supabase db push
+npx supabase gen types typescript --linked > src/lib/supabase/database.types.ts
+```
+
+The migration makes the staff rules require the authenticator (`aal2`) while "MFA required" is on, and adds `my_access()`, `update_my_name()` and `application_counts()`. If `gen types` changes the file, commit it on the branch.
+
+### 2. Supabase → Authentication
+
+- **Sign In / Providers:** as step 10 (sign-up off, email confirmations on, password at least 12 characters with lower case, upper case, digits and symbols).
+- **Multi-Factor:** TOTP **enabled** (Verification on, Enrollment on).
+- **Attack Protection → Enable Captcha protection:** on, provider **Cloudflare Turnstile**, secret key = the `Staff sign-in` widget's secret (step 11). Leave **"Secure password change"** (re-authentication before a password change) off: the admin asks for the current session and the authenticator instead.
+- **URL Configuration:** Site URL `https://mfqi.org`; Redirect URLs `https://mfqi.org/admin/**`.
+- **Emails → SMTP Settings:** the madrasa's SMTP (step 10).
+- **Emails → Templates → Invite user.** Subject: `মারকাযু ফয়জিল কুরআন: অ্যাডমিনে যোগ দেওয়ার আমন্ত্রণ`. Body (HTML):
+
+  ```html
+  <p>আসসালামু আলাইকুম।</p>
+  <p>মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা-র ভর্তি অ্যাডমিনে আপনাকে যুক্ত করা হয়েছে। নিচের লিংকে গিয়ে একটি পাসওয়ার্ড ঠিক করুন, তারপর ফোনে অথেনটিকেটর চালু করুন।</p>
+  <p><a href="{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=invite">পাসওয়ার্ড ঠিক করুন</a></p>
+  <p>লিংকটি একবারই ব্যবহার করা যাবে। মেয়াদ শেষ হলে সুপার অ্যাডমিনকে আবার আমন্ত্রণ পাঠাতে বলুন।</p>
+  ```
+
+- **Emails → Templates → Reset password.** Subject: `মারকাযু ফয়জিল কুরআন: পাসওয়ার্ড বদলানোর লিংক`. Body (HTML):
+
+  ```html
+  <p>আসসালামু আলাইকুম।</p>
+  <p>আপনার অ্যাডমিন অ্যাকাউন্টের পাসওয়ার্ড বদলানোর অনুরোধ পাওয়া গেছে। নিচের লিংকে গিয়ে নতুন পাসওয়ার্ড দিন।</p>
+  <p><a href="{{ .SiteURL }}/admin/auth/confirm?token_hash={{ .TokenHash }}&type=recovery">নতুন পাসওয়ার্ড দিন</a></p>
+  <p>লিংকটি একবারই ব্যবহার করা যাবে। আপনি অনুরোধ না করে থাকলে এই ইমেইলটি উপেক্ষা করুন।</p>
+  ```
+
+  Both links must stay exactly in this form: the default `{{ .ConfirmationURL }}` link does not reach the admin's confirm page. (The wording is in `docs/review/STRINGS.md` for approval.)
+- **Sessions** (only on a paid plan): "Time-box user sessions" 8 hours and "Inactivity timeout" 1 hour. On the free plan the app keeps both limits itself.
+
+### 3. Vercel → Settings → Environment Variables
+
+| Name | Production | Preview |
+|---|---|---|
+| `NEXT_PUBLIC_TURNSTILE_ADMIN_SITE_KEY` | the `Staff sign-in` widget's sitekey | Cloudflare's testing sitekey `1x00000000000000000000AA` |
+
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are already set (step 15). The admin's server code also needs `SUPABASE_SECRET_KEY` (already set for Production in step 15; not on Preview, so on Preview the users screen shows no email addresses and inviting is refused).
+
+### 4. The first super admin (once, after the merge and the deploy)
+
+1. **SQL Editor**, if step 10's super admin row does not exist yet: invite yourself first (**Authentication → Users → Invite user** → your email), then
+
+   ```sql
+   insert into public.staff (user_id, full_name, role)
+   select id, 'YOUR FULL NAME', 'super_admin' from auth.users where email = 'YOU@EXAMPLE.COM';
+   ```
+
+2. Open the invitation email, follow the link, choose a password, scan the QR code with an authenticator app (Google Authenticator, Microsoft Authenticator) and enter its code. You land on the dashboard.
+3. If you were already a super admin from step 10 with a password: sign in at `https://mfqi.org/admin/login`; the admin asks you to set up the authenticator once.
+
+### 5. Check, on Production
+
+1. `/admin/settings` → the registration switch → close it → open `https://mfqi.org/apply` in a private window: the closed notice shows at once. Open it again the same way.
+2. `/admin/users` → invite a second person as **পরীক্ষক** (examiner) → they follow the link, set a password and the authenticator, and see only ড্যাশবোর্ড, আবেদনসমূহ and পরীক্ষা ও ফলাফল.
+3. Disable that person on `/admin/users`: their next click sends them to the sign-in page.
+4. **Table Editor → `audit_log`:** the sign-ins, the registration change and the user changes are there with who did them.

@@ -483,6 +483,12 @@
   }
 }
 
+/* /apply: when the server answers "closed" to a form opened earlier, the form sets
+ * html[data-apply-closed] and the parts that belong only to an open registration hide. */
+[data-apply-closed] [data-open-only] {
+  display: none;
+}
+
 /* ---------------------------------------------------------------------------------------
  * The interactive parts of the home page, built on the platform (docs/11-HOMEPAGE.md §8)
  * ------------------------------------------------------------------------------------- */

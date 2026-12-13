@@ -30,7 +30,9 @@ function PledgeList({ who }: { who: "student" | "guardian" }) {
  * /apply (docs/02-SITE-STRUCTURE.md → "Admission form"): static. Open: the header block, the five
  * steps and "what to keep ready", then the form. Closed: the header block and the one closed
  * notice, nothing else (owner, 2026-12-13). Whether it is open, the session label and the departments come from getPublicConfig()
- * (cached; a change needs a redeploy until Phase 5 refreshes the tag).
+ * (cached; every admin change to them calls updateTag("public-config"), so this page follows at once).
+ * When the server answers "closed" to a form opened earlier, the form shows the closed notice and
+ * the parts marked data-open-only hide, so the page matches the closed page.
  */
 export default async function ApplyPage() {
   const config = await getPublicConfig();

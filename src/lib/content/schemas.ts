@@ -901,6 +901,17 @@ export const pdfSchema = z.strictObject({
   }),
 });
 
+/**
+ * content/admin.json: the admin's words, grouped by screen. Every leaf is a non-empty string (or
+ * a list of them); the shape itself is read from the JSON's own type (src/lib/content/index.ts),
+ * so a word the code asks for that the file lacks fails the typecheck.
+ */
+type TextTree = { [key: string]: string | string[] | TextTree };
+const textTree: z.ZodType<TextTree> = z.lazy(() =>
+  z.record(z.string(), z.union([text, z.array(text).min(1), textTree])),
+);
+export const adminSchema = z.object({ ...comment, reviewed }).catchall(textTree);
+
 export const CONTENT_SCHEMAS = {
   "site.json": siteSchema,
   "form.json": formSchema,
@@ -916,6 +927,7 @@ export const CONTENT_SCHEMAS = {
   "pages/legal.json": legalPagesSchema,
   "ui.json": uiSchema,
   "pdf.json": pdfSchema,
+  "admin.json": adminSchema,
 } as const;
 
 export type ContentFile = keyof typeof CONTENT_SCHEMAS;

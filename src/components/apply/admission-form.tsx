@@ -347,6 +347,20 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
     });
   }
 
+  // The server answered "closed" to a form opened earlier: the page becomes the closed page, so
+  // the parts above the form that only belong to an open registration hide too (the pill, the
+  // intro, the steps, what to keep ready: data-open-only, globals.css), and the page goes back to
+  // its top, where the header and the closed notice now stand together.
+  useEffect(() => {
+    if (!isClosed) return;
+    const root = document.documentElement;
+    root.dataset.applyClosed = "";
+    window.scrollTo({ top: 0 });
+    return () => {
+      delete root.dataset.applyClosed;
+    };
+  }, [isClosed]);
+
   if (isClosed) return <>{closed.notice}</>;
 
   // ---- rendering helpers -------------------------------------------------------------------

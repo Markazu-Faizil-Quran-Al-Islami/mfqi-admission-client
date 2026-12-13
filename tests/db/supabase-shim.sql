@@ -19,8 +19,16 @@ language sql stable as $$
     (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'sub')
   )::uuid;
 $$;
+-- auth.jwt(), with Supabase's own definition: the request's claims (the MFA level is in "aal").
+create function auth.jwt() returns jsonb
+language sql stable as $$
+  select coalesce(
+    nullif(current_setting('request.jwt.claim', true), ''),
+    nullif(current_setting('request.jwt.claims', true), '')
+  )::jsonb;
+$$;
 grant usage on schema auth to anon, authenticated, service_role;
-grant execute on function auth.uid() to anon, authenticated, service_role;
+grant execute on function auth.uid(), auth.jwt() to anon, authenticated, service_role;
 
 -- Supabase gives the API roles everything in public by default; the migration takes it back.
 -- Reproducing this is what makes the migration's revokes meaningful in these tests.

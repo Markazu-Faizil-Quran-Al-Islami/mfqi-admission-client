@@ -18,6 +18,7 @@ import homeDataJson from "../../../content/home/data.json";
 import homeEnJson from "../../../content/home/en.json";
 import applyJson from "../../../content/pages/apply.json";
 import legalJson from "../../../content/pages/legal.json";
+import adminJson from "../../../content/admin.json";
 import pdfJson from "../../../content/pdf.json";
 import pledgesJson from "../../../content/pledges.json";
 import siteJson from "../../../content/site.json";
@@ -29,6 +30,8 @@ export const site = parseContent("site.json", siteJson);
 export const form = parseContent("form.json", formJson);
 export const pledges = parseContent("pledges.json", pledgesJson);
 export const pdf = parseContent("pdf.json", pdfJson);
+// Checked by adminSchema (every leaf a non-empty string); typed by the file itself.
+export const admin = parseContent("admin.json", adminJson) as unknown as typeof adminJson;
 export const locations = parseContent("locations.json", locationsJson);
 export const messages = parseContent("messages.json", messagesJson);
 export const applyPage = parseContent("pages/apply.json", applyJson);

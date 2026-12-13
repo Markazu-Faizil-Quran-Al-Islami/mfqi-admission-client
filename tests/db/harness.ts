@@ -16,12 +16,15 @@ export type Actor =
   | { kind: "service_role" }
   /** No session: a migration or the SQL editor (runs as postgres, auth.uid() is null). */
   | { kind: "system" }
-  | { kind: "user"; id: string };
+  /** A signed-in user; aal "aal2" (past the authenticator) unless a test says otherwise. */
+  | { kind: "user"; id: string; aal?: "aal1" | "aal2" };
 
 export const anon: Actor = { kind: "anon" };
 export const service: Actor = { kind: "service_role" };
 export const system: Actor = { kind: "system" };
 const user = (id: string): Actor => ({ kind: "user", id });
+/** The same user before the authenticator code (aal1). */
+export const atAal1 = (actor: Actor): Actor => ({ ...actor, aal: "aal1" }) as Actor;
 export const superAdmin = user(USERS.superAdmin);
 export const admin = user(USERS.admin);
 export const examiner = user(USERS.examiner);
@@ -43,7 +46,7 @@ export class Db {
         actor.kind === "system" ? null : actor.kind === "user" ? "authenticated" : actor.kind;
       const claims =
         actor.kind === "user"
-          ? JSON.stringify({ sub: actor.id, role: "authenticated" })
+          ? JSON.stringify({ sub: actor.id, role: "authenticated", aal: actor.aal ?? "aal2" })
           : actor.kind === "system"
             ? ""
             : JSON.stringify({ role });
