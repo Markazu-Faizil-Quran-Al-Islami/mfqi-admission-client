@@ -2,8 +2,8 @@
   "_source": "The madrasa's old website (docs/handoff/old-site/i18n.json, \"bn\"; read 2026-12-11), copied character for character with the emoji and arrows removed (docs/11-HOMEPAGE.md §4). \"ui\" holds the new words of docs/11-HOMEPAGE.md §6. Not yet approved by the madrasa.",
   "reviewed": false,
   "meta": {
-    "title": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা | বিশ্ব মানের হাফেজ ও আলেম গড়ার নির্ভরযোগ্য প্রতিষ্ঠান",
-    "description": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা — ২০১৪ সালে প্রতিষ্ঠিত, হিফজ, কিতাব (দাওরায়ে হাদীস), আদব ও ইফতা বিভাগ। ৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬।"
+    "title": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI) | বিশ্ব মানের হাফেজ ও আলেম গড়ার নির্ভরযোগ্য প্রতিষ্ঠান",
+    "description": "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI) — ২০১৪ সালে প্রতিষ্ঠিত, হিফজ, কিতাব (দাওরায়ে হাদীস), আদব ও ইফতা বিভাগ। ৬৭/১ হরিরামপুর, মিরপুর-১, ঢাকা-১২১৬।"
   },
   "topbar": {
     "phones": [

@@ -66,7 +66,8 @@ const pairs = <T,>(list: T[], f: (x: T) => string[]) => list.map(f);
 
 /** Where each old-site key lives now: every section of §3, and the title. */
 const MAP: Record<string, (c: HomeContent) => Mapped | Record<string, Mapped>> = {
-  title: (c) => c.meta.title,
+  // The owner added "(MFQI)" after the name (2026-12-13, search visibility); the rest is the old title.
+  title: (c) => c.meta.title.replace(" (MFQI) |", " |"),
   topbarAddr: (c) => c.topbar.address,
   brandMain: (c) => c.brand.main,
   brandSub: (c) => c.brand.sub,
@@ -300,13 +301,23 @@ describe("winners.json: the 21 achievement cards", () => {
 });
 
 describe("words that are not from i18n.json", () => {
-  it("the Bengali description is the old page's own meta description (11-HOMEPAGE §2)", async () => {
+  it("the descriptions are the old words with the name and (MFQI) first (11-HOMEPAGE §2; owner, 2026-12-13)", async () => {
     const dom = (await import("../../docs/handoff/old-site/dom-bn.json")).default as {
       description: string;
     };
-    expect(bn.meta.description).toBe(dom.description);
-    expect(en.meta.description).toBe(en.hero.text);
-    expect(ar.meta.description).toBe(ar.hero.text);
+    const BN = "মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা";
+    expect(bn.meta.description).toBe(dom.description.replace(`${BN} —`, `${BN} (MFQI) —`));
+    const lower = (s: string) => s[0].toLowerCase() + s.slice(1);
+    expect(en.meta.description).toBe(`Markazu Faizil Quran Al-Islami Dhaka (MFQI) — ${lower(en.hero.text)}`);
+    expect(ar.meta.description).toBe(`مركز فيض القرآن الإسلامي دكا (MFQI) — ${ar.hero.text}`);
+  });
+
+  it("every title and description names the madrasa with (MFQI) right after it, at the start", () => {
+    for (const c of [bn, en, ar]) {
+      const name = c.meta.title.split(" (MFQI)")[0];
+      expect(c.meta.title.startsWith(`${name} (MFQI) | `)).toBe(true);
+      expect(c.meta.description.startsWith(`${name} (MFQI) — `)).toBe(true);
+    }
   });
 
   it("the top bar's phone numbers are the old page's own text in each language", async () => {

@@ -342,3 +342,33 @@ update public.settings set registration_open = false where id;
 ```
 
 Then **redeploy** (above). `https://mfqi.org/apply` shows the closed notice again.
+
+## Search (owner's steps, 2026-12-13)
+
+Search Console is already verified for `https://mfqi.org` and the sitemap is submitted. The site itself now gives search engines the madrasa's name with "MFQI" in each title and description, and one block of structured data on `/`, `/en` and `/ar` (name in three languages, "MFQI", logo, address, map, phones, email, Facebook and YouTube). These steps are outside the code; Claude does none of them.
+
+### 1. Send the old site to the new one
+
+The old site `https://mfqi.netlify.app` still answers with its own copy, so search engines see two sites. Redirect every address of it permanently to the new site:
+
+1. In the old site's files (the repository Netlify publishes), add a file named `_redirects` at the top of the published folder with this one line:
+   ```
+   /*  https://mfqi.org/:splat  301!
+   ```
+   (The `!` makes Netlify redirect even where a file exists at that address.)
+2. Publish it on Netlify (push to its repository, or drag the folder into Netlify → Deploys).
+3. Check: open `https://mfqi.netlify.app/` and `https://mfqi.netlify.app/anything` in a private window; both must land on `https://mfqi.org/…`.
+4. Keep the Netlify site (do not delete it): the redirect works only while it exists.
+5. If the old site was ever added to Search Console, use Settings → Change of address there, from the old property to `https://mfqi.org`.
+
+### 2. Point the madrasa's listings to https://mfqi.org
+
+Where the website field shows the old address or none, set it to `https://mfqi.org`:
+
+- **Google Maps (Google Business Profile):** sign in with the account that manages the listing → search the madrasa's name on Google → "Edit profile" → Contact → Website → `https://mfqi.org` → Save. Google may take a few days to show it.
+- **Facebook pages** (the madrasa's page `facebook.com/markazufaizilquran` and Al Fayez Media `facebook.com/AlFayezMedia`): open the page as its admin → Edit details (or Settings → Page info) → Website → `https://mfqi.org` → Save.
+- **YouTube channel** (`youtube.com/@AlFayezMedia`): YouTube Studio → Customisation → Basic info → Links → add `https://mfqi.org` with the title "Website" → Publish.
+
+### 3. After the next deploy
+
+In Search Console: URL Inspection → `https://mfqi.org/` → "Request indexing" (and the same for `/en` and `/ar`), so the new titles are read sooner. Google's Rich Results Test (`search.google.com/test/rich-results`) with `https://mfqi.org/` should show "Organization" with no errors.
