@@ -6,7 +6,8 @@ import { CheckIcon, PhoneIcon } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { LimeBar } from "@/components/decor/lime-bar";
 import { amiri } from "@/fonts/amiri";
-import { applyPage, form, pledges, site } from "@/lib/content";
+import { tel } from "@/components/home/parts";
+import { applyPage, form, home, homeData, pledges, site } from "@/lib/content";
 import { toBn } from "@/lib/digits";
 import { cn } from "@/lib/utils";
 
@@ -117,9 +118,16 @@ export function PhoneList({ phones }: { phones: string[] }) {
   );
 }
 
-/** Instead of the form while registration is closed, and when the server answers "closed" to a
- * form opened before: the closed title, the message from settings and the phones from settings. */
-export function ClosedNotice({ message, phones }: { message: string; phones: string[] }) {
+/**
+ * Instead of the form while registration is closed, and when the server answers "closed" to a
+ * form opened before: the closed title, the message from settings, then the numbers by department
+ * (owner, 2026-12-13). The departments and numbers are the home page's "বিভাগভিত্তিক যোগাযোগ"
+ * card's own (content/home/bn.json → admission.phones.rows, the links from content/home/data.json),
+ * so the two never differ. Desktop: the departments side by side, all numbers on one line; phones:
+ * one department under the other, each department's numbers on one line.
+ */
+export function ClosedNotice({ message }: { message: string }) {
+  const rows = home.bn.admission.phones.rows;
   return (
     <section
       aria-labelledby="closed-title"
@@ -129,7 +137,20 @@ export function ClosedNotice({ message, phones }: { message: string; phones: str
         {form.closed.title}
       </h2>
       <p className="max-w-reading text-lg text-muted">{message}</p>
-      <PhoneList phones={phones} />
+      <dl className="flex flex-col items-center gap-4 md:flex-row md:items-start md:justify-center md:gap-12">
+        {rows.map((row, i) => (
+          <div key={row.label} className="flex flex-col items-center">
+            <dt className="font-semibold text-heading">{row.label}</dt>
+            <dd className="flex justify-center gap-x-4 whitespace-nowrap">
+              {homeData.admission.phones[i].map((phone, j) => (
+                <a key={phone} href={tel(phone)} className="inline-flex min-h-11 items-center font-bold text-primary">
+                  <span dir="ltr">{row.numbers[j]}</span>
+                </a>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

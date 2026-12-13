@@ -2,7 +2,8 @@ import { act, fireEvent, render } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { AdmissionForm, type AdmissionFormText } from "@/components/apply/admission-form";
-import { form, locations, pledges, sampleDepartments, ui } from "@/lib/content";
+import { ClosedNotice } from "@/components/apply/apply-intro";
+import { form, home, homeData, locations, pledges, sampleDepartments, ui } from "@/lib/content";
 
 // The form's Server Action never runs here.
 vi.mock("@/actions/submit-application", () => ({ submitApplication: vi.fn() }));
@@ -103,5 +104,22 @@ describe("AdmissionForm placeholders (owner, 2026-12-13)", () => {
     for (const f of textFields) expect(draft).not.toContain(f.placeholder);
     expect(draft).not.toContain("01XXXXXXXXX");
     vi.useRealTimers();
+  });
+});
+
+describe("ClosedNotice (owner, 2026-12-13)", () => {
+  it("shows the title, the message and the home page's department rows with their call links", () => {
+    const { container, getByRole } = render(<ClosedNotice message={form.closed.message} />);
+    expect(getByRole("heading", { level: 2 })).toHaveTextContent(form.closed.title);
+    expect(container).toHaveTextContent(form.closed.message);
+    const rows = home.bn.admission.phones.rows;
+    const groups = [...container.querySelectorAll("dl > div")];
+    expect(groups).toHaveLength(rows.length);
+    rows.forEach((row, i) => {
+      expect(groups[i].querySelector("dt")).toHaveTextContent(row.label);
+      const links = [...groups[i].querySelectorAll("dd a")];
+      expect(links.map((a) => a.textContent)).toEqual(row.numbers);
+      expect(links.map((a) => a.getAttribute("href"))).toEqual(homeData.admission.phones[i].map((p) => `tel:+88${p}`));
+    });
   });
 });

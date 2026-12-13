@@ -34,7 +34,7 @@ function PledgeList({ who }: { who: "student" | "guardian" }) {
  */
 export default async function ApplyPage() {
   const config = await getPublicConfig();
-  const notice = <ClosedNotice message={config.closed_message} phones={config.contact_phones} />;
+  const notice = <ClosedNotice message={config.closed_message} />;
   const text: AdmissionFormText = {
     sections: form.sections as AdmissionFormText["sections"],
     messages: form.messages,

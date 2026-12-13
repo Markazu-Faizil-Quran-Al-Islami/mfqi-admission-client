@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 import form from "../../content/form.json";
+import homeBn from "../../content/home/bn.json";
 import applyPage from "../../content/pages/apply.json";
 import pledges from "../../content/pledges.json";
 
@@ -30,7 +31,29 @@ for (const run of RUNS) {
     const notice = main.locator("section[aria-labelledby=closed-title]");
     await expect(notice.getByRole("heading", { level: 2 })).toHaveText(form.closed.title);
     await expect(notice).toContainText(form.closed.message);
-    expect(await notice.locator("a[href^='tel:+8801']").count()).toBeGreaterThan(0);
+    // The numbers by department, as on the home page's card: name on top, its numbers under it.
+    const rows = homeBn.admission.phones.rows;
+    const groups = notice.locator("dl > div");
+    await expect(groups).toHaveCount(rows.length);
+    const tops: number[][] = [];
+    for (const [i, row] of rows.entries()) {
+      await expect(groups.nth(i).locator("dt")).toHaveText(row.label);
+      const links = groups.nth(i).locator("dd a[href^='tel:+8801']");
+      await expect(links).toHaveText(row.numbers);
+      const boxes = await links.evaluateAll((as) => as.map((a) => a.getBoundingClientRect()).map((r) => ({ top: r.top, height: r.height })));
+      for (const b of boxes) expect(b.height).toBeGreaterThanOrEqual(44);
+      tops.push(boxes.map((b) => Math.round(b.top)));
+    }
+    // Each department's numbers on one line; on desktop all of them on one line, on phones one
+    // department under the other.
+    for (const t of tops) expect(new Set(t).size).toBe(1);
+    if (run.width >= 761) expect(new Set(tops.flat()).size).toBe(1);
+    else expect(tops[1][0]).toBeGreaterThan(tops[0][0]);
+    const card = await notice.boundingBox();
+    for (const box of await notice.locator("dl > div").evaluateAll((ds) => ds.map((d) => d.getBoundingClientRect()))) {
+      expect(box.left).toBeGreaterThanOrEqual(card!.x);
+      expect(box.right).toBeLessThanOrEqual(card!.x + card!.width);
+    }
 
     // Nothing else: no form, pill, intro, steps, "keep ready" list or statement.
     await expect(main.locator("form")).toHaveCount(0);
