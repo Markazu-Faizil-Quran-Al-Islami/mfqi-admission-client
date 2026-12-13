@@ -94,6 +94,12 @@ A change made with no staff session (a migration, the SQL editor) skips the stat
 | `my_access()` | `authenticated` | The caller's own role, state, name and the MFA rule, before the second factor (Phase 5) |
 | `update_my_name(p_name)` | `authenticated`, staff only | A member changes their own name (2–100 characters); logged as `member_renamed` (Phase 5) |
 | `application_counts()` | `authenticated` (security invoker, so RLS decides) | Totals by department and by status, for the sidebar and the dashboard (Phase 5) |
+| `admin_applications(p jsonb)` | `authenticated` (security invoker) | One page of the applications list with its department and class names, the filter's total and the count per status tab. `p`: `status`, `department`, `class`, `type`, `residency`, `from`/`to` (application dates, Dhaka), `exam_date`, `published` (`yes`/`no`), `ids`, `q` (already escaped for `ilike`: registration number, name, email), `q_digits` (the mobile), `page`, `size` (1–100) (Phase 6) |
+| `admin_application_rows(p jsonb)` | `authenticated` (security invoker) | Whole rows for the same filter with the names joined, newest first, at most 5000: the profile, the CSV and the emails (Phase 6) |
+| `admin_application_ids(p jsonb)` | `authenticated` (security invoker) | Only the ids for the same filter, at most 5000: "select all matching" (Phase 6) |
+| `application_history(p_id)` | `authenticated`, managers only (security definer; anyone else gets `42501`) | One application's timeline: its audit rows (without `view_application` and `email_sent`, which the email rows already show) and its `email_log` rows, with the staff names, newest first, at most 300. A definer function because `audit_log` stays readable only by the super admin (Phase 6) |
+| `admin_email_log(p jsonb)` | `authenticated` (security invoker, so only managers see rows) | The email log screen: `kind`, `status`, `page`, `size`, with each row's registration number, application status and sender's name (Phase 6) |
+| `private.application_matches(a, p)` | `authenticated` (used inside the functions above) | The one filter all of them share |
 
 ## Access rules
 

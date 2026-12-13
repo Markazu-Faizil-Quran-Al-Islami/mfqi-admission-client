@@ -471,8 +471,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_application_ids: { Args: { p: Json }; Returns: Json }
+      admin_application_rows: { Args: { p: Json }; Returns: Json }
+      admin_applications: { Args: { p: Json }; Returns: Json }
+      admin_email_log: { Args: { p: Json }; Returns: Json }
       application_by_token: { Args: { p_token: string }; Returns: Json }
       application_counts: { Args: Record<PropertyKey, never>; Returns: Json }
+      application_history: { Args: { p_id: string }; Returns: Json }
       application_status_lookup: {
         Args: { p_mobile: string; p_reg_no: string }
         Returns: Json

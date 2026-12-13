@@ -38,13 +38,19 @@ export function ActionForm({
   className?: string;
 }) {
   const router = useRouter();
-  const [state, run, pending] = useActionState(action, null);
+  // The toast is shown as the answer arrives, not in the effect: when the action refreshes the
+  // session cookie, Next.js re-renders the page with the same answer, and a form the new page no
+  // longer has (the cancel form of a now cancelled application) unmounts before its effect runs.
+  const [state, run, pending] = useActionState(async (prev: FormState, data: FormData) => {
+    const r = await action(prev, data);
+    if (r?.ok && r.message) toast.success(r.message);
+    return r;
+  }, null);
   // Each answer is handled once, even when the effect runs again for a new onDone.
   const handled = useRef<FormState>(null);
   useEffect(() => {
     if (state?.ok && handled.current !== state) {
       handled.current = state;
-      if (state.message) toast.success(state.message);
       router.refresh();
       onDone?.();
     }
@@ -91,7 +97,7 @@ export function ConfirmDialog({
   onConfirm,
 }: {
   /** The button that opens the dialog: its look and its words. */
-  trigger: { label: React.ReactNode; variant?: "outline" | "ghost" | "danger"; size?: "sm" | "icon"; ariaLabel?: string; disabled?: boolean };
+  trigger: { label: React.ReactNode; variant?: "primary" | "outline" | "ghost" | "danger"; size?: "sm" | "icon"; ariaLabel?: string; disabled?: boolean };
   title: string;
   body: string;
   confirm: string;
