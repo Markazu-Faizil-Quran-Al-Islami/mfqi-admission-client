@@ -203,7 +203,7 @@ select id, 'YOUR FULL NAME', 'super_admin' from auth.users where email = 'YOU@EX
 
 Every later user is added from `/admin/users`.
 
-The real session label and the real departments and classes are entered in `/admin/settings` after Phase 5 (`10-OPEN-ITEMS.md`). For local work, Phase 0 adds a seed script from `content/departments.sample.json`.
+The madrasa's departments and classes are seeded by the migration of 2026-12-13 (Step 15); the session label is set in Step 15 and, after Phase 5, managed in `/admin/settings`.
 
 ## Step 11 — Cloudflare Turnstile
 
@@ -242,3 +242,103 @@ claude
 ```
 
 Check `/mcp` shows Playwright, then give the Phase 0 prompt from `docs/07-BUILD-PLAN.md` → "Prompts for Claude Code".
+
+## Step 15 — Phase 3: the admission form goes live (owner, 2026-12-13)
+
+Phase 3 adds the migration `supabase/migrations/20261213120000_departments_and_optional_class.sql`: the class may be empty for a department without classes, and the madrasa's six departments and the ten classes of কিতাব বিভাগ are seeded. Claude does not run anything against the project; these are your steps, in this order.
+
+### Environment variables for the form
+
+| Variable | Local (`.env.local`) | Preview | Production | Check |
+|---|---|---|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | empty (the form shows as closed) | as today | the project URL | ✓ Production |
+| `SUPABASE_SECRET_KEY` | empty | **not set** (Production only) | the secret key | ✓ Production only |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | testing sitekey `1x00000000000000000000AA` | testing sitekey | the "Admission forms" widget's sitekey | ✓ both |
+| `TURNSTILE_SECRET_KEY` | testing secret `1x0000000000000000000000000000000AA` | testing secret | the widget's secret | ✓ both |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | not set (the Vercel address is used) | `https://mfqi.org` | ✓ Production |
+| `SUPABASE_PHOTO_BUCKET` | `applicant-photos` | as today | `applicant-photos` (also the default) | |
+
+Without `SUPABASE_SECRET_KEY` the form shows as closed. That is why Preview shows the form closed: the testing Turnstile pair always passes, so a preview address joined to the real database would take applications with no bot check. The one real check happens on Production after the merge (below). The Turnstile widget's hostname list must contain `mfqi.org`. The email settings (`SMTP_*`) are not needed until Phase 4.
+
+### Until Phase 5: a redeploy after every registration change
+
+`/apply` is a static page: it reads the registration state, the session label and the departments when the site is built. Until the admin's registration switch exists (Phase 5), a change made in the SQL Editor shows on the page only after a redeploy. The submit itself always asks the database, so a closed registration never accepts an application, whatever the page shows.
+
+**Redeploy:** Vercel → the project → **Deployments** → the top deployment marked **Production** → the **⋯** menu → **Redeploy** → untick **Use existing Build Cache** → **Redeploy**. Wait until it shows **Ready**, then reload `https://mfqi.org/apply`.
+
+**SQL Editor:** Supabase → the project → **SQL Editor** → **New query** → paste → **Run**.
+
+### 1. Review the migration and run it (before the merge)
+
+On the branch of pull request "Phase 3", in the project folder:
+
+```bash
+git fetch origin
+git switch phase-3/admission-form
+git pull
+npx supabase db push --dry-run   # must list only 20261213120000_departments_and_optional_class.sql
+npx supabase db push
+```
+
+Check in the SQL Editor:
+
+```sql
+select d.name as department, c.name as class
+from public.departments d left join public.class_levels c on c.department_id = d.id
+order by d.sort_order, c.sort_order;
+```
+
+Six departments; ten classes under কিতাব বিভাগ, none under the others. Running the migration a second time changes nothing.
+
+Later, to replace the hand-edited types with generated ones:
+
+```bash
+npx supabase gen types typescript --linked > src/lib/supabase/database.types.ts
+```
+
+### 2. Merge the pull request
+
+GitHub → the pull request → **Merge pull request**. Vercel builds Production by itself.
+
+### 3. Set the session and open registration, then redeploy
+
+```sql
+update public.settings set session_label = '২০২৭', registration_open = true where id;
+```
+
+Then **redeploy** (above). `https://mfqi.org/apply` now shows the form, titled "ভর্তি পরীক্ষার নিবন্ধন ২০২৭".
+
+### 4. Submit one test application
+
+At `https://mfqi.org/apply`, fill the whole form (a photo too) and submit. Note the registration number on the success page (for example `MFQ-26-0001`; the two digits are the Dhaka year of the submission).
+
+### 5. Remove the test application
+
+In the SQL Editor, first see the row and its photo:
+
+```sql
+select id, reg_no, photo_path from public.applications where reg_no = 'MFQ-26-0001';
+```
+
+Then delete the row (the deletion is written to the audit log, which keeps it: that is intended):
+
+```sql
+delete from public.applications where reg_no = 'MFQ-26-0001';
+```
+
+The photo: Supabase → **Storage** → `applicant-photos` → the folder named in `photo_path` (for example `26`) → the file → **⋯** → **Delete**.
+
+The counter, so that the first real application is `0001` again (only when no other application of that year exists):
+
+```sql
+select count(*) from public.applications where reg_no like 'MFQ-26-%';   -- must be 0
+update public.reg_counters set last_no = 0 where yy = 26;
+```
+
+### 6. Close registration and redeploy, unless the owner launches
+
+```sql
+update public.settings set registration_open = false where id;
+```
+
+Then **redeploy** (above). `https://mfqi.org/apply` shows the closed notice again.

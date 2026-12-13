@@ -133,4 +133,4 @@ Supabase Auth: email + password (+ Turnstile through Supabase's captcha setting)
 
 `.env.example` lists them all. Server-only: `SUPABASE_SECRET_KEY`, `TURNSTILE_SECRET_KEY`, `SMTP_*`. Public: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `NEXT_PUBLIC_TURNSTILE_ADMIN_SITE_KEY`.
 
-Without the Supabase variables (CI, a first local run) the public pages still build: `getPublicConfig()` returns "registration closed" and the sample departments. Without `SMTP_HOST` an email is logged as `skipped` and printed to the terminal in development.
+Without the Supabase variables (CI, a first local run, Preview) the public pages still build: `getPublicConfig()` returns "registration closed" and the madrasa's departments from `content/departments.sample.json`. `SUPABASE_SECRET_KEY` is set in Production only, and Preview keeps the Turnstile testing pair, so the form shows as closed on Preview (`08-SETUP.md`, Step 15). Without `SMTP_HOST` an email is logged as `skipped` and printed to the terminal in development.

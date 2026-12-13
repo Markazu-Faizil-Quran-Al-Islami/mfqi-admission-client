@@ -1,6 +1,7 @@
 {
-  "_source": "Fields of the paper admission form (docs/handoff/admission-form.png, page 1) plus the fields the owner asked for in his brief (WhatsApp, email, birth date by birth registration, detailed addresses). `column` is the database column (docs/05-DATABASE.md). `origin` says where a field comes from: paper = the paper form, brief = the owner's brief, added = needed by the online flow.",
-  "title": "ভর্তি ফরম",
+  "_source": "Fields of the paper admission form (docs/handoff/admission-form.png, page 1) plus the fields the owner asked for in his brief (WhatsApp, email, birth date by birth registration, detailed addresses), merged with the madrasa's present online form (docs/handoff/registration-form-2027.md; owner's decisions of 2026-12-13): its departments and classes, the confirm-mobile field, the mobile field's behaviour, counter and messages. The section titles and labels stay this form's own. `column` is the database column (docs/05-DATABASE.md). `origin` says where a field comes from: paper = the paper form, brief = the owner's brief, added = needed by the online flow, registration = the present online form.",
+  "_title_note": "The page shows the title followed by the session label from settings (for example \"ভর্তি পরীক্ষার নিবন্ধন ২০২৭\"); owner, 2026-12-13.",
+  "title": "ভর্তি পরীক্ষার নিবন্ধন",
   "title_ar": "استمارة الالتحاق",
   "intro_from": "pledges.json → application_statement",
   "sections": [
@@ -17,7 +18,7 @@
           "options": [{ "value": "residential", "label": "আবাসিক" }, { "value": "non_residential", "label": "অনাবাসিক" }]
         },
         { "column": "department_id", "label": "বিভাগ", "type": "select", "required": true, "origin": "brief", "options_from": "departments (database)" },
-        { "column": "class_level_id", "label": "যে জামাতে পড়তে ইচ্ছুক", "label_ar": "الصف الذي يريد أن يدرس فيه", "type": "select", "required": true, "origin": "paper", "options_from": "class_levels of the chosen department (database)" }
+        { "column": "class_level_id", "label": "যে জামাতে পড়তে ইচ্ছুক", "label_ar": "الصف الذي يريد أن يدرس فيه", "type": "select", "required": false, "required_when": "department_has_classes", "origin": "paper", "options_from": "class_levels of the chosen department (database)", "rule": "shown and required exactly when the chosen department has active classes (today only কিতাব বিভাগ); otherwise hidden and stored empty" }
       ]
     },
     {
@@ -41,8 +42,12 @@
       "fields": [
         { "column": "guardian_name", "label": "অভিভাবকের নাম", "label_ar": "اسم ولي الأمر", "type": "text", "required": true, "max": 120, "origin": "paper" },
         { "column": "guardian_relation", "label": "সম্পর্ক", "label_ar": "العلاقة", "type": "select", "required": true, "origin": "paper", "options": ["পিতা", "মাতা", "ভাই", "চাচা", "মামা", "দাদা", "নানা", "অন্যান্য"] },
-        { "column": "guardian_mobile", "label": "অভিভাবক/পিতা/মাতার মোবাইল নম্বর", "label_ar": "رقم الجوال", "type": "tel", "required": true, "origin": "paper", "rule": "Bangladeshi mobile, stored as 01XXXXXXXXX; +880 and Bengali digits are accepted" },
-        { "column": "whatsapp", "label": "WhatsApp নম্বর", "type": "tel", "required": true, "origin": "brief", "rule": "same format; a checkbox \"মোবাইল নম্বরটিই WhatsApp নম্বর\" copies the mobile number" },
+        {
+          "column": "guardian_mobile", "label": "অভিভাবক/পিতা/মাতার মোবাইল নম্বর", "label_ar": "رقم الجوال", "type": "tel", "required": true, "origin": "paper",
+          "rule": "Bangladeshi mobile, stored as 01XXXXXXXXX; the mobile behaviour below (messages.mobile)",
+          "confirm": { "label": "মোবাইল নম্বর আবার লিখুন", "origin": "registration", "stored": false, "rule": "typed again, same behaviour; must equal the mobile number (messages.mobile.mismatch)" }
+        },
+        { "column": "whatsapp", "label": "WhatsApp নম্বর", "type": "tel", "required": true, "origin": "brief", "rule": "same format and behaviour as the mobile number", "same_as_mobile_checkbox": "মোবাইল নম্বরটিই WhatsApp নম্বর" },
         { "column": "email", "label": "ইমেইল", "type": "email", "required": true, "max": 160, "origin": "brief", "hint": "রেজিস্ট্রেশন নম্বর, পরীক্ষার তারিখ ও ফলাফল এই ইমেইলে পাঠানো হবে" }
       ]
     },
@@ -100,6 +105,18 @@
       { "column": "receipt_no", "label": "রশিদ ও বহি নং" }
     ],
     "not_in_version_1": ["ভর্তি ফি", "খোরাকী", "মাসিক বেতন", "আবাসন ফি", "তা'লিমী মুরব্বির নাম"]
+  },
+  "messages": {
+    "_source": "The madrasa's present online form (docs/handoff/registration-form-2027.md), word for word.",
+    "required": "এই ঘরটি পূরণ করুন",
+    "mobile": {
+      "_note": "The mobile and WhatsApp fields, while typing: Bengali digits become Latin, everything but digits is dropped, a leading 88 is cut, input stops at 11 digits, and a counter beside the field shows the digits typed out of 11 in Bengali (০/১১). Checked on blur and on submit; focus goes to the first wrong field.",
+      "empty": "মোবাইল নম্বর দিন",
+      "prefix": "০১ দিয়ে শুরু হবে",
+      "remaining": "আরও {count}টি সংখ্যা বাকি",
+      "operator": "অপারেটর কোড ভুল (০১৩–০১৯)",
+      "mismatch": "দুটো নম্বর মিলছে না"
+    }
   },
   "submit_button": "আবেদন জমা দিন",
   "submit_pending": "জমা হচ্ছে…",

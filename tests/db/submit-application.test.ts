@@ -49,6 +49,33 @@ describe("department and class", () => {
     ]);
     expect(err.message).toBe("invalid_class");
   });
+
+  it.each([
+    ["a class for a department without classes", DEPARTMENTS.nazera, CLASSES.ibtedayi],
+    ["a department that does not exist", testId(1, 255), null],
+    ["a hidden department without a class", DEPARTMENTS.hidden, null],
+  ])("refuses %s", async (_name, department_id, class_level_id) => {
+    await db().openRegistration();
+    const err = await db().refused(service, "select * from public.submit_application($1::jsonb)", [
+      JSON.stringify(validApplication({ department_id, class_level_id })),
+    ]);
+    expect(err.message).toBe("invalid_class");
+  });
+
+  it("refuses a missing class when the department has active classes", async () => {
+    await db().openRegistration();
+    const err = await db().refused(service, "select * from public.submit_application($1::jsonb)", [
+      JSON.stringify(validApplication({ department_id: DEPARTMENTS.kitab, class_level_id: null })),
+    ]);
+    expect(err.message).toBe("class_required");
+  });
+
+  it("accepts a department without classes with the class left empty", async () => {
+    await db().openRegistration();
+    const app = await db().submit({ department_id: DEPARTMENTS.nazera, class_level_id: null });
+    const row = await db().application(app.id);
+    expect([row.department_id, row.class_level_id]).toEqual([DEPARTMENTS.nazera, null]);
+  });
 });
 
 describe("registration numbers", () => {

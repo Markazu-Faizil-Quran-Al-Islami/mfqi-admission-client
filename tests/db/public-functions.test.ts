@@ -35,6 +35,7 @@ describe("public_config()", () => {
             { id: CLASSES.kafiya, name: "কাফিয়া" },
           ],
         },
+        { id: DEPARTMENTS.nazera, name: "নাজেরা বিভাগ", classes: [] },
       ],
     });
   });
@@ -121,6 +122,17 @@ describe("application_by_token(token)", () => {
       department: "কিতাব বিভাগ",
       class_level: "ইবতেদায়ী",
       assigned_class: null,
+    });
+  });
+
+  it("opens an application without a class too (a department without classes)", async () => {
+    await db().openRegistration();
+    const app = await db().submit({ department_id: DEPARTMENTS.nazera, class_level_id: null });
+    expect(await byToken(app.access_token)).toMatchObject({ department: "নাজেরা বিভাগ", class_level: null });
+    const row = await db().application(app.id);
+    expect(await lookup(app.reg_no, row.guardian_mobile as string)).toMatchObject({
+      department: "নাজেরা বিভাগ",
+      class_level: null,
     });
   });
 

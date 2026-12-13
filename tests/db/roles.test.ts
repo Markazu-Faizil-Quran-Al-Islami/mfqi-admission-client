@@ -29,7 +29,7 @@ describe("every active staff member", () => {
     await db().openRegistration();
     await db().submit();
     expect(await db().as(actor, "select id from public.applications")).toHaveLength(1);
-    expect(await db().as(actor, "select id from public.departments")).toHaveLength(3);
+    expect(await db().as(actor, "select id from public.departments")).toHaveLength(4);
     expect(await db().as(actor, "select id from public.class_levels")).toHaveLength(5);
     expect(await db().as(actor, "select registration_open from public.settings")).toHaveLength(1);
     expect(await db().as(actor, "select user_id from public.staff")).toHaveLength(4);
@@ -128,7 +128,7 @@ describe("admin (অ্যাডমিন)", () => {
 
   it("opens and closes registration and manages departments and classes", async () => {
     await db().as(admin, "update public.settings set registration_open = true, session_label = '১৪৪৮'");
-    await db().as(admin, "insert into public.departments (name, sort_order) values ('নাজেরা বিভাগ', 4)");
+    await db().as(admin, "insert into public.departments (name, sort_order) values ('পরীক্ষার বিভাগ', 5)");
     await db().as(admin, "update public.class_levels set is_active = false where id = $1", [CLASSES.kafiya]);
     await db().as(admin, "delete from public.class_levels where id = $1", [CLASSES.inHiddenDept]);
     expect((await db().sys("select registration_open from public.settings"))[0].registration_open).toBe(true);

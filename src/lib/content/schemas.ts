@@ -155,6 +155,8 @@ const formField = z
     label_ar: text.optional(),
     type: z.enum(["radio", "select", "text", "date", "photo", "tel", "email", "checkbox"]),
     required: z.boolean(),
+    /** Required only in this case (the class: when the chosen department has active classes) */
+    required_when: z.literal("department_has_classes").optional(),
     origin: z.enum(["paper", "brief", "added"]),
     max: z.int().positive().optional(),
     hint: text.optional(),
@@ -164,6 +166,12 @@ const formField = z
       .optional(),
     options_from: text.optional(),
     link: sitePath.optional(),
+    /** The mobile typed a second time: checked, never stored (docs/handoff/registration-form-2027.md) */
+    confirm: z
+      .strictObject({ label: text, origin: z.literal("registration"), stored: z.literal(false), rule: text })
+      .optional(),
+    /** The WhatsApp field's checkbox that copies the mobile number */
+    same_as_mobile_checkbox: text.optional(),
   })
   .refine((f) => Boolean(f.label) !== Boolean(f.label_from), {
     message: "a field has either label or label_from, not both",
@@ -175,6 +183,7 @@ const formField = z
 export const formSchema = z
   .strictObject({
     ...comment,
+    _title_note: z.string().optional(),
     title: text,
     title_ar: text,
     intro_from: text,
@@ -193,6 +202,18 @@ export const formSchema = z
       ...comment,
       fields: z.array(z.strictObject({ column: z.enum(APPLICATION_COLUMNS), label: text })),
       not_in_version_1: z.array(text),
+    }),
+    messages: z.strictObject({
+      ...comment,
+      required: text,
+      mobile: z.strictObject({
+        ...comment,
+        empty: text,
+        prefix: text,
+        remaining: text.refine((s) => s.includes("{count}"), "remaining needs {count}"),
+        operator: text,
+        mismatch: text,
+      }),
     }),
     submit_button: text,
     submit_pending: text,
@@ -323,7 +344,7 @@ export const messagesSchema = z.strictObject({
 });
 
 // ---------------------------------------------------------------------------
-// content/departments.sample.json — local work and tests only.
+// content/departments.sample.json — the real list (owner, 2026-12-13) for local work, tests and the no-database fallback.
 // ---------------------------------------------------------------------------
 export const sampleDepartmentsSchema = z.strictObject({
   ...comment,
@@ -333,7 +354,8 @@ export const sampleDepartmentsSchema = z.strictObject({
       z.strictObject({
         name: text,
         confirmed: z.boolean(),
-        classes: z.array(text).min(1),
+        /** Empty for a department without classes (only কিতাব বিভাগ has them) */
+        classes: z.array(text),
         classes_confirmed: z.array(text).optional(),
       }),
     )

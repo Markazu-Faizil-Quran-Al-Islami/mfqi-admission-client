@@ -6,7 +6,6 @@ What is still missing. Nothing here may be guessed. When an item is answered, pu
 
 | # | Item | Goes into | Blocks |
 |---|---|---|---|
-| I-2 | The real list of departments (বিভাগ) and the classes (জামাত) in each, in order | `/admin/settings` (and `content/departments.sample.json` goes away) | Launch. Only Hifz and Kitab, and the Kitab classes ইবতেদায়ী, কাফিয়া, শরহে বেকায়া, were seen in public news; the rest of the sample is a guess |
 | I-3 | The session label as the madrasa writes it (শিক্ষাবর্ষ: Hijri, Gregorian, or both) | `/admin/settings` | Launch |
 | I-5 | The WhatsApp number the office sends from, and who operates it | `content/site.json` | Phase 6 |
 | I-6 | The hosting's SMTP details and **hourly sending limit**; the sending address (for example `admission@…`) and the reply-to address | `.env`, `MAIL_MAX_PER_MINUTE` | Phase 4 |
@@ -39,6 +38,7 @@ What is still missing. Nothing here may be guessed. When an item is answered, pu
 
 | # | Item | Answer | Date |
 |---|---|---|---|
+| I-2 | The real list of departments (বিভাগ) and the classes (জামাত) in each, in order | From the madrasa's present online form (`docs/handoff/registration-form-2027.md`), names confirmed by the owner: নাজেরা বিভাগ, হিফজ সবকী বিভাগ, হিফজ শোনানী বিভাগ, প্রতিযোগিতা বিভাগ, কিতাব বিভাগ, ইফতা বিভাগ; only কিতাব বিভাগ has classes: ইবতেদায়ী, মিজান, নাহবেমীর, হেদায়াতুন্নাহু, কাফিয়া, শরহে বেকায়া, জালালাইন, মেশকাত, তাকমীল, আদব. Seeded by the migration of 2026-12-13; `content/departments.sample.json` holds the same list. **Difference kept on purpose:** the home page's departments section keeps the old site's words, four departments (Hifz & Nazera, Kitab, Adab, Ifta; `docs/11-HOMEPAGE.md`), while the form offers these six, with আদব as a class of কিতাব বিভাগ | 2026-12-13 |
 | I-20 | The map's pin | The old site's map searched only the address ("Harirampur, Mirpur-1, Dhaka 1216"), so Google dropped the pin on the road. Corrected by the owner: `content/home/data.json` `contact.map` points at the madrasa's own Google Maps listing (Markazu Faizil Quran Al Islami Dhaka, 23.7900004, 90.3424628); a value taken from the old site, changed on purpose (`tests/content/home-source.test.ts`) | 2026-12-13 |
 | I-7 | The domain of the site | `https://mfqi.org`, the main domain (owner, 2026-12-12). The admission pages and the admin are paths on it (`/apply`, `/status`, `/admin`), not subdomains; `registration.mfqi.org` is no longer the address. The address comes only from `NEXT_PUBLIC_SITE_URL` in Vercel's Production environment, which the owner sets; a preview deployment without it falls back to its own Vercel address. No code names a domain | 2026-12-12 |
 | I-16 | Should `mfqi.org` itself show this site? | Yes: `https://mfqi.org` is the site's address (I-7) (owner) | 2026-12-12 |

@@ -15,7 +15,7 @@ Groups of columns (types and limits are in the SQL):
 | Group | Columns |
 |---|---|
 | Identity | `id`, `reg_no` (unique, `MFQ-YY-NNNN`), `access_token` (64 hex characters, unique), `session_label`, `created_at`, `updated_at` |
-| Type | `admission_type` (`new`, `old`), `residency` (`residential`, `non_residential`), `department_id`, `class_level_id` |
+| Type | `admission_type` (`new`, `old`), `residency` (`residential`, `non_residential`), `department_id`, `class_level_id` (empty when the department has no classes; migration of 2026-12-13) |
 | Student | `student_name`, `date_of_birth`, `birth_reg_no`, `father_name`, `father_occupation`, `mother_name`, `mother_occupation`, `photo_path` |
 | Guardian | `guardian_name`, `guardian_relation`, `guardian_mobile`, `whatsapp`, `email` |
 | Addresses | `perm_address`, `perm_post_office`, `perm_upazila`, `perm_district`, `perm_division`, and the same five with `pres_` |
@@ -34,7 +34,9 @@ Indexes: (`status`, `created_at desc`, `id desc`) for the tabs, `created_at desc
 
 ### `public.departments`, `public.class_levels`
 
-A department (`name`, `sort_order`, `is_active`) has classes (`name`, `sort_order`, `is_active`). Hidden ones (`is_active = false`) are not offered in the form but keep their applications. A department or class that has applications cannot be deleted (foreign key).
+A department (`name`, `sort_order`, `is_active`) has classes (`name`, `sort_order`, `is_active`); a department may have none. Hidden ones (`is_active = false`) are not offered in the form but keep their applications. A department or class that has applications cannot be deleted (foreign key).
+
+The madrasa's list is seeded by `supabase/migrations/20261213120000_departments_and_optional_class.sql` (owner, 2026-12-13; `docs/handoff/registration-form-2027.md`), in this order: নাজেরা বিভাগ, হিফজ সবকী বিভাগ, হিফজ শোনানী বিভাগ, প্রতিযোগিতা বিভাগ, কিতাব বিভাগ, ইফতা বিভাগ. Only কিতাব বিভাগ has classes: ইবতেদায়ী, মিজান, নাহবেমীর, হেদায়াতুন্নাহু, কাফিয়া, শরহে বেকায়া, জালালাইন, মেশকাত, তাকমীল, আদব. The seed adds only what is missing, so running it twice changes nothing (`tests/db/seed.test.ts`).
 
 ### `public.settings` — one row
 
@@ -84,10 +86,10 @@ A change made with no staff session (a migration, the SQL editor) skips the stat
 
 | Function | Who may call it | What it does |
 |---|---|---|
-| `submit_application(p jsonb)` | `service_role` (the server) | Refuses when registration is closed or the class is not offered; gives the next registration number (no gaps, safe under simultaneous submits); inserts only the form's columns (a `status` or marks in the payload are ignored); logs it; returns `id`, `reg_no`, `access_token` |
+| `submit_application(p jsonb)` | `service_role` (the server) | Refuses when registration is closed (`registration_closed`); refuses a department that is not offered, a class that is hidden or belongs to another department, and a class sent for a department without classes (`invalid_class`); refuses a missing class only when the department has active classes (`class_required`); gives the next registration number (no gaps, safe under simultaneous submits); inserts only the form's columns (a `status` or marks in the payload are ignored); logs it; returns `id`, `reg_no`, `access_token` |
 | `public_config()` | `service_role` | Registration state, closed message, phones, session, active departments with classes |
-| `application_status_lookup(reg_no, mobile)` | `service_role` | The status page's data; the result is hidden until published (`exam_done` instead of `passed`/`failed`) |
-| `application_by_token(token)` | `service_role` | One application with its department and class names, for the PDF links |
+| `application_status_lookup(reg_no, mobile)` | `service_role` | The status page's data; the result is hidden until published (`exam_done` instead of `passed`/`failed`); the class name is empty when the application has none |
+| `application_by_token(token)` | `service_role` | One application with its department and class names (the class empty when it has none), for the PDF links |
 | `log_event(action, application_id, detail)` | `authenticated`, staff only | Adds an audit row for things the tables cannot see |
 
 ## Access rules
