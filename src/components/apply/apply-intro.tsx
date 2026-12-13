@@ -13,7 +13,9 @@ import { cn } from "@/lib/utils";
 /**
  * The header block in the home page's manner: the logo, the madrasa's Arabic name (Amiri: Aref
  * Ruqaa is the /ar page's own face, DESIGN.md §4) and Bengali name, the form's title with the
- * session label from settings ("ভর্তি পরীক্ষার নিবন্ধন ২০২৭"), and the registration state.
+ * session label from settings ("ভর্তি পরীক্ষার নিবন্ধন ২০২৭"). While registration is open, also the
+ * "নিবন্ধন চলছে" pill and the intro sentence; while closed, neither: the closed notice below is
+ * the page's only word on it (owner, 2026-12-13).
  */
 export function ApplyHeader({ sessionLabel, open }: { sessionLabel: string | null; open: boolean }) {
   const title = sessionLabel ? `${form.title} ${sessionLabel}` : form.title;
@@ -32,16 +34,15 @@ export function ApplyHeader({ sessionLabel, open }: { sessionLabel: string | nul
         <LimeBar />
         <h1 className="text-7xl">{title}</h1>
       </div>
-      <p
-        className={cn(
-          "inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-md font-semibold",
-          open ? "bg-success-bg text-success" : "bg-surface-muted text-muted",
-        )}
-      >
-        <span aria-hidden className="size-2 rounded-full bg-current" />
-        {open ? applyPage.registration.open : applyPage.registration.closed}
-      </p>
-      <p className="max-w-reading text-lg text-muted">{applyPage.intro.text}</p>
+      {open && (
+        <>
+          <p className="inline-flex items-center gap-2 rounded-full bg-success-bg px-4 py-1.5 text-md font-semibold text-success">
+            <span aria-hidden className="size-2 rounded-full bg-current" />
+            {applyPage.registration.open}
+          </p>
+          <p className="max-w-reading text-lg text-muted">{applyPage.intro.text}</p>
+        </>
+      )}
     </header>
   );
 }
@@ -116,7 +117,8 @@ export function PhoneList({ phones }: { phones: string[] }) {
   );
 }
 
-/** Instead of the form while registration is closed: the closed title, message and phones from settings. */
+/** Instead of the form while registration is closed, and when the server answers "closed" to a
+ * form opened before: the closed title, the message from settings and the phones from settings. */
 export function ClosedNotice({ message, phones }: { message: string; phones: string[] }) {
   return (
     <section

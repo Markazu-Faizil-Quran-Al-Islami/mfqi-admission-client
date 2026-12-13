@@ -6,6 +6,7 @@
 //   POST   /storage/v1/object/<bucket>/<path>      (upload; kept in memory)
 //   DELETE /storage/v1/object/<bucket>             ({ prefixes: [...] })
 //   GET    /__test/last-application                (for the test's checks)
+//   POST   /__test/registration                    ({ open: boolean }: closes or reopens it)
 // behind them a PGlite database built from the real migrations, with registration open in this
 // copy only. Every call runs as service_role, as the server's secret key does.
 //
@@ -101,6 +102,12 @@ const server = createServer(async (req, res) => {
       const { prefixes = [] } = JSON.parse((await body(req)).toString("utf8") || "{}") as { prefixes?: string[] };
       for (const p of prefixes) photos.delete(`${object[1]}/${p}`);
       send(res, 200, prefixes.map((name) => ({ name })));
+      return;
+    }
+    if (req.method === "POST" && url.pathname === "/__test/registration") {
+      const { open } = JSON.parse((await body(req)).toString("utf8") || "{}") as { open?: boolean };
+      await serial(() => db.query("update public.settings set registration_open = $1 where id", [open === true]));
+      send(res, 200, { open: open === true });
       return;
     }
     if (req.method === "GET" && url.pathname === "/__test/last-application") {

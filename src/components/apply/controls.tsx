@@ -94,12 +94,14 @@ export function FieldError({ id, message, prefix }: { id: string; message: strin
 export function MobileInput({
   name,
   value,
+  placeholder,
   onChange,
   onBlur,
   control,
 }: {
   name: string;
   value: string;
+  placeholder?: string;
   onChange: (v: string) => void;
   onBlur: () => void;
   control: { id: string; "aria-invalid"?: true; "aria-describedby"?: string; "aria-required"?: true };
@@ -116,6 +118,7 @@ export function MobileInput({
         autoComplete={name === "guardian_mobile_confirm" ? "off" : "tel-national"}
         dir="ltr"
         value={value}
+        placeholder={placeholder}
         onChange={(e) => onChange(typeMobile(e.target.value))}
         onBlur={onBlur}
         className={cn(fieldControl, "h-12 pe-16 text-start tabular-nums")}

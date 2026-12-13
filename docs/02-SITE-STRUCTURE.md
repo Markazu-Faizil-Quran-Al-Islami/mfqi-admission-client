@@ -9,7 +9,7 @@ Two route groups: `(site)` is public and static; `admin` is for staff. All text 
 | `/` | Home, Bengali: the madrasa's whole website (`11-HOMEPAGE.md`) | `content/home/bn.json`, `content/home/data.json` |
 | `/en` | Home, English | `content/home/en.json`, `content/home/data.json` |
 | `/ar` | Home, Arabic (`dir="rtl"`) | `content/home/ar.json`, `content/home/data.json` |
-| `/apply` | Admission form | `content/form.json`; opens with the five admission steps and the "what to keep ready" list (moved from the old home page), then the form; shows the closed notice when registration is closed |
+| `/apply` | Admission form | `content/form.json`; opens with the five admission steps and the "what to keep ready" list (moved from the old home page), then the form; while registration is closed only the header block and the closed notice |
 | `/apply/success` | After submit | Reads `?token=` in the browser; shows the registration number and the PDF button |
 | `/status` | Check an application | Registration number + mobile → current status |
 | `/pledges` | অঙ্গীকারনামা | `content/pledges.json`; anchors `#student`, `#guardian` |
@@ -50,10 +50,11 @@ Behaviour:
 - **Date of birth:** three selects (day, month in Bengali, year) rather than the browser's date picker, which is poor on cheap phones; the age appears beside it.
 - **Photo:** optional; chosen from the gallery or camera, resized in the browser, previewed, removable.
 - **Digits:** Bengali digits typed into number fields are accepted.
+- **Placeholders** (owner, 2026-12-13): every text field shows a sample value in the empty field (`content/form.json` → `placeholder`, for example "যেমন: মুহাম্মাদ আব্দুল্লাহ"; the mobile fields "01XXXXXXXXX"). A placeholder is never the label: labels, hints and errors stay. It is `--text-muted` (6.65:1 on the field in light mode, 7.36:1 in dark; typed text 15.07:1 and 12.95:1). A field showing only its placeholder is empty: it fails "required", is sent empty and is not kept in the draft. The selects and the date of birth have none.
 - **Pledges:** two required checkboxes with the consent sentences of `pledges.json`; each has a link "অঙ্গীকারনামা পড়ুন" opening `/pledges#student` or `#guardian` in a dialog (and as a normal link without JavaScript).
 - **Validation:** one Zod schema in the browser (on blur and on submit) and on the server. An empty required field says "এই ঘরটি পূরণ করুন". On an error: a summary at the top with links to each wrong field, focus moves to the first one.
 - **Submit:** button shows a spinner and "জমা হচ্ছে…"; double submit is blocked. Draft values are kept in `sessionStorage` (not the photo) so a refresh does not lose the form; cleared on success.
-- **Closed:** instead of the form, the closed message and phone numbers from settings. A form opened before closing gets the same message from the server on submit.
+- **Closed** (owner, 2026-12-13): the page shows only the header block (logo, Arabic and Bengali names, the form's title) and one notice card, centred: the title "অনলাইন ভর্তি পরীক্ষার নিবন্ধন আপাতত বন্ধ রয়েছে" (`content/form.json` → `closed.title`), the text `settings.closed_message` (default and content fallback: "যেকোনো প্রয়োজনে মাদরাসার নিচের নম্বরে যোগাযোগ করুন।") and the phones from settings as tap-to-call links. No status pill, intro sentence, steps, "keep ready" list or application statement: the closed wording appears once. A form opened before closing gets the same notice, with the same title and text, when the server answers "closed" on submit.
 - **Duplicate:** the same student name + date of birth + guardian mobile in the same session is refused with a message to phone the office.
 
 After submit → `/apply/success?token=…`: the registration number in large Latin type with a copy button, "আবেদনপত্র ডাউনলোড করুন" (PDF), and the next steps. The token (not the registration number) is in the URL so the page cannot be guessed. Until Phase 4 (email and PDF) the download button and the sentence about the copy sent by email are hidden, and until Phase 7 (`/status`) so is the "আবেদনের অবস্থা দেখুন" link (owner, 2026-12-13).

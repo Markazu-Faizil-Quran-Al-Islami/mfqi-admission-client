@@ -35,7 +35,7 @@ describe("getPublicConfig()", () => {
     const config = await getPublicConfig();
     expect(config).toEqual(fallbackPublicConfig());
     expect(config.registration_open).toBe(false);
-    expect(config.closed_message).toBe("ভর্তি পরীক্ষার নিবন্ধন এখন বন্ধ");
+    expect(config.closed_message).toBe("যেকোনো প্রয়োজনে মাদরাসার নিচের নম্বরে যোগাযোগ করুন।");
     expect(config.contact_phones.length).toBeGreaterThan(0);
     expect(createClient).not.toHaveBeenCalled();
   });

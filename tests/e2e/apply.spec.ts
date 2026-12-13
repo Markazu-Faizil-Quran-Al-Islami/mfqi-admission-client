@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+import form from "../../content/form.json";
+
 // The admission form end to end (Phase 3): fill the whole form at 375 and 1440 wide, in light and
 // dark mode, submit, and check the registration number against the database. It needs the
 // Supabase stand-in (tests/e2e/supabase-stand-in.ts) and an app built against it:
@@ -84,6 +86,21 @@ for (const [i, run] of RUNS.entries()) {
       await page.getByRole("button", { name: "আবেদন জমা দিন" }).click();
       await expect(page.getByRole("alert").first()).toContainText("কিছু তথ্য ঠিক নেই");
       await expect(page.locator("input[name=admission_type]").first()).toBeFocused();
+
+      // Placeholders (owner, 2026-12-13): each text field shows its sample value from content,
+      // yet a field showing only its placeholder is empty, fails "required" and stays out of the draft.
+      for (const f of form.sections.flatMap((s) => s.fields as { column: string; type: string; placeholder?: string }[])) {
+        if (!["text", "tel", "email"].includes(f.type)) continue;
+        await expect(page.locator(`input[name=${f.column}]`)).toHaveAttribute("placeholder", f.placeholder!);
+      }
+      await expect(page.locator("#guardian_mobile_confirm")).toHaveAttribute("placeholder", "01XXXXXXXXX");
+      await expect(page.locator("#student_name")).toHaveValue("");
+      await expect(page.locator("#student_name")).toHaveAttribute("aria-invalid", "true");
+      await page.locator("#guardian_relation").selectOption("পিতা");
+      await expect.poll(() => page.evaluate(() => sessionStorage.getItem("mfqi-apply-draft") ?? "")).toContain("পিতা");
+      const draft = await page.evaluate(() => sessionStorage.getItem("mfqi-apply-draft") ?? "");
+      expect(draft).not.toContain("যেমন");
+      expect(draft).not.toContain("01XXXXXXXXX");
     }
 
     await fillForm(page, run.mobile);
@@ -130,3 +147,25 @@ for (const [i, run] of RUNS.entries()) {
     await context.close();
   });
 }
+
+test("a form opened before registration closed gets the closed notice on submit", async ({ browser, request }) => {
+  const context = await browser.newContext({ extraHTTPHeaders: { "x-forwarded-for": `198.51.100.${(Number(stamp) % 50) * 4 + 201}` } });
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/apply");
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  await fillForm(page, `0155${stamp}`);
+  await expect(page.locator("input[name=cf-turnstile-response]")).not.toHaveValue("", { timeout: 30_000 });
+  await request.post(`${STAND_IN}/__test/registration`, { data: { open: false } });
+  try {
+    await page.getByRole("button", { name: "আবেদন জমা দিন" }).click();
+    const notice = page.locator("section[aria-labelledby=closed-title]");
+    await expect(notice.getByRole("heading")).toHaveText(form.closed.title);
+    await expect(notice).toContainText(form.closed.message);
+    await expect(notice.locator("a[href^='tel:']").first()).toBeVisible();
+  } finally {
+    await request.post(`${STAND_IN}/__test/registration`, { data: { open: true } });
+    await context.close();
+  }
+});

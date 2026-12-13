@@ -28,9 +28,11 @@ type FieldDef = {
   required: boolean;
   required_when?: string;
   max?: number;
+  /** A sample value in the empty field (content/form.json); never the label, never a value. */
+  placeholder?: string;
   hint?: string;
   options?: { value: string; label: string }[] | string[];
-  confirm?: { label: string };
+  confirm?: { label: string; placeholder: string };
   same_as_mobile_checkbox?: string;
 };
 type Section = { id: string; title: string; title_ar?: string; same_as_permanent_checkbox?: string; fields: FieldDef[] };
@@ -360,6 +362,7 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
               type={column === "email" ? "email" : "text"}
               inputMode={extra.inputMode}
               autoComplete={extra.autoComplete ?? "off"}
+              placeholder={f.placeholder}
               maxLength={f.max ? f.max + 20 : undefined}
               onBlur={() => touch(column)}
               className={cn(fieldControl, "h-12")}
@@ -517,7 +520,14 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
               words={fieldWords}
             >
               {(c) => (
-                <MobileInput name={key} value={mobiles[key]} onChange={(v) => setMobiles((m) => ({ ...m, [key]: v }))} onBlur={() => touch(key)} control={c} />
+                <MobileInput
+                  name={key}
+                  value={mobiles[key]}
+                  placeholder={key === "guardian_mobile" ? def(key).placeholder : def("guardian_mobile").confirm?.placeholder}
+                  onChange={(v) => setMobiles((m) => ({ ...m, [key]: v }))}
+                  onBlur={() => touch(key)}
+                  control={c}
+                />
               )}
             </Field>
           </div>
@@ -528,7 +538,14 @@ export function AdmissionForm({ text, fieldWords, choose, close, departments, di
             <div data-key="whatsapp" className="md:max-w-[calc(50%-0.625rem)]">
               <Field id="whatsapp" label={def("whatsapp").label ?? ""} error={shown("whatsapp")} required words={fieldWords}>
                 {(c) => (
-                  <MobileInput name="whatsapp" value={mobiles.whatsapp} onChange={(v) => setMobiles((m) => ({ ...m, whatsapp: v }))} onBlur={() => touch("whatsapp")} control={c} />
+                  <MobileInput
+                    name="whatsapp"
+                    value={mobiles.whatsapp}
+                    placeholder={def("whatsapp").placeholder}
+                    onChange={(v) => setMobiles((m) => ({ ...m, whatsapp: v }))}
+                    onBlur={() => touch("whatsapp")}
+                    control={c}
+                  />
                 )}
               </Field>
             </div>

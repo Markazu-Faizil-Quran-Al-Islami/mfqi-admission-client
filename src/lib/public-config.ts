@@ -9,7 +9,7 @@ import { createClient } from "@supabase/supabase-js";
 import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
 
-import { applyPage, sampleDepartments, site } from "@/lib/content";
+import { form, sampleDepartments, site } from "@/lib/content";
 import type { Database } from "@/lib/supabase/database.types";
 
 const named = z.object({ id: z.string(), name: z.string() });
@@ -33,7 +33,7 @@ export type PublicConfig = z.infer<typeof publicConfigSchema>;
 export function fallbackPublicConfig(): PublicConfig {
   return {
     registration_open: false,
-    closed_message: applyPage.registration.closed,
+    closed_message: form.closed.message,
     contact_phones: [...site.institution.phones],
     session_label: null,
     departments: sampleDepartments.departments.map((d, i) => ({

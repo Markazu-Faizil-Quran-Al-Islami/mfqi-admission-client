@@ -7,6 +7,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
+import form from "../../content/form.json";
 import { MIGRATIONS_DIR } from "./global-setup";
 
 const SEED_MIGRATION = "20261213120000_departments_and_optional_class.sql";
@@ -72,15 +73,24 @@ describe("the seeded departments and classes", () => {
     expect(await listed()).toEqual(before);
   });
 
-  it("say ভর্তি পরীক্ষার নিবন্ধন in the closed message, the stored row and the default", async () => {
-    const NEW = "অনলাইন ভর্তি পরীক্ষার নিবন্ধন বর্তমানে বন্ধ আছে। ভর্তির সময় জানতে মাদরাসা কর্তৃপক্ষের নম্বরে যোগাযোগ করুন।";
+  it("set the owner's closed message (2026-12-13) as the stored row and the default, the same as content's fallback", async () => {
+    const NEW = form.closed.message;
+    expect(NEW).toBe("যেকোনো প্রয়োজনে মাদরাসার নিচের নম্বরে যোগাযোগ করুন।");
     const { rows } = await db.query<{ closed_message: string }>("select closed_message from public.settings");
     expect(rows[0].closed_message).toBe(NEW);
     const def = await db.query<{ d: string }>(
       "select column_default as d from information_schema.columns where table_schema = 'public' and table_name = 'settings' and column_name = 'closed_message'",
     );
-    expect(def.rows[0].d).toContain("ভর্তি পরীক্ষার নিবন্ধন");
-    expect(def.rows[0].d).not.toContain("রেজিস্ট্রেশন");
+    expect(def.rows[0].d).toContain(NEW);
+  });
+
+  it("replace an earlier default still stored in the row", async () => {
+    await db.exec(
+      "update public.settings set closed_message = 'অনলাইন ভর্তি রেজিস্ট্রেশন বর্তমানে বন্ধ আছে। ভর্তির সময় জানতে মাদরাসা কর্তৃপক্ষের নম্বরে যোগাযোগ করুন।' where id",
+    );
+    await db.exec(readFileSync(path.join(MIGRATIONS_DIR, SEED_MIGRATION), "utf8"));
+    const { rows } = await db.query<{ closed_message: string }>("select closed_message from public.settings");
+    expect(rows[0].closed_message).toBe(form.closed.message);
   });
 
   it("leave a closed message the madrasa wrote itself alone", async () => {

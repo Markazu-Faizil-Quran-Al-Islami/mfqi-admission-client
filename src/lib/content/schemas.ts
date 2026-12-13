@@ -159,6 +159,8 @@ const formField = z
     required_when: z.literal("department_has_classes").optional(),
     origin: z.enum(["paper", "brief", "added"]),
     max: z.int().positive().optional(),
+    /** A sample value shown in the empty field, never its label (owner, 2026-12-13) */
+    placeholder: text.optional(),
     hint: text.optional(),
     rule: text.optional(),
     options: z
@@ -168,7 +170,7 @@ const formField = z
     link: sitePath.optional(),
     /** The mobile typed a second time: checked, never stored (docs/handoff/registration-form-2027.md) */
     confirm: z
-      .strictObject({ label: text, origin: z.literal("registration"), stored: z.literal(false), rule: text })
+      .strictObject({ label: text, placeholder: text, origin: z.literal("registration"), stored: z.literal(false), rule: text })
       .optional(),
     /** The WhatsApp field's checkbox that copies the mobile number */
     same_as_mobile_checkbox: text.optional(),
@@ -178,12 +180,16 @@ const formField = z
   })
   .refine((f) => !["radio", "select"].includes(f.type) || f.options || f.options_from, {
     message: "a radio or select field needs options or options_from",
+  })
+  .refine((f) => !["text", "tel", "email"].includes(f.type) || f.placeholder, {
+    message: "a text, tel or email field needs its placeholder (owner, 2026-12-13)",
   });
 
 export const formSchema = z
   .strictObject({
     ...comment,
     _title_note: z.string().optional(),
+    _placeholder_note: z.string().optional(),
     title: text,
     title_ar: text,
     intro_from: text,
@@ -241,7 +247,8 @@ export const formSchema = z
     submit_button: text,
     submit_pending: text,
     error_summary: text,
-    closed: z.strictObject({ title: text, message_from: text, phones_from: text }),
+    /** message: the fallback of settings.closed_message when the database is not reachable */
+    closed: z.strictObject({ ...comment, title: text, message: text, message_from: text, phones_from: text }),
     success: z.strictObject({
       ...comment,
       title: text,
@@ -802,7 +809,7 @@ export const applyPageSchema = z.strictObject({
   ...comment,
   reviewed,
   intro: z.strictObject({ heading: text, text, session_line: text }),
-  registration: z.strictObject({ open: text, closed: text }),
+  registration: z.strictObject({ open: text }),
   steps: z.strictObject({
     heading: text,
     items: z.array(z.strictObject({ title: text, text })).length(5),

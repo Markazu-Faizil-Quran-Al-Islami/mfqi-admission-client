@@ -27,9 +27,9 @@ function PledgeList({ who }: { who: "student" | "guardian" }) {
 }
 
 /**
- * /apply (docs/02-SITE-STRUCTURE.md → "Admission form"): static. The header block, the five
- * steps and "what to keep ready", then the form, or the closed notice while registration is
- * closed. Whether it is open, the session label and the departments come from getPublicConfig()
+ * /apply (docs/02-SITE-STRUCTURE.md → "Admission form"): static. Open: the header block, the five
+ * steps and "what to keep ready", then the form. Closed: the header block and the one closed
+ * notice, nothing else (owner, 2026-12-13). Whether it is open, the session label and the departments come from getPublicConfig()
  * (cached; a change needs a redeploy until Phase 5 refreshes the tag).
  */
 export default async function ApplyPage() {
@@ -45,34 +45,43 @@ export default async function ApplyPage() {
     closed_title: form.closed.title,
   };
 
+  if (!config.registration_open) {
+    return (
+      <SubPageFrame applyHref="#main">
+        <div className={cn(container, "flex flex-col gap-10 py-16 md:gap-14 md:py-24")}>
+          <div className="mx-auto w-full max-w-reading">
+            <ApplyHeader sessionLabel={config.session_label} open={false} />
+          </div>
+          <div className="mx-auto w-full max-w-reading">{notice}</div>
+        </div>
+      </SubPageFrame>
+    );
+  }
+
   return (
-    <SubPageFrame applyHref={config.registration_open ? "#section-type" : "#main"}>
+    <SubPageFrame applyHref="#section-type">
       <div className={cn(container, "flex flex-col gap-12 py-12 md:gap-16 md:py-16")}>
         <div className="mx-auto flex w-full max-w-reading flex-col gap-12">
-          <ApplyHeader sessionLabel={config.session_label} open={config.registration_open} />
+          <ApplyHeader sessionLabel={config.session_label} open />
           <ApplySteps />
           <ApplyBeforeYouStart />
         </div>
-        {config.registration_open ? (
-          <AdmissionForm
-            text={text}
-            fieldWords={{ required: ui.required, optional: ui.optional, errorPrefix: ui.error_prefix }}
-            choose={ui.choose}
-            close={ui.close}
-            departments={config.departments}
-            divisions={locations.divisions.map((d) => ({ name: d.name, districts: [...d.districts] }))}
-            pledge={{
-              link: pledges.read_link_label,
-              titles: { student: pledges.student.title, guardian: pledges.guardian.title },
-              consent: { student: pledges.student.consent_checkbox, guardian: pledges.guardian.consent_checkbox },
-              lists: { student: <PledgeList who="student" />, guardian: <PledgeList who="guardian" /> },
-            }}
-            turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""}
-            closed={{ message: config.closed_message, notice }}
-          />
-        ) : (
-          <div className="mx-auto w-full max-w-reading">{notice}</div>
-        )}
+        <AdmissionForm
+          text={text}
+          fieldWords={{ required: ui.required, optional: ui.optional, errorPrefix: ui.error_prefix }}
+          choose={ui.choose}
+          close={ui.close}
+          departments={config.departments}
+          divisions={locations.divisions.map((d) => ({ name: d.name, districts: [...d.districts] }))}
+          pledge={{
+            link: pledges.read_link_label,
+            titles: { student: pledges.student.title, guardian: pledges.guardian.title },
+            consent: { student: pledges.student.consent_checkbox, guardian: pledges.guardian.consent_checkbox },
+            lists: { student: <PledgeList who="student" />, guardian: <PledgeList who="guardian" /> },
+          }}
+          turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""}
+          closed={{ message: config.closed_message, notice }}
+        />
       </div>
     </SubPageFrame>
   );
