@@ -6,6 +6,15 @@ import { cn } from "@/lib/utils";
 import { container, Rich, sectionY, SectionHeader, tel } from "./parts";
 import { VideoCard } from "./video-card";
 
+/** The receptions list's size from 1101px (owner, 2026-12-13, sixth round): the largest of 14 to
+ * 17px that fits beside the video cards, measured per window width; 16 and 17px never fit.
+ * Bengali 14px; English 15px from 1295px; Arabic 15px from 1247px to 1279px. */
+const RECEPTIONS_SIZE = {
+  bn: "",
+  en: "min-[80.9375rem]:text-md",
+  ar: "min-[77.9375rem]:max-[80rem]:text-md",
+} as const;
+
 /** Chip (DESIGN.md §7): a pill on --bg-muted; a press name without a link is plain text in it. */
 export const chip = "inline-flex min-h-11 items-center rounded-full bg-surface-muted px-4 font-medium text-body";
 
@@ -49,10 +58,16 @@ export function Press({ lang }: { lang: HomeLang }) {
               <LandmarkIcon aria-hidden className="size-6 shrink-0 text-primary" />
               {c.receptions.title}
             </h3>
-            {/* 14px from 1101px, so the card is no taller than the two video cards beside it
-                (owner, 2026-12-13): equal from 1235px in Bengali and English, 1182px in Arabic;
-                below that the three cards stretch to its height. */}
-            <ul className="flex list-disc flex-col gap-3 ps-5 text-muted marker:text-primary lg:text-sm [&_strong]:text-heading">
+            {/* From 1101px (owner, 2026-12-13, sixth round): the largest of 14 to 17px that keeps the card no taller than
+                the two video cards (RECEPTIONS_SIZE, measured), and space left is shared evenly
+                between the four points. Below the first width even 14px is taller, and the three
+                cards stretch to its height. */}
+            <ul
+              className={cn(
+                "flex list-disc flex-col gap-3 ps-5 text-muted marker:text-primary lg:flex-1 lg:justify-between lg:text-sm [&_strong]:text-heading",
+                RECEPTIONS_SIZE[lang],
+              )}
+            >
               {c.receptions.points.map((runs, i) => (
                 <li key={i}>
                   <Rich runs={runs} />

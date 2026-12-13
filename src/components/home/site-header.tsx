@@ -19,9 +19,9 @@ import { arabicFace } from "./parts";
  * generates them.
  */
 const LINKS_FROM = {
-  bn: { bar: "max-[75rem]:hidden", menu: "min-[75rem]:hidden" }, // 1200px
-  en: { bar: "max-[75.5rem]:hidden", menu: "min-[75.5rem]:hidden" }, // 1208px
-  ar: { bar: "max-[59rem]:hidden", menu: "min-[59rem]:hidden" }, // 944px
+  bn: { bar: "max-[75rem]:hidden", menu: "min-[75rem]:hidden", push: "md:max-[75rem]:ms-auto" }, // 1200px
+  en: { bar: "max-[75.5rem]:hidden", menu: "min-[75.5rem]:hidden", push: "md:max-[75.5rem]:ms-auto" }, // 1208px
+  ar: { bar: "max-[59rem]:hidden", menu: "min-[59rem]:hidden", push: "md:max-[59rem]:ms-auto" }, // 944px
 } as const;
 
 /**
@@ -103,8 +103,9 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
       <div
         style={{ "--links-k": LINKS_K[lang], ...PHONE_FIT[lang] } as unknown as React.CSSProperties}
         className="phone-fit @container mx-auto flex w-full max-w-content items-center gap-1 px-2 py-2 md:gap-2 md:px-8 md:py-3">
-        {/* Phones: first in the row; from 761px after the name, at the end with the button. */}
-        <div className={cn("flex shrink-0 md:order-2 md:ms-auto max-md:me-[calc(var(--g)_-_4px)]", LINKS_FROM[lang].menu)}>
+        {/* First in the row, before the logo, wherever it shows (owner, 2026-12-13, sixth round); the apply button is then
+            pushed to the far end (LINKS_FROM.push). */}
+        <div className={cn("flex shrink-0 max-md:me-[calc(var(--g)_-_4px)]", LINKS_FROM[lang].menu)}>
         <MenuSheet
           label={c.ui.menu}
           closeLabel={c.ui.close}
@@ -146,6 +147,7 @@ export function SiteHeader({ lang, subpage = false }: { lang: HomeLang; subpage?
             // Phones: always one line (PHONE_FIT). The same 8px padding on all four sides (owner,
             // 2026-12-12, second round); an invisible ::before makes the tap area 44px tall.
             "max-md:relative max-md:ms-auto max-md:min-h-0 md:order-3 md:px-5 max-md:p-2 max-md:leading-tight max-md:[font-size:var(--a-fs)] max-md:before:absolute max-md:before:inset-x-0 max-md:before:top-1/2 max-md:before:h-11 max-md:before:-translate-y-1/2 max-md:before:content-['']",
+            LINKS_FROM[lang].push,
           )}
         >
           {c.ui.apply}

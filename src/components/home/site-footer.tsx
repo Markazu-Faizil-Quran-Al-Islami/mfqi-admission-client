@@ -16,11 +16,12 @@ const BUILD_YEAR = Number(process.env.BUILD_YEAR);
 /** The year in the page's own digits, as the old site wrote it (docs/11-HOMEPAGE.md §2). */
 const year = (lang: HomeLang) => formatNumber(lang, BUILD_YEAR);
 /** The bottom row's widths per 1px of font size (measured 2026-12-13): the whole copyright line,
- * and the four page links together. */
+ * and the four page links together. "box" adds the spacing between the links, which grows with
+ * the text (three gaps of 1.2em: 0.6em each side of a divider; owner, 2026-12-13, sixth round). */
 const BOTTOM_K = {
-  bn: { copy: 28.362, links: 22.212 },
-  en: { copy: 26.664, links: 19.04 },
-  ar: { copy: 22.566, links: 16.32 },
+  bn: { copy: 28.362, links: 22.212, box: 25.812 },
+  en: { copy: 26.664, links: 19.04, box: 22.64 },
+  ar: { copy: 22.566, links: 16.32, box: 19.92 },
 } as const;
 
 const link = "rounded-sm text-inverse-muted underline-offset-4 transition-colors hover:text-inverse hover:underline";
@@ -137,10 +138,10 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
             widths per 1px of font size, measured). The box and the two pills are 44px tall with
             13px between the outline and the text on all four sides. */}
         <div
-          style={{ "--copy-k": BOTTOM_K[lang].copy, "--fl-k": BOTTOM_K[lang].links } as React.CSSProperties}
+          style={{ "--copy-k": BOTTOM_K[lang].copy, "--fl-k": BOTTOM_K[lang].links, "--box-k": BOTTOM_K[lang].box } as React.CSSProperties}
           className={cn(
             container,
-            "flex flex-wrap items-center justify-center gap-x-6 gap-y-4 py-4 text-center text-sm text-inverse-muted max-md:flex-col max-md:text-xs",
+            "@container flex flex-wrap items-center justify-center gap-x-6 gap-y-4 py-4 text-center text-sm text-inverse-muted max-md:flex-col max-md:text-xs",
           )}
         >
           <p className="max-md:[font-size:clamp(11px,calc((100vw_-_34px)/var(--copy-k)),13px)]">
@@ -153,8 +154,12 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
           <div className="flex flex-wrap items-center justify-center gap-3 max-md:max-w-full max-md:flex-col max-md:items-stretch max-md:[font-size:clamp(11px,calc((100vw_-_108px)/var(--fl-k)),13px)]">
             {/* The outline shrinks to its links. A divider sits 1px before each link and the list
                 clips it, so a line that wraps never starts with a divider. */}
-            <div className="max-w-full rounded-lg px-1 shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] max-md:px-[13px]">
-            <ul className="flex flex-wrap items-center overflow-hidden">
+            {/* Phones (owner, 2026-12-13, sixth round): the four links on one line at every width, never wrapped; their text as
+                large as fits the row's own width (100cqi, not counting a scrollbar), at most 14px,
+                and the spacing between them shrinks with it: (100cqi − 26px padding − 2px spare)
+                / (the links' width per px + 3 × 1.2). */}
+            <div className="max-w-full rounded-lg px-1 shadow-[inset_0_0_0_1.5px_var(--edge-on-dark)] max-md:px-[13px] max-md:[font-size:clamp(8px,calc((100cqi_-_28px)/var(--box-k)),14px)]">
+            <ul className="flex flex-wrap items-center overflow-hidden max-md:flex-nowrap">
               {homeData.footer.system.slice(0, 4).map((href, i) => (
                 <li
                   key={href}
@@ -163,7 +168,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
                   <a
                     href={href}
                     hrefLang="bn"
-                    className={cn(link, "inline-flex min-h-11 items-center px-2 focus-visible:-outline-offset-2 md:px-3")}
+                    className={cn(link, "inline-flex min-h-11 items-center px-2 whitespace-nowrap focus-visible:-outline-offset-2 max-md:px-[0.6em] md:px-3")}
                   >
                     {c.ui.system_links[i]}
                   </a>
