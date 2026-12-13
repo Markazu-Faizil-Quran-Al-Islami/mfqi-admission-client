@@ -163,7 +163,8 @@ test("a form opened before registration closed gets the closed notice on submit"
     const notice = page.locator("section[aria-labelledby=closed-title]");
     await expect(notice.getByRole("heading")).toHaveText(form.closed.title);
     await expect(notice).toContainText(form.closed.message);
-    await expect(notice.locator("a[href^='tel:']").first()).toBeVisible();
+    await expect(notice.locator("dl > div")).toHaveCount(2);
+    await expect(notice.locator("dd a[href^='tel:+8801']")).toHaveCount(3);
   } finally {
     await request.post(`${STAND_IN}/__test/registration`, { data: { open: true } });
     await context.close();
