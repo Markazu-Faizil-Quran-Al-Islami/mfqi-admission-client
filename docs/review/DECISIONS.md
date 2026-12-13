@@ -72,3 +72,35 @@ Neither is done; both need the owner's word.
 **D3-12. A reset for a member who has an authenticator.** If Supabase refuses the new password until the authenticator's code (`insufficient_aal`), the page asks for the code and returns to the password page. Whether the real project asks this is not known here; the stand-in does not.
 
 **D3-13. The queue addition: hiding the parts above the form.** *Choice:* when the server answers "closed" to a form opened earlier, the form shows the closed notice (as before), sets an attribute on the page, and the parts marked `data-open-only` hide through one CSS rule (the "চলছে" pill, the intro sentence, the steps, "what to keep ready" with the statement); the page scrolls to the top, where the header and the notice now stand together, as on the closed page. *Other option:* reload the page (it would show the closed page, but the cached static page can lag a moment behind the database).
+
+## Item 4 · Phase 6, applications
+
+**D4-1. The list reads through database functions, not table joins.** *Choice:* five security-invoker functions (`admin_applications`, `admin_application_rows`, `admin_application_ids`, `admin_email_log`) and one definer (`application_history`) in a new migration; one filter (`private.application_matches`) serves the page, "select all matching", the CSV and the bulk emails, so the count a button shows is the count it acts on. RLS still decides every row. *Other option:* PostgREST joins and `or=` filters from the app (more code paths, and the e2e stand-in cannot emulate them).
+
+**D4-2. Who sees the history.** docs/02 shows a history on the profile; `audit_log` is readable by the super admin only (docs/05). *Choice:* the profile's history comes from `application_history()`, which managers (super admin, admin) may call; it leaves out "আবেদন দেখা হয়েছে" (every view) and the `email_sent` audit rows (the email rows already show each email). The examiner sees no history. The full audit log stays the super admin's (Phase 7's screen). *Other options:* super admin only; everyone.
+
+**D4-3. What Phase 6 leaves to Phase 7.** The prompts split the work: mark absent, save result, publish results and confirm enrolment are Phase 7's. *Choice:* the profile's "next action" shows, by status: pending → "পরীক্ষার তারিখ দিন"; exam scheduled → "তারিখ বদলান"; absent or cancelled → "পুনর্বহাল করুন"; for the other statuses "এই অবস্থায় এখানে করার মতো কোনো কাজ নেই।" until Phase 7 adds its buttons there. Cancel and delete are under it for the roles that may.
+
+**D4-4. Which emails can be sent again.** *Choice:* the registration email always, and the email of the current status; the result emails only once the result is published (the family must not learn it earlier, docs/01). The email log's "আবার পাঠান" is on failed rows only. *Other option:* any of the seven at any time.
+
+**D4-5. The CSV.** docs/02 says "CSV export" without columns. *Choice:* every form field under the form's own label, then the office fields under their paper-form labels; dates as `YYYY-MM-DD` (exam date with `HH:mm`) in Dhaka time; statuses and choices in Bengali words; a BOM so Excel shows Bengali; cells starting with `=`, `+`, `-`, `@` are prefixed with `'` (formula injection). Left out: the PDF access token, the photo path and the office note. At most 5000 rows at once. Each export is logged with the count and the filter. *Other options:* raw stored values; include the note.
+
+**D4-6. Restore.** *Choice:* absent or cancelled → pending; the cancel reason is cleared; the old exam date stays on the row (visible on the profile) until a new date is given. If the same student already has another live application this session, the database refuses and the screen says so. *Other option:* clear the exam date too (the database trigger allows either).
+
+**D4-7. Photos on the admin.** *Choice:* signed URLs valid 60 seconds, made with the secret key, shown in a plain `<img>`; `next/image` is not used for them because its optimiser keeps images in a shared cache (CLAUDE.md: applicant data is never cached). *Other option:* `next/image` with `unoptimized`.
+
+**D4-8. The mail pace is kept by the browser.** docs/04: batches of 10, and `MAIL_MAX_PER_MINUTE`. *Choice:* the dialog sends the next batch only when the last minute's count allows (the default 20 a minute), says it is waiting, and must stay open until the summary; failed ones can be retried. *Other option:* wait on the server inside each call (longer requests, nearer Vercel's limit).
+
+**D4-9. Each email is in the audit log too.** docs/06: "every … email … is recorded with who did it". `email_log` records who sent it; *choice:* an `email_sent` audit row as well, so the super admin's log is complete in one place.
+
+**D4-10. View logging.** *Choice:* each render of the list (with the filter and how many rows were shown) and of a profile adds an audit row. A refresh adds another. *Other option:* log once per session (would need state the server does not keep).
+
+**D4-11. Export the whole filter.** *Choice:* besides "export the selected rows", the super admin has one button above the list, "ফিল্টারের সব {count}টি এক্সপোর্ট করুন", so a whole tab can be exported without selecting. 
+
+**D4-12. No session filter.** docs/02 lists the filters; the app has one session at a time. *Choice:* no session filter now (the CSV has a session column). Add it when a second session's rows exist.
+
+**D4-13. The examiner's list.** *Choice:* the examiner sees the list and the profiles read only: no selection boxes, no email, message, schedule, cancel, note or history (docs/01: the examiner records results, which is Phase 7's exam-day screen).
+
+**D4-14. The table's row actions are icons.** At 1440 the table did not fit with three labelled buttons per row. *Choice:* in the table, the email, message and details buttons show only their icons, each with its full name for screen readers and as a tooltip ("ইমেইল: {name}" …); the cards on phones keep the words. The exam column shows the date only (the time is on the profile).
+
+**D4-15. Sample data.** *Choice:* `tests/e2e/sample-applications.ts` makes 200 made-up applications (Bengali names put together at random, mobile numbers in the right format, districts from `content/locations.json`, `guardianNNN@example.com`) with every status and the columns each status needs; only the local stand-in loads it, when started with `STAND_IN_SAMPLES=200`. Nothing seeds the real database.

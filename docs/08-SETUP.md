@@ -481,3 +481,34 @@ The migration makes the staff rules require the authenticator (`aal2`) while "MF
 2. `/admin/users` → invite a second person as **পরীক্ষক** (examiner) → they follow the link, set a password and the authenticator, and see only ড্যাশবোর্ড, আবেদনসমূহ and পরীক্ষা ও ফলাফল.
 3. Disable that person on `/admin/users`: their next click sends them to the sign-in page.
 4. **Table Editor → `audit_log`:** the sign-ins, the registration change and the user changes are there with who did them.
+
+## Step 18 — Phase 6: applications, exam scheduling, the email log (overnight queue, 2026-12-14)
+
+What the owner does once the pull request "Phase 6" is reviewed, after step 17. Nothing here was run against the real project: it was tested against the local stand-in with 200 made-up applications (`docs/review/REPORT.md`, item 4). The sample applications exist only in that local stand-in; nothing seeds the real database.
+
+### 1. Run the migration (before the merge)
+
+```bash
+git fetch origin
+git switch phase-6/applications
+git pull
+npx supabase db push --dry-run   # must list 20261215090000_applications_admin.sql (and step 17's, if not yet run)
+npx supabase db push
+npx supabase gen types typescript --linked > src/lib/supabase/database.types.ts
+```
+
+It adds the five functions of docs/05 → "Functions" marked Phase 6 and changes no table. If `gen types` changes the file, commit it on the branch.
+
+### 2. Nothing new in Vercel
+
+The photos on the admin need `SUPABASE_SECRET_KEY` (set for Production in step 15). On Preview, without it, the list and the profile show initials in place of photos.
+
+### 3. Check, on Production, with one test application of your own
+
+1. `/admin/applications`: the tabs count, the search finds your registration number, the filter by department works.
+2. Tick the row → "পরীক্ষার তারিখ দিয়ে ইমেইল পাঠান" → a date, time and place → the progress bar, then the summary. The email arrives with the application form attached.
+3. Open the application: the history shows the date and the email; write an office note and save it.
+4. "আবেদন বাতিল করুন" with a reason → the cancellation email arrives; then "পুনর্বহাল করুন".
+5. `/admin/emails`: both emails are listed.
+6. As super admin, "CSV এক্সপোর্ট" → open the file in Excel or Google Sheets: Bengali shows correctly.
+7. Delete the test application (type its registration number). **Table Editor → `audit_log`:** `application_deleted` with its registration number, and the views, the export and the emails, each with who did it.

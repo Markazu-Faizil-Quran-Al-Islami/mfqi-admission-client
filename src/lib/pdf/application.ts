@@ -11,7 +11,8 @@ import { PRINT } from "@/lib/print-colors";
 
 import { type Cell, ensure, finish, headerBand, newDoc, paragraph, photoBox, regBox, row, section, signatures, title } from "./kit";
 
-type Field = (typeof form.sections)[number]["fields"][number];
+export type FormFieldDef = (typeof form.sections)[number]["fields"][number];
+type Field = FormFieldDef;
 
 /** How many cells sit side by side in each section, and which cells take two places. */
 const GRID: Record<string, { cols: number; wide?: string[] }> = {
@@ -23,7 +24,8 @@ const GRID: Record<string, { cols: number; wide?: string[] }> = {
   education: { cols: 2 },
 };
 
-function value(f: Field, a: ApplicationRecord, dates: ReturnType<typeof bnDates>): Cell["value"] {
+/** One answer as people read it (also the admin's profile page). */
+export function answerOf(f: Field, a: ApplicationRecord, dates: ReturnType<typeof bnDates>): Cell["value"] {
   const col = f.column as keyof ApplicationRecord;
   if (f.type === "radio") {
     const option = f.options?.find((o) => typeof o !== "string" && o.value === a[col]);
@@ -64,7 +66,7 @@ export function renderApplicationPdf(a: ApplicationRecord, opts: { photo: Buffer
       .filter((f) => f.type !== "photo")
       .map((f) => ({
         label: f.label ?? "",
-        value: value(f, a, dates),
+        value: answerOf(f, a, dates),
         latin: f.type === "email",
         span: grid.wide?.includes(f.column) ? 2 : 1,
       }));

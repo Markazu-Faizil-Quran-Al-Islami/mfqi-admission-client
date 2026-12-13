@@ -5,6 +5,7 @@ import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 import { SESSION_COOKIE_OPTIONS } from "./cookie-options";
@@ -18,6 +19,9 @@ export async function sessionClient(): Promise<StaffClient | null> {
   // Cookies first, even when the project is not configured: the admin is always rendered per
   // request, never prerendered.
   const store = await cookies();
+  // supabase-js reads the clock (the session's expiry) as the client starts; without this, every
+  // admin render logs "encountered the unstable value Date.now() while prerendering" (Next 16.3+).
+  await io();
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) return null;

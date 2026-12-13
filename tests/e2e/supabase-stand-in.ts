@@ -11,6 +11,8 @@
 //   POST   /__test/registration                    ({ open: boolean }: closes or reopens it)
 //   GET    /__test/email-log                       (the email log, newest first)
 //   GET    /__test/auth-links?email=…              (the latest invitation or reset link's token)
+//   POST   /__test/staff                           ({ email, role, name }: a member with a password
+//                                                   made up here and returned, no authenticator yet)
 // plus, for the admin (Phase 5): Supabase Auth (./stand-in-auth.ts: sign-in, TOTP, emailed links,
 // the admin API) and PostgREST's table and RPC calls (./stand-in-rest.ts) as the caller's role,
 // so the real grants and RLS decide. One super admin is there from the start, without an
@@ -22,7 +24,7 @@
 // copy only. The public calls run as service_role, as the server's secret key does.
 //
 // Run from the project folder: npx tsx tests/e2e/supabase-stand-in.ts   (port: STAND_IN_PORT,
-// default 54399)
+// default 54399; STAND_IN_SAMPLES=200 adds 200 sample applications, ./sample-applications.ts)
 // Then build and start the app with NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54399, a dummy
 // SUPABASE_SECRET_KEY and Cloudflare's Turnstile testing keys (tests/e2e/apply.spec.ts says how).
 import { readdirSync, readFileSync } from "node:fs";
@@ -34,6 +36,7 @@ import { randomBytes } from "node:crypto";
 
 import { PGlite } from "@electric-sql/pglite";
 
+import { seedSampleApplications } from "./sample-applications";
 import { addUser, handleAuth, links } from "./stand-in-auth";
 import { handleRest } from "./stand-in-rest";
 
@@ -58,6 +61,9 @@ async function boot() {
   const u = addUser(SUPER.email, SUPER.secret);
   await db.query("insert into auth.users (id, email) values ($1, $2)", [u.id, u.email]);
   await db.query("insert into public.staff (user_id, full_name, role) values ($1, $2, 'super_admin')", [u.id, SUPER.name]);
+  // Phase 6: STAND_IN_SAMPLES=200 fills this in-memory copy with sample applications.
+  const samples = Number(process.env.STAND_IN_SAMPLES ?? 0);
+  if (samples > 0) console.log(`seeded ${await seedSampleApplications(db, Math.min(samples, 1000))} sample applications`);
 }
 
 const authDb = {
@@ -119,6 +125,26 @@ const server = createServer(async (req, res) => {
       }
       return;
     }
+    // Signed URLs (Phase 6: the admin's photos). Signing needs the secret key; the token here is
+    // only a marker, as nothing but the test reads this copy.
+    const sign = url.pathname.match(/^\/storage\/v1\/object\/sign\/([^/]+)(?:\/(.+))?$/);
+    if (sign && req.method === "POST" && !sign[2]) {
+      if (req.headers.authorization !== "Bearer stand-in") return send(res, 403, { statusCode: "403", error: "unauthorized", message: "secret key needed" });
+      const { paths = [] } = JSON.parse((await body(req)).toString("utf8") || "{}") as { paths?: string[] };
+      send(
+        res,
+        200,
+        paths.map((p) => ({ path: p, signedURL: photos.has(`${sign[1]}/${p}`) ? `/object/sign/${sign[1]}/${p}?token=stand-in-signed` : null, error: photos.has(`${sign[1]}/${p}`) ? null : "not_found" })),
+      );
+      return;
+    }
+    if (sign && req.method === "GET" && sign[2]) {
+      const bytes = url.searchParams.get("token") === "stand-in-signed" ? photos.get(`${sign[1]}/${decodeURIComponent(sign[2])}`) : undefined;
+      if (!bytes) return send(res, 404, { statusCode: "404", error: "not_found", message: "Object not found" });
+      res.writeHead(200, { "content-type": "image/jpeg" });
+      res.end(bytes);
+      return;
+    }
     const object = url.pathname.match(/^\/storage\/v1\/object\/([^/]+)(?:\/(.+))?$/);
     if (object && req.method === "POST" && object[2]) {
       const bytes = await body(req);
@@ -163,6 +189,20 @@ const server = createServer(async (req, res) => {
       send(res, 200, { email: SUPER.email, secret: SUPER.secret });
       return;
     }
+    if (req.method === "POST" && url.pathname === "/__test/staff") {
+      // Phase 6's role checks: a member of each role without walking the invitation (admin.spec
+      // proves that path). The password exists only in this process and the test that asked.
+      const { email, role, name } = JSON.parse((await body(req)).toString("utf8") || "{}") as { email?: string; role?: string; name?: string };
+      if (!email || !role) return send(res, 400, { message: "email and role" });
+      const secret = `Sm1!${randomBytes(12).toString("base64url")}`;
+      const u = addUser(email, secret);
+      await serial(async () => {
+        await db.query("insert into auth.users (id, email) values ($1, $2)", [u.id, u.email]);
+        await db.query("insert into public.staff (user_id, full_name, role) values ($1, $2, $3::public.staff_role)", [u.id, name ?? role, role]);
+      });
+      send(res, 200, { email: u.email, secret });
+      return;
+    }
     if (req.method === "GET" && url.pathname === "/__test/auth-links") {
       const email = (url.searchParams.get("email") ?? "").toLowerCase();
       send(res, 200, links.filter((l) => l.email === email).at(-1) ?? null);
@@ -196,7 +236,9 @@ const server = createServer(async (req, res) => {
       return;
     }
     send(res, 404, { message: "not part of the stand-in" });
-  } catch {
+  } catch (e) {
+    // The message only (sample data here, never a real applicant's), so a failure has a cause.
+    console.error(`stand-in error on ${req.method} ${req.url?.split("?")[0]}: ${(e as Error).message}`);
     send(res, 500, { message: "stand-in error" });
   }
 });

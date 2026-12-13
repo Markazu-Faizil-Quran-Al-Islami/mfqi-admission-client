@@ -116,6 +116,8 @@ The secret key never reads or changes an application directly; staff work always
 
 The hosting SMTP has an hourly limit (`10-OPEN-ITEMS.md`, I-6). `lib/mail/send.ts` holds `MAIL_MAX_PER_MINUTE`; the batch loop waits when it is reached and the dialog says so.
 
+How it is built (Phase 6): the list, the profile and the email log read through security-invoker functions (`admin_applications`, `admin_application_rows`, `admin_application_ids`, `admin_email_log`, docs/05 → "Functions"), so one filter serves the page, "select all matching" and the CSV, and RLS still decides. The history is `application_history()` (managers). The browser keeps the pace (`MAIL_MAX_PER_MINUTE`, default 20) between batches of at most 10 and stays on the page until the summary. Photos are shown to staff through 60-second signed URLs made with the secret key, in a plain `<img>`, never through the shared image optimiser. Every list view, profile view, export, email, WhatsApp click and PDF opened is logged (`log_event`).
+
 ### Result and enrolment
 
 - `saveResult` (examiner or manager): marks, total, pass or fail, remark; for a pass the class and the last date to enrol. Status becomes `passed` or `failed`. Not visible to the family yet.

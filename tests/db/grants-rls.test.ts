@@ -39,10 +39,16 @@ const EXPECTED_TABLE_RIGHTS: Record<string, string[]> = {
 /** docs/05-DATABASE.md → "Functions", plus the three policy helpers RLS needs. */
 const EXPECTED_EXECUTE = [
   "authenticated:private.aal_ok",
+  "authenticated:private.application_matches",
   "authenticated:private.is_manager",
   "authenticated:private.is_staff",
   "authenticated:private.staff_role",
+  "authenticated:public.admin_application_ids",
+  "authenticated:public.admin_application_rows",
+  "authenticated:public.admin_applications",
+  "authenticated:public.admin_email_log",
   "authenticated:public.application_counts",
+  "authenticated:public.application_history",
   "authenticated:public.log_event",
   "authenticated:public.my_access",
   "authenticated:public.update_my_name",
@@ -157,6 +163,11 @@ describe("anon (the publishable key without a session)", () => {
     ["my_access", "select public.my_access()"],
     ["update_my_name", "select public.update_my_name('x')"],
     ["application_counts", "select public.application_counts()"],
+    ["admin_applications", "select public.admin_applications('{}'::jsonb)"],
+    ["admin_application_rows", "select public.admin_application_rows('{}'::jsonb)"],
+    ["admin_application_ids", "select public.admin_application_ids('{}'::jsonb)"],
+    ["application_history", "select public.application_history(gen_random_uuid())"],
+    ["admin_email_log", "select public.admin_email_log('{}'::jsonb)"],
   ])("cannot call %s", async (_name, sql) => {
     await db().refused(anon, sql, [], "42501");
   });
