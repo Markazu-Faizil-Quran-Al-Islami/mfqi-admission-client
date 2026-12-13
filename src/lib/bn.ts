@@ -5,26 +5,19 @@
 // Stored: Latin digits, mobile numbers as 01XXXXXXXXX, dates as ISO strings.
 import site from "../../content/site.json";
 
+// The digit conversion lives in ./digits (no imports, safe for the form's browser bundle).
+import { toBn, toEn } from "./digits";
+
+export { toBn, toEn };
+
 export const TIME_ZONE = "Asia/Dhaka";
 // Bangladesh has kept UTC+6 with no daylight saving since 2010.
 const DHAKA_OFFSET_MS = 6 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
 const DAY_PERIODS: readonly { from_hour: number; label: string }[] = site.datetime.day_periods;
 
-/** Latin digits to Bengali digits. Nothing else changes, and no thousands separators are added. */
-export function toBn(value: string | number): string {
-  return String(value).replace(/[0-9]/g, (d) => BN_DIGITS[Number(d)]);
-}
 
-/** Bengali (and Arabic-Indic) digits to Latin digits, for what people type into the form. */
-export function toEn(value: string): string {
-  return value
-    .replace(/[০-৯]/g, (d) => String(d.charCodeAt(0) - 0x09e6))
-    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
-}
 
 type DateInput = Date | string;
 

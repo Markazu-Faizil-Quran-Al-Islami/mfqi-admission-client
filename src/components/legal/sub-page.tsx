@@ -24,6 +24,18 @@ export function subPageMetadata(title: string, path: `/${string}`): Metadata {
  * reading column (DESIGN.md §5).
  */
 export function SubPage({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <SubPageFrame>
+      <article className={cn(container, "flex max-w-reading flex-col gap-10 py-16 md:py-24")}>
+        <h1>{title}</h1>
+        {children}
+      </article>
+    </SubPageFrame>
+  );
+}
+
+/** The frame alone: the skip link, the header and footer of the sub-pages, and <main> (also /apply). */
+export function SubPageFrame({ children }: { children: React.ReactNode }) {
   const c = home.bn;
   return (
     <>
@@ -35,10 +47,7 @@ export function SubPage({ title, children }: { title: string; children: React.Re
       </a>
       <SiteHeader lang="bn" subpage />
       <main id="main" tabIndex={-1} className="outline-none">
-        <article className={cn(container, "flex max-w-reading flex-col gap-10 py-16 md:py-24")}>
-          <h1>{title}</h1>
-          {children}
-        </article>
+        {children}
       </main>
       <SiteFooter lang="bn" subpage />
     </>
