@@ -158,7 +158,7 @@
     "phones_from": "settings.contact_phones (database)"
   },
   "success": {
-    "_note": "The body is the same three sentences as before, kept apart so that the page leaves out copy_sent until Phase 4 (owner, 2026-12-13). reg_no_label, copy, copied and not_found: proposed in the Phase 3 plan and approved by the owner on 2026-12-13.",
+    "_note": "The body is the same three sentences as before, kept apart so that the page could leave out copy_sent until Phase 4 (owner, 2026-12-13); shown again from Phase 4. reg_no_label, copy, copied and not_found: proposed in the Phase 3 plan and approved by the owner on 2026-12-13.",
     "title": "আপনার আবেদন গৃহীত হয়েছে",
     "reg_no_label": "নিবন্ধন নম্বর",
     "copy": "কপি করুন",

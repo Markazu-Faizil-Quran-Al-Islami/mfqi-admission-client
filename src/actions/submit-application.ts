@@ -11,14 +11,22 @@
 //   6. submit_application() with the secret key: it checks that registration is open and the
 //      department and class, gives the registration number, inserts the row and logs it. On an
 //      error the uploaded photo is deleted again.
-// No email yet (Phase 4). Logs carry an error code only, never a name, number or address.
+//   7. after the answer has gone (after()): build the application PDF, send the "registration"
+//      email and write email_log. The family does not wait for it, and a failed email leaves the
+//      application saved; staff see the failure in the email log and can send it again.
+// Logs carry an error code only, never a name, number or address.
 import { headers } from "next/headers";
+import { after } from "next/server";
 
+import { applicationByToken } from "@/lib/application-data";
 import { form, locations } from "@/lib/content";
 import { toBn } from "@/lib/digits";
 import { allowSubmit } from "@/lib/forms/limits";
 import { fieldErrors, makeApplicationSchema } from "@/lib/forms/schema";
 import { verifyTurnstile } from "@/lib/forms/turnstile";
+import { sendEmail } from "@/lib/mail/send";
+import { renderApplicationPdf } from "@/lib/pdf/application";
+import { officePhones } from "@/lib/pdf/response";
 import { getPublicConfig } from "@/lib/public-config";
 import { deletePhoto, isJpeg, PHOTO_MAX_BYTES, uploadPhoto } from "@/lib/storage";
 import { secretClient } from "@/lib/supabase/secret";
@@ -77,9 +85,11 @@ export async function submitApplication(data: FormData): Promise<SubmitResult> {
 
   // 5. The photo
   let photoPath: string | null = null;
+  let photoBytes: Uint8Array | null = null;
   const photo = data.get("photo");
   if (photo instanceof File && photo.size > 0) {
     const bytes = new Uint8Array(await photo.arrayBuffer());
+    photoBytes = bytes;
     if (bytes.length > PHOTO_MAX_BYTES || !isJpeg(bytes)) {
       return { status: "invalid", errors: { photo: m.photo_type } };
     }
@@ -105,7 +115,27 @@ export async function submitApplication(data: FormData): Promise<SubmitResult> {
     return { status: "error", message: m.server.failed };
   }
 
-  return { status: "ok", regNo: rows[0].reg_no, token: rows[0].access_token };
+  // 7. The registration email, after the answer has gone.
+  const accessToken = rows[0].access_token;
+  after(async () => {
+    try {
+      const app = await applicationByToken(accessToken, supabase);
+      if (!app) return;
+      const phones = await officePhones();
+      const photoBuffer = photoBytes ? Buffer.from(photoBytes) : null;
+      await sendEmail({
+        kind: "registration",
+        application: app,
+        extras: { phones },
+        supabase,
+        attachment: () => renderApplicationPdf(app, { photo: photoBuffer, phones }),
+      });
+    } catch {
+      console.error("registration email could not be prepared");
+    }
+  });
+
+  return { status: "ok", regNo: rows[0].reg_no, token: accessToken };
 }
 
 /** The registration number of an application, by its 64-character access token (the success

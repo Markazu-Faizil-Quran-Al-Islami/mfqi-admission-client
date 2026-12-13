@@ -14,8 +14,16 @@ import form from "../../content/form.json";
 //   (same variables) npx next start -p 3100
 //   E2E_STAND_IN=http://127.0.0.1:54399 E2E_BASE_URL=http://localhost:3100 npx playwright test apply
 //
+// Phase 4: start the app with MAIL_CAPTURE_DIR=<folder> and E2E_MAIL_DIR=<same folder> for the
+// test: the registration email is then captured there with its PDF and logged "sent". With
+// SMTP_HOST=127.0.0.1 SMTP_PORT=54398 SMTP_SECURE=false SMTP_USER=x SMTP_PASSWORD=wrong instead
+// (the stand-in's refusing SMTP) and E2E_EMAIL_EXPECT=failed, the email is logged "failed" and
+// the application is still saved.
+//
 // Without E2E_STAND_IN the tests are skipped (CI has no stand-in).
 const STAND_IN = process.env.E2E_STAND_IN;
+const MAIL_DIR = process.env.E2E_MAIL_DIR;
+const EMAIL_EXPECT = process.env.E2E_EMAIL_EXPECT ?? "sent";
 test.skip(!STAND_IN, "needs the Supabase stand-in (see the top of this file)");
 test.use({ reducedMotion: "reduce" });
 
@@ -138,6 +146,40 @@ for (const [i, run] of RUNS.entries()) {
     });
     expect(application.photo_path).toMatch(/^\d{2}\/[0-9a-f-]{36}\.jpg$/);
     expect(photos.map(([p]) => p)).toContain(`applicant-photos/${application.photo_path}`);
+
+    // Phase 4: the PDF button and the sentence about the copy sent by email.
+    const token = new URL(page.url()).searchParams.get("token") ?? "";
+    const download = page.getByRole("link", { name: form.success.download_button });
+    await expect(download).toHaveAttribute("href", `/api/pdf/application/${token}`);
+    await expect(page.getByText(form.success.body.copy_sent)).toBeVisible();
+
+    const pdf = await request.get(`/api/pdf/application/${token}`);
+    expect(pdf.status()).toBe(200);
+    expect(pdf.headers()["content-type"]).toBe("application/pdf");
+    expect(pdf.headers()["cache-control"]).toBe("private, no-store");
+    expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    expect((await request.get(`/api/pdf/application/${"0".repeat(64)}`)).status()).toBe(404);
+    expect((await request.get("/api/pdf/application/short")).status()).toBe(404);
+    // No result is published yet: the result sheet is refused.
+    expect((await request.get(`/api/pdf/result/${token}`)).status()).toBe(404);
+
+    // The registration email, sent after the answer: logged, and the application saved either way.
+    await expect
+      .poll(async () => {
+        const log = (await (await request.get(`${STAND_IN}/__test/email-log`)).json()) as { application_id: string; kind: string; status: string }[];
+        return log.find((r) => r.application_id === application.id)?.status ?? null;
+      }, { timeout: 30_000 })
+      .toBe(EMAIL_EXPECT);
+    if (MAIL_DIR && EMAIL_EXPECT === "sent") {
+      const { readdirSync, readFileSync } = await import("node:fs");
+      const eml = readdirSync(MAIL_DIR)
+        .filter((f) => f.endsWith(".eml"))
+        .map((f) => readFileSync(`${MAIL_DIR}/${f}`, "utf8"))
+        .find((t) => t.includes(`filename=${application.reg_no}.pdf`));
+      expect(eml, "captured email with the PDF").toBeTruthy();
+      expect(eml).toContain("Content-Type: application/pdf");
+      expect(eml).toContain("To: family@example.com");
+    }
 
     // The token alone, in a fresh session, finds the same number (findApplication).
     const url = page.url();

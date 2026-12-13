@@ -27,7 +27,8 @@ export default async function ApplySuccessPage() {
             reg_no_label: s.reg_no_label,
             copy: s.copy,
             copied: s.copied,
-            body: { save: s.body.save, exam_date: s.body.exam_date },
+            body: s.body,
+            download_button: s.download_button,
             not_found: s.not_found,
             loading: ui.loading,
           }}

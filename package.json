@@ -15,7 +15,8 @@
     "prebuild": "npm run content:check",
     "perf:js": "tsx scripts/check-js-budget.ts",
     "check:share": "tsx scripts/check-share.ts",
-    "check:seo": "tsx scripts/check-seo.ts"
+    "check:seo": "tsx scripts/check-seo.ts",
+    "preview:documents": "node --conditions=react-server --import tsx scripts/preview-documents.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
