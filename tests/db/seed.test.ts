@@ -72,6 +72,24 @@ describe("the seeded departments and classes", () => {
     expect(await listed()).toEqual(before);
   });
 
+  it("say ভর্তি পরীক্ষার নিবন্ধন in the closed message, the stored row and the default", async () => {
+    const NEW = "অনলাইন ভর্তি পরীক্ষার নিবন্ধন বর্তমানে বন্ধ আছে। ভর্তির সময় জানতে মাদরাসা কর্তৃপক্ষের নম্বরে যোগাযোগ করুন।";
+    const { rows } = await db.query<{ closed_message: string }>("select closed_message from public.settings");
+    expect(rows[0].closed_message).toBe(NEW);
+    const def = await db.query<{ d: string }>(
+      "select column_default as d from information_schema.columns where table_schema = 'public' and table_name = 'settings' and column_name = 'closed_message'",
+    );
+    expect(def.rows[0].d).toContain("ভর্তি পরীক্ষার নিবন্ধন");
+    expect(def.rows[0].d).not.toContain("রেজিস্ট্রেশন");
+  });
+
+  it("leave a closed message the madrasa wrote itself alone", async () => {
+    await db.exec("update public.settings set closed_message = 'মাদরাসার নিজের বার্তা' where id");
+    await db.exec(readFileSync(path.join(MIGRATIONS_DIR, SEED_MIGRATION), "utf8"));
+    const { rows } = await db.query<{ closed_message: string }>("select closed_message from public.settings");
+    expect(rows[0].closed_message).toBe("মাদরাসার নিজের বার্তা");
+  });
+
   it("leave the class column optional", async () => {
     const { rows } = await db.query<{ is_nullable: string }>(
       "select is_nullable from information_schema.columns where table_schema = 'public' and table_name = 'applications' and column_name = 'class_level_id'",

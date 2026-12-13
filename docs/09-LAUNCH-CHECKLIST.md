@@ -39,7 +39,7 @@
 - [ ] `CONTENT_MODE=production` in Vercel Production; redeploy.
 - [ ] Domain points to Vercel (Cloudflare record, proxy off); HTTPS works; `www` redirects.
 - [ ] The existing website (https://mfqi.netlify.app) links to the admission site.
-- [ ] Registration opened from `/admin/settings`; the home page shows "রেজিস্ট্রেশন চলছে".
+- [ ] Registration opened from `/admin/settings`; the home page shows "ভর্তি পরীক্ষার নিবন্ধন চলছে".
 - [ ] One real application watched from start to email.
 
 ## After launch

@@ -94,7 +94,7 @@ Session filter at the top (current session by default).
 
 - **Tabs by status** with counts: সব, অপেক্ষমাণ, তারিখ নির্ধারিত, উত্তীর্ণ, অনুত্তীর্ণ, অনুপস্থিত, ভর্তি সম্পন্ন, বাতিল.
 - **Search** (registration number, student name, guardian mobile, email) and **filters**: department, class, new/old, residential/non-residential, applied from–to, exam date, result published or not. Filters live in the URL.
-- **Columns:** checkbox, রেজি. নং, ছাত্রের নাম (photo thumbnail), বিভাগ ও জামাত, মোবাইল, আবেদনের তারিখ, পরীক্ষার তারিখ, অবস্থা, and the row actions **ইমেইল** and **মেসেজ** (WhatsApp) plus a details link.
+- **Columns:** checkbox, নিবন্ধন নং, ছাত্রের নাম (photo thumbnail), বিভাগ ও জামাত, মোবাইল, আবেদনের তারিখ, পরীক্ষার তারিখ, অবস্থা, and the row actions **ইমেইল** and **মেসেজ** (WhatsApp) plus a details link.
 - **Multi-select:** a checkbox per row, "select all on this page", and "select all N matching the filter". A sticky bar shows the count and the bulk actions:
   1. **পরীক্ষার তারিখ দিয়ে ইমেইল পাঠান** — dialog: date, time, place (defaults from settings), optional note, a preview of the email, the number of recipients. Applies to pending and scheduled rows; others are listed as skipped. Sends in batches of 10 with a progress bar and ends with a summary (sent, failed, skipped) and a "retry the failed ones" button.
   2. **অনুপস্থিত চিহ্নিত করুন** — for scheduled rows; sends the cancellation email.

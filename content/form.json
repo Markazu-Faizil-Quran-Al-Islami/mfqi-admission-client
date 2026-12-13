@@ -48,7 +48,7 @@
           "confirm": { "label": "মোবাইল নম্বর আবার লিখুন", "origin": "registration", "stored": false, "rule": "typed again, same behaviour; must equal the mobile number (messages.mobile.mismatch)" }
         },
         { "column": "whatsapp", "label": "WhatsApp নম্বর", "type": "tel", "required": true, "origin": "brief", "rule": "same format and behaviour as the mobile number", "same_as_mobile_checkbox": "মোবাইল নম্বরটিই WhatsApp নম্বর" },
-        { "column": "email", "label": "ইমেইল", "type": "email", "required": true, "max": 160, "origin": "brief", "hint": "রেজিস্ট্রেশন নম্বর, পরীক্ষার তারিখ ও ফলাফল এই ইমেইলে পাঠানো হবে" }
+        { "column": "email", "label": "ইমেইল", "type": "email", "required": true, "max": 160, "origin": "brief", "hint": "নিবন্ধন নম্বর, পরীক্ষার তারিখ ও ফলাফল এই ইমেইলে পাঠানো হবে" }
       ]
     },
     {
@@ -107,8 +107,23 @@
     "not_in_version_1": ["ভর্তি ফি", "খোরাকী", "মাসিক বেতন", "আবাসন ফি", "তা'লিমী মুরব্বির নাম"]
   },
   "messages": {
-    "_source": "The madrasa's present online form (docs/handoff/registration-form-2027.md), word for word.",
+    "_source": "required and mobile: the madrasa's present online form (docs/handoff/registration-form-2027.md), word for word. The rest: proposed in the Phase 3 plan and approved by the owner on 2026-12-13.",
     "required": "এই ঘরটি পূরণ করুন",
+    "date_invalid": "সঠিক তারিখ বেছে নিন",
+    "age_range": "বয়স ৩ থেকে ৪৫ বছরের মধ্যে হতে হবে",
+    "birth_reg_no": "১০ থেকে ২০ সংখ্যার নম্বর দিন",
+    "too_long": "সর্বোচ্চ {max} অক্ষর লেখা যাবে",
+    "email": "সঠিক ইমেইল ঠিকানা লিখুন",
+    "photo_type": "শুধু JPG বা PNG ছবি দেওয়া যাবে",
+    "photo_unreadable": "ছবিটি পড়া যায়নি। অন্য একটি ছবি দিন",
+    "pledge": "অঙ্গীকারে সম্মতি দিতে টিক দিন",
+    "turnstile": "যাচাই সম্পন্ন হয়নি। আবার চেষ্টা করুন",
+    "server": {
+      "invalid_class": "বিভাগ বা জামাত আবার বেছে নিন",
+      "duplicate": "এই ছাত্রের আবেদন এই শিক্ষাবর্ষে আগেই জমা হয়েছে। প্রয়োজনে মাদরাসার অফিসে ফোন করুন: {phones}",
+      "rate_limit": "অল্প সময়ে অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন",
+      "failed": "আবেদন জমা দেওয়া যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন"
+    },
     "mobile": {
       "_note": "The mobile and WhatsApp fields, while typing: Bengali digits become Latin, everything but digits is dropped, a leading 88 is cut, input stops at 11 digits, and a counter beside the field shows the digits typed out of 11 in Bengali (০/১১). Checked on blur and on submit; focus goes to the first wrong field.",
       "empty": "মোবাইল নম্বর দিন",
@@ -118,17 +133,39 @@
       "mismatch": "দুটো নম্বর মিলছে না"
     }
   },
+  "ui": {
+    "_source": "Words for the form's own controls, proposed in the Phase 3 plan and approved by the owner on 2026-12-13.",
+    "progress_label": "ফরমের অংশসমূহ",
+    "date_parts": { "day": "দিন", "month": "মাস", "year": "বছর" },
+    "age": "বয়স: {years} বছর",
+    "photo": {
+      "choose": "ছবি বেছে নিন",
+      "replace": "ছবি বদলান",
+      "remove": "ছবি সরান",
+      "hint": "ফোনের গ্যালারি বা ক্যামেরা থেকে ছবি দিন; ছবিটি নিজে থেকেই ছোট করা হবে"
+    },
+    "noscript": "ফরমটি পূরণ করতে ব্রাউজারে JavaScript চালু করুন"
+  },
   "submit_button": "আবেদন জমা দিন",
   "submit_pending": "জমা হচ্ছে…",
   "error_summary": "কিছু তথ্য ঠিক নেই। নিচে চিহ্নিত ঘরগুলো ঠিক করে আবার জমা দিন।",
   "closed": {
-    "title": "অনলাইন রেজিস্ট্রেশন এখন বন্ধ",
+    "title": "অনলাইন ভর্তি পরীক্ষার নিবন্ধন এখন বন্ধ",
     "message_from": "settings.closed_message (database)",
     "phones_from": "settings.contact_phones (database)"
   },
   "success": {
+    "_note": "The body is the same three sentences as before, kept apart so that the page leaves out copy_sent until Phase 4 (owner, 2026-12-13). reg_no_label, copy, copied and not_found: proposed in the Phase 3 plan and approved by the owner on 2026-12-13.",
     "title": "আপনার আবেদন গৃহীত হয়েছে",
-    "body": "আপনার রেজিস্ট্রেশন নম্বরটি সংরক্ষণ করুন। আবেদনপত্রের কপি আপনার ইমেইলে পাঠানো হয়েছে; প্রিন্ট করে ভর্তি পরীক্ষার দিন সঙ্গে আনুন। পরীক্ষার তারিখ ইমেইলে জানানো হবে।",
+    "reg_no_label": "নিবন্ধন নম্বর",
+    "copy": "কপি করুন",
+    "copied": "কপি হয়েছে",
+    "body": {
+      "save": "আপনার নিবন্ধন নম্বরটি সংরক্ষণ করুন।",
+      "copy_sent": "আবেদনপত্রের কপি আপনার ইমেইলে পাঠানো হয়েছে; প্রিন্ট করে ভর্তি পরীক্ষার দিন সঙ্গে আনুন।",
+      "exam_date": "পরীক্ষার তারিখ ইমেইলে জানানো হবে।"
+    },
+    "not_found": "এই লিংকে কোনো আবেদন পাওয়া যায়নি",
     "download_button": "আবেদনপত্র ডাউনলোড করুন",
     "status_link": "আবেদনের অবস্থা দেখুন"
   }

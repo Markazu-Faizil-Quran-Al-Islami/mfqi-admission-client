@@ -8,6 +8,8 @@
 -- 3. application_status_lookup() and application_by_token() join the class with a left join, so
 --    an application without a class still appears on /status and behind its PDF token.
 -- 4. Seeds the six departments and the ten classes of কিতাব বিভাগ, in the madrasa's order.
+-- 5. The closed message says "ভর্তি পরীক্ষার নিবন্ধন", the owner's term (2026-12-13), instead of
+--    the old word: the column's default, and the stored row while it still holds the old default.
 --
 -- Safe to run twice: every statement is idempotent, and the seed adds only what is missing.
 
@@ -159,3 +161,10 @@ cross join (values
 ) as v (name, sort_order)
 where d.name = 'কিতাব বিভাগ'
 on conflict (department_id, name) do nothing;
+
+-- 5 -------------------------------------------------------------------------------------------
+alter table public.settings alter column closed_message set default 'অনলাইন ভর্তি পরীক্ষার নিবন্ধন বর্তমানে বন্ধ আছে। ভর্তির সময় জানতে মাদরাসা কর্তৃপক্ষের নম্বরে যোগাযোগ করুন।';
+
+update public.settings
+set closed_message = 'অনলাইন ভর্তি পরীক্ষার নিবন্ধন বর্তমানে বন্ধ আছে। ভর্তির সময় জানতে মাদরাসা কর্তৃপক্ষের নম্বরে যোগাযোগ করুন।'
+where closed_message = 'অনলাইন ভর্তি রেজিস্ট্রেশন বর্তমানে বন্ধ আছে। ভর্তির সময় জানতে মাদরাসা কর্তৃপক্ষের নম্বরে যোগাযোগ করুন।';
