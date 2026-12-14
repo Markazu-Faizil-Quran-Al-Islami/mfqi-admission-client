@@ -16,3 +16,13 @@ describe("the per-IP limit", () => {
     for (let i = 0; i < 10; i++) expect(allowSubmit(null)).toBe(true);
   });
 });
+
+describe("allowStatusCheck", () => {
+  it("allows 15 checks per 10 minutes per address, apart from the form's limit", async () => {
+    const { allowStatusCheck } = await import("@/lib/forms/limits");
+    const t0 = 1_900_000_000_000;
+    for (let i = 0; i < 15; i++) expect(allowStatusCheck("198.51.100.7", t0 + i)).toBe(true);
+    expect(allowStatusCheck("198.51.100.7", t0 + 20)).toBe(false);
+    expect(allowStatusCheck("198.51.100.7", t0 + 10 * 60 * 1000 + 1)).toBe(true);
+  });
+});

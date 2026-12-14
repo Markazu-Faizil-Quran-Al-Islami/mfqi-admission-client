@@ -41,12 +41,19 @@ export function TurnstileBox({
   siteKey,
   onToken,
   action = "apply",
+  onFirstTouch = false,
   ref,
 }: {
   siteKey: string;
   onToken: (token: string | null) => void;
   /** Cloudflare's action label: "apply" for the form, "admin" for the staff sign-in. */
   action?: string;
+  /**
+   * Load Cloudflare's script only when the person first touches the surrounding form (focus,
+   * tap or key), not when the box nears the screen: for a form in the first screen (/status),
+   * where "near the screen" would mean at once.
+   */
+  onFirstTouch?: boolean;
   ref?: Ref<TurnstileHandle>;
 }) {
   const box = useRef<HTMLDivElement>(null);
@@ -78,6 +85,19 @@ export function TurnstileBox({
           });
         })
         .catch(() => onToken(null));
+    if (onFirstTouch) {
+      const form = el.closest("form") ?? el;
+      const events = ["focusin", "pointerdown", "keydown"] as const;
+      const go = () => {
+        events.forEach((t) => form.removeEventListener(t, go));
+        void start();
+      };
+      events.forEach((t) => form.addEventListener(t, go, { passive: true }));
+      return () => {
+        cancelled = true;
+        events.forEach((t) => form.removeEventListener(t, go));
+      };
+    }
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -92,7 +112,7 @@ export function TurnstileBox({
       cancelled = true;
       io.disconnect();
     };
-  }, [siteKey, onToken, action]);
+  }, [siteKey, onToken, action, onFirstTouch]);
 
   return <div ref={box} className="min-h-18.5" />;
 }

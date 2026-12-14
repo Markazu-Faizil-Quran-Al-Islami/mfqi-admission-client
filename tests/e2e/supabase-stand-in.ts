@@ -13,6 +13,9 @@
 //   GET    /__test/auth-links?email=…              (the latest invitation or reset link's token)
 //   POST   /__test/staff                           ({ email, role, name }: a member with a password
 //                                                   made up here and returned, no authenticator yet)
+//   POST   /__test/exam-today                      ({ count }: that many pending sample applications
+//                                                   with an email get today's exam, 09:00 Dhaka;
+//                                                   returns their id, reg_no, name and mobile)
 // plus, for the admin (Phase 5): Supabase Auth (./stand-in-auth.ts: sign-in, TOTP, emailed links,
 // the admin API) and PostgREST's table and RPC calls (./stand-in-rest.ts) as the caller's role,
 // so the real grants and RLS decide. One super admin is there from the start, without an
@@ -201,6 +204,27 @@ const server = createServer(async (req, res) => {
         await db.query("insert into public.staff (user_id, full_name, role) values ($1, $2, $3::public.staff_role)", [u.id, name ?? role, role]);
       });
       send(res, 200, { email: u.email, secret });
+      return;
+    }
+    if (req.method === "POST" && url.pathname === "/__test/exam-today") {
+      // Phase 7's exam day starts from scheduled applications (Phase 6's spec proves scheduling).
+      const { count } = JSON.parse((await body(req)).toString("utf8") || "{}") as { count?: number };
+      const rows = (
+        await serial(() =>
+          db.query(
+            `update public.applications a
+                set status = 'exam_scheduled',
+                    exam_at = ((now() at time zone 'Asia/Dhaka')::date + time '09:00') at time zone 'Asia/Dhaka',
+                    exam_venue = 'মাদরাসা ভবন'
+              where a.id in (select id from public.applications
+                              where status = 'pending' and email is not null and admission_type = 'new'
+                              order by reg_no limit $1)
+          returning a.id, a.reg_no, a.student_name, a.guardian_mobile`,
+            [Math.max(1, Math.min(20, count ?? 3))],
+          ),
+        )
+      ).rows as { reg_no: string }[];
+      send(res, 200, rows.sort((x, y) => x.reg_no.localeCompare(y.reg_no)));
       return;
     }
     if (req.method === "GET" && url.pathname === "/__test/auth-links") {

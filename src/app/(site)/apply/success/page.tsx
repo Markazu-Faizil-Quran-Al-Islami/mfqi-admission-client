@@ -29,6 +29,7 @@ export default async function ApplySuccessPage() {
             copied: s.copied,
             body: s.body,
             download_button: s.download_button,
+            status_link: s.status_link,
             not_found: s.not_found,
             loading: ui.loading,
           }}

@@ -46,7 +46,10 @@ const EXPECTED_EXECUTE = [
   "authenticated:public.admin_application_ids",
   "authenticated:public.admin_application_rows",
   "authenticated:public.admin_applications",
+  "authenticated:public.admin_audit_log",
+  "authenticated:public.admin_dashboard",
   "authenticated:public.admin_email_log",
+  "authenticated:public.admin_exam_dates",
   "authenticated:public.application_counts",
   "authenticated:public.application_history",
   "authenticated:public.log_event",
@@ -168,6 +171,9 @@ describe("anon (the publishable key without a session)", () => {
     ["admin_application_ids", "select public.admin_application_ids('{}'::jsonb)"],
     ["application_history", "select public.application_history(gen_random_uuid())"],
     ["admin_email_log", "select public.admin_email_log('{}'::jsonb)"],
+    ["admin_dashboard", "select public.admin_dashboard('{}'::jsonb)"],
+    ["admin_exam_dates", "select public.admin_exam_dates()"],
+    ["admin_audit_log", "select public.admin_audit_log('{}'::jsonb)"],
   ])("cannot call %s", async (_name, sql) => {
     await db().refused(anon, sql, [], "42501");
   });

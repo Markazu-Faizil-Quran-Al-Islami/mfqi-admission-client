@@ -5,28 +5,24 @@
 // email, the number of recipients and how many are skipped; then the ids go to the server ten at
 // a time with a progress bar, waiting when the SMTP pace (MAIL_MAX_PER_MINUTE) is reached, and end
 // with a summary and "retry the failed ones". Nothing runs after the tab closes.
-import { CalendarClockIcon, CircleAlertIcon, CircleCheckIcon, CircleMinusIcon, MailXIcon } from "lucide-react";
+import { CalendarClockIcon, CircleAlertIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
-import { previewScheduleEmail, scheduleExam, schedulePlan, type ScheduleResult } from "@/actions/admin/applications";
+import { previewScheduleEmail, scheduleExam, schedulePlan } from "@/actions/admin/applications";
 import { Field, type FieldWords } from "@/components/forms/field";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Progress, ProgressLabel, ProgressValue } from "@/components/ui/progress";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toBn } from "@/lib/digits";
 import type { AdminWords } from "@/lib/admin/words";
 
-type Words = AdminWords["schedule"] & { cancel: string; close: string };
-type Totals = { sent: string[]; failed: string[]; notSent: string[]; skipped: string[] };
-type Phase = "form" | "running" | "done";
+import { BatchProgress, BatchSummary, useBatchRun } from "../batch-run";
 
-const BATCH = 10;
+type Words = AdminWords["schedule"] & { cancel: string; close: string };
 const todayDhaka = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const count = (template: string, n: number) => template.replace("{count}", toBn(n));
 
 export function ScheduleDialog({
@@ -50,18 +46,13 @@ export function ScheduleDialog({
 }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [phase, setPhase] = useState<Phase>("form");
+  const { phase, setPhase, progress, waiting, stopped, totals, run } = useBatchRun(maxPerMinute);
   const [eligible, setEligible] = useState<string[] | null>(null);
   const [planFailed, setPlanFailed] = useState(false);
   const [values, setValues] = useState({ date: "", time: defaults.time, venue: defaults.venue, note: "" });
   const [errors, setErrors] = useState<Partial<Record<"date" | "time" | "venue" | "note" | "form", string>>>({});
   const [preview, setPreview] = useState<{ subject: string; html: string } | null>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [progress, setProgress] = useState({ done: 0, total: 0 });
-  const [waiting, setWaiting] = useState(false);
-  const [stopped, setStopped] = useState(false);
-  const [totals, setTotals] = useState<Totals>({ sent: [], failed: [], notSent: [], skipped: [] });
-  const sentTimes = useRef<number[]>([]);
 
   async function start() {
     setPhase("form");
@@ -99,61 +90,10 @@ export function ScheduleDialog({
     return !Object.keys(e).length;
   }
 
-  /** Waits until another `n` emails fit in the last minute's allowance. */
-  async function pace(n: number) {
-    for (;;) {
-      const now = Date.now();
-      sentTimes.current = sentTimes.current.filter((t) => now - t < 60_000);
-      if (sentTimes.current.length + n <= maxPerMinute) return;
-      setWaiting(true);
-      await sleep(Math.max(1000, 60_000 - (now - sentTimes.current[0]) + 250));
-    }
-  }
-
-  async function run(list: string[], keep: Totals) {
-    setPhase("running");
-    setStopped(false);
-    setProgress({ done: 0, total: list.length });
-    // Copies: the earlier totals are React state and stay untouched.
-    const acc: Totals = { sent: [...keep.sent], skipped: [...keep.skipped], notSent: [...keep.notSent], failed: [] };
-    const size = Math.max(1, Math.min(BATCH, maxPerMinute));
-    for (let i = 0; i < list.length; i += size) {
-      const batch = list.slice(i, i + size);
-      await pace(batch.length);
-      setWaiting(false);
-      let r: ScheduleResult;
-      try {
-        r = await scheduleExam({ ids: batch, ...values });
-      } catch {
-        setStopped(true);
-        acc.failed.push(...list.slice(i));
-        break;
-      }
-      if (!r.ok) {
-        if (r.field && i === 0) {
-          setErrors({ [r.field]: r.message });
-          setPhase("form");
-          return;
-        }
-        setStopped(true);
-        acc.failed.push(...list.slice(i));
-        break;
-      }
-      const now = Date.now();
-      for (let k = 0; k < r.sent.length + r.failed.length; k++) sentTimes.current.push(now);
-      acc.sent.push(...r.sent);
-      acc.failed.push(...r.failed);
-      acc.notSent.push(...r.notSent);
-      acc.skipped.push(...r.skipped);
-      setProgress({ done: Math.min(list.length, i + batch.length), total: list.length });
-    }
-    setTotals(acc);
-    setWaiting(false);
-    setPhase("done");
-  }
+  const send = (list: string[], keep: Parameters<typeof run>[2]) =>
+    run(list, (batch) => scheduleExam({ ids: batch, ...values }), keep, (field, message) => setErrors({ [field]: message }));
 
   const skippedBefore = eligible ? ids.length - eligible.length : 0;
-  const percent = progress.total ? Math.round((progress.done / progress.total) * 100) : 0;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -191,7 +131,7 @@ export function ScheduleDialog({
             className="flex flex-col gap-5"
             onSubmit={(e) => {
               e.preventDefault();
-              if (check()) void run(eligible, { sent: [], failed: [], notSent: [], skipped: ids.filter((id) => !eligible.includes(id)) });
+              if (check()) void send(eligible, { sent: [], failed: [], notSent: [], skipped: ids.filter((id) => !eligible.includes(id)) });
             }}
           >
             {skippedBefore > 0 && (
@@ -282,49 +222,14 @@ export function ScheduleDialog({
           </form>
         )}
 
-        {phase === "running" && (
-          <div className="flex flex-col gap-4">
-            <Progress value={percent}>
-              <ProgressLabel>{words.progress_label}</ProgressLabel>
-              <ProgressValue>{() => words.progress.replace("{total}", toBn(progress.total)).replace("{done}", toBn(progress.done))}</ProgressValue>
-            </Progress>
-            <p aria-live="polite" className="min-h-6 text-md text-body">
-              {waiting ? words.waiting : words.keep_open}
-            </p>
-          </div>
-        )}
+        {phase === "running" && <BatchProgress progress={progress} waiting={waiting} words={words} />}
 
         {phase === "done" && (
           <div className="flex flex-col gap-4">
-            <h3 className="text-xl font-bold text-heading">{words.summary_title}</h3>
-            {stopped && <p role="alert" className="text-md text-error">{words.stopped}</p>}
-            <ul aria-live="polite" className="flex flex-col gap-2 text-md">
-              <li className="flex items-center gap-2 text-heading">
-                <CircleCheckIcon aria-hidden className="size-5 text-success" />
-                {count(words.sent, totals.sent.length)}
-              </li>
-              {totals.failed.length > 0 && (
-                <li className="flex items-center gap-2 text-heading">
-                  <MailXIcon aria-hidden className="size-5 text-error" />
-                  {count(words.failed, totals.failed.length)}
-                </li>
-              )}
-              {totals.notSent.length > 0 && (
-                <li className="flex items-center gap-2 text-heading">
-                  <CircleAlertIcon aria-hidden className="size-5 text-warning" />
-                  {count(words.not_sent, totals.notSent.length)}
-                </li>
-              )}
-              {totals.skipped.length > 0 && (
-                <li className="flex items-center gap-2 text-heading">
-                  <CircleMinusIcon aria-hidden className="size-5 text-muted" />
-                  {count(words.skipped, totals.skipped.length)}
-                </li>
-              )}
-            </ul>
+            <BatchSummary totals={totals} stopped={stopped} words={words} />
             <DialogFooter>
               {totals.failed.length > 0 && (
-                <Button variant="outline" onClick={() => void run(totals.failed, totals)}>
+                <Button variant="outline" onClick={() => void send(totals.failed, totals)}>
                   {words.retry}
                 </Button>
               )}

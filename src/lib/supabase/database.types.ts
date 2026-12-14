@@ -474,7 +474,10 @@ export type Database = {
       admin_application_ids: { Args: { p: Json }; Returns: Json }
       admin_application_rows: { Args: { p: Json }; Returns: Json }
       admin_applications: { Args: { p: Json }; Returns: Json }
+      admin_audit_log: { Args: { p: Json }; Returns: Json }
+      admin_dashboard: { Args: { p: Json }; Returns: Json }
       admin_email_log: { Args: { p: Json }; Returns: Json }
+      admin_exam_dates: { Args: Record<PropertyKey, never>; Returns: Json }
       application_by_token: { Args: { p_token: string }; Returns: Json }
       application_counts: { Args: Record<PropertyKey, never>; Returns: Json }
       application_history: { Args: { p_id: string }; Returns: Json }

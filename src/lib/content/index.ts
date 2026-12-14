@@ -18,6 +18,7 @@ import homeDataJson from "../../../content/home/data.json";
 import homeEnJson from "../../../content/home/en.json";
 import applyJson from "../../../content/pages/apply.json";
 import legalJson from "../../../content/pages/legal.json";
+import statusJson from "../../../content/pages/status.json";
 import adminJson from "../../../content/admin.json";
 import pdfJson from "../../../content/pdf.json";
 import pledgesJson from "../../../content/pledges.json";
@@ -35,6 +36,7 @@ export const admin = parseContent("admin.json", adminJson) as unknown as typeof 
 export const locations = parseContent("locations.json", locationsJson);
 export const messages = parseContent("messages.json", messagesJson);
 export const applyPage = parseContent("pages/apply.json", applyJson);
+export const statusPage = parseContent("pages/status.json", statusJson);
 /** The home page in its three languages (docs/11-HOMEPAGE.md §2), and what they share. */
 export const home = {
   bn: parseContent("home/bn.json", homeBnJson),
