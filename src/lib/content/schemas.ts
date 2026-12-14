@@ -818,6 +818,35 @@ export const applyPageSchema = z.strictObject({
 });
 
 // ---------------------------------------------------------------------------
+// content/pages/status.json — /status, where a family follows its application (Phase 7).
+// ---------------------------------------------------------------------------
+const STATUS_NOTES = ["pending", "exam_scheduled", "exam_done", "passed", "failed", "absent", "admitted", "cancelled"] as const;
+
+export const statusPageSchema = z.strictObject({
+  ...comment,
+  reviewed,
+  title: text,
+  intro: text,
+  reg_no: z.strictObject({ label: text, hint: text, invalid: text }),
+  mobile: z.strictObject({ label: text, hint: text }),
+  submit: text,
+  pending: text,
+  not_found: text,
+  failed: text,
+  result: z.strictObject({
+    current: text, department: text, applied: text, exam: text, venue: text, marks: text,
+    assigned_class: text, deadline: text, admission_no: text, cancel_reason: text, pdf_result: text, again: text,
+  }),
+  steps: z.strictObject({
+    heading: text,
+    items: z.array(text).length(5),
+    state: z.strictObject({ done: text, current: text, upcoming: text, stopped: text, skipped: text }),
+  }),
+  notes: z.strictObject(Object.fromEntries(STATUS_NOTES.map((s) => [s, text])) as Record<(typeof STATUS_NOTES)[number], typeof text>),
+  help: text,
+});
+
+// ---------------------------------------------------------------------------
 // content/pages/legal.json
 // ---------------------------------------------------------------------------
 const legalSection = z.strictObject({ heading: text, text, link: link.optional() });
@@ -925,6 +954,7 @@ export const CONTENT_SCHEMAS = {
   "home/data.json": homeDataSchema,
   "pages/apply.json": applyPageSchema,
   "pages/legal.json": legalPagesSchema,
+  "pages/status.json": statusPageSchema,
   "ui.json": uiSchema,
   "pdf.json": pdfSchema,
   "admin.json": adminSchema,
@@ -945,6 +975,7 @@ export type HomeData = z.infer<typeof homeDataSchema>;
 export type HomeRun = HomeContent["about"]["lead"][number];
 export type HomeIcon = (typeof HOME_ICONS)[number];
 export type ApplyPageContent = z.infer<typeof applyPageSchema>;
+export type StatusPageContent = z.infer<typeof statusPageSchema>;
 export type LegalPagesContent = z.infer<typeof legalPagesSchema>;
 
 /** Validates one file's data; the error names the file and every wrong key. */

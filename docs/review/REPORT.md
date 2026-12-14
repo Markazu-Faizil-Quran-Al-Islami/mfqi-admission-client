@@ -134,3 +134,76 @@ Branch `phase-6/applications` (from `phase-5/staff-admin`); draft pull request #
 - Supabase Storage's signed URLs were tested only against the stand-in's imitation.
 - Once, in an earlier run, the stand-in answered one of 25 `email_log` inserts with an error and the row was missing (the email itself was sent; the app logs such a failure). It did not happen again in the following runs; the stand-in now prints the cause if it does. In the real project the insert is a plain insert by the signed-in member.
 - The sidebar already links to `/admin/exams` and `/admin/audit`, which Phase 7 builds; until then they answer 404.
+
+## Item 5 · Phase 7, exam day, results, /status, dashboard, audit log
+
+Branch `phase-7/results` (from `phase-6/applications`); draft pull request **#12** (base `phase-6/applications`). Plan: `docs/plans/phase-7.md` (written and checked against CLAUDE.md, DESIGN.md, docs/02, 05 and 06 before building).
+
+**Built**
+- **The exam-day screen** (`/admin/exams`, all three roles): a date picker (today's date first, else the newest), a line with how many are waiting, done and published, and one card per applicant (D5-1): present/absent, marks, full marks (default from settings), passed/failed, the class, the last date to enrol and a remark. Each card saves on its own, with a spinner and "সংরক্ষিত", and keeps what was typed when a save is refused (D5-15). "অনুপস্থিত" asks first, then sends the cancellation email. A published result is read-only (D5-2).
+- **Publishing and bulk absent** (managers, on the exam-day screen, D5-4): "এই তারিখের সব ফলাফল প্রকাশ করুন" and "যারা আসেনি সবাইকে অনুপস্থিত চিহ্নিত করুন". They use the same batches of 10, mail pace, progress bar, summary and retry as Phase 6's scheduling, now one shared runner (`batch-run.tsx`). Each family gets its result email with the result sheet PDF.
+- **Enrolment** (managers, on the profile, D5-3): "ভর্তি নিশ্চিত করুন" with দাখেলা নং (required) and রশিদ ও বহি নং; the "admission confirmed" email is a checkbox. The profile's "next action" now leads to the exam day or to enrolment.
+- **The family's `/status`** (static; Bengali): registration number plus mobile; Turnstile (action "status", loaded on the first touch of the form), honeypot, 3 seconds, 15 checks per IP per 10 minutes (D5-12). One message for a wrong pair. The answer shows the name, the status badge with its icon, one plain sentence for that status, the five steps of docs/02 with a word for each state, the details, the application PDF, and the result PDF and marks only after publication. `noindex` (D5-11). The success page now links to it with the number filled in.
+- **The dashboard** (`/admin`): the cards row (total and one per department, with "তালিকা দেখুন"), the per-department bars with percentages, the status overview (colored dot, count, percentage), nine tiles ("this week" against last week), then five charts loaded late with `next/dynamic` (weekly applications, exam results per department, current status as one stacked bar, home division, the funnel). Each chart has a legend, a tooltip and "টেবিল আকারে দেখুন" (D5-6 to D5-8). Then today's exams, recent activity (super admin) and "সাম্প্রতিক আবেদন" (cards on phones). Nothing from the reference plugin; no payments, coupons, billing, IP addresses, birthdays or referral sources.
+- **The audit log** (`/admin/audit`, super admin): filters for person, action and dates; 50 a page; Bengali actions and details (D5-14); the read-only note; a deleted application shows its number. Viewing it is itself logged.
+- **Database**: migration `20261216090000_results_dashboard.sql`, three security-invoker functions (`admin_dashboard`, `admin_exam_dates`, `admin_audit_log`), granted to `authenticated` only; no table, policy or table grant changed.
+
+**Done condition** (docs/07): *the whole path from application to enrolment works for each role, and the family sees each step on /status.* End to end (`tests/e2e/results.spec.ts`, 6 tests, on the stand-in with 200 samples and 4 exam-today applications, emails captured):
+- **The examiner** enters a pass and a fail and marks one absent, and sees no bulk buttons.
+- **The family:** a wrong pair gets one message; before publication there are no marks.
+- **The admin** publishes the date (result emails with the sheet) and confirms an enrolment.
+- **The family after publication** sees the result, the class and the result sheet.
+- **The super admin** sees the dashboard, every chart's table view, recent activity and the audit log.
+- **The success page** links to `/status`.
+
+`apply.spec` was run again after the Turnstile change (5 tests); the Phase 5 and 6 specs passed on this branch's build. All 11 of the last run passed.
+
+**Checks**
+- Lint and typecheck clean; content check passes.
+- Unit, component and database tests: 1068/1068. New tests cover the three functions (filters, Dhaka weeks, RLS: the audit only for the super admin), the timeline, and the status-check limit. The pinned grants list gained the three functions, each refused to `anon`. The pinned budget list gained `/status`.
+- Build: every public route static, `/status` included.
+- `npm run perf:js` passes.
+
+| Page | JavaScript, brotli | Budget |
+|---|---|---|
+| `/status` | 172.1 KiB | 190 KiB, proposed (D5-13) |
+| `/apply` | 186.8 KiB | 190 KiB |
+| Home pages | 148.5 KiB | 150 KiB |
+| Sub-pages | 146.7 KiB | 150 KiB |
+
+`/status` first measured 199.8 KiB, because Cloudflare's script loaded at once; the box sits in the first screen. The cause was fixed (load on first touch), not the budget raised.
+
+Lighthouse on this computer (one run each): `/status` LCP 1.0 s, CLS 0, Performance 71, against `/pledges` 73 on the same run. TBT on this computer is not reliable (benchmark index about 600); compare pages with each other here and trust Lighthouse CI for absolute numbers. `/status` is now in `lighthouserc.json`.
+
+**Screens** (git-ignored, made-up data): `F:\Mfqi Admission\mfqi-admission-client\preview\admin7\`, with these shots:
+- the dashboard, exam day, audit log and `/status` at 1440 and 375, light and dark;
+- a chart's table view;
+- the publish dialog;
+- the family's answer at 375, light and dark.
+
+Fixed on the way, after looking at them:
+- the funnel and division bars did not draw;
+- department names overlapped under the chart;
+- the exam card was too tall on a phone;
+- a bulk button ran past its card on a phone.
+
+**Decisions**: D5-1 to D5-15 in `DECISIONS.md`.
+
+**New strings**: `STRINGS.md` → Item 5, which covers the new `content/admin.json` sections and `content/pages/status.json`.
+
+**Owner's steps**: `docs/08-SETUP.md` → "Step 19":
+1. Run the migration (dry run first).
+2. Regenerate the types.
+3. Turnstile action "status".
+4. The Vercel firewall rule for `/status`.
+5. Eight checks on Production with a test application of your own.
+
+**Not proven here**
+- Nothing ran against the real Supabase project; the migration ran only in PGlite.
+- Real email delivery is not proven (emails were captured to files).
+- Real Turnstile is not proven: Cloudflare's always-pass test key was used.
+- The per-IP limit on `/status` is covered by a unit test only; behind Vercel the IP comes from its header, which the stand-in cannot imitate.
+- The Vercel firewall rule is a written step, not tested.
+- Lighthouse's absolute TBT numbers here are not trustworthy (see Checks); Lighthouse CI on the pull request is the measure.
+
+**CI** (run 49190984437, commit 78b1d8b): passed in 5 min 24 s. Lint, typecheck, the 1068 tests, the build and Lighthouse CI all passed; Lighthouse checked the budget on 8 pages, `/status` included, 3 runs each. `perf:js` passed (`/status` 172.1 KiB of 190). The Vercel preview deployed.

@@ -3,8 +3,9 @@
 // The success page's card (docs/02-SITE-STRUCTURE.md → "Success page"). The page is static, so
 // the token is read here from the address. The number comes from this browser's session (the
 // form put it there); otherwise the server finds it by the token (findApplication). The PDF
-// button opens /api/pdf/application/<token>. Until Phase 7 there is no status link.
-import { CheckIcon, CircleCheckIcon, CopyIcon, DownloadIcon } from "lucide-react";
+// button opens /api/pdf/application/<token>; the status link opens /status with the number filled.
+import { CheckIcon, CircleCheckIcon, CopyIcon, DownloadIcon, ListChecksIcon } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { findApplication } from "@/actions/submit-application";
@@ -19,6 +20,7 @@ type Words = {
   copied: string;
   body: { save: string; copy_sent: string; exam_date: string };
   download_button: string;
+  status_link: string;
   not_found: string;
   loading: string;
 };
@@ -110,6 +112,10 @@ export function SuccessCard({ words, help }: { words: Words; help: React.ReactNo
         <DownloadIcon aria-hidden className="size-5" />
         {words.download_button}
       </a>
+      <Link href={`/status?reg=${encodeURIComponent(state.regNo)}`} className={cn(buttonVariants({ variant: "outline" }), "min-w-60")}>
+        <ListChecksIcon aria-hidden className="size-5" />
+        {words.status_link}
+      </Link>
       <div className="flex flex-col gap-2 text-lg text-body">
         <p>{words.body.save}</p>
         <p>{words.body.copy_sent}</p>

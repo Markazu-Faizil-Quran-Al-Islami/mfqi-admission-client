@@ -55,6 +55,7 @@ The owner's rule: everything loads fast, built the way a modern SaaS product is 
 | JavaScript on `/`, `/en`, `/ar` (first load, brotli) | ≤ 150 KiB each |
 | JavaScript on `/pledges`, `/terms`, `/privacy` (first load, brotli) | ≤ 150 KiB each (owner, 2026-12-12) |
 | JavaScript on `/apply` (first load, brotli) | ≤ 190 KiB |
+| JavaScript on `/status` (first load, brotli) | ≤ 190 KiB (**proposed** 2026-12-14, the same as `/apply`; awaiting the owner, D5-13) |
 
 **JavaScript sizes are brotli, as Vercel serves them:** the scripts a page loads on first visit (not `noModule` polyfills, which modern browsers skip), each compressed with brotli quality 3. On 2026-12-11 that matched the bytes Vercel sent for the home page on registration.mfqi.org to within 3 bytes (145,910 computed, 145,913 served). Vercel's brotli is about the size of gzip, not maximum-quality brotli.
 

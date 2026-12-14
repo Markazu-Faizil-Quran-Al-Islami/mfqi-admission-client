@@ -104,3 +104,35 @@ Neither is done; both need the owner's word.
 **D4-14. The table's row actions are icons.** At 1440 the table did not fit with three labelled buttons per row. *Choice:* in the table, the email, message and details buttons show only their icons, each with its full name for screen readers and as a tooltip ("ইমেইল: {name}" …); the cards on phones keep the words. The exam column shows the date only (the time is on the profile).
 
 **D4-15. Sample data.** *Choice:* `tests/e2e/sample-applications.ts` makes 200 made-up applications (Bengali names put together at random, mobile numbers in the right format, districts from `content/locations.json`, `guardianNNN@example.com`) with every status and the columns each status needs; only the local stand-in loads it, when started with `STAND_IN_SAMPLES=200`. Nothing seeds the real database.
+
+## Item 5 · Phase 7, exam day, results, /status, dashboard, audit log
+
+**D5-1. The exam-day "table" is one card per applicant.** docs/02 asks for "a compact table built for fast entry". Seven inputs per row do not fit a table row at 1440 with the sidebar, and not at all on a phone. *Choice:* one card per applicant, the inputs on one line at 1440 (six columns), two columns on a phone; each card saves on its own with a spinner and "সংরক্ষিত". *Other option:* a wide table that scrolls sideways.
+
+**D5-2. A published result is not changed from the exam-day screen.** docs/05's status rules let the examiner change passed ↔ failed; docs/01 says the family learns the result only on publication. *Choice:* once `result_published_at` is set, the exam-day card shows the marks and "প্রকাশিত", and `saveResult` refuses ("ফলাফল প্রকাশিত হয়ে গেছে, তাই বদলানো যাবে না।"). A manager who must correct one cancels and restores it (Phase 6), which leaves an audit trail. *Other options:* let managers edit after publication (the family would get a second, different result email); let anyone edit.
+
+**D5-3. Who may be enrolled.** *Choice:* "ভর্তি নিশ্চিত করুন" (managers) on the profile for a passed application whose result is published, and for an old (পুরাতন) student who is pending or scheduled (docs/05 lets old students skip the exam). দাখেলা নং is required, রশিদ ও বহি নং optional (the paper form's two office boxes); Bengali digits are stored as Latin, like every stored number. The "admission confirmed" email is a checkbox, on by default. *Other option:* enrolment only after a published pass.
+
+**D5-4. The bulk actions live on the exam-day screen.** docs/02 also lists "অনুপস্থিত চিহ্নিত করুন" and "ফলাফল প্রকাশ করুন" in the applications list's bulk bar. *Choice:* both are on the exam-day screen, per date ("এই তারিখের সব ফলাফল প্রকাশ করুন", "যারা আসেনি সবাইকে অনুপস্থিত চিহ্নিত করুন"), using the same batches of 10, mail pace, progress bar, summary and "retry the failed ones" as Phase 6's scheduling; the list's bulk bar keeps only scheduling and CSV. The Server Actions take any ids, so adding them to the list's bar later is small. *Other option:* add them to the list's bar now (two more ways to do one thing).
+
+**D5-5. A retry after a failed email.** *Choice:* "ব্যর্থগুলো আবার চেষ্টা করুন" after publishing or marking absent sends the email again to rows the first pass already changed (it does not change them twice). *Other option:* send the email again from the profile one by one (still possible).
+
+**D5-6. "Exam taken" in the charts wears the total's blue.** DESIGN.md §10's eight colours have none for "পরীক্ষা দিয়েছে". *Choice:* that series uses the "Applications (total)" colour; absent, passed and failed keep theirs; the legend and the table view name every series. *Other option:* a ninth colour (not in the validated set).
+
+**D5-7. Charts without animation.** *Choice:* the bars appear at once (no grow-in); the numbers are the point, and it suits reduced-motion settings. *Other option:* Recharts' default animation.
+
+**D5-8. One name per table toggle.** Five "টেবিল আকারে দেখুন" buttons on one page sounded the same to a screen reader. *Choice:* each is named "{টেবিল আকারে দেখুন}: {chart title}" for assistive technology; the visible words stay as written. No new words.
+
+**D5-9. The dashboard's session filter shows only when there are two sessions.** *Choice:* a session select at the top (current session by default) appears once the database holds applications of more than one session. *Other option:* always show it, with one choice.
+
+**D5-10. /status reads `?reg=` after the page loads.** The plan said `useSearchParams` inside `<Suspense>`; that would leave the form out of the static HTML (only the fallback is prerendered) and slow the first paint. *Choice:* the whole form is in the static page, and the number is written into the field once the page runs. Same result for the family, faster page.
+
+**D5-11. /status is not indexed.** Like `/apply/success`, it shows nothing until a family looks up its own application. *Choice:* `noindex, follow`; the footer already links to it. *Other option:* index it.
+
+**D5-12. /status's limits.** *Choice:* 15 checks per IP per 10 minutes (docs/06), its own Turnstile action "status", the same honeypot and 3-second rule as the form; a bot gets the same "not found" message as a wrong pair. The answer shows the student's name (proof the right application was found), the details docs/02 lists, and the access token's PDF links. *Other option:* hide the name.
+
+**D5-13. /status's JavaScript budget.** docs/00 has no budget for `/status` (it did not exist). *Choice:* the same 190 KiB as `/apply`, the other public page with a form and Turnstile, written into `scripts/js-budget.ts` and docs/00 as **proposed** for the owner to confirm. Measured: **172.1 KiB** after Turnstile was made to load on the first touch of the form (it was 199.8 KiB when Cloudflare's script loaded at once, the box being in the first screen). *Other option:* the sub-pages' 150 KiB, which /status cannot meet with a form (the framework and layout alone are 146.7 KiB).
+
+**D5-14. The audit log's details column.** *Choice:* only what a person can read, in Bengali: marks for a saved result, the member's name for user changes, the email's kind and outcome, a count for views and exports; never ids or raw keys. The status change is already in the action's words ("অবস্থা বদলেছে: … থেকে …"). *Other option:* the raw JSON.
+
+**D5-15. The exam-day card keeps what was typed after a refused save.** React resets a form after its action; the examiner would lose the marks when one field was wrong. *Choice:* the card sends from a transition, so a refused save keeps every value and shows the error on its field.

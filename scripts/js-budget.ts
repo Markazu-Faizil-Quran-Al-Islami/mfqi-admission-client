@@ -21,6 +21,8 @@ export const JS_BUDGETS: Record<string, number> = {
   "/terms": 150 * KIB,
   "/privacy": 150 * KIB,
   "/apply": 190 * KIB,
+  // Proposed for the owner to confirm (docs/review/DECISIONS.md, D5-13): the form page's budget.
+  "/status": 190 * KIB,
 };
 
 export const BROTLI_QUALITY = 3;

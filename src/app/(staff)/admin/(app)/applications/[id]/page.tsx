@@ -16,9 +16,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { StatusBadge, type DisplayStatus } from "@/components/ui/status-badge";
 import { loadHistory, loadRow, signedPhotos, type FullRow, type HistoryItem } from "@/lib/admin/applications";
 import { emailKindsFor } from "@/lib/admin/email-kinds";
+import { auditLabel } from "@/lib/admin/audit-label";
+import { canEnrol } from "@/lib/admin/enrol";
 import { fieldWords } from "@/lib/admin/field-words";
 import { requireStaff } from "@/lib/admin/guard";
 import { can } from "@/lib/admin/permissions";
+import { examDay } from "@/lib/admin/results-data";
 import { whatsappVars, whatsappWords } from "@/lib/admin/whatsapp-data";
 import { bnDates } from "@/lib/application-data";
 import { formatDateTime, toBn } from "@/lib/bn";
@@ -66,9 +69,7 @@ function Pairs({ items }: { items: { label: string; value: React.ReactNode; wide
 
 function historyLine(h: HistoryItem): string {
   if (h.type === "email") return w.history_email.replace("{kind}", admin.email_kinds[h.kind as keyof typeof admin.email_kinds] ?? h.kind);
-  const base = admin.audit_actions[h.action as keyof typeof admin.audit_actions] ?? h.action;
-  const d = (h.detail ?? {}) as { from?: string; to?: string };
-  return base.replace("{from}", statusLabel(d.from ?? "")).replace("{to}", statusLabel(d.to ?? ""));
+  return auditLabel(h.action, h.detail);
 }
 
 function History({ items }: { items: HistoryItem[] }) {
@@ -181,7 +182,13 @@ async function Profile({ params }: { params: Promise<{ id: string }> }) {
               id={row.id}
               regNo={row.reg_no}
               status={row.status}
-              access={{ contact, manage: manager, cancelAdmitted: can(ctx.role, "cancel_admitted"), remove: can(ctx.role, "delete") }}
+              access={{ contact, manage: manager, results: can(ctx.role, "results"), cancelAdmitted: can(ctx.role, "cancel_admitted"), remove: can(ctx.role, "delete") }}
+              enrol={canEnrol(row) ? { words: admin.enrol, hasEmail: !!row.email } : null}
+              examHref={
+                row.exam_at && ["exam_scheduled", "passed", "failed"].includes(row.status) && !row.result_published_at
+                  ? { href: `/admin/exams?date=${examDay(row.exam_at)}`, label: admin.dashboard.today_link }
+                  : null
+              }
               schedule={{ venue: row.exam_venue ?? settings.data?.exam_venue ?? "", time: settings.data?.exam_time?.slice(0, 5) ?? "09:00", maxPerMinute: mailMaxPerMinute() }}
               words={w}
               scheduleWords={{ ...admin.schedule, cancel: admin.common.cancel, close: admin.common.close }}

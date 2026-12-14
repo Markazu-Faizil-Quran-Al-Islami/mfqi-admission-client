@@ -5,6 +5,7 @@
 // the signed-in member, so the status trigger checks it and the audit trigger records who did it.
 // The emails go through sendEmail (email_log with sent_by) and are also written to the audit log
 // as email_sent. Nothing about an applicant reaches the server log.
+import { inPool, isId, logEvent, sendFor, text, todayDhaka } from "@/lib/admin/action-helpers";
 import { emailKindsFor } from "@/lib/admin/email-kinds";
 import type { FormState } from "@/lib/admin/form-state";
 import { loadIds, loadList, loadRow, loadRows, MAX_ROWS, type FullRow } from "@/lib/admin/applications";
@@ -14,14 +15,10 @@ import { requireStaff } from "@/lib/admin/guard";
 import { filterArg, type MatchFilter, matchOf, parseFilter } from "@/lib/admin/list-filter";
 import { can } from "@/lib/admin/permissions";
 import { staffFor } from "@/lib/admin/staff-action";
-import { photoFor } from "@/lib/application-data";
 import { admin as words } from "@/lib/content";
 import { toEn } from "@/lib/digits";
 import { buildEmail, type EmailKind } from "@/lib/mail/emails";
-import { sendEmail, type SendOutcome } from "@/lib/mail/send";
-import { renderApplicationPdf } from "@/lib/pdf/application";
 import { officePhones } from "@/lib/pdf/response";
-import { renderResultPdf } from "@/lib/pdf/result";
 import { deletePhoto } from "@/lib/storage";
 import type { Enums } from "@/lib/supabase/database.types";
 import { secretClient } from "@/lib/supabase/secret";
@@ -31,42 +28,6 @@ const WHATSAPP_TEMPLATES: WhatsAppTemplate[] = ["received", "exam", "absent", "p
 
 const w = words;
 type Status = Enums<"application_status">;
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const isId = (v: unknown): v is string => typeof v === "string" && UUID.test(v);
-const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max + 1) : "");
-
-/** Today in Dhaka as YYYY-MM-DD. */
-const todayDhaka = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
-
-type Detail = { [key: string]: string | number | null | { [key: string]: string | number | string[] } };
-
-async function logEvent(ctx: StaffContext, action: string, applicationId: string | null, detail: Detail) {
-  const { error } = await ctx.supabase.rpc("log_event", { p_action: action, p_application_id: applicationId ?? undefined, p_detail: detail });
-  if (error) console.error(`log_event ${action} failed (${error.code || "unknown"})`);
-}
-
-/** Sends one email for a full row, with its PDF when the email has one; logs it. */
-async function sendFor(ctx: StaffContext, row: FullRow, kind: EmailKind, phones: string, note?: string | null): Promise<SendOutcome> {
-  const attachment =
-    kind === "registration" || kind === "exam_schedule"
-      ? async () => renderApplicationPdf(row, { photo: await photoFor(row.photo_path), phones })
-      : kind === "result_passed" || kind === "result_failed"
-        ? async () => renderResultPdf(row, { photo: await photoFor(row.photo_path), phones })
-        : undefined;
-  const outcome = await sendEmail({ kind, application: row, extras: { phones, note }, attachment, sentBy: ctx.userId, supabase: ctx.supabase });
-  if (outcome !== "skipped") await logEvent(ctx, "email_sent", row.id, { kind, status: outcome });
-  return outcome;
-}
-
-/** Runs fn over items, n at a time. */
-async function inPool<T>(items: T[], n: number, fn: (item: T) => Promise<void>): Promise<void> {
-  let next = 0;
-  const workers = Array.from({ length: Math.min(n, items.length) }, async () => {
-    while (next < items.length) await fn(items[next++]);
-  });
-  await Promise.all(workers);
-}
-
 // -------------------------------------------------------------------------------------------
 // Bulk exam scheduling: the browser sends at most 10 ids per call (docs/04).
 

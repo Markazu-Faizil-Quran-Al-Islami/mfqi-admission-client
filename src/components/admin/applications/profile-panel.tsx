@@ -4,12 +4,15 @@
 // (never a free status select), cancel with a reason, delete (super admin, by typing the
 // registration number), the office note, the PDF buttons. Phase 7 adds the result, absent,
 // publish and enrolment actions here.
-import { BanIcon, FileTextIcon, RotateCcwIcon, Trash2Icon } from "lucide-react";
+import { BadgeCheckIcon, BanIcon, ClipboardCheckIcon, FileTextIcon, RotateCcwIcon, Trash2Icon } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useState } from "react";
 import { toast } from "sonner";
 
 import { cancelApplication, deleteApplication, logPdf, restoreApplication, saveNote } from "@/actions/admin/applications";
+import { confirmAdmission } from "@/actions/admin/results";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Field, type FieldWords } from "@/components/forms/field";
 import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/components/ui/button-variants";
@@ -26,7 +29,7 @@ import { ScheduleDialog } from "./schedule-dialog";
 type Words = AdminWords["application"];
 type Common = AdminWords["common"];
 
-export type PanelAccess = { contact: boolean; manage: boolean; cancelAdmitted: boolean; remove: boolean };
+export type PanelAccess = { contact: boolean; manage: boolean; results: boolean; cancelAdmitted: boolean; remove: boolean };
 
 const CANCELLABLE = ["pending", "exam_scheduled", "passed", "failed", "admitted"];
 
@@ -50,6 +53,44 @@ function CancelDialog({ id, words, common, field }: { id: string; words: Words; 
               <Field label={words.cancel_reason} required words={field} error={state?.field === "reason" ? state.message : undefined}>
                 {(c) => <Textarea {...c} name="reason" maxLength={300} />}
               </Field>
+            </>
+          )}
+        </ActionForm>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/** দাখেলা নং and রশিদ নং, then "ভর্তি সম্পন্ন" (docs/01 → step 8); the email is optional. */
+function EnrolDialog({ id, hasEmail, words, common, field }: { id: string; hasEmail: boolean; words: AdminWords["enrol"]; common: Common; field: FieldWords }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button />}>
+        <BadgeCheckIcon aria-hidden />
+        {words.action}
+      </DialogTrigger>
+      <DialogContent closeLabel={common.close}>
+        <DialogHeader>
+          <DialogTitle>{words.title}</DialogTitle>
+          <DialogDescription>{words.body}</DialogDescription>
+        </DialogHeader>
+        <ActionForm action={confirmAdmission} submit={words.submit} onDone={() => setOpen(false)}>
+          {(state) => (
+            <>
+              <input type="hidden" name="id" value={id} />
+              <Field label={words.admission_no} required words={field} error={state?.field === "admission_no" ? state.message : undefined}>
+                {(c) => <Input {...c} name="admission_no" maxLength={40} autoComplete="off" />}
+              </Field>
+              <Field label={words.receipt_no} words={field} error={state?.field === "receipt_no" ? state.message : undefined}>
+                {(c) => <Input {...c} name="receipt_no" maxLength={40} autoComplete="off" />}
+              </Field>
+              {hasEmail && (
+                <label className="flex min-h-11 cursor-pointer items-center gap-3 text-md text-heading">
+                  <Checkbox name="send_email" defaultChecked />
+                  {words.send_email}
+                </label>
+              )}
             </>
           )}
         </ActionForm>
@@ -109,6 +150,8 @@ export function NextAction({
   regNo,
   status,
   access,
+  enrol,
+  examHref,
   schedule,
   words,
   scheduleWords,
@@ -119,14 +162,26 @@ export function NextAction({
   regNo: string;
   status: string;
   access: PanelAccess;
+  /** Set when the application may be enrolled now (lib/admin/enrol), with the enrol words. */
+  enrol: { words: AdminWords["enrol"]; hasEmail: boolean } | null;
+  /** The exam-day screen of this application's date, while a result is to be entered. */
+  examHref: { href: string; label: string } | null;
   schedule: { venue: string; time: string; maxPerMinute: number };
   words: Words;
   scheduleWords: AdminWords["schedule"] & { cancel: string; close: string };
   common: Common;
   field: FieldWords;
 }) {
+  const examLink = examHref && access.results && (
+    <Link href={examHref.href} className={buttonVariants({ variant: status === "exam_scheduled" && !access.contact ? "primary" : "outline" })}>
+      <ClipboardCheckIcon aria-hidden />
+      {examHref.label}
+    </Link>
+  );
   const next =
-    status === "pending" && access.contact ? (
+    enrol && access.manage ? (
+      <EnrolDialog id={id} hasEmail={enrol.hasEmail} words={enrol.words} common={common} field={field} />
+    ) : status === "pending" && access.contact ? (
       <ScheduleDialog ids={[id]} defaults={schedule} maxPerMinute={schedule.maxPerMinute} words={scheduleWords} field={field} trigger={words.schedule} />
     ) : status === "exam_scheduled" && access.contact ? (
       <ScheduleDialog ids={[id]} defaults={schedule} maxPerMinute={schedule.maxPerMinute} words={scheduleWords} field={field} trigger={words.reschedule} triggerVariant="outline" />
@@ -144,7 +199,9 @@ export function NextAction({
   const canCancel = CANCELLABLE.includes(status) && (status === "admitted" ? access.cancelAdmitted : access.manage);
   return (
     <div className="flex flex-col gap-3">
-      {next ?? <p className="text-md text-muted">{words.next_none}</p>}
+      {next}
+      {examLink}
+      {!next && !examLink && <p className="text-md text-muted">{words.next_none}</p>}
       {(canCancel || access.remove) && (
         <div className="flex flex-wrap gap-2 border-t border-line pt-3">
           {canCancel && <CancelDialog id={id} words={words} common={common} field={field} />}

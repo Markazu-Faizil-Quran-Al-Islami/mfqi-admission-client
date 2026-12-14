@@ -512,3 +512,39 @@ The photos on the admin need `SUPABASE_SECRET_KEY` (set for Production in step 1
 5. `/admin/emails`: both emails are listed.
 6. As super admin, "CSV এক্সপোর্ট" → open the file in Excel or Google Sheets: Bengali shows correctly.
 7. Delete the test application (type its registration number). **Table Editor → `audit_log`:** `application_deleted` with its registration number, and the views, the export and the emails, each with who did it.
+
+## Step 19 — Phase 7: exam day, results, enrolment, /status, the dashboard, the audit log (overnight queue, 2026-12-14)
+
+What the owner does once the pull request "Phase 7" is reviewed, after step 18. Nothing here was run against the real project: it was tested against the local stand-in with 200 made-up applications (`docs/review/REPORT.md`, item 5).
+
+### 1. Run the migration (before the merge)
+
+```bash
+git fetch origin
+git switch phase-7/results
+git pull
+npx supabase db push --dry-run   # must list 20261216090000_results_dashboard.sql (and the earlier steps', if not yet run)
+npx supabase db push
+npx supabase gen types typescript --linked > src/lib/supabase/database.types.ts
+```
+
+It adds the three functions of docs/05 → "Functions" marked Phase 7 and changes no table, policy or grant on a table. If `gen types` changes the file, commit it on the branch.
+
+### 2. Turnstile: allow the action "status"
+
+Nothing to change if the Turnstile widget is not limited to certain actions. `/status` sends the action `status` (the form sends `apply`, the staff sign-in `admin`); the server checks it.
+
+### 3. Firewall rule for /status (Vercel)
+
+docs/06 asks for 15 status checks per IP per 10 minutes at the edge as well as in the app. **Vercel → Project → Firewall → Add rule:** name "status limit", if *Request path* equals `/status` and *Method* equals `POST`, then *Rate limit*: 15 requests per 600 seconds per IP, action *Deny*. (The app's own limit stays as the second layer.)
+
+### 4. Check, on Production, with one test application of your own
+
+1. Give it today's exam date (step 18, check 2).
+2. **As the examiner:** `/admin/exams` → today's date → enter marks, "উত্তীর্ণ", the class and the last date → "সংরক্ষণ" shows "সংরক্ষিত".
+3. **Open `/status`** with the registration number and the mobile: "পরীক্ষা সম্পন্ন, ফলাফল প্রক্রিয়াধীন", and no marks yet. Try a wrong mobile: one message, which does not say which part was wrong.
+4. **As an admin:** `/admin/exams` → "এই তারিখের সব ফলাফল প্রকাশ করুন" → the summary; the result email arrives with the result sheet attached.
+5. `/status` again: the marks, the class, the last date and "ফলাফল পত্র ডাউনলোড করুন".
+6. The application's profile → "ভর্তি নিশ্চিত করুন" → দাখেলা নং → the "admission confirmed" email; `/status` shows "ভর্তি সম্পন্ন" and the দাখেলা নং.
+7. **As super admin:** `/admin` shows the tiles, the five charts (each with "টেবিল আকারে দেখুন") and the recent activity; `/admin/audit` lists every step above with who did it.
+8. Delete the test application (step 18, check 7).
