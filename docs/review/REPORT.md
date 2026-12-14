@@ -137,7 +137,7 @@ Branch `phase-6/applications` (from `phase-5/staff-admin`); draft pull request #
 
 ## Item 5 · Phase 7, exam day, results, /status, dashboard, audit log
 
-Branch `phase-7/results` (from `phase-6/applications`); draft pull request: see the end of this section. Plan: `docs/plans/phase-7.md` (written and checked against CLAUDE.md, DESIGN.md, docs/02, 05 and 06 before building).
+Branch `phase-7/results` (from `phase-6/applications`); draft pull request **#12** (base `phase-6/applications`). Plan: `docs/plans/phase-7.md` (written and checked against CLAUDE.md, DESIGN.md, docs/02, 05 and 06 before building).
 
 **Built**
 - **The exam-day screen** (`/admin/exams`, all three roles): a date picker (today's date first, else the newest), a line with how many are waiting, done and published, and one card per applicant (D5-1): present/absent, marks, full marks (default from settings), passed/failed, the class, the last date to enrol and a remark. Each card saves on its own, with a spinner and "সংরক্ষিত", and keeps what was typed when a save is refused (D5-15). "অনুপস্থিত" asks first, then sends the cancellation email. A published result is read-only (D5-2).
@@ -205,3 +205,5 @@ Fixed on the way, after looking at them:
 - The per-IP limit on `/status` is covered by a unit test only; behind Vercel the IP comes from its header, which the stand-in cannot imitate.
 - The Vercel firewall rule is a written step, not tested.
 - Lighthouse's absolute TBT numbers here are not trustworthy (see Checks); Lighthouse CI on the pull request is the measure.
+
+**CI** (run 49190984437, commit 78b1d8b): passed in 5 min 24 s. Lint, typecheck, the 1068 tests, the build and Lighthouse CI all passed; Lighthouse checked the budget on 8 pages, `/status` included, 3 runs each. `perf:js` passed (`/status` 172.1 KiB of 190). The Vercel preview deployed.
