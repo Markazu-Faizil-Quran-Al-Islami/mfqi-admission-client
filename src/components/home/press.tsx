@@ -41,6 +41,8 @@ export function Press({ lang, onPage = false }: { lang: HomeLang; onPage?: boole
                 heading="h3"
                 sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1304px) calc(50vw - 44px), 608px"
                 className={onPage ? "bg-surface" : "bg-page"}
+                // First on the media page: the two pictures are on its first screen, the first is its LCP.
+                eager={onPage ? (i === 0 ? "high" : true) : undefined}
               />
             </li>
           ))}

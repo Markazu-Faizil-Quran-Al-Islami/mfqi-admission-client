@@ -6,9 +6,16 @@ Two route groups: `(site)` is public and static; `admin` is for staff. All text 
 
 | Route | Page | Notes |
 |---|---|---|
-| `/` | Home, Bengali: the madrasa's whole website (`11-HOMEPAGE.md`) | `content/home/bn.json`, `content/home/data.json` |
-| `/en` | Home, English | `content/home/en.json`, `content/home/data.json` |
-| `/ar` | Home, Arabic (`dir="rtl"`) | `content/home/ar.json`, `content/home/data.json` |
+| `/` | Home, Bengali: the hero, the news strip and one glimpse of each page (`plans/site-pages.md` §3) | `content/home/bn.json`, `content/home/data.json`, `content/site/bn.json` |
+| `/en` | Home, English | `content/home/en.json`, `content/home/data.json`, `content/site/en.json` |
+| `/ar` | Home, Arabic (`dir="rtl"`) | `content/home/ar.json`, `content/home/data.json`, `content/site/ar.json` |
+| `/about`, `/en/about`, `/ar/about` | About: about with the leaders, philosophy, founder; samples: history, teachers, campus | `content/home/*`, `content/site/*` |
+| `/departments` (and `/en/…`, `/ar/…`) | Departments and board results; samples: each department in detail, daily routine | as above |
+| `/achievements` (and `/en/…`, `/ar/…`) | World stage, international, national, the state receptions card, year by year | as above |
+| `/media` (and `/en/…`, `/ar/…`) | Press (media names, two video reports), Al Fayez Media; sample: news and notices | as above |
+| `/gallery` (and `/en/…`, `/ar/…`) | The photo gallery with its lightbox; sample: albums | as above |
+| `/admission` (and `/en/…`, `/ar/…`) | The admission band (documents, directions, phones, syllabus), the five admission steps, the parents' questions, a button to `/apply`; samples: calendar, residential facilities | as above; the Bengali steps from `content/pages/apply.json` |
+| `/contact` (and `/en/…`, `/ar/…`) | Contact (details, map, WhatsApp form), lillah boarding and zakat; sample: office hours | as above |
 | `/apply` | Admission form | `content/form.json`; opens with the five admission steps and the "what to keep ready" list (moved from the old home page), then the form; while registration is closed only the header block and the closed notice |
 | `/apply/success` | After submit | Reads `?token=` in the browser; shows the registration number and the PDF button |
 | `/status` | Check an application | Registration number + mobile → current status |
@@ -32,7 +39,7 @@ Two route groups: `(site)` is public and static; `admin` is for staff. All text 
 
 ## Public layout and Home (`/`, `/en`, `/ar`)
 
-Replaced by `11-HOMEPAGE.md` (owner's decisions of 2026-12-11): the top bar, header, menu sheet, footer and every section of the home page, in three languages, built to `DESIGN.md` version 2. The other public pages (`/apply`, `/apply/success`, `/status`, `/pledges`, `/terms`, `/privacy`) are Bengali and share the Bengali home page's header and footer, without the language switch.
+Replaced by `11-HOMEPAGE.md` (owner's decisions of 2026-12-11): the top bar, header, menu sheet, footer and every section of the old home page, in three languages, built to `DESIGN.md` version 2. Since 2026-12-15 (`plans/site-pages.md`) those sections are spread over eight pages, each in the three languages: every page but the home page opens with a light page header (breadcrumb, the H1, one intro line); the header's eight links go to the pages and mark the current one; the language menu opens the same page in the other language. Sections marked sample (`content/site/data.json`) show the "নমুনা" mark and are not built on Production. The admission pages (`/apply`, `/apply/success`, `/status`, `/pledges`, `/terms`, `/privacy`) are Bengali and share the Bengali home page's header and footer, without the language switch.
 
 ## Admission form (`/apply`)
 

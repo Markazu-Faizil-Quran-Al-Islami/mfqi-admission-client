@@ -564,4 +564,14 @@ The documentation does not state outright that `VERCEL_ENV` is `production` duri
 2. Scroll to the end: there must be no section with the "নমুনা" mark ("ইতিহাস ও পথচলা", "শিক্ষকমণ্ডলী", "ক্যাম্পাস ও সুযোগ-সুবিধা").
 3. If one is there, roll back (Vercel → Deployments → the previous Production deployment → Instant Rollback) and tell the developer.
 
-The rest of this step (the new pages to check on Production) is written when the pull request is ready.
+**Nothing to set in Vercel.** `VERCEL_ENV` is set by Vercel itself on every build; no new variable, no dashboard change. `CONTENT_MODE` stays `preview` as before.
+
+**When the madrasa sends a section's real content** (`docs/10-OPEN-ITEMS.md`, I-22 to I-31): the developer replaces every `[slot]` in `content/site/{bn,en,ar}.json` → `sections.<name>`, sets that section to `"ready"` in `content/site/data.json`, and runs `npm run test` (a ready section with a `[slot]` left fails it). After the merge, Production shows that section without the mark.
+
+**After this pull request is merged, check on Production once:**
+
+1. The eight menu links on `https://mfqi.org` open `/`, `/about`, `/departments`, `/achievements`, `/media`, `/gallery`, `/admission`, `/contact`, each with its own name marked in the menu.
+2. The language button on `/media` opens `/en/media` and `/ar/media`.
+3. `https://mfqi.org/sitemap.xml` lists the 24 pages.
+4. No page shows a "নমুনা" mark (steps 1–3 above, on `/about`, `/departments`, `/media`, `/gallery`, `/admission` and `/contact`).
+5. An old link such as `https://mfqi.org/#founder` lands on the home page's about glimpse.

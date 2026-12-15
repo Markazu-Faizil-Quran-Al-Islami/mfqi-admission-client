@@ -1,10 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 
-// The home page's scroll entrance (owner, 2026-12-13; src/components/home/reveal.tsx). No element
+import { ALL_PATHS } from "../../src/lib/site-pages";
+
+// The site's scroll entrance (owner, 2026-12-13; src/components/home/reveal.tsx), on all 24 pages
+// (docs/plans/site-pages.md). No element
 // may be left hidden: not with reduced motion, not without JavaScript, and not after scrolling the
 // whole page with motion on. Other browser tests should switch the entrance off the same way
 // (reducedMotion: "reduce") or wait for it, so they never catch an element mid-animation.
-const ROUTES = ["/", "/en", "/ar"];
+const ROUTES = ALL_PATHS.map((p) => p.path);
 
 /** Scroll the page from top to bottom in screen-sized steps, so every element enters once. The
  * height is read at every step: the content-visibility sections grow as they render. */
@@ -58,6 +61,7 @@ test.describe("motion on", () => {
       await expect.poll(() => hidden(page), { timeout: 4000 }).toEqual([]);
       await scrollThrough(page);
       await expect.poll(() => hidden(page), { timeout: 4000 }).toEqual([]);
+      if (!route.endsWith("achievements")) return;
       // A panel shown later (the achievements "by country" mode) ends shown too.
       await page.locator("#achievements").scrollIntoViewIfNeeded();
       await page.locator('label:has(input[name="intl-mode"])').nth(1).click();

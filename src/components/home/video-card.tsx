@@ -20,6 +20,7 @@ export function VideoCard({
   heading: Heading = "h4",
   sizes,
   className,
+  eager,
 }: {
   youtube: string;
   title: string;
@@ -33,6 +34,9 @@ export function VideoCard({
   /** The width the thumbnail is shown at, for next/image */
   sizes: string;
   className?: string;
+  /** On the first screen of its page: loaded at once (not lazy); "high" also asks for it first,
+   * for the page's largest picture (its LCP; next/image docs, loading and fetchPriority) */
+  eager?: boolean | "high";
 }) {
   return (
     <a
@@ -50,6 +54,8 @@ export function VideoCard({
           width={480}
           height={360}
           sizes={sizes}
+          loading={eager ? "eager" : undefined}
+          fetchPriority={eager === "high" ? "high" : undefined}
           className="aspect-video h-auto w-full object-cover"
         />
         <PlayBadge />

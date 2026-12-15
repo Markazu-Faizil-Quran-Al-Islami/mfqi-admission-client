@@ -71,6 +71,10 @@ export function Gallery({ lang }: { lang: HomeLang }) {
                   height={photo.height}
                   quality={90}
                   sizes={tileSizes(photo, Boolean(wide))}
+                  // The gallery opens its page (owner, 2026-12-15): the two large pictures of the
+                  // first row are on the first screen, the first is the page's LCP.
+                  loading={i < 2 ? "eager" : undefined}
+                  fetchPriority={i === 0 ? "high" : undefined}
                   className={cn(
                     "aspect-[4/3] w-full object-cover",
                     wide && "md:aspect-video",
