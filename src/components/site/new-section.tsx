@@ -144,7 +144,7 @@ export function Cards({
   );
 }
 
-/** A two-column table (the daily routine), with its column headings. */
+/** A two-column table (the daily routine), with its column headings; for a --bg-page band. */
 export function TwoColumnTable({
   caption,
   columns,
@@ -155,7 +155,7 @@ export function TwoColumnTable({
   rows: { label: string; value: string }[];
 }) {
   return (
-    <div className="mx-auto w-full max-w-reading overflow-x-auto rounded-lg bg-page ring-1 ring-line">
+    <div className="mx-auto w-full max-w-reading overflow-x-auto rounded-lg bg-surface ring-1 ring-line">
       <table className="w-full text-start">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-surface-muted">
