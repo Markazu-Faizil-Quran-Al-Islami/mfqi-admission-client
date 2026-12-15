@@ -210,7 +210,7 @@ Fixed on the way, after looking at them:
 
 ## Item 6 · The multi-page site
 
-Branch `site/pages` (from `phase-7/results`); draft pull request **#PR6** (base `phase-7/results`). Plan: `docs/plans/site-pages.md`, approved 2026-12-15 with defaults 1, 2, 4 and 5 (3 dropped).
+Branch `site/pages` (from `phase-7/results`); draft pull request **#13** (base `phase-7/results`). Plan: `docs/plans/site-pages.md`, approved 2026-12-15 with defaults 1, 2, 4 and 5 (3 dropped).
 
 **Built**
 - **Eight pages, each in Bengali, English and Arabic (24 addresses):** Home, About, Departments, Achievements, Media, Gallery, Admission and Contact. Every section of the old one-page site is on exactly one page, as it was (components, spacing, scroll entrance). New are only:
@@ -254,7 +254,7 @@ Branch `site/pages` (from `phase-7/results`); draft pull request **#PR6** (base 
 | Admission | 0.93 / 0.96 / 1.09 s |
 | Contact | 0.96 / 0.95 / 1.10 s |
 
-  Gallery's first picture is the page's LCP. It is loaded at once with high priority and is already AVIF; it is 46 KiB at the owner's quality 90 for the gallery (D2C). Lighthouse's simulated slow 4G spends the time on the bytes before it (two font files, the CSS, the picture). CI's Lighthouse decides (below). If CI also measures it over 2.0 s, the owner chooses between a lower quality for that one first picture and the budget; the budget was not touched.
+  Gallery's first picture is the page's LCP. It is loaded at once with high priority and is already AVIF; it is 46 KiB at the owner's quality 90 for the gallery (D2C). **Lighthouse CI passed `/gallery`** within the 2.0 s budget (below): the local figure comes from this computer's slower simulation. Nothing was changed for it, and the budget was not touched.
 - Browser QA (axe and Playwright, all 24 pages at 375 and 1366, light and dark): 96 page views, **0 axe violations** (WCAG 2.1 A and AA), no horizontal overflow, no clipped text, one H1 each, no console errors, the current page marked in the header, each language menu opening the same page in the other language. The 13 old one-page addresses (`/#founder`, `/en#press` …) land on the right home glimpse in all three languages. `/contact` makes no Google request before its map button is pressed, and 7 after.
 - Screens: `F:\Mfqi Admission\mfqi-admission-client\preview\site-pages\` (each page light at 375 and 1366 in the three languages, and the Bengali pages dark at both widths, full length).
 
@@ -266,4 +266,4 @@ Branch `site/pages` (from `phase-7/results`); draft pull request **#PR6** (base 
 
 **Not proven here**: the Production build without the sample sections (proven only by the gate's unit test, which runs it with `VERCEL_ENV` empty, `preview` and `production`); Vercel's behaviour on promotion (documentation only; the check after it is in Step 20).
 
-**CI**: #CI
+**CI** (run 49511750199, commit 2dbcbfe): **passed** in 7 min 18 s. Lint, typecheck, the 1108 tests, the build (all 24 site pages static), `check:share`, `check:seo`, `check:old-site` and `check:fonts` all passed. Lighthouse CI asserted the budget on 15 pages (the three home pages, the seven Bengali site pages, `/apply`, `/pledges`, `/terms`, `/privacy`, `/status`), 3 runs each: all passed, `/gallery` included. `perf:js`: 147.1–147.9 KiB on the site pages. The Vercel preview deployed.
