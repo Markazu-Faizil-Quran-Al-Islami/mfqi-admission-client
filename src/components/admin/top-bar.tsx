@@ -92,10 +92,13 @@ export function TopBar({
 
       <DropdownMenu>
         <DropdownMenuTrigger
-          render={<Button variant="ghost" aria-label={words.user_menu} className="gap-2 px-3" />}
+          render={<Button variant="ghost" className="gap-2 px-3" />}
         >
           <UserIcon aria-hidden className="size-5" />
+          {/* The name shown is the start of the button's name (WCAG 2.5.3, label in name); a phone,
+              which hides the name, hears only the menu's name. */}
           <span className="hidden max-w-40 truncate md:inline">{user.name}</span>
+          <span className="sr-only">{words.user_menu}</span>
           <ChevronDownIcon aria-hidden className="size-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-60">
