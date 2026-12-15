@@ -276,10 +276,22 @@ and unset on this computer and in CI.
 - R sections are real from the start and shown everywhere.
 - CI and Lighthouse measure the pages **with** the samples (the longer version), so Production is
   never heavier than what was measured.
-- One caution for `docs/08-SETUP.md`: Production must be built by Vercel from `main` (as now), so
-  the build sees `VERCEL_ENV=production`. A Preview deployment promoted to Production would only be
-  safe if Vercel builds it again. I'll check that in Vercel's documentation while building and write
-  the answer into the step.
+- **"Promote to Production"** (checked in Vercel's documentation on 2026-12-15):
+  - **A Preview deployment promoted to Production is built again**, "through a complete rebuild",
+    with Production's variables: "If you have different Environment Variables set for preview and
+    production deployments then the variables used will change from preview to those you have
+    linked to the production environment", and "You cannot use your preview environment variables
+    in a production deployment" (vercel.com/docs/deployments/promoting-a-deployment). So the gate
+    holds.
+  - **Instant Rollback, or promoting an earlier Production deployment,** reuses that build as it
+    is: "assigning your domains to an existing deployment, rather than doing a complete rebuild"
+    (same page; vercel.com/docs/instant-rollback). That build was made for Production, so it never
+    held samples.
+  - **What the docs do not say:** that `VERCEL_ENV` is `production` during the rebuild of a
+    promotion. It is implied, not written.
+  - **So:** Production is built from `main` (as now). After any promotion, open one page with a
+    sample section on Production and check that the "নমুনা" mark is not there (`docs/08-SETUP.md`,
+    Step 20).
 
 ## 7. Links, languages, old addresses
 

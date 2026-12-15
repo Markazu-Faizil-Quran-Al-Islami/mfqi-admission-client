@@ -6,6 +6,7 @@ import { Band } from "@/components/decor/band";
 import { Rings } from "@/components/decor/rings";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { home, homeData, type HomeLang } from "@/lib/content";
+import { linkHref } from "@/lib/site-pages";
 import { cn } from "@/lib/utils";
 
 import { arabicFace, container, Icon, RankChip } from "./parts";
@@ -19,7 +20,7 @@ import { arabicFace, container, Icon, RankChip } from "./parts";
 export function Hero({ lang }: { lang: HomeLang }) {
   const c = home[lang];
   const face = arabicFace(lang);
-  const [achievements, media, admission] = homeData.hero.buttons;
+  const [achievements, media, admission] = homeData.hero.buttons.map((page) => linkHref(lang, page));
   return (
     <Band as="section" id="home" aria-labelledby="home-title" className="overflow-hidden">
       <div
@@ -123,7 +124,7 @@ export function WorldStage({ lang }: { lang: HomeLang }) {
           {c.world.countries.map((country, i) => (
             <li key={homeData.world.flags[i]} className="w-21 md:w-auto">
               <a
-                href={homeData.world.href}
+                href={linkHref(lang, homeData.world.href)}
                 className="group flex flex-col items-center gap-2.5 rounded-sm text-center text-heading"
               >
                 <Image

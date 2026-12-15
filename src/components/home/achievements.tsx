@@ -28,17 +28,20 @@ function count(lang: HomeLang, n: number) {
  * card). A poster is shown whole on --bg-muted; the card without a picture shows the flag and the
  * logo with its label, as on the old site.
  */
-function AchievementCard({
+export function AchievementCard({
   lang,
   index,
   idPrefix,
   onSurface,
+  nameLevel: Name = "h4",
 }: {
   lang: HomeLang;
   index: number;
   idPrefix: string;
   /** On a --bg-surface band the card is --bg-page, and the other way round */
   onSurface: boolean;
+  /** The name is an H4 under its group's H3; an H3 where the cards sit right under an H2 */
+  nameLevel?: "h3" | "h4";
 }) {
   const c = home[lang];
   const w: Winner = homeData.winners[index];
@@ -97,9 +100,9 @@ function AchievementCard({
           <Flag code={homeData.achievements.flags[w.country]} />
           {c.achievements.countries[w.country]}
         </p>
-        <h4 id={nameId} className="text-3xl leading-snug font-bold text-balance text-heading">
+        <Name id={nameId} className="text-3xl leading-snug font-bold text-balance text-heading">
           {t.name}
-        </h4>
+        </Name>
         <p className="font-medium">{t.competition}</p>
         <p className="text-muted">{t.note}</p>
         <a

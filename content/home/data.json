@@ -13,13 +13,14 @@
     "_note": "Facebook and YouTube in the top bar; their names for screen readers are footer.social[1] and footer.social[2], the same two links.",
     "social": ["media_facebook", "media_youtube"]
   },
-  "nav": ["#home", "#about", "#departments", "#achievements", "#media", "#gallery", "#admission", "#contact"],
+  "_links": "nav, hero.buttons, world.href and footer.quick name pages of the site (src/lib/site-pages.ts; owner, 2026-12-15): each becomes that page in the visitor's language, so about is /about, /en/about or /ar/about.",
+  "nav": ["home", "about", "departments", "achievements", "media", "gallery", "admission", "contact"],
   "hero": {
-    "buttons": ["#achievements", "#media", "#admission"],
+    "buttons": ["achievements", "media", "admission#syllabus"],
     "figure_icons": ["trophy", "graduation-cap"]
   },
   "world": {
-    "href": "#achievements",
+    "href": "achievements#achievements",
     "flags": ["sa", "ae", "ir", "tr", "kw", "my", "gb"],
     "_first": "First place (the old site's class cf gold): a lime rank chip; any other place: an outlined chip.",
     "first": [true, true, true, true, true, true, false]
@@ -563,7 +564,7 @@
     "whatsapp": { "to": "https://wa.me/8801777754011", "greeting": "আসসালামু আলাইকুম।", "name": "নাম:", "phone": "মোবাইল:" }
   },
   "footer": {
-    "quick": ["#about", "#achievements", "#departments", "#media", "#admission"],
+    "quick": ["about", "achievements", "departments", "media", "admission"],
     "social": ["madrasa_facebook", "media_facebook", "media_youtube", "founder_facebook_page"],
     "system": ["/status", "/pledges", "/terms", "/privacy", "/admin/login"]
   }

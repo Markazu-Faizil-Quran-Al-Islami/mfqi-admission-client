@@ -24,20 +24,21 @@ describe.each([
   it("1 header: the name in two lines and 8 menu links", () => {
     expect([c.brand.main, c.brand.sub].every(Boolean)).toBe(true);
     expect(c.nav).toHaveLength(8);
-    expect(data.nav).toHaveLength(8);
+    // The eight pages of the site, in the menu's order (docs/plans/site-pages.md §7).
+    expect(data.nav).toEqual(["home", "about", "departments", "achievements", "media", "gallery", "admission", "contact"]);
   });
 
   it("2 hero: the H1 in two lines, 3 buttons, 2 figures", () => {
     expect([c.hero.title.first, c.hero.title.second].every(Boolean)).toBe(true);
     expect(c.hero.buttons).toHaveLength(3);
-    expect(data.hero.buttons).toEqual(["#achievements", "#media", "#admission"]);
+    expect(data.hero.buttons).toEqual(["achievements", "media", "admission#syllabus"]);
     expect(c.hero.figures).toHaveLength(2);
   });
 
-  it("3 world stage: 7 countries, each with a flag and a rank, linking to #achievements", () => {
+  it("3 world stage: 7 countries, each with a flag and a rank, linking to the achievements", () => {
     expect(c.world.countries).toHaveLength(7);
     expect(data.world.flags).toHaveLength(7);
-    expect(data.world.href).toBe("#achievements");
+    expect(data.world.href).toBe("achievements#achievements");
   });
 
   it("4 board results: 3 years, 3 figures each, 7 + 2 + 2 rows", () => {
@@ -141,7 +142,7 @@ describe.each([
   it("18 footer: 5 quick links, 4 contact lines, 4 social links, 5 system links", () => {
     expect(c.footer.description).toHaveLength(2);
     expect(c.footer.quick.links).toHaveLength(5);
-    expect(data.footer.quick).toHaveLength(5);
+    expect(data.footer.quick).toEqual(["about", "achievements", "departments", "media", "admission"]);
     expect(c.footer.contact.lines).toHaveLength(4);
     expect(c.footer.social).toHaveLength(4);
     expect(data.footer.social).toHaveLength(4);

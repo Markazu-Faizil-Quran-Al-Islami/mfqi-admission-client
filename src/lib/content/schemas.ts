@@ -648,7 +648,13 @@ export const homeLanguageSchema = z.strictObject({
   }),
 });
 
-const anchor = z.string().regex(/^#[a-z-]+$/, "an anchor on the home page, like #about");
+/** A page of the site (src/lib/site-pages.ts), shown in the visitor's language; an anchor may follow. */
+const anchor = z
+  .string()
+  .regex(
+    /^(home|about|departments|achievements|media|gallery|admission|contact)(#[a-z-]+)?$/,
+    "a page of the site, like about or admission#syllabus",
+  );
 const picture = z.strictObject({
   src: z.string().regex(/^\/images\/home\/[\w./-]+\.(jpg|png|svg)$/),
   width: z.int().positive(),
@@ -680,6 +686,7 @@ const youtubeId = z.string().regex(/^[\w-]{11}$/);
 
 export const homeDataSchema = z.strictObject({
   ...comment,
+  _links: z.string().optional(),
   reviewed,
   languages: z.strictObject({
     ...comment,
@@ -941,6 +948,72 @@ const textTree: z.ZodType<TextTree> = z.lazy(() =>
 );
 export const adminSchema = z.object({ ...comment, reviewed }).catchall(textTree);
 
+// content/site/{bn,en,ar}.json — the multi-page site's new words (docs/plans/site-pages.md):
+// page descriptions and intros, the home glimpses' buttons, and the new sections. Words in
+// square brackets are sample slots; content/site/data.json says which sections are samples.
+const sitePage = z.strictObject({ description: text, intro: text, more: text });
+const slotRow = z.strictObject({ label: text, value: text });
+const slotItem = z.strictObject({ label: text.optional(), title: text, lines: z.array(text).min(1).max(3) });
+const rowsSection = z.strictObject({ title: text, intro: text, rows: z.array(slotRow).min(2).max(8) });
+const itemsSection = z.strictObject({ title: text, intro: text, items: z.array(slotItem).min(2).max(8) });
+export const SAMPLE_SECTIONS = [
+  "history",
+  "teachers",
+  "campus",
+  "department_details",
+  "routine",
+  "notices",
+  "albums",
+  "calendar",
+  "residential",
+  "office_hours",
+] as const;
+export const siteLanguageSchema = z.strictObject({
+  ...comment,
+  reviewed,
+  breadcrumb: text,
+  sample: z.strictObject({ chip: text, note: text }),
+  pages: z.strictObject({
+    about: sitePage,
+    departments: sitePage,
+    achievements: sitePage,
+    media: sitePage,
+    gallery: sitePage,
+    admission: sitePage,
+    contact: sitePage,
+  }),
+  sections: z.strictObject({
+    history: rowsSection,
+    teachers: itemsSection,
+    campus: itemsSection,
+    department_details: rowsSection,
+    routine: rowsSection.extend({ columns: z.tuple([text, text]) }),
+    years: z.strictObject({ title: text, intro: text, no_year: text }),
+    notices: itemsSection,
+    albums: itemsSection,
+    /** English and Arabic only: Bengali reads the steps from content/pages/apply.json */
+    steps: z
+      .strictObject({
+        title: text,
+        items: z.array(z.strictObject({ title: text, text })).length(5),
+      })
+      .optional(),
+    calendar: rowsSection,
+    residential: itemsSection,
+    office_hours: rowsSection,
+  }),
+});
+export const siteDataSchema = z.strictObject({
+  ...comment,
+  reviewed,
+  sections: z.strictObject(
+    Object.fromEntries(SAMPLE_SECTIONS.map((k) => [k, z.enum(["sample", "ready"])])) as Record<
+      (typeof SAMPLE_SECTIONS)[number],
+      z.ZodEnum<{ sample: "sample"; ready: "ready" }>
+    >,
+  ),
+});
+
 export const CONTENT_SCHEMAS = {
   "site.json": siteSchema,
   "form.json": formSchema,
@@ -952,6 +1025,10 @@ export const CONTENT_SCHEMAS = {
   "home/en.json": homeLanguageSchema,
   "home/ar.json": homeLanguageSchema,
   "home/data.json": homeDataSchema,
+  "site/bn.json": siteLanguageSchema,
+  "site/en.json": siteLanguageSchema,
+  "site/ar.json": siteLanguageSchema,
+  "site/data.json": siteDataSchema,
   "pages/apply.json": applyPageSchema,
   "pages/legal.json": legalPagesSchema,
   "pages/status.json": statusPageSchema,
@@ -972,6 +1049,8 @@ export type MessagesContent = z.infer<typeof messagesSchema>;
 export type SampleDepartmentsContent = z.infer<typeof sampleDepartmentsSchema>;
 export type HomeContent = z.infer<typeof homeLanguageSchema>;
 export type HomeData = z.infer<typeof homeDataSchema>;
+export type SiteText = z.infer<typeof siteLanguageSchema>;
+export type SampleSection = (typeof SAMPLE_SECTIONS)[number];
 export type HomeRun = HomeContent["about"]["lead"][number];
 export type HomeIcon = (typeof HOME_ICONS)[number];
 export type ApplyPageContent = z.infer<typeof applyPageSchema>;

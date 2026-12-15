@@ -549,14 +549,6 @@
     display: none;
   }
 
-  /* The current section in the menu (docs/11-HOMEPAGE.md §4), a progressive enhancement: the
-   * browser marks the link whose section is on screen (:target-current). Browsers without
-   * scroll-target-group show no highlight. The :target-current rule itself is in
-   * src/components/home/site-header.tsx: the CSS parser of this build does not know it yet. */
-  .section-nav {
-    scroll-target-group: auto;
-  }
-
   /* The two cards on the hero logo (DESIGN.md §7, §9; owner, 2026-12-12): each fades and rises
    * in once, the second 150ms after the first, then floats about 5px over 5s, once, and rests
    * (WCAG 2.2.2: nothing moves by itself for more than 5 seconds). The second goes down while

@@ -136,3 +136,7 @@ Neither is done; both need the owner's word.
 **D5-14. The audit log's details column.** *Choice:* only what a person can read, in Bengali: marks for a saved result, the member's name for user changes, the email's kind and outcome, a count for views and exports; never ids or raw keys. The status change is already in the action's words ("অবস্থা বদলেছে: … থেকে …"). *Other option:* the raw JSON.
 
 **D5-15. The exam-day card keeps what was typed after a refused save.** React resets a form after its action; the examiner would lose the marks when one field was wrong. *Choice:* the card sends from a transition, so a refused save keeps every value and shows the error on its field.
+
+## Item 6 · The multi-page site (branch `site/pages`)
+
+**D6-1. The bulk-scheduling test waits longer** (owner, 2026-12-15). `tests/e2e/applications.spec.ts`, "bulk scheduling": the wait for the pace notice went from 30 to 90 seconds, and the test's own limit from 180 to 300 seconds. What it checks is unchanged. On a loaded computer the first two batches of 10 emails took about 26 seconds (2026-12-15, morning). Run alone, the same build took 13 seconds and passed.

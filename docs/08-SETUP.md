@@ -548,3 +548,20 @@ docs/06 asks for 15 status checks per IP per 10 minutes at the edge as well as i
 6. The application's profile → "ভর্তি নিশ্চিত করুন" → দাখেলা নং → the "admission confirmed" email; `/status` shows "ভর্তি সম্পন্ন" and the দাখেলা নং.
 7. **As super admin:** `/admin` shows the tiles, the five charts (each with "টেবিল আকারে দেখুন") and the recent activity; `/admin/audit` lists every step above with who did it.
 8. Delete the test application (step 18, check 7).
+
+## Step 20 — The multi-page site: sample sections and Production (2026-12-15)
+
+The new pages carry some sections with sample wording, marked "নমুনা" (`docs/plans/site-pages.md` §5). They show on this computer and on Vercel Preview, and are left out of the Production build (`VERCEL_ENV=production`) until the madrasa's real content is in and the section is marked ready.
+
+**How Production must be deployed.** Production is built by Vercel from `main`, as now. Vercel's documentation (read 2026-12-15) says:
+
+- **Promote to Production, of a Preview deployment:** a complete rebuild with Production's environment variables (vercel.com/docs/deployments/promoting-a-deployment). The samples are left out.
+- **Instant Rollback, or promoting an earlier Production deployment:** that build is reused as it is (vercel.com/docs/instant-rollback). It was made for Production, so it has no samples either.
+
+The documentation does not state outright that `VERCEL_ENV` is `production` during a promotion's rebuild. So **after any promotion or rollback**, check once:
+
+1. Open `https://mfqi.org/about` on Production.
+2. Scroll to the end: there must be no section with the "নমুনা" mark ("ইতিহাস ও পথচলা", "শিক্ষকমণ্ডলী", "ক্যাম্পাস ও সুযোগ-সুবিধা").
+3. If one is there, roll back (Vercel → Deployments → the previous Production deployment → Instant Rollback) and tell the developer.
+
+The rest of this step (the new pages to check on Production) is written when the pull request is ready.

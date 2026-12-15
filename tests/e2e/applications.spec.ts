@@ -113,7 +113,8 @@ test("the list: tabs with counts, search, a filter, pages", async ({ browser }) 
 });
 
 test("bulk scheduling: 25 in batches of 10, the mail pace, the progress bar, one email each", async ({ browser }) => {
-  test.setTimeout(180_000);
+  // Waits only: a slow computer took ~26 s for the first two batches (2026-12-15, D6-1).
+  test.setTimeout(300_000);
   const { context, page } = await as(browser, "super_admin");
   await page.goto("/admin/applications?status=pending");
   const pendingTab = page.getByRole("navigation", { name: w.tabs_label }).getByRole("link", { name: new RegExp(`^${w.tabs.pending}`) });
@@ -143,7 +144,7 @@ test("bulk scheduling: 25 in batches of 10, the mail pace, the progress bar, one
   await expect(dialog.getByRole("progressbar")).toBeVisible();
   await expect(dialog).toContainText(s.keep_open);
   // Twenty a minute: the third batch waits for the minute to pass.
-  await expect(dialog).toContainText(s.waiting, { timeout: 30_000 });
+  await expect(dialog).toContainText(s.waiting, { timeout: 90_000 });
   await expect(dialog).toContainText(s.summary_title, { timeout: 120_000 });
   await expect(dialog).toContainText(s.sent.replace("{count}", bn(25)));
   await dialog.getByRole("button", { name: admin.common.close }).first().click();

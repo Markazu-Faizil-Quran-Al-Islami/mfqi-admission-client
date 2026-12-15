@@ -4,23 +4,24 @@ import { home, type HomeLang } from "@/lib/content";
 import { shareMetadata } from "@/lib/share-metadata";
 import { structuredDataJson } from "@/lib/structured-data";
 
-import { About, Philosophy } from "./about";
-import { International, National } from "./achievements";
-import { Admission } from "./admission";
-import { BoardResults } from "./board-results";
-import { Contact } from "./contact";
-import { Founder } from "./founder";
-import { Gallery } from "./gallery";
-import { Hero, WorldStage } from "./hero";
-import { Media } from "./media";
+import { pagePath } from "@/lib/site-pages";
+
+import {
+  AboutGlimpse,
+  AchievementsGlimpse,
+  AdmissionGlimpse,
+  ContactGlimpse,
+  DepartmentsGlimpse,
+  GalleryGlimpse,
+  MediaGlimpse,
+} from "./glimpses";
+import { Hero } from "./hero";
 import { NewsStrip } from "./news-strip";
 import { Reveal } from "./reveal";
-import { Departments, Press } from "./press";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
-import { SupportFaq } from "./support-faq";
 
-const PATHS: Record<HomeLang, "/" | "/en" | "/ar"> = { bn: "/", en: "/en", ar: "/ar" };
+const PATHS = { bn: pagePath("bn", "home"), en: pagePath("en", "home"), ar: pagePath("ar", "home") };
 
 /** Title and description of each language (docs/11-HOMEPAGE.md §2), with hreflang alternates
  * and the share tags (the other two languages as alternate locales). */
@@ -38,9 +39,9 @@ export function homeMetadata(lang: HomeLang): Metadata {
 }
 
 /**
- * The madrasa's website, redesigned (docs/11-HOMEPAGE.md): the same page in Bengali (/),
- * English (/en) and Arabic (/ar, right to left): every section of §3, in the old order.
- * Everything is rendered at build time.
+ * The home page in Bengali (/), English (/en) and Arabic (/ar, right to left): the hero, the news
+ * strip and one glimpse of each page (docs/plans/site-pages.md §3; owner, 2026-12-15). The old
+ * site's sections are on the seven pages, each once. Everything is rendered at build time.
  */
 export function HomePage({ lang }: { lang: HomeLang }) {
   const c = home[lang];
@@ -54,26 +55,19 @@ export function HomePage({ lang }: { lang: HomeLang }) {
       >
         {c.ui.skip}
       </a>
-      <SiteHeader lang={lang} />
+      <SiteHeader lang={lang} page="home" />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero lang={lang} />
-        <WorldStage lang={lang} />
-        <BoardResults lang={lang} />
         <NewsStrip lang={lang} />
-        <About lang={lang} />
-        <Philosophy lang={lang} />
-        <Founder lang={lang} />
-        <International lang={lang} />
-        <National lang={lang} />
-        <Press lang={lang} />
-        <Departments lang={lang} />
-        <Media lang={lang} />
-        <Gallery lang={lang} />
-        <Admission lang={lang} />
-        <SupportFaq lang={lang} />
-        <Contact lang={lang} />
+        <AboutGlimpse lang={lang} />
+        <DepartmentsGlimpse lang={lang} />
+        <AchievementsGlimpse lang={lang} />
+        <MediaGlimpse lang={lang} />
+        <GalleryGlimpse lang={lang} />
+        <AdmissionGlimpse lang={lang} />
+        <ContactGlimpse lang={lang} />
       </main>
-      <SiteFooter lang={lang} />
+      <SiteFooter lang={lang} page="home" />
       <Reveal />
     </>
   );

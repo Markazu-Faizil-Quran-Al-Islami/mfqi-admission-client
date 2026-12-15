@@ -45,11 +45,11 @@ export function SubPageFrame({ children, applyHref }: { children: React.ReactNod
       >
         {c.ui.skip}
       </a>
-      <SiteHeader lang="bn" subpage applyHref={applyHref} />
+      <SiteHeader lang="bn" applyHref={applyHref} />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>
-      <SiteFooter lang="bn" subpage />
+      <SiteFooter lang="bn" />
     </>
   );
 }
