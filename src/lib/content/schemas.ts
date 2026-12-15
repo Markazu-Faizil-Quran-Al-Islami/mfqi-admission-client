@@ -972,6 +972,8 @@ export const siteLanguageSchema = z.strictObject({
   ...comment,
   reviewed,
   breadcrumb: text,
+  /** The contact page's map box: Google's map loads only when this is pressed (D6-18). */
+  map_show: text,
   sample: z.strictObject({ chip: text, note: text }),
   pages: z.strictObject({
     about: sitePage,

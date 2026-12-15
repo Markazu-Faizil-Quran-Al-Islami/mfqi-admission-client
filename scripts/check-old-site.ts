@@ -17,6 +17,7 @@ const file = (p: string) => path.join(app, p === "/" ? "index.html" : `${p.slice
 
 const EMOJI_AND_ARROWS = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}→←▶▷►▾▴]/gu;
 const tidy = (s: string) => s.replace(EMOJI_AND_ARROWS, "").replace(/\s+/g, " ").trim();
+const squash = (s: string) => s.replace(/\s+/g, "");
 const pieces = (s: string) => s.split(/<[^>]+>/).map(tidy).filter(Boolean);
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
@@ -39,7 +40,22 @@ function pageText(html: string): string {
 /** Old strings the built pages do not show, on purpose; "*" means every language. */
 const NOT_ON_THE_PAGES: { key: string; lang: SiteLang | "*"; why: string }[] = [
   { key: "dir", lang: "*", why: "the text direction (ltr, rtl), an attribute value, not words" },
+  { key: "topbarAddr", lang: "*", why: "the top bar was removed on every page (owner, 2026-12-12; docs/11-HOMEPAGE.md §3 row 0): its short address is kept in content/ but not shown" },
 ];
+
+/** Old strings shown only after the visitor acts: they must be in the page's own data (its HTML
+ * with the script payload), not in its first view. */
+const SHOWN_LATER: { key: string; why: string }[] = [
+  { key: "formSent", why: "the contact form's note, shown after the WhatsApp message is prepared" },
+];
+
+/** Old strings the owner had split (docs/11-HOMEPAGE.md §3 row 18): each part is checked. */
+const SPLIT_AT: Record<string, string> = { "footerContactLines[2]": " · " };
+
+/** Known, pre-existing, and listed for the owner (docs/review/DECISIONS.md D6-17): since Phase 2B a
+ * card shows its country from the country list, and this is the one card whose old tag differs
+ * from it ("মালয়েশিয়া বাছাই"; the card shows "মালয়েশিয়া" and "(বাছাই)" in its rank). */
+const CARD_EXCEPTIONS = new Set(["winners.bn[7].countryTag"]);
 
 type Old = string | Old[] | { [k: string]: Old };
 function collect(value: Old, where: string, out: { where: string; piece: string }[]) {
@@ -57,12 +73,30 @@ for (const lang of LANGS) {
     missing++;
     continue;
   }
-  const text = pages.map((p) => pageText(readFileSync(file(p.path), "utf8"))).join(" \n ");
+  const html = pages.map((p) => readFileSync(file(p.path), "utf8"));
+  const text = html.map(pageText).join(" \n ");
+  const raw = squash(decode(html.join(" ")));
 
   const wanted: { where: string; piece: string }[] = [];
   for (const [key, value] of Object.entries((i18n as Record<string, Record<string, Old>>)[lang])) {
     if (NOT_ON_THE_PAGES.some((n) => n.key === key && (n.lang === "*" || n.lang === lang))) continue;
-    collect(value, `i18n.${lang}.${key}`, wanted);
+    if (SHOWN_LATER.some((n) => n.key === key)) {
+      const later: { where: string; piece: string }[] = [];
+      collect(value, `i18n.${lang}.${key}`, later);
+      for (const w of later) if (!raw.includes(squash(w.piece))) {
+        console.error(`✗ ${w.where}: "${w.piece.slice(0, 90)}" is not in the data of any ${lang} page`);
+        missing++;
+      }
+      continue;
+    }
+    const at = `i18n.${lang}.${key}`;
+    const before = wanted.length;
+    collect(value, at, wanted);
+    // Split strings: each part instead of the whole.
+    for (let i = before; i < wanted.length; i++) {
+      const sep = SPLIT_AT[wanted[i].where.slice(at.length - key.length)];
+      if (sep) wanted.splice(i, 1, ...wanted[i].piece.split(sep).map((piece) => ({ where: wanted[i].where, piece })));
+    }
   }
   // The words of each card (not its country key, picture or video id)
   const cards = (lang === "bn" ? winners.winners : (winners.winners_i18n as unknown as Record<string, Record<string, string>[]>)[lang]) as Record<string, string>[];
@@ -70,9 +104,12 @@ for (const lang of LANGS) {
     for (const k of ["name", "countryTag", "rankText", "comp", "note"]) if (card[k]) collect(card[k], `winners.${lang}[${i}].${k}`, wanted);
   });
 
-  const lost = wanted.filter((w) => !text.includes(w.piece));
+  // Compared without white space: the pages set parts of one old string in their own tags (a
+  // handle in a span, a phone number in a link), which adds or drops spaces but not characters.
+  const flat = squash(text);
+  const lost = wanted.filter((w) => !flat.includes(squash(w.piece)) && !CARD_EXCEPTIONS.has(w.where));
   // The home title: the owner added "(MFQI)" after the name (2026-12-13), so it is checked without it.
-  const realLost = lost.filter((w) => !(w.where.endsWith(".title") && text.includes(w.piece.replace(" |", " (MFQI) |"))));
+  const realLost = lost.filter((w) => !(w.where.endsWith(".title") && flat.includes(squash(w.piece.replace(" |", " (MFQI) |")))));
   for (const w of realLost) console.error(`✗ ${w.where}: "${w.piece.slice(0, 90)}" is on none of the ${lang} pages`);
   missing += realLost.length;
   if (!realLost.length) console.log(`✓ ${lang}: all ${wanted.length} old-site pieces are on its ${pages.length} pages`);

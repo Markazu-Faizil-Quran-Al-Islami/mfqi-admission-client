@@ -2,6 +2,7 @@
   "_source": "New words for the multi-page site (docs/plans/site-pages.md, owner 2026-12-15): proposals, not the madrasa's text. Page names are the menu's own words (home/bn.json → nav). Words in square brackets are sample slots: they say what will stand there, never a fact.",
   "reviewed": false,
   "breadcrumb": "আপনি এখানে",
+  "map_show": "মানচিত্র দেখুন",
   "sample": {
     "chip": "নমুনা",
     "note": "মাদরাসার কাছ থেকে আসল তথ্য পেলে এই অংশ পূরণ হবে।"
