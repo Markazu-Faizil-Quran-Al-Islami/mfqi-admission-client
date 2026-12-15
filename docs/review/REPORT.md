@@ -315,3 +315,27 @@ Branch `phase-8/pre-launch` (from `site/pages`); draft pull request **#14** (bas
 - The CSP and Turnstile with the real keys and the real domain (D8 on the preview, then G2–G5).
 - HSTS and the headers as Vercel serves them on `https://mfqi.org` (G7).
 - Speed on a real phone over mobile data, and PageSpeed on Production (G9, G11).
+
+## Finding after Phase 8: a fresh sign-in is ended at once by an old idle mark (2026-12-15, 20:40)
+
+**Seen:** the owner restarted the demo with `start-demo.ps1` at 20:26 and could not sign in. The password was accepted, Turnstile showed Success, and he was back on the sign-in page. The script's own sign-in step failed the same way.
+
+**Not the cause:** in the stand-in, the demo account signs in with its password (in the git-ignored DEMO.md), `my_access` gives `super_admin`, active, and `settings.mfa_required` is `false`. Both logs were clean.
+
+**Cause (the app's code, `src/proxy.ts`):** the 1-hour idle limit is kept in the cookie `mfqi_admin_seen` (path `/admin`, no expiry, so it lasts while the browser is open).
+1. While nobody is signed in, the proxy returns before it reads or clears that cookie.
+2. Signing in (`signIn` in `src/actions/admin/auth.ts`) does not reset it, and neither does `signOut`.
+3. A browser holding an idle mark more than an hour old therefore sends it with the first `/admin` request after a fresh sign-in. The proxy reads the gap as an idle session, signs the new session out and sends the member to `/admin/login?reason=expired`.
+
+The demo's Chrome profile still held this afternoon's mark (16:48, 233 minutes old).
+
+The mark is cleared with `response.cookies.delete(SEEN_COOKIE)`, which sets no `Path`. On a request for `/admin` itself, the browser most likely files that deletion under `/`, not `/admin`. The old mark would then survive, and every retry would fail the same way. This was not tested tonight.
+
+**On the real site:** a staff member who signs out, or whose session ends any way other than the idle check, and who signs in again in the same open browser more than an hour after their last admin click, is put out at once. Closing the browser clears the mark.
+
+**Fix for tonight (no rebuild):** the demo window's cookies were cleared and the demo account signed in again (all 18 tabs loaded, the admin tabs signed in). `preview/owner-review/demo/open-window.mjs` now clears the demo profile's cookies before signing in, and reuses the open Chrome if it is running. That script is outside git, in the ignored `preview/` folder.
+
+**Fix proposed for the code (not made; it needs its own test and review):**
+- In `src/proxy.ts`, clear `mfqi_admin_seen` whenever there is no session, and set it again on a fresh sign-in.
+- Always clear it with an explicit `path: "/admin"` (for example `response.cookies.set(SEEN_COOKIE, "", { ...SESSION_COOKIE_OPTIONS, path: "/admin", maxAge: 0 })`).
+- Add an e2e test: sign out, set an old mark, sign in, and expect to reach `/admin`.
