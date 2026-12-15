@@ -9,7 +9,7 @@ import { home, homeData, type HomeLang } from "@/lib/content";
 import { linkHref } from "@/lib/site-pages";
 import { cn } from "@/lib/utils";
 
-import { arabicFace, container, Icon, RankChip } from "./parts";
+import { arabicFace, container, Icon, RankChip, sectionY } from "./parts";
 
 /**
  * The hero (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 2): the name as the H1, the one-line
@@ -104,13 +104,15 @@ export function Hero({ lang }: { lang: HomeLang }) {
 }
 
 /**
- * The world-stage panel (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 3): it overlaps the hero by
- * 112px. Seven countries with flag and rank; each links to the achievements (Phase 2B).
+ * The world-stage panel (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 3). Seven countries with flag
+ * and rank; each links to the achievements (Phase 2B). Under the hero it overlapped the hero by
+ * 112px; on the achievements page (owner, 2026-12-15) it follows the page header, so there it has
+ * a section's space above and below instead of the overlap.
  */
 export function WorldStage({ lang }: { lang: HomeLang }) {
   const c = home[lang];
   return (
-    <section aria-labelledby="world-title" className={cn(container, "relative -mt-28")}>
+    <section aria-labelledby="world-title" className={cn(container, sectionY, "relative")}>
       <div className="flex flex-col gap-7 rounded-lg bg-surface px-4 py-8 shadow-lg md:px-10">
         <div className="flex flex-col items-center gap-2 text-center">
           <h2 id="world-title" className="text-5xl">

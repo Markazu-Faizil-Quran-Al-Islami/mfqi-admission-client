@@ -26,11 +26,12 @@ const read = (p: string) => {
 };
 
 describe("the JavaScript budget", () => {
-  it("is 150 KiB for each home page and the Bengali sub-pages, and 190 KiB for /apply and /status, brotli", () => {
+  it("is 150 KiB for each of the 24 site pages and the Bengali sub-pages, and 190 KiB for /apply and /status, brotli", () => {
+    const site = ["", "/about", "/departments", "/achievements", "/media", "/gallery", "/admission", "/contact"].flatMap(
+      (p) => [p || "/", `/en${p}`, `/ar${p}`],
+    );
     expect(JS_BUDGETS).toEqual({
-      "/": 150 * KIB,
-      "/en": 150 * KIB,
-      "/ar": 150 * KIB,
+      ...Object.fromEntries(site.map((p) => [p, 150 * KIB])),
       "/pledges": 150 * KIB,
       "/terms": 150 * KIB,
       "/privacy": 150 * KIB,

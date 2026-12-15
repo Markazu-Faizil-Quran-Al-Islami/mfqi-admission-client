@@ -140,3 +140,29 @@ Neither is done; both need the owner's word.
 ## Item 6 · The multi-page site (branch `site/pages`)
 
 **D6-1. The bulk-scheduling test waits longer** (owner, 2026-12-15). `tests/e2e/applications.spec.ts`, "bulk scheduling": the wait for the pace notice went from 30 to 90 seconds, and the test's own limit from 180 to 300 seconds. What it checks is unchanged. On a loaded computer the first two batches of 10 emails took about 26 seconds (2026-12-15, morning). Run alone, the same build took 13 seconds and passed.
+
+**D6-2. Links name pages, not anchors.** `content/home/data.json` → `nav`, `hero.buttons`, `world.href` and `footer.quick` now hold page names (`about`, `admission#syllabus`); `src/lib/site-pages.ts` turns each into the page in the visitor's language (`/about`, `/en/about`, `/ar/about`). The schema accepts only the eight pages, each with an optional anchor. *Easy to undo:* one list.
+
+**D6-3. The hero's third button and the world-stage flags.** "ভর্তি সিলেবাস" goes to `/admission#syllabus` (the syllabus panel keeps its id), as the plan says. The seven flags go to `/achievements#achievements`; on that page this is a jump within the page.
+
+**D6-4. The current page in the header** is marked with `aria-current="page"`, in the primary color with a 2px underline, the look the old in-page highlight had. The `:target-current` style and `scroll-target-group` are removed: the links are no longer in-page. The footer's quick links mark the current page the same way (white, underlined).
+
+**D6-5. The world stage on the achievements page** no longer overlaps what is above it. Under the hero it was pulled up 112px into the dark band; after the page header that would cover the intro line. *Choice:* the section's usual space above and below (`sectionY`); its panel, flags and chips are unchanged.
+
+**D6-6. The state receptions card, on its own** (achievements page, its own surface band). Same markup, bullets and start alignment; the title is now the section's H2, at the card's own size (`text-2xl`). The size-fitting that shrank its list to the height of two video cards (`RECEPTIONS_SIZE`, `lg:text-sm`) is gone, because the cards are not beside it any more; the card is at most 760px wide and centered. The press's two video reports take two columns from 761px.
+
+**D6-7. The press on the media page sits on the page background** (`Press onPage`), so it does not run into the media's surface band; its two cards then take `--bg-surface` (DESIGN.md §7: a card is the opposite of its band). On no other page is the press shown.
+
+**D6-8. The support box and the FAQ are two sections.** `Support` (id `support`) on the contact page and `Faq` on the admission page, each with its old markup. The FAQ keeps the old id `support-faq`; the support box's `role="region"` became its own `<section>`.
+
+**D6-9. Departments and board results follow each other on the page background.** Both were drawn for it (their cards are `--bg-surface`), so neither got a band; their own section spacing separates them.
+
+**D6-10. Page titles add no words:** "{menu name} | {the madrasa's name as the home title gives it}", for example "পরিচিতি | মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI)".
+
+**D6-11. The gallery glimpse's pictures lead to the gallery for a pointer only.** They are `aria-hidden` and out of the Tab order; the "সব ছবি দেখুন" button is the one link a keyboard or screen reader meets. Six links to the same page would add six stops and six repeated names.
+
+**D6-12. New cards take the opposite fill of their band** (DESIGN.md §7), and the routine table, on a page-background band, is `--bg-surface`. New sections alternate surface and page bands with the existing sections around them.
+
+**D6-13. Year groups** take each card's year from its Bengali competition line (else its note), read with Latin digits; a test checks the three languages give the same year. The year is shown in each page's own digits (`formatNumber`), like the other numbers on that page.
+
+**D6-14. Lighthouse on this computer, per page.** One run per address with the CPU throttle calibrated to this machine (4 × benchmark index / 1500 ≈ 1.0) and `/pledges` in the same run as the reference. LCP, CLS and the JavaScript sizes are read as they are; TBT varies from run to run here by more than any page difference, so it is compared with `/pledges` and CI's Lighthouse gives the numbers that count.

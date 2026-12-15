@@ -6,26 +6,19 @@ import { cn } from "@/lib/utils";
 import { container, Rich, sectionY, SectionHeader, tel } from "./parts";
 import { VideoCard } from "./video-card";
 
-/** The receptions list's size from 1101px (owner, 2026-12-13, sixth round): the largest of 14 to
- * 17px that fits beside the video cards, measured per window width; 16 and 17px never fit.
- * Bengali 14px; English 15px from 1295px; Arabic 15px from 1247px to 1279px. */
-const RECEPTIONS_SIZE = {
-  bn: "",
-  en: "min-[80.9375rem]:text-md",
-  ar: "min-[77.9375rem]:max-[80rem]:text-md",
-} as const;
-
 /** Chip (DESIGN.md §7): a pill on --bg-muted; a press name without a link is plain text in it. */
 export const chip = "inline-flex min-h-11 items-center rounded-full bg-surface-muted px-4 font-medium text-body";
 
 /**
- * In the press (docs/11-HOMEPAGE.md §3 row 11): the nine media names as chips, the two video
- * reports, and the state receptions as a feature card.
+ * In the press (docs/11-HOMEPAGE.md §3 row 11): the nine media names as chips and the two video
+ * reports, two columns from 761px. The state receptions card moved to the achievements page
+ * (Receptions below; owner, 2026-12-15). `onPage`: on the media page the press sits on the page
+ * background, before the media's surface band, and its cards take --bg-surface (DESIGN.md §7).
  */
-export function Press({ lang }: { lang: HomeLang }) {
+export function Press({ lang, onPage = false }: { lang: HomeLang; onPage?: boolean }) {
   const c = home[lang].press;
   return (
-    <section id="press" aria-labelledby="press-title" className="render-later border-y bg-surface">
+    <section id="press" aria-labelledby="press-title" className={cn("render-later", !onPage && "border-y bg-surface")}>
       <div className={cn(container, sectionY, "flex flex-col gap-10")}>
         <SectionHeader id="press-title" label={c.label} title={c.title} text={c.text} />
         {/* All nine on one row from 1101px where they fit, centered; on phones smaller chips in
@@ -37,8 +30,7 @@ export function Press({ lang }: { lang: HomeLang }) {
             </li>
           ))}
         </ul>
-        {/* From 1101px the three cards are one height (owner, 2026-12-13). */}
-        <ul data-reveal-group className="grid gap-6 lg:grid-cols-3">
+        <ul data-reveal-group className="grid gap-6 md:grid-cols-2">
           {c.videos.map((video, i) => (
             <li data-reveal key={homeData.press.videos[i]}>
               <VideoCard
@@ -47,35 +39,42 @@ export function Press({ lang }: { lang: HomeLang }) {
                 text={video.text}
                 chip={video.source}
                 heading="h3"
-                sizes="(max-width: 1100px) calc(100vw - 64px), 398px"
-                className="bg-page"
+                sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1304px) calc(50vw - 44px), 608px"
+                className={onPage ? "bg-surface" : "bg-page"}
               />
             </li>
           ))}
-          {/* Start-aligned, with its bullet markers as on the old site (owner, 2026-12-13). */}
-          <li data-reveal className="flex flex-col gap-4 rounded-lg bg-page p-6 ring-1 ring-line">
-            <h3 className="flex items-center gap-3 text-2xl">
-              <LandmarkIcon aria-hidden className="size-6 shrink-0 text-primary" />
-              {c.receptions.title}
-            </h3>
-            {/* From 1101px (owner, 2026-12-13, sixth round): the largest of 14 to 17px that keeps the card no taller than
-                the two video cards (RECEPTIONS_SIZE, measured), and space left is shared evenly
-                between the four points. Below the first width even 14px is taller, and the three
-                cards stretch to its height. */}
-            <ul
-              className={cn(
-                "flex list-disc flex-col gap-3 ps-5 text-muted marker:text-primary lg:flex-1 lg:justify-between lg:text-sm [&_strong]:text-heading",
-                RECEPTIONS_SIZE[lang],
-              )}
-            >
-              {c.receptions.points.map((runs, i) => (
-                <li key={i}>
-                  <Rich runs={runs} />
-                </li>
-              ))}
-            </ul>
-          </li>
         </ul>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The state receptions (docs/11-HOMEPAGE.md §3 row 11), the card that stood beside the press
+ * videos, now on the achievements page in its own band (owner, 2026-12-15): start-aligned, with
+ * its bullet markers as on the old site (owner, 2026-12-13), at most 760px wide and centered. The
+ * card's title is the section's heading (H2), at the card's own size. On its own the card no
+ * longer shrinks its text to the height of two video cards.
+ */
+export function Receptions({ lang }: { lang: HomeLang }) {
+  const c = home[lang].press;
+  return (
+    <section id="receptions" aria-labelledby="receptions-title" className="render-later border-y bg-surface">
+      <div className={cn(container, sectionY)}>
+        <div data-reveal className="mx-auto flex max-w-reading flex-col gap-4 rounded-lg bg-page p-6 ring-1 ring-line md:p-8">
+          <h2 id="receptions-title" className="flex items-center gap-3 text-2xl">
+            <LandmarkIcon aria-hidden className="size-6 shrink-0 text-primary" />
+            {c.receptions.title}
+          </h2>
+          <ul className="flex list-disc flex-col gap-3 ps-5 text-muted marker:text-primary [&_strong]:text-heading">
+            {c.receptions.points.map((runs, i) => (
+              <li key={i}>
+                <Rich runs={runs} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

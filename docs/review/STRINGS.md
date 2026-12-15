@@ -125,3 +125,74 @@ New sections in `content/admin.json` (`exams`, `results`, `enrol`, `audit`, addi
 | /status steps | ভর্তির ধাপ · the five steps (docs/02) · সম্পন্ন · এখন এই ধাপে · বাকি · এখানে থেমেছে · প্রযোজ্য নয় |
 | /status notes (one per status) | pending: "পরীক্ষার তারিখ ঠিক হলে ইমেইলে জানানো হবে।" · scheduled: the /apply step's own sentence "প্রিন্ট করা আবেদনপত্র নিয়ে নির্ধারিত দিনে উপস্থিত হোন। অনুপস্থিত থাকলে নিবন্ধন বাতিল হবে।" · exam done: "ভর্তি পরীক্ষা হয়ে গেছে। ফলাফল প্রকাশ হলে ইমেইলে জানানো হবে।" · passed: "ভর্তির শেষ তারিখের মধ্যে ফলাফল পত্র নিয়ে মাদরাসায় এসে ভর্তি সম্পন্ন করুন।" · failed: "বিস্তারিত জানতে মাদরাসার অফিসে যোগাযোগ করুন।" · absent: "ভর্তি পরীক্ষায় অনুপস্থিত থাকায় নিবন্ধন বাতিল হয়েছে। প্রয়োজনে মাদরাসার অফিসে যোগাযোগ করুন।" · admitted: "ভর্তি সম্পন্ন হয়েছে।" · cancelled: "আবেদনটি বাতিল করা হয়েছে। প্রয়োজনে মাদরাসার অফিসে যোগাযোগ করুন।" |
 | Success page | "আবেদনের অবস্থা দেখুন" now shown (form.json → `success.status_link`, written earlier) |
+
+## Item 6 · The multi-page site (branch `site/pages`)
+
+New file set `content/site/{bn,en,ar}.json` and `content/site/data.json`, all `"reviewed": false`. Page names, section labels and titles of the existing sections, and the apply button are the old site's or earlier approved words, unchanged; page titles are "{menu name} | {the home title's name}" (no new words). Words in [square brackets] are **sample slots**: they say what will stand there; their sections show the "নমুনা" mark and are not built on Production (docs/plans/site-pages.md §6). Owner's terms kept: "নিবন্ধন", "ভর্তি পরীক্ষার নিবন্ধন"; never "রেজিস্ট্রেশন". The Bengali admission steps are /apply's existing words; English and Arabic translate them.
+
+| Where | Bengali | English | Arabic |
+|---|---|---|---|
+| Breadcrumb (screen readers) | আপনি এখানে | You are here | أنت هنا |
+| Sample mark: chip | নমুনা | Sample | نموذج |
+| Sample mark: line | মাদরাসার কাছ থেকে আসল তথ্য পেলে এই অংশ পূরণ হবে। | This part will be filled in once the madrasa supplies the real information. | سيُستكمل هذا الجزء عندما يزوّدنا المركز بالمعلومات الحقيقية. |
+| about: description (search, share) | মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI)-এর পরিচিতি: নেতৃত্ব, শিক্ষাদর্শন ও প্রতিষ্ঠাতার কথা। | About Markazu Faizil Quran Al-Islami Dhaka (MFQI): our leadership, educational philosophy and founder. | نبذة عن مركز فيض القرآن الإسلامي دكا (MFQI): القيادة، والمنهج التربوي، والمؤسس. |
+| about: intro line under the H1 | মাদরাসার পরিচয়, নেতৃত্ব, শিক্ষাদর্শন ও প্রতিষ্ঠাতার কথা। | Who we are: our leadership, our educational philosophy and our founder. | من نحن: القيادة، والمنهج التربوي، والمؤسس. |
+| about: home glimpse button | আরও জানুন | Learn More | اعرف المزيد |
+| departments: description (search, share) | মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI)-এর বিভাগসমূহ এবং কেন্দ্রীয় বোর্ড পরীক্ষার ফলাফল। | The departments of Markazu Faizil Quran Al-Islami Dhaka (MFQI) and its results in the central board examinations. | أقسام مركز فيض القرآن الإسلامي دكا (MFQI) ونتائجه في الامتحانات المركزية. |
+| departments: intro line under the H1 | মাদরাসার বিভাগসমূহ এবং কেন্দ্রীয় বোর্ড পরীক্ষার ফলাফল। | Our departments and our results in the central board examinations. | أقسام المركز ونتائجه في الامتحانات المركزية. |
+| departments: home glimpse button | সব বিভাগ ও ফলাফল দেখুন | See All Departments & Results | عرض جميع الأقسام والنتائج |
+| achievements: description (search, share) | আন্তর্জাতিক ও জাতীয় কুরআন প্রতিযোগিতায় মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI)-এর ছাত্রদের অর্জন। | The achievements of the students of Markazu Faizil Quran Al-Islami Dhaka (MFQI) in international and national Quran competitions. | إنجازات طلاب مركز فيض القرآن الإسلامي دكا (MFQI) في مسابقات القرآن الكريم الدولية والوطنية. |
+| achievements: intro line under the H1 | আন্তর্জাতিক ও জাতীয় প্রতিযোগিতায় মাদরাসার ছাত্রদের অর্জন। | The achievements of our students in international and national competitions. | إنجازات طلاب المركز في المسابقات الدولية والوطنية. |
+| achievements: home glimpse button | সব অর্জন দেখুন | See All Achievements | عرض جميع الإنجازات |
+| media: description (search, share) | গণমাধ্যমে মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI), আল ফায়েজ মিডিয়ার ইউটিউব ভিডিও ও তেলাওয়াত। | Markazu Faizil Quran Al-Islami Dhaka (MFQI) in the national media, with Al Fayez Media's YouTube videos and recitations. | مركز فيض القرآن الإسلامي دكا (MFQI) في وسائل الإعلام، مع فيديوهات وتلاوات الفايز ميديا على يوتيوب. |
+| media: intro line under the H1 | গণমাধ্যমে মাদরাসা, ইউটিউব ভিডিও ও তেলাওয়াত। | The madrasa in the media, and our YouTube videos and recitations. | المركز في وسائل الإعلام، ومقاطع الفيديو والتلاوات على يوتيوب. |
+| media: home glimpse button | সব ভিডিও দেখুন | See All Videos | عرض جميع الفيديوهات |
+| gallery: description (search, share) | মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI)-এর মাদরাসা ও অনুষ্ঠানের ছবি। | Photos of Markazu Faizil Quran Al-Islami Dhaka (MFQI) and its events. | صور مركز فيض القرآن الإسلامي دكا (MFQI) وفعالياته. |
+| gallery: intro line under the H1 | মাদরাসা ও বিভিন্ন অনুষ্ঠানের ছবি। | Photos of the madrasa and its events. | صور المركز وفعالياته. |
+| gallery: home glimpse button | সব ছবি দেখুন | See All Photos | عرض جميع الصور |
+| admission: description (search, share) | মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI)-এ ভর্তির নিয়ম, কাগজপত্র, সিলেবাস, ভর্তির ধাপ ও সাধারণ প্রশ্নোত্তর। | Admission to Markazu Faizil Quran Al-Islami Dhaka (MFQI): rules, documents, syllabus, steps and parents' questions. | القبول في مركز فيض القرآن الإسلامي دكا (MFQI): الشروط، والوثائق، والمنهج، والخطوات، وأسئلة أولياء الأمور. |
+| admission: intro line under the H1 | ভর্তির নিয়ম, প্রয়োজনীয় কাগজপত্র, সিলেবাস ও ভর্তির ধাপ। | Admission rules, required documents, the syllabus and the admission steps. | شروط القبول، والوثائق المطلوبة، والمنهج، وخطوات القبول. |
+| admission: home glimpse button | ভর্তির বিস্তারিত | Admission Details | تفاصيل القبول |
+| contact: description (search, share) | মারকাযু ফয়জিল কুরআন আল ইসলামী ঢাকা (MFQI)-এর ঠিকানা, ফোন, ইমেইল ও মানচিত্র। | Address, phones, email and map of Markazu Faizil Quran Al-Islami Dhaka (MFQI). | عنوان مركز فيض القرآن الإسلامي دكا (MFQI) وهواتفه وبريده الإلكتروني وخريطته. |
+| contact: intro line under the H1 | ঠিকানা, ফোন, ইমেইল ও মানচিত্র; সরাসরি বার্তা পাঠান। | Address, phones, email and map; send us a message. | العنوان والهاتف والبريد الإلكتروني والخريطة؛ أرسل لنا رسالة. |
+| contact: home glimpse button | যোগাযোগের সব তথ্য | All Contact Details | جميع بيانات التواصل |
+| history: title | ইতিহাস ও পথচলা | History and Journey | التاريخ والمسيرة |
+| history: intro | মাদরাসার প্রতিষ্ঠা থেকে আজ পর্যন্ত গুরুত্বপূর্ণ ধাপগুলো এখানে সাল অনুযায়ী থাকবে। | The key steps from the madrasa's founding to today will be listed here by year. | ستُعرض هنا المراحل المهمة منذ تأسيس المركز حتى اليوم، مرتبة حسب السنة. |
+| history: rows (sample) | [সাল]: [এই বছরের ঘটনা, যেমন নতুন বিভাগ বা নতুন ভবন] | [Year]: [What happened that year, such as a new department or a new building] | [السنة]: [حدث تلك السنة، مثل افتتاح قسم جديد أو مبنى جديد] |
+| teachers: title | শিক্ষকমণ্ডলী | Our Teachers | هيئة التدريس |
+| teachers: intro | মাদরাসার শিক্ষকদের নাম, দায়িত্ব ও যোগ্যতা এখানে থাকবে। | The names, roles and qualifications of the madrasa's teachers will be listed here. | ستُعرض هنا أسماء أساتذة المركز ومهامهم ومؤهلاتهم. |
+| teachers: cards (sample) | [শিক্ষকের নাম] / [পদবি ও বিভাগ] / [শিক্ষাগত যোগ্যতা, এক লাইনে] | [Teacher's name] / [Post and department] / [Qualification, in one line] | [اسم الأستاذ] / [المنصب والقسم] / [المؤهل العلمي في سطر واحد] |
+| campus: title | ক্যাম্পাস ও সুযোগ-সুবিধা | Campus and Facilities | المقر والمرافق |
+| campus: intro | মাদরাসার ভবন ও সুযোগ-সুবিধার বিবরণ এখানে থাকবে। | A description of the madrasa's building and facilities will be given here. | سيُعرض هنا وصف لمبنى المركز ومرافقه. |
+| campus: cards (sample) | [সুবিধার নাম] / [দু-এক লাইনে বিবরণ] | [Name of the facility] / [A line or two describing it] | [اسم المرفق] / [وصف في سطر أو سطرين] |
+| department_details: title | বিভাগের বিস্তারিত | Each Department in Detail | تفاصيل الأقسام |
+| department_details: intro | প্রতিটি বিভাগের পাঠ্যক্রম, মেয়াদ ও ভর্তির যোগ্যতা এখানে থাকবে। | The curriculum, length of study and admission requirements of each department will be given here. | سيُعرض هنا منهج كل قسم ومدة الدراسة فيه وشروط القبول. |
+| department_details: rows (sample) | পাঠ্যক্রম: [বিষয়গুলো] · মেয়াদ: [কত বছর] · ভর্তির যোগ্যতা: [বয়স বা পূর্বযোগ্যতা] · জামাত: [জামাতগুলোর নাম] | Curriculum: [Subjects] · Length of study: [Number of years] · Admission requirements: [Age or prior study] · Classes: [Names of the classes] | المنهج: [المواد] · مدة الدراسة: [عدد السنوات] · شروط القبول: [العمر أو الدراسة السابقة] · الصفوف: [أسماء الصفوف] |
+| routine: title | দৈনন্দিন রুটিন | Daily Routine | الجدول اليومي |
+| routine: intro | একজন ছাত্রের সাধারণ দিনের সময়সূচি এখানে থাকবে। | A student's ordinary day, hour by hour, will be shown here. | سيُعرض هنا البرنامج اليومي المعتاد للطالب. |
+| routine: columns | সময় · কাজ | Time · Activity | الوقت · النشاط |
+| routine: rows (sample) | [সময়]: [কাজের নাম] | [Time]: [Activity] | [الوقت]: [النشاط] |
+| years: title | বছরে বছরে সাফল্য | Achievements Year by Year | الإنجازات عاماً بعد عام |
+| years: intro | আন্তর্জাতিক ও জাতীয় সব অর্জন, সাল অনুযায়ী। | All international and national achievements, by year. | جميع الإنجازات الدولية والوطنية مرتبة حسب السنة. |
+| years: group without a year | সাল উল্লেখ নেই | Year not stated | السنة غير مذكورة |
+| notices: title | সংবাদ ও নোটিশ | News and Notices | الأخبار والإعلانات |
+| notices: intro | মাদরাসার সংবাদ, নোটিশ ও ঘোষণা তারিখসহ এখানে থাকবে। | The madrasa's news, notices and announcements will be listed here with their dates. | ستُعرض هنا أخبار المركز وإعلاناته مع تواريخها. |
+| notices: cards (sample) | [তারিখ] / [নোটিশের শিরোনাম] / [এক-দুই লাইনের বিবরণ] | [Date] / [Title of the notice] / [A line or two about it] | [التاريخ] / [عنوان الإعلان] / [سطر أو سطران عنه] |
+| albums: title | অ্যালবাম | Albums | الألبومات |
+| albums: intro | অনুষ্ঠান অনুযায়ী ছবির অ্যালবাম এখানে থাকবে। | Photo albums, one for each event, will be shown here. | ستُعرض هنا ألبومات الصور حسب الفعاليات. |
+| albums: cards (sample) | [অ্যালবামের নাম] / [অনুষ্ঠানের তারিখ] / [ছবির সংখ্যা] | [Album name] / [Date of the event] / [Number of photos] | [اسم الألبوم] / [تاريخ الفعالية] / [عدد الصور] |
+| calendar: title | ভর্তি ক্যালেন্ডার | Admission Calendar | تقويم القبول |
+| calendar: intro | এ বছরের ভর্তির গুরুত্বপূর্ণ তারিখগুলো এখানে থাকবে। | This year's key admission dates will be listed here. | ستُعرض هنا مواعيد القبول المهمة لهذا العام. |
+| calendar: rows (sample) | নিবন্ধন শুরু: [তারিখ] · নিবন্ধনের শেষ দিন: [তারিখ] · ভর্তি পরীক্ষা: [তারিখ] · ফলাফল প্রকাশ: [তারিখ] · ক্লাস শুরু: [তারিখ] | Registration opens: [Date] · Last day of registration: [Date] · Admission exam: [Date] · Results published: [Date] · Classes begin: [Date] | بدء التسجيل: [التاريخ] · آخر يوم للتسجيل: [التاريخ] · امتحان القبول: [التاريخ] · إعلان النتائج: [التاريخ] · بدء الدراسة: [التاريخ] |
+| residential: title | আবাসিক সুবিধা | Residential Facilities | السكن الداخلي |
+| residential: intro | আবাসিক ছাত্রদের থাকা, খাওয়া ও দেখাশোনার ব্যবস্থা এখানে থাকবে। | How resident students are housed, fed and looked after will be described here. | سيُعرض هنا نظام السكن والطعام والرعاية للطلاب المقيمين. |
+| residential: cards (sample) | [থাকার ব্যবস্থা] / [দু-এক লাইনে বিবরণ] · [খাবারের ব্যবস্থা] / [দু-এক লাইনে বিবরণ] · [তত্ত্বাবধান] / [দু-এক লাইনে বিবরণ] | [Accommodation] / [A line or two describing it] · [Meals] / [A line or two describing it] · [Supervision] / [A line or two describing it] | [السكن] / [وصف في سطر أو سطرين] · [الطعام] / [وصف في سطر أو سطرين] · [الإشراف] / [وصف في سطر أو سطرين] |
+| office_hours: title | অফিস সময় | Office Hours | مواعيد المكتب |
+| office_hours: intro | মাদরাসার অফিস কখন খোলা থাকে, তা এখানে থাকবে। | When the madrasa's office is open will be given here. | ستُعرض هنا أوقات عمل مكتب المركز. |
+| office_hours: rows (sample) | খোলা: [দিনগুলো] · সময়: [শুরু] থেকে [শেষ] · বন্ধ: [ছুটির দিন] | Open: [Days] · Hours: [From] to [Until] · Closed: [Days off] | مفتوح: [الأيام] · الوقت: من [البداية] إلى [النهاية] · مغلق: [أيام العطلة] |
+| Admission steps: title | ভর্তির ধাপসমূহ (pages/apply.json, existing) | Admission Steps | خطوات القبول |
+| Admission step 1 | অনলাইনে আবেদন: ভর্তি ফরম পূরণ করে জমা দিন। সঙ্গে সঙ্গে নিবন্ধন নম্বর ও আবেদনপত্রের PDF ইমেইলে পাবেন। (existing) | Apply Online: Fill in and submit the admission form. You will receive your registration number and the application PDF by email right away. | التقديم عبر الإنترنت: املأ استمارة القبول وأرسلها، وستصلك فوراً رقم التسجيل ونسخة PDF من الطلب عبر البريد الإلكتروني. |
+| Admission step 2 | পরীক্ষার তারিখ: কর্তৃপক্ষ ভর্তি পরীক্ষার তারিখ, সময় ও স্থান ইমেইলে জানাবে। (existing) | Exam Date: The madrasa will email you the date, time and venue of the admission exam. | موعد الامتحان: تُبلغكم الإدارة بموعد امتحان القبول ووقته ومكانه عبر البريد الإلكتروني. |
+| Admission step 3 | ভর্তি পরীক্ষা: প্রিন্ট করা আবেদনপত্র নিয়ে নির্ধারিত দিনে উপস্থিত হোন। অনুপস্থিত থাকলে নিবন্ধন বাতিল হবে। (existing) | Admission Exam: Come on the set day with the printed application form. If the student is absent, the registration will be cancelled. | امتحان القبول: احضر في اليوم المحدد ومعك استمارة الطلب مطبوعة. يُلغى التسجيل في حال الغياب. |
+| Admission step 4 | ফলাফল: ব্যক্তিগত ফলাফল পত্র PDF আকারে ইমেইলে পাঠানো হবে। (existing) | Result: Each student's result sheet will be sent by email as a PDF. | النتيجة: تُرسل ورقة النتيجة الخاصة بكل طالب بصيغة PDF عبر البريد الإلكتروني. |
+| Admission step 5 | ভর্তি: উত্তীর্ণ হলে নির্ধারিত সময়ের মধ্যে ফলাফল পত্র নিয়ে মাদরাসায় এসে ভর্তি সম্পন্ন করুন। (existing) | Admission: If the student passes, come to the madrasa with the result sheet within the set time to complete the admission. | القبول: عند النجاح، احضر إلى المركز ومعك ورقة النتيجة خلال المدة المحددة لإتمام القبول. |
