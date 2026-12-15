@@ -48,7 +48,7 @@ The per-IP limit: Vercel Firewall rule on POST requests (set in the dashboard, `
 ## Headers and browser policy
 
 - `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `Strict-Transport-Security` (`setup/next.config.ts.txt`).
-- Content Security Policy: a static one for public pages (self, Turnstile's `challenges.cloudflare.com`, the Supabase project URL for nothing but Auth on admin pages), a nonce-based one for `/admin` from `proxy.ts`. Added in Phase 8.
+- Content Security Policy (Phase 8; `src/lib/security/csp.ts`, sent from `next.config.ts`): a static one for the public pages (self, Turnstile's `challenges.cloudflare.com`, the Google map's frame on `/contact`, WhatsApp as a form target) and a static one for `/admin` (self, Turnstile, the Supabase project's signed photo URLs). The browser never calls Supabase itself, so no Supabase address is needed for scripts or connections. A nonce-based policy for `/admin` was planned, but Next.js cannot give a nonce to the prerendered shells of partial prerendering, which this project uses (`docs/review/DECISIONS.md` D8-1).
 - Admin pages, PDF responses and signed photo URLs: `Cache-Control: private, no-store`. `robots.ts` disallows `/admin` and `/api`; admin pages also send `noindex`.
 
 ## Photos
