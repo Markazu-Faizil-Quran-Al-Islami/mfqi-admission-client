@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
-// Starting point (docs/08-SETUP.md, step 8). The Content Security Policy is added in Phase 8.
+import { contentSecurityPolicy } from "./src/lib/security/csp";
+
+// Starting point (docs/08-SETUP.md, step 8). The Content Security Policy (Phase 8) is built in
+// src/lib/security/csp.ts and sent below: one for the public pages, one for the admin.
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -18,6 +21,8 @@ const pdfFonts = ["./assets/fonts/**/*"];
 const buildYear = new Intl.DateTimeFormat("en", { year: "numeric", timeZone: "Asia/Dhaka" }).format(
   new Date(),
 );
+
+const dev = process.env.NODE_ENV === "development";
 
 const nextConfig: NextConfig = {
   env: { BUILD_YEAR: buildYear },
@@ -53,6 +58,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },
+      // Every page but the admin and the PDF route (a PDF needs no policy of its own).
+      {
+        source: "/:path((?!admin|api/).*)",
+        headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy("public", undefined, dev) }],
+      },
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "Content-Security-Policy", value: contentSecurityPolicy("admin", process.env.NEXT_PUBLIC_SUPABASE_URL, dev) }],
+      },
       // docs/06-SECURITY.md: admin answers are never stored by a shared cache, and never indexed.
       {
         source: "/admin/:path*",

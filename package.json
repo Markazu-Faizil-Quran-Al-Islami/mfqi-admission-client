@@ -18,6 +18,8 @@
     "check:seo": "tsx scripts/check-seo.ts",
     "check:old-site": "tsx scripts/check-old-site.ts",
     "check:fonts": "tsx scripts/check-fonts.ts",
+    "check:secrets": "tsx scripts/check-secrets.ts",
+    "check:prelaunch": "tsx scripts/check-prelaunch.ts",
     "preview:documents": "node --conditions=react-server --import tsx scripts/preview-documents.ts"
   },
   "dependencies": {

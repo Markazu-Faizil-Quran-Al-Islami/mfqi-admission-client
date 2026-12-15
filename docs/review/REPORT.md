@@ -267,3 +267,75 @@ Branch `site/pages` (from `phase-7/results`); draft pull request **#13** (base `
 **Not proven here**: the Production build without the sample sections (proven only by the gate's unit test, which runs it with `VERCEL_ENV` empty, `preview` and `production`); Vercel's behaviour on promotion (documentation only; the check after it is in Step 20).
 
 **CI** (run 49511750199, commit 2dbcbfe): **passed** in 7 min 18 s. Lint, typecheck, the 1108 tests, the build (all 24 site pages static), `check:share`, `check:seo`, `check:old-site` and `check:fonts` all passed. Lighthouse CI asserted the budget on 15 pages (the three home pages, the seven Bengali site pages, `/apply`, `/pledges`, `/terms`, `/privacy`, `/status`), 3 runs each: all passed, `/gallery` included. `perf:js`: 147.1–147.9 KiB on the site pages. The Vercel preview deployed.
+
+## Item 7 · Phase 8, pre-launch
+
+Branch `phase-8/pre-launch` (from `site/pages`); draft pull request **#14** (base `site/pages`). Everything was proven on this computer against the local stand-in (`tests/e2e/supabase-stand-in.ts`: the real migrations in PGlite, the real grants and RLS); nothing was run against the real project. The owner's steps to go live are one ordered list in **`docs/review/GO-LIVE.md`**.
+
+**Built**
+- **The Content Security Policy** (`src/lib/security/csp.ts`, sent from `next.config.ts`; `tests/unit/csp.test.ts`). One static policy for the public pages and one for `/admin`. Only this site's scripts plus Turnstile; frames only Turnstile and, on the public pages, the Google map; images only this site plus, on the admin, the Supabase project's signed photo URLs; forms only to this site plus, on the public pages, WhatsApp; no plugins, no `<base>` change, never framed; no `eval` outside development. Static on `/admin` too, not nonce-based as `docs/06-SECURITY.md` planned: Next.js cannot give a nonce to partial prerendering's prebuilt shells (D8-1; the doc is updated).
+  - **It breaks nothing:** Turnstile ticks on `/apply`, `/status` and the staff sign-in (every form and sign-in test passed, each needing its token); the map appears on `/contact` after its button (`final-qa`, item 6); the videos are links with local thumbnails. The new a11y test fails on any CSP report in the browser console: none on any admission, sign-in or admin screen.
+- **`npm run check:prelaunch`** (`scripts/check-prelaunch.ts`): the HTTP checks 1, 2, 9 and 10, read-only, with the public key only, so the owner runs the same script against the real project (GO-LIVE G7).
+- **`npm run check:secrets`** (`scripts/check-secrets.ts`, now in CI after the build): no secret-key prefix or secret value in any file the browser downloads. A planted secret made it fail.
+- **`tests/e2e/a11y.spec.ts`**: axe (WCAG 2.1 AA) and a keyboard pass (focus moves on, never lands on a hidden element, always shows a ring) on `/apply`, the success page, `/status`, `/pledges`, `/terms`, `/privacy`, the 404, the sign-in, forgot-password and authenticator-setup screens, and every admin screen (dashboard, applications, a profile, exam day, settings, users, emails, audit, account), at 1440 light and 375 dark.
+- **`tests/e2e/status-limit.spec.ts`**: check 6's limit in a browser.
+- **Found and fixed:** the admin's user menu was named without the name it shows (axe, WCAG 2.5.3; D8-4). The scroll-entrance test misread a fade paused off screen as hidden; it is corrected without loosening (D8-3).
+
+**The pre-launch checks of `docs/06-SECURITY.md`**
+
+| # | Check | Proof here | Result |
+|---|---|---|---|
+| 1 | No table data with the publishable key | `check:prelaunch` against the stand-in: `applications`, `audit_log`, `staff`, `email_log`, `settings` each HTTP 403, 0 rows; `tests/db/grants-rls.test.ts` (no grant to `anon`) | ✓ |
+| 2 | `submit_application` not callable with the publishable key | `tests/db/grants-rls.test.ts`: only `service_role` may execute it, and a call as `anon` is refused | ✓ in the database; over HTTP only on the real project (the stand-in calls public functions as the service role, so its 400 proves nothing) |
+| 3 | Examiner cannot schedule, publish, cancel, edit a name or read the logs | `tests/db/roles.test.ts` (examiner); e2e `applications.spec` "an examiner reads the list and a profile, and changes nothing", `results.spec` "no bulk buttons" | ✓ |
+| 4 | Admin cannot read the audit log, delete, change a role or switch MFA | `tests/db/roles.test.ts` (admin); e2e `applications.spec` "an admin schedules and contacts, but cannot export or delete" | ✓ |
+| 5 | The audit log refuses update, delete and truncate | `tests/db/audit-log.test.ts` | ✓ |
+| 6 | Wrong mobile → the general message; 16th try in 10 minutes refused | e2e `results.spec` "a wrong pair gets one message"; new `status-limit.spec`: 15 general answers, the 16th refused | ✓ (the app's own limit; on Vercel each running copy counts alone, so the firewall rule of GO-LIVE F2 is the real limit) |
+| 7 | No result on `/status` or by PDF before publishing | `tests/db/public-functions.test.ts` "hides a saved result until it is published"; e2e `results.spec` (no marks, no result-sheet link), `apply.spec` (`/api/pdf/result/<token>` → 404) | ✓ |
+| 8 | No secret in the client bundle | `check:secrets` on the build: 49 files, none | ✓ (and in CI) |
+| 9 | Security headers on `/` and `/admin/login` | `curl -I` and `check:prelaunch`: all six headers (CSP included) on `/`, `/apply`, `/admin/login`; `/admin/login` `private, no-store` and `noindex` | ✓ |
+| 10 | The photo bucket lists and serves nothing without a signed URL | The migration makes `applicant-photos` private with no policy; the stand-in keeps photos in memory without Storage's rules | **Only on the real project** (`check:prelaunch`, GO-LIVE G7) |
+| 11 | A disabled user's open session stops on the next click | e2e `admin.spec` "a disabled member is out at once" | ✓ |
+| 12 | `npm audit` clean at high | `npm audit --audit-level=high`: 0 vulnerabilities; already a CI step | ✓ |
+
+**The end-to-end workflow for each role** (Playwright against the stand-in, with the CSP): the full suite, **100 passed** on the first run. The other 4 were the scroll-entrance misreading (D8-3); after the correction all 24 "motion on" tests pass. The suite covers the family (apply, success page, PDF, emails, `/status` before and after results), the examiner (marks, absent, nothing else), the admin (scheduling in batches, contacting, publishing, enrolment, cancel and restore, no export or delete) and the super admin (first sign-in with the authenticator, users, settings, registration switch, delete with its audit row, CSV, dashboard, audit log, disabled member, idle timeout, password reset). After the user-menu fix: `admin.spec` 11/11 and `a11y.spec` 4/4 on the rebuilt site.
+
+**Lighthouse, all 29 public pages** (local, mobile, one run each; `docs/00-PERFORMANCE.md` → this computer's TBT is noise, and `/pledges` itself scored 94 here):
+- CLS 0–0.002 everywhere.
+- LCP 0.93–1.62 s on 27 pages; `/gallery` 2.03 s and `/ar/gallery` 2.08 s locally. These are the same figures as before the CSP (item 6). Lighthouse CI on GitHub passed `/gallery` within 2.0 s; `/en/gallery` and `/ar/gallery` are not in CI's list, so Production's PageSpeed (GO-LIVE G9) should include `/ar/gallery`.
+- JavaScript unchanged by this branch (147.1–147.9 KiB on the site pages).
+
+**Checks:** lint and typecheck clean; unit, component and database tests **1115/1115** (one earlier run, made while Lighthouse had just loaded the computer, had one failure that did not repeat). **CI** (run 49521901248, commit 77bdde4): **passed** in 8 min 27 s: lint, typecheck, the tests, the build, every content and font check, the new `check:secrets` (49 files, no secret), `npm audit`, Lighthouse CI on its 15 pages with the CSP in place (3 runs each, all within the budget), and `perf:js`. The Vercel preview deployed.
+
+**Only on the real project** (each is a step of `GO-LIVE.md`):
+- Checks 2 and 10 over HTTP: `npm run check:prelaunch` with the project's URL and publishable key (G7).
+- Supabase Auth itself: sign-ups off, the password rule, captcha on the sign-in, TOTP, the email templates and the session limits (B1–B7). The stand-in imitates them; only the real dashboard sets them.
+- Email delivery from `admission@mfqi.org`, SPF, DKIM and DMARC, and the hourly sending limit (A4, A5, G3).
+- The Vercel firewall rules (F1, F2) and the real per-IP address on Vercel.
+- The CSP and Turnstile with the real keys and the real domain (D8 on the preview, then G2–G5).
+- HSTS and the headers as Vercel serves them on `https://mfqi.org` (G7).
+- Speed on a real phone over mobile data, and PageSpeed on Production (G9, G11).
+
+## Finding after Phase 8: a fresh sign-in is ended at once by an old idle mark (2026-12-15, 20:40)
+
+**Seen:** the owner restarted the demo with `start-demo.ps1` at 20:26 and could not sign in. The password was accepted, Turnstile showed Success, and he was back on the sign-in page. The script's own sign-in step failed the same way.
+
+**Not the cause:** in the stand-in, the demo account signs in with its password (in the git-ignored DEMO.md), `my_access` gives `super_admin`, active, and `settings.mfa_required` is `false`. Both logs were clean.
+
+**Cause (the app's code, `src/proxy.ts`):** the 1-hour idle limit is kept in the cookie `mfqi_admin_seen` (path `/admin`, no expiry, so it lasts while the browser is open).
+1. While nobody is signed in, the proxy returns before it reads or clears that cookie.
+2. Signing in (`signIn` in `src/actions/admin/auth.ts`) does not reset it, and neither does `signOut`.
+3. A browser holding an idle mark more than an hour old therefore sends it with the first `/admin` request after a fresh sign-in. The proxy reads the gap as an idle session, signs the new session out and sends the member to `/admin/login?reason=expired`.
+
+The demo's Chrome profile still held this afternoon's mark (16:48, 233 minutes old).
+
+The mark is cleared with `response.cookies.delete(SEEN_COOKIE)`, which sets no `Path`. On a request for `/admin` itself, the browser most likely files that deletion under `/`, not `/admin`. The old mark would then survive, and every retry would fail the same way. This was not tested tonight.
+
+**On the real site:** a staff member who signs out, or whose session ends any way other than the idle check, and who signs in again in the same open browser more than an hour after their last admin click, is put out at once. Closing the browser clears the mark.
+
+**Fix for tonight (no rebuild):** the demo window's cookies were cleared and the demo account signed in again (all 18 tabs loaded, the admin tabs signed in). `preview/owner-review/demo/open-window.mjs` now clears the demo profile's cookies before signing in, and reuses the open Chrome if it is running. That script is outside git, in the ignored `preview/` folder.
+
+**Fix proposed for the code (not made; it needs its own test and review):**
+- In `src/proxy.ts`, clear `mfqi_admin_seen` whenever there is no session, and set it again on a fresh sign-in.
+- Always clear it with an explicit `path: "/admin"` (for example `response.cookies.set(SEEN_COOKIE, "", { ...SESSION_COOKIE_OPTIONS, path: "/admin", maxAge: 0 })`).
+- Add an e2e test: sign out, set an old mark, sign in, and expect to reach `/admin`.
