@@ -270,7 +270,7 @@ Branch `site/pages` (from `phase-7/results`); draft pull request **#13** (base `
 
 ## Item 7 · Phase 8, pre-launch
 
-Branch `phase-8/pre-launch` (from `site/pages`); draft pull request **#PR7** (base `site/pages`). Everything was proven on this computer against the local stand-in (`tests/e2e/supabase-stand-in.ts`: the real migrations in PGlite, the real grants and RLS); nothing was run against the real project. The owner's steps to go live are one ordered list in **`docs/review/GO-LIVE.md`**.
+Branch `phase-8/pre-launch` (from `site/pages`); draft pull request **#14** (base `site/pages`). Everything was proven on this computer against the local stand-in (`tests/e2e/supabase-stand-in.ts`: the real migrations in PGlite, the real grants and RLS); nothing was run against the real project. The owner's steps to go live are one ordered list in **`docs/review/GO-LIVE.md`**.
 
 **Built**
 - **The Content Security Policy** (`src/lib/security/csp.ts`, sent from `next.config.ts`; `tests/unit/csp.test.ts`). One static policy for the public pages and one for `/admin`. Only this site's scripts plus Turnstile; frames only Turnstile and, on the public pages, the Google map; images only this site plus, on the admin, the Supabase project's signed photo URLs; forms only to this site plus, on the public pages, WhatsApp; no plugins, no `<base>` change, never framed; no `eval` outside development. Static on `/admin` too, not nonce-based as `docs/06-SECURITY.md` planned: Next.js cannot give a nonce to partial prerendering's prebuilt shells (D8-1; the doc is updated).
@@ -305,7 +305,7 @@ Branch `phase-8/pre-launch` (from `site/pages`); draft pull request **#PR7** (ba
 - LCP 0.93–1.62 s on 27 pages; `/gallery` 2.03 s and `/ar/gallery` 2.08 s locally. These are the same figures as before the CSP (item 6). Lighthouse CI on GitHub passed `/gallery` within 2.0 s; `/en/gallery` and `/ar/gallery` are not in CI's list, so Production's PageSpeed (GO-LIVE G9) should include `/ar/gallery`.
 - JavaScript unchanged by this branch (147.1–147.9 KiB on the site pages).
 
-**Checks:** lint and typecheck clean; unit, component and database tests **1115/1115** (one earlier run, made while Lighthouse had just loaded the computer, had one failure that did not repeat). **CI**: #CI7
+**Checks:** lint and typecheck clean; unit, component and database tests **1115/1115** (one earlier run, made while Lighthouse had just loaded the computer, had one failure that did not repeat). **CI** (run 49521901248, commit 77bdde4): **passed** in 8 min 27 s: lint, typecheck, the tests, the build, every content and font check, the new `check:secrets` (49 files, no secret), `npm audit`, Lighthouse CI on its 15 pages with the CSP in place (3 runs each, all within the budget), and `perf:js`. The Vercel preview deployed.
 
 **Only on the real project** (each is a step of `GO-LIVE.md`):
 - Checks 2 and 10 over HTTP: `npm run check:prelaunch` with the project's URL and publishable key (G7).
