@@ -8,14 +8,16 @@
 // scripts on registration.mfqi.org to within 3 bytes (145,910 computed, 145,913 served).
 import { brotliCompressSync, constants } from "node:zlib";
 
+import { ALL_PATHS } from "../src/lib/site-pages";
+
 export const KIB = 1024;
 
 /** First-load JavaScript per route, brotli (docs/00-PERFORMANCE.md §4). The three home pages share
  * one budget; /en and /ar are measured once Lighthouse CI audits them (Phase 2A). */
 export const JS_BUDGETS: Record<string, number> = {
-  "/": 150 * KIB,
-  "/en": 150 * KIB,
-  "/ar": 150 * KIB,
+  // The 24 pages of the site (docs/plans/site-pages.md §10): the home page and the seven other
+  // pages in Bengali, English and Arabic.
+  ...Object.fromEntries(ALL_PATHS.map((p) => [p.path, 150 * KIB])),
   // The Bengali sub-pages share the home page's header and footer (owner, 2026-12-12)
   "/pledges": 150 * KIB,
   "/terms": 150 * KIB,

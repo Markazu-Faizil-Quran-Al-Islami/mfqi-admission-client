@@ -1,7 +1,7 @@
 import { MailIcon, MapPinIcon, MessageCircleIcon, PhoneIcon } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button-variants";
-import { home, homeData, site, type HomeLang } from "@/lib/content";
+import { home, homeData, site, siteText, type HomeLang } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 import { ContactForm } from "./contact-form";
@@ -9,8 +9,10 @@ import { container, sectionY, SectionHeader, tel } from "./parts";
 
 /**
  * Contact (docs/11-HOMEPAGE.md §3 row 17): the address, the three phones and the email, the
- * WhatsApp form, and the old map, a lazy iframe. Its title stays Bengali on /en and /ar, as on the
- * old site (owner, 2026-12-12).
+ * WhatsApp form, and the old map. Its title stays Bengali on /en and /ar, as on the old site
+ * (owner, 2026-12-12). The map box first shows one button; Google's map (about 440 KiB of its
+ * scripts) loads only when it is pressed: on the contact page the box is on the first screens, so a
+ * lazy iframe loaded it for every visitor (D6-18). A <details>, so no script of ours is needed.
  */
 export function Contact({ lang }: { lang: HomeLang }) {
   const c = home[lang].contact;
@@ -76,17 +78,25 @@ export function Contact({ lang }: { lang: HomeLang }) {
               buttonClass={cn(buttonVariants({ variant: "primary" }), "self-center whitespace-normal max-md:w-full max-md:self-stretch")}
             />
           </div>
-          <iframe
+          <details
             data-reveal
-            title={c.map_title}
-            lang={lang === "bn" ? undefined : "bn"}
-            src={d.map}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
             // A 4px border: the brand green in light mode, lime in dark mode (--color-action;
             // owner, 2026-12-13).
-            className="min-h-100 w-full rounded-lg border-4 border-action bg-surface-muted lg:h-full"
-          />
+            className="group min-h-100 w-full overflow-hidden rounded-lg border-4 border-action bg-surface-muted lg:h-full"
+          >
+            <summary className="flex h-full min-h-[calc(25rem-8px)] cursor-pointer list-none flex-col items-center justify-center gap-3 p-6 group-open:hidden [&::-webkit-details-marker]:hidden">
+              <MapPinIcon aria-hidden className="size-10 text-primary" />
+              <span className={cn(buttonVariants({ variant: "outline", size: "lg" }), "pointer-events-none")}>{siteText[lang].map_show}</span>
+            </summary>
+            <iframe
+              title={c.map_title}
+              lang={lang === "bn" ? undefined : "bn"}
+              src={d.map}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block min-h-[calc(25rem-8px)] w-full"
+            />
+          </details>
         </div>
       </div>
     </section>

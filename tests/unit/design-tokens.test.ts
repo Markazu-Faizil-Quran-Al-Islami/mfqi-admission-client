@@ -372,16 +372,15 @@ describe("fonts load by route (docs/00-PERFORMANCE.md §3)", () => {
     expect(users).toEqual(["src/fonts/amiri.ts", "src/fonts/anek-bangla.ts", "src/fonts/arabic-home.ts"]);
   });
 
-  it("gives Anek Bangla to every page: preloaded on Bengali and English, not preloaded on /ar", () => {
+  it("gives Anek Bangla to every page from one declaration, so it is downloaded once (2026-12-15)", () => {
     expect(fontImports("src/fonts/anek-bangla.ts")).toEqual(["Anek_Bangla"]);
     const anek = read("src/fonts/anek-bangla.ts");
-    expect(anek.match(/preload: false/g)).toHaveLength(1);
-    expect(anek.indexOf("preload: false")).toBeGreaterThan(anek.indexOf("export const anekBanglaQuiet"));
+    expect(anek.match(/Anek_Bangla\(/g)).toHaveLength(1);
+    expect(anek).not.toMatch(/preload: false/);
     for (const layout of ["src/app/(site)/layout.tsx", "src/app/(en)/layout.tsx", "src/app/(staff)/layout.tsx", "src/app/global-not-found.tsx"]) {
       expect(read(layout), layout).toContain("fonts={[anekBangla.variable]}");
     }
-    expect(read("src/app/(ar)/layout.tsx")).toContain("anekBanglaQuiet.variable");
-    expect(read("src/app/(ar)/layout.tsx")).not.toContain("anekBangla.variable");
+    expect(read("src/app/(ar)/layout.tsx")).toContain("anekBangla.variable");
   });
 
   it("does not preload Amiri or Aref Ruqaa; preloads Noto Naskh Arabic", () => {

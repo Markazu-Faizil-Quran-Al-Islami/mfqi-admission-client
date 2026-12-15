@@ -1,5 +1,7 @@
 # 11 · Home page: the madrasa's full website, redesigned
 
+> **Since 2026-12-15 the website has eight pages** (`docs/plans/site-pages.md`, owner's decisions of that day). The sections below still describe every section and its words, which stay as they are, but each now lives on one page: Home (hero, news strip, a glimpse of each page), About, Departments, Achievements, Media, Gallery, Admission and Contact, each in Bengali, English and Arabic. §3 is the checklist across all eight pages together (`npm run check:old-site`). New words are listed in `docs/review/STRINGS.md`, item 6.
+
 **Owner's decisions, 2026-12-11.** They change what the home page is and how the whole product looks. Where an older document disagrees with this one, this one wins until that document is updated (§9 lists the edits).
 
 1. The Phase 1 look is rejected. The new look is `DESIGN.md` version 2, approved from the sample in `docs/handoff/design-sample/`.

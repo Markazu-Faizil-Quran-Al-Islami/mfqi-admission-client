@@ -1,0 +1,163 @@
+{
+  "_source": "New words for the multi-page site (docs/plans/site-pages.md, owner 2026-12-15): proposals, not the madrasa's text. Page names are the menu's own words (home/en.json → nav). Words in square brackets are sample slots: they say what will stand there, never a fact. The admission steps translate content/pages/apply.json (Bengali, the source).",
+  "reviewed": false,
+  "breadcrumb": "You are here",
+  "map_show": "Show the map",
+  "sample": {
+    "chip": "Sample",
+    "note": "This part will be filled in once the madrasa supplies the real information."
+  },
+  "pages": {
+    "about": {
+      "description": "About Markazu Faizil Quran Al-Islami Dhaka (MFQI): our leadership, educational philosophy and founder.",
+      "intro": "Who we are: our leadership, our educational philosophy and our founder.",
+      "more": "Learn More"
+    },
+    "departments": {
+      "description": "The departments of Markazu Faizil Quran Al-Islami Dhaka (MFQI) and its results in the central board examinations.",
+      "intro": "Our departments and our results in the central board examinations.",
+      "more": "See All Departments & Results"
+    },
+    "achievements": {
+      "description": "The achievements of the students of Markazu Faizil Quran Al-Islami Dhaka (MFQI) in international and national Quran competitions.",
+      "intro": "The achievements of our students in international and national competitions.",
+      "more": "See All Achievements"
+    },
+    "media": {
+      "description": "Markazu Faizil Quran Al-Islami Dhaka (MFQI) in the national media, with Al Fayez Media's YouTube videos and recitations.",
+      "intro": "The madrasa in the media, and our YouTube videos and recitations.",
+      "more": "See All Videos"
+    },
+    "gallery": {
+      "description": "Photos of Markazu Faizil Quran Al-Islami Dhaka (MFQI) and its events.",
+      "intro": "Photos of the madrasa and its events.",
+      "more": "See All Photos"
+    },
+    "admission": {
+      "description": "Admission to Markazu Faizil Quran Al-Islami Dhaka (MFQI): rules, documents, syllabus, steps and parents' questions.",
+      "intro": "Admission rules, required documents, the syllabus and the admission steps.",
+      "more": "Admission Details"
+    },
+    "contact": {
+      "description": "Address, phones, email and map of Markazu Faizil Quran Al-Islami Dhaka (MFQI).",
+      "intro": "Address, phones, email and map; send us a message.",
+      "more": "All Contact Details"
+    }
+  },
+  "sections": {
+    "history": {
+      "title": "History and Journey",
+      "intro": "The key steps from the madrasa's founding to today will be listed here by year.",
+      "rows": [
+        { "label": "[Year]", "value": "[What happened that year, such as a new department or a new building]" },
+        { "label": "[Year]", "value": "[What happened that year, such as a new department or a new building]" },
+        { "label": "[Year]", "value": "[What happened that year, such as a new department or a new building]" },
+        { "label": "[Year]", "value": "[What happened that year, such as a new department or a new building]" }
+      ]
+    },
+    "teachers": {
+      "title": "Our Teachers",
+      "intro": "The names, roles and qualifications of the madrasa's teachers will be listed here.",
+      "items": [
+        { "title": "[Teacher's name]", "lines": ["[Post and department]", "[Qualification, in one line]"] },
+        { "title": "[Teacher's name]", "lines": ["[Post and department]", "[Qualification, in one line]"] },
+        { "title": "[Teacher's name]", "lines": ["[Post and department]", "[Qualification, in one line]"] },
+        { "title": "[Teacher's name]", "lines": ["[Post and department]", "[Qualification, in one line]"] }
+      ]
+    },
+    "campus": {
+      "title": "Campus and Facilities",
+      "intro": "A description of the madrasa's building and facilities will be given here.",
+      "items": [
+        { "title": "[Name of the facility]", "lines": ["[A line or two describing it]"] },
+        { "title": "[Name of the facility]", "lines": ["[A line or two describing it]"] },
+        { "title": "[Name of the facility]", "lines": ["[A line or two describing it]"] },
+        { "title": "[Name of the facility]", "lines": ["[A line or two describing it]"] }
+      ]
+    },
+    "department_details": {
+      "title": "Each Department in Detail",
+      "intro": "The curriculum, length of study and admission requirements of each department will be given here.",
+      "rows": [
+        { "label": "Curriculum", "value": "[Subjects]" },
+        { "label": "Length of study", "value": "[Number of years]" },
+        { "label": "Admission requirements", "value": "[Age or prior study]" },
+        { "label": "Classes", "value": "[Names of the classes]" }
+      ]
+    },
+    "routine": {
+      "title": "Daily Routine",
+      "intro": "A student's ordinary day, hour by hour, will be shown here.",
+      "columns": ["Time", "Activity"],
+      "rows": [
+        { "label": "[Time]", "value": "[Activity]" },
+        { "label": "[Time]", "value": "[Activity]" },
+        { "label": "[Time]", "value": "[Activity]" },
+        { "label": "[Time]", "value": "[Activity]" },
+        { "label": "[Time]", "value": "[Activity]" }
+      ]
+    },
+    "years": {
+      "title": "Achievements Year by Year",
+      "intro": "All international and national achievements, by year.",
+      "no_year": "Year not stated"
+    },
+    "notices": {
+      "title": "News and Notices",
+      "intro": "The madrasa's news, notices and announcements will be listed here with their dates.",
+      "items": [
+        { "label": "[Date]", "title": "[Title of the notice]", "lines": ["[A line or two about it]"] },
+        { "label": "[Date]", "title": "[Title of the notice]", "lines": ["[A line or two about it]"] },
+        { "label": "[Date]", "title": "[Title of the notice]", "lines": ["[A line or two about it]"] }
+      ]
+    },
+    "albums": {
+      "title": "Albums",
+      "intro": "Photo albums, one for each event, will be shown here.",
+      "items": [
+        { "title": "[Album name]", "lines": ["[Date of the event]", "[Number of photos]"] },
+        { "title": "[Album name]", "lines": ["[Date of the event]", "[Number of photos]"] },
+        { "title": "[Album name]", "lines": ["[Date of the event]", "[Number of photos]"] }
+      ]
+    },
+    "steps": {
+      "title": "Admission Steps",
+      "items": [
+        { "title": "Apply Online", "text": "Fill in and submit the admission form. You will receive your registration number and the application PDF by email right away." },
+        { "title": "Exam Date", "text": "The madrasa will email you the date, time and venue of the admission exam." },
+        { "title": "Admission Exam", "text": "Come on the set day with the printed application form. If the student is absent, the registration will be cancelled." },
+        { "title": "Result", "text": "Each student's result sheet will be sent by email as a PDF." },
+        { "title": "Admission", "text": "If the student passes, come to the madrasa with the result sheet within the set time to complete the admission." }
+      ]
+    },
+    "calendar": {
+      "title": "Admission Calendar",
+      "intro": "This year's key admission dates will be listed here.",
+      "rows": [
+        { "label": "Registration opens", "value": "[Date]" },
+        { "label": "Last day of registration", "value": "[Date]" },
+        { "label": "Admission exam", "value": "[Date]" },
+        { "label": "Results published", "value": "[Date]" },
+        { "label": "Classes begin", "value": "[Date]" }
+      ]
+    },
+    "residential": {
+      "title": "Residential Facilities",
+      "intro": "How resident students are housed, fed and looked after will be described here.",
+      "items": [
+        { "title": "[Accommodation]", "lines": ["[A line or two describing it]"] },
+        { "title": "[Meals]", "lines": ["[A line or two describing it]"] },
+        { "title": "[Supervision]", "lines": ["[A line or two describing it]"] }
+      ]
+    },
+    "office_hours": {
+      "title": "Office Hours",
+      "intro": "When the madrasa's office is open will be given here.",
+      "rows": [
+        { "label": "Open", "value": "[Days]" },
+        { "label": "Hours", "value": "[From] to [Until]" },
+        { "label": "Closed", "value": "[Days off]" }
+      ]
+    }
+  }
+}

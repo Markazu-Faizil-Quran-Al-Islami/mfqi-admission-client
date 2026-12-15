@@ -9,23 +9,15 @@ import { chevron, summary } from "./admission";
 import { container, external, Rich, sectionY, SectionHeader, tel } from "./parts";
 
 /**
- * Lillah boarding and zakat, then the parents' questions (docs/11-HOMEPAGE.md §3 row 16). The
- * support card is on --bg-surface (owner, 2026-12-12); the FAQ is an accordion of <details>, the
- * first open, as on the old site.
+ * Lillah boarding and zakat (docs/11-HOMEPAGE.md §3 row 16), on the contact page (owner,
+ * 2026-12-15). The support card is on --bg-surface (owner, 2026-12-12).
  */
-export function SupportFaq({ lang }: { lang: HomeLang }) {
-  const c = home[lang];
-  const s = c.support;
+export function Support({ lang }: { lang: HomeLang }) {
+  const s = home[lang].support;
   return (
-    <section
-      id="support-faq"
-      aria-labelledby="faq-title"
-      className={cn(container, sectionY, "render-later flex flex-col gap-16 border-t")}
-    >
+    <section id="support" aria-labelledby="support-title" className={cn(container, sectionY, "render-later")}>
       <div
         data-reveal
-        role="region"
-        aria-labelledby="support-title"
         className="grid gap-8 rounded-lg bg-surface p-6 ring-1 ring-line md:p-10 lg:grid-cols-[3fr_2fr] lg:gap-12"
       >
         <div className="flex flex-col items-center gap-3 text-center">
@@ -51,7 +43,19 @@ export function SupportFaq({ lang }: { lang: HomeLang }) {
           </div>
         </div>
       </div>
+    </section>
+  );
+}
 
+/**
+ * The parents' questions (docs/11-HOMEPAGE.md §3 row 16), on the admission page (owner,
+ * 2026-12-15): an accordion of <details>, the first open, as on the old site. It keeps the old
+ * section's id, support-faq.
+ */
+export function Faq({ lang }: { lang: HomeLang }) {
+  const c = home[lang];
+  return (
+    <section id="support-faq" aria-labelledby="faq-title" className={cn(container, sectionY, "render-later")}>
       <div className="flex flex-col gap-10">
         <SectionHeader id="faq-title" label={c.faq.label} title={c.faq.title} inColumn />
         {/* Start-aligned, each item as tall as its content (owner, 2026-12-13). Below 768px one

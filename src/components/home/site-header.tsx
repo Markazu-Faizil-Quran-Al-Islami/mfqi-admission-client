@@ -4,6 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { ThemeSwitch } from "@/components/layout/theme-switch";
 import { buttonVariants } from "@/components/ui/button-variants";
 import { home, homeData, type HomeLang } from "@/lib/content";
+import { linkHref, pagePath, type PageKey } from "@/lib/site-pages";
 import { cn } from "@/lib/utils";
 
 import { LanguageMenu } from "./language-menu";
@@ -46,22 +47,19 @@ const PHONE_FIT = {
   ar: { "--n-k": 5.149, "--a-k": 4.281 },
 } as const;
 
-/** The eight in-page links, highlighted while their section is on screen (globals.css,
- * .section-nav: CSS scroll-target-group; browsers without it show no highlight). */
-function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" | "sheet"; base: "" | "/" }) {
+/** The eight page links (owner, 2026-12-15): each to its page in this language; the current
+ * page's link is marked (aria-current), in the primary color with a 2px underline. */
+function PageLinks({ lang, variant, page }: { lang: HomeLang; variant: "bar" | "sheet"; page?: PageKey }) {
   return (
-    <ul
-      className={cn(
-        "section-nav",
-        variant === "bar" ? "header-links flex items-center" : "flex flex-col gap-1",
-      )}
-    >
+    <ul className={variant === "bar" ? "header-links flex items-center" : "flex flex-col gap-1"}>
       {home[lang].nav.map((label, i) => (
         <li key={homeData.nav[i]}>
           <a
-            href={base + homeData.nav[i]}
+            href={linkHref(lang, homeData.nav[i])}
+            aria-current={homeData.nav[i] === page ? "page" : undefined}
             className={cn(
               "flex items-center rounded-sm font-medium text-heading transition-colors hover:bg-surface-muted",
+              "aria-[current=page]:text-primary aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-[.4em]",
               // The bar: 15px, never wrapped; its side padding is fluid (.header-links; DESIGN.md §7).
               variant === "bar" ? "min-h-11 text-md whitespace-nowrap" : "min-h-12 px-4 text-xl",
             )}
@@ -81,33 +79,28 @@ function SectionLinks({ lang, variant, base }: { lang: HomeLang; variant: "bar" 
  * the links are in the menu sheet and the menu button takes their place. On phones (≤ 760px): the menu button, the logo, the name in two lines and
  * the apply button at the far end; the theme switch and the language button are in the sheet's
  * top row. Every target is 44px or more, through an invisible ::before where the button is drawn
- * smaller. On a sub-page (Bengali only) there is no language button, and the logo and the eight
- * links lead to the home page's sections.
+ * smaller. `page` is the site page shown (the eight pages, in three languages): its link is
+ * marked, and the language button opens the same page in the other language. Without it the page
+ * is a Bengali page of the admission system (/apply, /status, /pledges …): no language button,
+ * no link marked.
  */
 /** applyHref: on /apply itself the apply button points into the page (and is marked current), so a
  * tap mid-form does not reload the page and lose the chosen photo. */
 export function SiteHeader({
   lang,
-  subpage = false,
+  page,
   applyHref = "/apply",
 }: {
   lang: HomeLang;
-  subpage?: boolean;
+  page?: PageKey;
   applyHref?: string;
 }) {
   const c = home[lang];
-  const base = subpage ? "/" : "";
   const theme = (className?: string) => (
     <ThemeSwitch toDark={c.ui.to_dark} toLight={c.ui.to_light} className={className} />
   );
   return (
     <header className="sticky top-0 z-30 border-b bg-header">
-      {/* The current-section highlight (globals.css, .section-nav). Written here, not in
-       * globals.css, because the CSS parser of this build does not know :target-current yet and
-       * warns; React moves this into <head>. */}
-      <style href="section-nav" precedence="default">
-        {".section-nav a:target-current{color:var(--color-primary);text-decoration:underline 2px;text-underline-offset:.4em}"}
-      </style>
       {/* The row lines up with the page: the same 1304px content width. It is a size container, so
           the links' padding can follow its width (100cqi). */}
       <div
@@ -123,18 +116,18 @@ export function SiteHeader({
           closeIcon={<XIcon aria-hidden />}
           tools={
             <>
-              {!subpage && <LanguageMenu lang={lang} id="lang-menu-sheet" placement="sheet" />}
+              {page && <LanguageMenu lang={lang} page={page} id="lang-menu-sheet" placement="sheet" />}
               {theme()}
             </>
           }
         >
           <nav aria-label={c.ui.menu}>
-            <SectionLinks lang={lang} variant="sheet" base={base} />
+            <PageLinks lang={lang} variant="sheet" page={page} />
           </nav>
         </MenuSheet>
         </div>
         <a
-          href={subpage ? "/" : "#home"}
+          href={page === "home" ? "#home" : pagePath(lang, "home")}
           className="flex h-11 min-w-0 shrink-0 items-center gap-1.5 text-heading max-md:gap-(--g) md:order-1 md:h-14 md:gap-3.5"
         >
           <Logo alt="" sizes="56px" className="size-8 md:size-14" />
@@ -147,7 +140,7 @@ export function SiteHeader({
           </span>
         </a>
         <nav aria-label={c.ui.menu} className={cn("ms-auto md:order-2", LINKS_FROM[lang].bar)}>
-          <SectionLinks lang={lang} variant="bar" base={base} />
+          <PageLinks lang={lang} variant="bar" page={page} />
         </nav>
         <a
           href={applyHref}
@@ -165,7 +158,7 @@ export function SiteHeader({
         </a>
         <div className="flex shrink-0 items-center gap-1.5 max-md:hidden md:order-4">
           {theme()}
-          {!subpage && <LanguageMenu lang={lang} id="lang-menu-bar" placement="bar" />}
+          {page && <LanguageMenu lang={lang} page={page} id="lang-menu-bar" placement="bar" />}
         </div>
       </div>
     </header>

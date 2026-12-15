@@ -1,6 +1,7 @@
 import { CheckIcon, ChevronDownIcon, GlobeIcon } from "lucide-react";
 
 import { home, homeData, type HomeLang } from "@/lib/content";
+import { pagePath, type PageKey } from "@/lib/site-pages";
 import { cn } from "@/lib/utils";
 
 /**
@@ -9,9 +10,20 @@ import { cn } from "@/lib/utils";
  * marked. No JavaScript: the list is a native popover, so the browser opens it from the button,
  * closes it on Escape and on a click outside, and puts its links next in the Tab order. The same
  * button sits in the header (from 761px) and in the menu sheet's top row (phones); `placement`
- * says where the list opens (globals.css, .lang-menu).
+ * says where the list opens (globals.css, .lang-menu). Each language links to the same page
+ * (`page`) in that language: /about, /en/about, /ar/about (owner, 2026-12-15).
  */
-export function LanguageMenu({ lang, id, placement }: { lang: HomeLang; id: string; placement: "bar" | "sheet" }) {
+export function LanguageMenu({
+  lang,
+  page,
+  id,
+  placement,
+}: {
+  lang: HomeLang;
+  page: PageKey;
+  id: string;
+  placement: "bar" | "sheet";
+}) {
   const c = home[lang];
   const current = homeData.languages.items.find((item) => item.lang === lang);
   return (
@@ -36,7 +48,7 @@ export function LanguageMenu({ lang, id, placement }: { lang: HomeLang; id: stri
             {homeData.languages.items.map((item) => (
               <li key={item.lang}>
                 <a
-                  href={item.href}
+                  href={pagePath(item.lang, page)}
                   lang={item.lang}
                   hrefLang={item.lang}
                   aria-current={item.lang === lang ? "page" : undefined}

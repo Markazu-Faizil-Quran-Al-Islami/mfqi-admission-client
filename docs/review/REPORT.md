@@ -207,3 +207,63 @@ Fixed on the way, after looking at them:
 - Lighthouse's absolute TBT numbers here are not trustworthy (see Checks); Lighthouse CI on the pull request is the measure.
 
 **CI** (run 49190984437, commit 78b1d8b): passed in 5 min 24 s. Lint, typecheck, the 1068 tests, the build and Lighthouse CI all passed; Lighthouse checked the budget on 8 pages, `/status` included, 3 runs each. `perf:js` passed (`/status` 172.1 KiB of 190). The Vercel preview deployed.
+
+## Item 6 · The multi-page site
+
+Branch `site/pages` (from `phase-7/results`); draft pull request **#13** (base `phase-7/results`). Plan: `docs/plans/site-pages.md`, approved 2026-12-15 with defaults 1, 2, 4 and 5 (3 dropped).
+
+**Built**
+- **Eight pages, each in Bengali, English and Arabic (24 addresses):** Home, About, Departments, Achievements, Media, Gallery, Admission and Contact. Every section of the old one-page site is on exactly one page, as it was (components, spacing, scroll entrance). New are only:
+  - the light page header (breadcrumb, H1, one intro line);
+  - the home page's seven glimpses, each with a "see more" button, carrying the old `#` addresses so old links still land in the right place (default 1);
+  - the new sections.
+- **The home page is now** hero, news strip and one glimpse per page: 9,892px tall on a phone instead of 46,381px.
+- **The header's eight links, the footer's quick links and the hero buttons** go to the pages and mark the current page (`aria-current`). The language menu opens the same page in the other language.
+- **Each page has its own** title, description, canonical, hreflang and share tags, and is in the sitemap (24 entries plus the four admission pages). Structured data stays on the three home pages only.
+- **New sections:**
+  - Real content, in three languages: the five admission steps on `/admission` (Bengali from `content/pages/apply.json`), the year-by-year list on `/achievements` ("সাল উল্লেখ নেই" for the card without a year, default 2), the state receptions card on its own.
+  - Sample sections, each with a visible "নমুনা" mark and dashed box, and no invented fact: history, teachers, campus (About); department details, daily routine (Departments); news and notices (Media); albums (Gallery); admission calendar, residential facilities (Admission); office hours (Contact).
+  - The samples show locally and on Vercel Preview and are left out of the Production build (`VERCEL_ENV=production`; `src/lib/sample-gate.ts`). `docs/08-SETUP.md` Step 20 confirms how Vercel's "Promote to Production" and Instant Rollback behave, and gives the one check after either.
+  - What the madrasa must supply: `docs/10-OPEN-ITEMS.md` I-22 to I-31, plus I-32 (approval of the new words).
+- **Found and fixed on the way** (each in `DECISIONS.md`):
+  - Every public page downloaded the Anek Bangla font twice (about 195 KiB) and the Bengali and English pages preloaded the Arabic text font (92 KiB), since before this branch (D6-16). One declaration now; new `npm run check:fonts` in CI.
+  - `/contact` loaded Google Maps' scripts (about 440 KiB) for every visitor. The map now loads when its new button is pressed (D6-18).
+  - `/media`'s first pictures were lazy on its first screen: LCP 3.5–4.2 s became 1.4 s (D6-15).
+
+**Checks**
+- Lint and typecheck clean. Unit, component and database tests: **1108/1108**.
+- Build: all 24 site pages static. `check:share`, `check:seo` (one H1, title, description, canonical and hreflang on each page; JSON-LD on the home pages only), `check:fonts`, and the new `check:old-site` (every old-site string and winner card on the eight pages of each language: bn 524 pieces, en 501, ar 501; allowances with reasons, D6-17) all pass.
+- `perf:js` (brotli, budget 150 KiB each):
+
+| Pages (×3 languages) | JavaScript |
+|---|---|
+| Home | 147.2 KiB |
+| About, Departments, Achievements, Media, Admission | 147.1 KiB |
+| Gallery (the lightbox) | 147.5 KiB |
+| Contact (the WhatsApp form) | 147.9 KiB |
+
+- Lighthouse on this computer, calibrated (`cpuSlowdownMultiplier` 1.0; TBT here is noise, see the memory note in DECISIONS D6-14). LCP, CLS 0 on all:
+
+| Page | LCP (bn / en / ar) |
+|---|---|
+| Home | 1.54 / about 1.6 / 1.62 s (five runs) |
+| About, Departments | 1.1–1.5 s |
+| Achievements | about 1.1 s |
+| Media | 1.40 / 1.39 / 1.39 s |
+| Gallery | **2.07 / 2.09 / 2.24 s, over the 2.0 s budget here** |
+| Admission | 0.93 / 0.96 / 1.09 s |
+| Contact | 0.96 / 0.95 / 1.10 s |
+
+  Gallery's first picture is the page's LCP. It is loaded at once with high priority and is already AVIF; it is 46 KiB at the owner's quality 90 for the gallery (D2C). **Lighthouse CI passed `/gallery`** within the 2.0 s budget (below): the local figure comes from this computer's slower simulation. Nothing was changed for it, and the budget was not touched.
+- Browser QA (axe and Playwright, all 24 pages at 375 and 1366, light and dark): 96 page views, **0 axe violations** (WCAG 2.1 A and AA), no horizontal overflow, no clipped text, one H1 each, no console errors, the current page marked in the header, each language menu opening the same page in the other language. The 13 old one-page addresses (`/#founder`, `/en#press` …) land on the right home glimpse in all three languages. `/contact` makes no Google request before its map button is pressed, and 7 after.
+- Screens: `F:\Mfqi Admission\mfqi-admission-client\preview\site-pages\` (each page light at 375 and 1366 in the three languages, and the Bengali pages dark at both widths, full length).
+
+**Decisions**: D6-1 to D6-18 in `DECISIONS.md`. **New strings**: `STRINGS.md` → Item 6 (all unreviewed). **Owner's steps**: `docs/08-SETUP.md` Step 20 (nothing to set; five checks on Production after the merge).
+
+**For the owner to decide**
+- Winner card 7's old tag "মালয়েশিয়া বাছাই" has not been shown since Phase 2B (D6-17).
+- `/apply` and `/status` still preload the Arabic text font (D6-16; Phase 8 looks at it).
+
+**Not proven here**: the Production build without the sample sections (proven only by the gate's unit test, which runs it with `VERCEL_ENV` empty, `preview` and `production`); Vercel's behaviour on promotion (documentation only; the check after it is in Step 20).
+
+**CI** (run 49511750199, commit 2dbcbfe): **passed** in 7 min 18 s. Lint, typecheck, the 1108 tests, the build (all 24 site pages static), `check:share`, `check:seo`, `check:old-site` and `check:fonts` all passed. Lighthouse CI asserted the budget on 15 pages (the three home pages, the seven Bengali site pages, `/apply`, `/pledges`, `/terms`, `/privacy`, `/status`), 3 runs each: all passed, `/gallery` included. `perf:js`: 147.1–147.9 KiB on the site pages. The Vercel preview deployed.

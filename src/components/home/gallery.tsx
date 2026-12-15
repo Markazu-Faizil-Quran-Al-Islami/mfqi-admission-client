@@ -71,6 +71,11 @@ export function Gallery({ lang }: { lang: HomeLang }) {
                   height={photo.height}
                   quality={90}
                   sizes={tileSizes(photo, Boolean(wide))}
+                  // The gallery opens its page (owner, 2026-12-15): its first picture is the page's
+                  // LCP. Only that one loads at once: an eager second picture shared the phone's
+                  // bandwidth with it (LCP 2.07 s, D6-15).
+                  loading={i === 0 ? "eager" : undefined}
+                  fetchPriority={i === 0 ? "high" : undefined}
                   className={cn(
                     "aspect-[4/3] w-full object-cover",
                     wide && "md:aspect-video",

@@ -1,0 +1,16 @@
+{
+  "_note": "The state of each new section with sample wording (docs/plans/site-pages.md §6). \"sample\": shown locally, in CI and on Vercel Preview with the \"নমুনা\" mark, and left out of the Production build (VERCEL_ENV=production). Set \"ready\" only when the madrasa's real content has replaced every [slot] in all three languages (docs/10-OPEN-ITEMS.md lists what each needs).",
+  "reviewed": false,
+  "sections": {
+    "history": "sample",
+    "teachers": "sample",
+    "campus": "sample",
+    "department_details": "sample",
+    "routine": "sample",
+    "notices": "sample",
+    "albums": "sample",
+    "calendar": "sample",
+    "residential": "sample",
+    "office_hours": "sample"
+  }
+}

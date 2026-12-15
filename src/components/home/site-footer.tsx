@@ -4,6 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { Band } from "@/components/decor/band";
 import { home, homeData, site, type HomeLang } from "@/lib/content";
 import { contactRuns } from "@/lib/content/contact-runs";
+import { linkHref, type PageKey } from "@/lib/site-pages";
 import { cn } from "@/lib/utils";
 
 import { arabicFace, container, external, formatNumber } from "./parts";
@@ -33,10 +34,11 @@ const pill =
 /**
  * The footer (DESIGN.md §7, docs/11-HOMEPAGE.md §3 row 18): the name and description, quick
  * links, contact lines, four social links, the copyright with the year; below a line, the
- * admission system's own links (Bengali pages) and back to top. On a sub-page the quick links
- * lead to the home page's sections and "back to top" to the page's own top.
+ * admission system's own links (Bengali pages) and back to top. The quick links lead to the
+ * site's pages in this language, the current one marked; "back to top" goes to the hero on the
+ * home page and to <main> on every other page.
  */
-export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?: boolean }) {
+export function SiteFooter({ lang, page }: { lang: HomeLang; page?: PageKey }) {
   const c = home[lang];
   const f = c.footer;
   // The copyright's last phrase, after its " · ", may go to a second line with the dot.
@@ -74,7 +76,11 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
           <ul className="flex flex-col items-center md:items-start">
             {f.quick.links.map((label, i) => (
               <li key={homeData.footer.quick[i]}>
-                <a href={(subpage ? "/" : "") + homeData.footer.quick[i]} className={cn(link, "inline-flex min-h-11 items-center")}>
+                <a
+                  href={linkHref(lang, homeData.footer.quick[i])}
+                  aria-current={homeData.footer.quick[i] === page ? "page" : undefined}
+                  className={cn(link, "inline-flex min-h-11 items-center aria-[current=page]:text-inverse aria-[current=page]:underline")}
+                >
                   {label}
                 </a>
               </li>
@@ -180,7 +186,7 @@ export function SiteFooter({ lang, subpage = false }: { lang: HomeLang; subpage?
               <a href={homeData.footer.system[4]} hrefLang="bn" className={pill}>
                 {c.ui.system_links[4]}
               </a>
-              <a href={subpage ? "#main" : "#home"} className={cn(pill, "font-semibold")}>
+              <a href={page === "home" ? "#home" : "#main"} className={cn(pill, "font-semibold")}>
                 <ArrowUpIcon aria-hidden className="size-4" />
                 {c.ui.to_top}
               </a>

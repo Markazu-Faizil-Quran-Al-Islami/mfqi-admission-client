@@ -4,8 +4,19 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
+import { ALL_PATHS } from "../src/lib/site-pages";
+
 const app = path.join(process.cwd(), ".next", "server", "app");
-const pub = { "/": "index.html", "/en": "en.html", "/ar": "ar.html", "/pledges": "pledges.html", "/terms": "terms.html", "/privacy": "privacy.html" };
+const pub: Record<string, string> = {
+  "/": "index.html",
+  "/en": "en.html",
+  "/ar": "ar.html",
+  "/pledges": "pledges.html",
+  "/terms": "terms.html",
+  "/privacy": "privacy.html",
+  // The 21 other pages of the site (docs/plans/site-pages.md §8)
+  ...Object.fromEntries(ALL_PATHS.filter((p) => p.page !== "home").map((p) => [p.path, `${p.path.slice(1)}.html`])),
+};
 const staff = { "/dev/components": "dev/components.html" };
 
 const metas = (html: string, key: string) =>

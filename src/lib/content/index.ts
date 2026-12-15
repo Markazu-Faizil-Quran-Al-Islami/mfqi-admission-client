@@ -16,6 +16,10 @@ import homeArJson from "../../../content/home/ar.json";
 import homeBnJson from "../../../content/home/bn.json";
 import homeDataJson from "../../../content/home/data.json";
 import homeEnJson from "../../../content/home/en.json";
+import siteArJson from "../../../content/site/ar.json";
+import siteBnJson from "../../../content/site/bn.json";
+import siteDataJson from "../../../content/site/data.json";
+import siteEnJson from "../../../content/site/en.json";
 import applyJson from "../../../content/pages/apply.json";
 import legalJson from "../../../content/pages/legal.json";
 import statusJson from "../../../content/pages/status.json";
@@ -45,6 +49,13 @@ export const home = {
 } as const;
 export const homeData = parseContent("home/data.json", homeDataJson);
 export type HomeLang = keyof typeof home;
+/** The multi-page site's new words in three languages, and the state of its sample sections. */
+export const siteText = {
+  bn: parseContent("site/bn.json", siteBnJson),
+  en: parseContent("site/en.json", siteEnJson),
+  ar: parseContent("site/ar.json", siteArJson),
+} as const;
+export const siteData = parseContent("site/data.json", siteDataJson);
 export const legalPages = parseContent("pages/legal.json", legalJson);
 export const ui = parseContent("ui.json", uiJson);
 /** Sample departments for local work and tests only; never shown as the madrasa's real list. */
@@ -63,6 +74,8 @@ export type {
   MessagesContent,
   PledgesContent,
   SampleDepartmentsContent,
+  SampleSection,
+  SiteText,
   SiteContent,
   UiContent,
 } from "./schemas";

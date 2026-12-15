@@ -34,6 +34,11 @@ jobs:
       # The home pages: one JSON-LD block that parses, with absolute https addresses; one H1;
       # canonical and hreflang. No public page says noindex (owner, 2026-12-13, search visibility).
       - run: npm run check:seo
+      # Nothing of the old site is lost: each language's eight pages together hold every old-site
+      # string and winner card (docs/plans/site-pages.md §9).
+      - run: npm run check:old-site
+      # Each public page declares every font once and preloads only its own (docs/00-PERFORMANCE.md §3).
+      - run: npm run check:fonts
       # The production server, started here rather than by Lighthouse, so that each page can be
       # requested once before Lighthouse measures it: the first request to a freshly started
       # server loads its code, and that cold first run had given "/" a TBT of 308 and 664 ms
