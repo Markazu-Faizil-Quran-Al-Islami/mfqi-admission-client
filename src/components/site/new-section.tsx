@@ -108,10 +108,13 @@ export function Cards({
   items,
   icon: CardIcon,
   columns = 4,
+  onSurface = false,
 }: {
   items: { label?: string; title: string; lines: string[] }[];
   icon: LucideIcon;
   columns?: 3 | 4;
+  /** On a --bg-surface band the card is --bg-page, and the other way round (DESIGN.md §7) */
+  onSurface?: boolean;
 }) {
   return (
     <ul
@@ -121,7 +124,10 @@ export function Cards({
       )}
     >
       {items.map((item, i) => (
-        <li key={i} className="flex flex-col items-center gap-2 rounded-lg bg-page p-6 text-center ring-1 ring-line">
+        <li
+          key={i}
+          className={cn("flex flex-col items-center gap-2 rounded-lg p-6 text-center ring-1 ring-line", onSurface ? "bg-page" : "bg-surface")}
+        >
           <span aria-hidden className="mb-1 flex size-14 items-center justify-center rounded-full bg-surface-muted text-primary">
             <CardIcon className="size-6" />
           </span>
